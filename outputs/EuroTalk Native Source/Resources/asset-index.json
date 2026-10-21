@@ -5928,6 +5928,20 @@
     "height": 251,
     "sourceSHA256": "676d25323acee75b99fb0b7e285a075a810ab674a71e031f0f59c6df95c3584e"
   },
+  "sources/7source/help/help19.png|True": {
+    "source": "sources/7source/help/help19.png",
+    "file": "4562ebf14298cca98cb5.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "08e1b7bf6df53aadd6a3a81cf141e579d7268f6be9245d9b990c561307edb663"
+  },
+  "sources/7source/help/help20.png|True": {
+    "source": "sources/7source/help/help20.png",
+    "file": "6ec8dfc3204c96b1c4c1.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "39970ff8ab544cd940960ee41901d44968a85d1ee43fa376cb6a0f3ea35b7a30"
+  },
   "sources/7source/help/help21.png|True": {
     "source": "sources/7source/help/help21.png",
     "file": "2cb515b90626167e7e04.png",
@@ -5941,6 +5955,13 @@
     "width": 334,
     "height": 251,
     "sourceSHA256": "b74932a2dc4c003ccc2c933359aa0874a9c0335ea3d499c41ea41f5750684452"
+  },
+  "sources/7source/help/help23.png|True": {
+    "source": "sources/7source/help/help23.png",
+    "file": "0a981d5476e417244fcf.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "3be7252073dfb78bd48cc9416ca1be11e9bba6b74eb475a0549b03690473262e"
   },
   "sources/13source/fw/fw2.png|True": {
     "source": "sources/13source/fw/fw2.png",

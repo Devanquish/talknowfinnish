@@ -102,6 +102,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     var easyAssets: [String: [String: Any]] = [:]
     var coloursEasyAssets: [String: [String: Any]] = [:]
     var coloursWeights: [Int:Int] = [:]
+    var wordsWeights: [Int:Int] = [:]
     var practice: [String:[String:Any]] = [:]
     var practiceTables: [String:[Int]] = [:]
     var practiceIndex = -1
@@ -175,6 +176,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         }
         if otherPractice { configurePractice() }
         if name == "TForm_FoodHard" { startHardGame() }
+        if name == "TForm_WordsHard" { startWordsHard() }
+        if name == "TForm_WordsEasy" { startWordsEasy() }
         if name == "TForm_ColoursEasy" { startColoursEasy() }
         if name == "TForm_FoodEasy" { startEasyGame() }
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
@@ -334,6 +337,18 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     func activate(_ node: Element) {
         let event = node.string("OnClick")
         if otherPractice && activatePractice(node) { return }
+        if screen == "TForm_WordsHard" {
+            if event == "ImageClick" { answerWordsHard(Int(node.number("Tag")) - 1); return }
+            if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
+                if !gameBusy { sayWordsQuestion(event.contains("MaleSpeaker") ? "m" : (event.contains("FemaleSpeaker") ? "f" : nil)) }; return
+            }
+        }
+        if screen == "TForm_WordsEasy" {
+            if event == "WordClick" { answerWordsEasy(Int(node.number("Tag")) - 5); return }
+            if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
+                if !gameBusy { sayWordsQuestion() }; return
+            }
+        }
         if screen == "TForm_ColoursEasy" {
             if event == "ItemClick" { answerColoursEasy(Int(node.number("Tag"))-1); return }
             if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
@@ -375,8 +390,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         } else if event.contains("PracticeClick") { show("TForm_" + section + "Practice")
         } else if event.contains("SpeakClick") { show("TForm_Speak")
         } else if event.contains("EasyClick") && section == "Food" { show("TForm_FoodEasy")
+        } else if event.contains("EasyClick") && section == "Words" { show("TForm_WordsEasy")
         } else if event.contains("EasyClick") && section == "Colours" { show("TForm_ColoursEasy")
         } else if event.contains("HardClick") && section == "Food" { show("TForm_FoodHard")
+        } else if event.contains("HardClick") && section == "Words" { show("TForm_WordsHard")
         } else if event.contains("EasyClick") || event.contains("HardClick") {
             notice("Игра ещё переносится из оригинального кода. В этой проверочной сборке она пока не запускается.")
         } else if event.contains("HelpClick") { showHelp()
@@ -556,6 +573,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         if screen == "TForm_ColoursEasy" {
             for i in 1...4 { root.find("DIBI_Colour\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Brush", "DIBI_Picture", "EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }
+        }
+        if screen == "TForm_WordsHard" {
+            for i in 1...10 { root.find("DIBImage\(i)")?.properties["Visible"] = false }
+            for n in ["DIBI_Target", "DIBI_TLIT", "DIBI_Lozenge"] { root.find(n)?.properties["Visible"] = false }
+        }
+        if screen == "TForm_WordsEasy" {
+            for i in 1...8 { root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
+            for n in ["DIBI_Cover", "DIBI_Image"] { root.find(n)?.properties["Visible"] = false }
         }
         if screen == "TForm_FoodHard", let base = forms["TForm_FoodHard"]?["imageLists"] as? [String: [Any]], let background = base["DIBVIL_General"]?.first { replaceAsset(0, background) }
         for n in ["DIBI_Tick", "DIBI_Cross", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }

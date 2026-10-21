@@ -21,6 +21,7 @@ extension CourseView {
         // FoodEasy=21; FoodHard initializer 005030bc receives 22 at 005460c2.
         let ids = ["TForm_Menu": 4, "TForm_FoodMenu": 3, "TForm_FoodPractice": 11,
                    "TForm_FoodEasy": 21, "TForm_FoodHard": 22,
+                   "TForm_WordsEasy":19,"TForm_WordsHard":20,"TForm_ColoursEasy":23,
                    "TForm_WordsPractice":10,"TForm_PhrasesPractice":13,"TForm_ColoursPractice":12,
                    "TForm_BodyPractice":14,"TForm_NumbersPractice":15,"TForm_TimePractice":16,
                    "TForm_ShoppingPractice":17,"TForm_CountriesPractice":18]
