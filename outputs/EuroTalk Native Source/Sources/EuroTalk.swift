@@ -103,6 +103,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     var coloursEasyAssets: [String: [String: Any]] = [:]
     var coloursWeights: [Int:Int] = [:]
     var wordsWeights: [Int:Int] = [:]
+    var countriesEasyAssets: [String:[String:Any]] = [:]
+    var countriesWeights: [Int:Int] = [:]
     var practice: [String:[String:Any]] = [:]
     var practiceTables: [String:[Int]] = [:]
     var practiceIndex = -1
@@ -152,6 +154,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { easyAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("colours-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { coloursEasyAssets = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("countries-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { countriesEasyAssets = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { practice = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice-tables.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { practiceTables = values }
         if let words = forms["TForm_WordsPractice"] { forms["TForm_PhrasesPractice"] = words }
@@ -179,6 +182,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         if name == "TForm_WordsHard" { startWordsHard() }
         if name == "TForm_WordsEasy" { startWordsEasy() }
         if name == "TForm_ColoursEasy" { startColoursEasy() }
+        if name == "TForm_CountriesEasy" { startCountriesEasy() }
         if name == "TForm_FoodEasy" { startEasyGame() }
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
         needsDisplay = true
@@ -246,9 +250,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
                 if node.string("OnMouseEnter") == "SectMouseEnter" && hovered == node.name { index = 9 }
                 if let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) {
                     let w = cg.width / nx, h = cg.height / ny
-                    let source = CGRect(x: (index % nx) * w, y: min(ny - 1, index / nx) * h, width: w, height: h)
+                    let offsetX = min(max(0, Int(node.number("OffsetX"))), max(0,w-1))
+                    let offsetY = min(max(0, Int(node.number("OffsetY"))), max(0,h-1))
+                    let source = CGRect(x: (index % nx) * w + offsetX,
+                                        y: min(ny - 1, index / nx) * h + offsetY,
+                                        width: w - offsetX, height: h - offsetY)
                     if let crop = cg.cropping(to: source) {
-                        let sprite = NSImage(cgImage: crop, size: NSSize(width: w, height: h))
+                        let sprite = NSImage(cgImage: crop, size: NSSize(width: w-offsetX, height: h-offsetY))
                         NSGraphicsContext.saveGraphicsState()
                         if node.name == "DIBI_Questions" && isNativeGame {
                             NSRect(x: frame.minX, y: frame.minY, width: frame.width * CGFloat(min(gameQuestion + 1, 10)) / 10, height: frame.height).clip()
@@ -266,6 +274,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
                             motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
                         }
                         var spriteFrame = frame
+                        if offsetX > 0 { spriteFrame.size.width *= CGFloat(w-offsetX) / CGFloat(w) }
+                        if offsetY > 0 { spriteFrame.size.height *= CGFloat(h-offsetY) / CGFloat(h) }
                         if let rotation = node.properties["NativeRotation"] as? Double {
                             let motion = NSAffineTransform(); motion.translateX(by:frame.midX,yBy:frame.midY)
                             motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
@@ -337,6 +347,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     func activate(_ node: Element) {
         let event = node.string("OnClick")
         if otherPractice && activatePractice(node) { return }
+        if screen == "TForm_CountriesEasy" {
+            if event == "FlagClick" { answerCountriesEasy(Int(node.number("Tag")) - 1); return }
+            if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
+                if !gameBusy { sayCountryQuestion(event.contains("MaleSpeaker") ? "m" : (event.contains("FemaleSpeaker") ? "f" : nil)) }; return
+            }
+        }
         if screen == "TForm_WordsHard" {
             if event == "ImageClick" { answerWordsHard(Int(node.number("Tag")) - 1); return }
             if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
@@ -392,6 +408,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         } else if event.contains("EasyClick") && section == "Food" { show("TForm_FoodEasy")
         } else if event.contains("EasyClick") && section == "Words" { show("TForm_WordsEasy")
         } else if event.contains("EasyClick") && section == "Colours" { show("TForm_ColoursEasy")
+        } else if event.contains("EasyClick") && section == "Countries" { show("TForm_CountriesEasy")
         } else if event.contains("HardClick") && section == "Food" { show("TForm_FoodHard")
         } else if event.contains("HardClick") && section == "Words" { show("TForm_WordsHard")
         } else if event.contains("EasyClick") || event.contains("HardClick") {
@@ -581,6 +598,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         if screen == "TForm_WordsEasy" {
             for i in 1...8 { root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Cover", "DIBI_Image"] { root.find(n)?.properties["Visible"] = false }
+        }
+        if screen == "TForm_CountriesEasy" {
+            for i in 1...4 { root.find("DIBI_Flag\(i)")?.properties["Visible"] = false }
+            for n in ["DIBI_Map", "DIBI_Screen"] { root.find(n)?.properties["Visible"] = false }
         }
         if screen == "TForm_FoodHard", let base = forms["TForm_FoodHard"]?["imageLists"] as? [String: [Any]], let background = base["DIBVIL_General"]?.first { replaceAsset(0, background) }
         for n in ["DIBI_Tick", "DIBI_Cross", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }
