@@ -5963,6 +5963,314 @@
     "height": 251,
     "sourceSHA256": "3be7252073dfb78bd48cc9416ca1be11e9bba6b74eb475a0549b03690473262e"
   },
+  "sources/7source/help/help33.png|True": {
+    "source": "sources/7source/help/help33.png",
+    "file": "6b0854d3c6d8fa9c267f.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "917a2cb7ac3ad15ad16bb1c9d726845981b6287bbdee00144b78b1da816f9e61"
+  },
+  "interface/countries/easy/maps/map2.png|False": {
+    "source": "interface/countries/easy/maps/map2.png",
+    "file": "511f673597023bd36220.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "5f383cd369f6a18ef00a4ff2c5a80d2c0f273155b6857f1c84f63b92787d4b10"
+  },
+  "interface/countries/easy/maps/map3.png|False": {
+    "source": "interface/countries/easy/maps/map3.png",
+    "file": "1b1600836777f38c3278.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "a9d892703b881f47ca2e4ffd4c910ab42c28eca5ba7c5d8f1dab1ecd9eb684d1"
+  },
+  "interface/countries/easy/maps/map4.png|False": {
+    "source": "interface/countries/easy/maps/map4.png",
+    "file": "5844ead7e801935b17b4.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "9e2af9fe86ee00a5852cc876e4653810439bb7a22c0e4af741b53632f6b009b5"
+  },
+  "interface/countries/images/cy5.png|True": {
+    "source": "interface/countries/images/cy5.png",
+    "file": "b1798a32c3cf24eff769.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "3558e661d2afafe134ea67992d479c23976b0807df8d821256f8acbcdddc44b0"
+  },
+  "interface/countries/easy/maps/map5.png|False": {
+    "source": "interface/countries/easy/maps/map5.png",
+    "file": "e78cff32fa36eab11bc2.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "55c109ab52f7d85ef8e76a6820e6840be06eb8c54de4c9140297385fff104f57"
+  },
+  "interface/countries/images/cy6.png|True": {
+    "source": "interface/countries/images/cy6.png",
+    "file": "ea9b44a05ddc1f835c1b.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "7952c14faedfd6452430144bcec69236d6d8d0dc5906f701e9ca07893130084d"
+  },
+  "interface/countries/easy/maps/map6.png|False": {
+    "source": "interface/countries/easy/maps/map6.png",
+    "file": "1d5fd3d53b2e15e92ee6.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "975a011714a056c32261ee1b6ce440505f526c1f2162ecb4d8b6de7c417325b4"
+  },
+  "interface/countries/images/cy7.png|True": {
+    "source": "interface/countries/images/cy7.png",
+    "file": "b427febfba99ffde7031.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "73c5aa2472c4609f03da2d7329f132c6eb3d916d19188b310f375960265fd463"
+  },
+  "interface/countries/easy/maps/map7.png|False": {
+    "source": "interface/countries/easy/maps/map7.png",
+    "file": "9b160d936ebf03671e2e.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "51688e42e42177a69174e982d110420ffd7af8dfd74a7b4bbb9accc69882d4ef"
+  },
+  "interface/countries/images/cy8.png|True": {
+    "source": "interface/countries/images/cy8.png",
+    "file": "278a5862afa04bea39bb.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "50c5af984913b2a7906190bfa9af3626800d9903cd9016cfe3f5dbe30ce3d75a"
+  },
+  "interface/countries/easy/maps/map8.png|False": {
+    "source": "interface/countries/easy/maps/map8.png",
+    "file": "2a4968b9aee20ee8c629.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "326a37e062ff503393408883b3fb129e78bf7a3aa11f9d07d5586f7316989fd8"
+  },
+  "interface/countries/images/cy9.png|True": {
+    "source": "interface/countries/images/cy9.png",
+    "file": "4999241b28992a5cff8f.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "8c1e14a5f3ac6c4071db6cfe1b5c9d5f9f0966089dbd5a5889c31addaa28c449"
+  },
+  "interface/countries/easy/maps/map9.png|False": {
+    "source": "interface/countries/easy/maps/map9.png",
+    "file": "cda6da9e2bd136720e67.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "d7769485933c34e52eb15cb0b70c8eb240441c4e2704a913e64a6fdb8c941d8a"
+  },
+  "interface/countries/images/cy10.png|True": {
+    "source": "interface/countries/images/cy10.png",
+    "file": "59ed08573733a780cd5b.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "4e4531fb4d5e990c08346a4b7d18c6a0a05fdee8e094bc43194cbd3c0563f69f"
+  },
+  "interface/countries/easy/maps/map10.png|False": {
+    "source": "interface/countries/easy/maps/map10.png",
+    "file": "1dde1ce66350567e6ae4.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "54f11a594b81300c9d9891d261f5b9b2da07f9b16bef3824a5383599d6cd06bd"
+  },
+  "interface/countries/images/cy11.png|True": {
+    "source": "interface/countries/images/cy11.png",
+    "file": "6ce3a232ea40e564bcd2.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "da2651b94bd8ffa02c6c1b46aeef4a4cb04b6223ceac8fdb2b0b6fa9baacc41b"
+  },
+  "interface/countries/easy/maps/map11.png|False": {
+    "source": "interface/countries/easy/maps/map11.png",
+    "file": "103c9a96e97a62afa587.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "1e7bdf571e37701c943176034620e37b0a4705bbd919411e59cbb0bfdec899dc"
+  },
+  "interface/countries/images/cy12.png|True": {
+    "source": "interface/countries/images/cy12.png",
+    "file": "fc23501d216b67a5eaba.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "29e71b569126fac2c42709aa0e67971e247073f36aa5e66de5ed132317c4e9d1"
+  },
+  "interface/countries/easy/maps/map12.png|False": {
+    "source": "interface/countries/easy/maps/map12.png",
+    "file": "6624d770e69d5860fa5f.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "229940e03bed71c9796503b21475b93f9b12d45e90193d84f03c46eab864a5a4"
+  },
+  "interface/countries/images/cy13.png|True": {
+    "source": "interface/countries/images/cy13.png",
+    "file": "21114b50bf6b3fba9a14.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "d238bc11511572d54aa18a942449e698b12cce2d466941658ad5078093faff59"
+  },
+  "interface/countries/easy/maps/map13.png|False": {
+    "source": "interface/countries/easy/maps/map13.png",
+    "file": "732c0968e457bac44c11.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "08e0f5dae1630475dc01ce15f3441d28923b4b3cf704071f103c0f7d38b3634f"
+  },
+  "interface/countries/images/cy14.png|True": {
+    "source": "interface/countries/images/cy14.png",
+    "file": "7cdb484d7e1efaa28f57.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "66db215d17bf29baecdaa9b3358ce37df5f7e843095fc336119d35fd36dc2e0a"
+  },
+  "interface/countries/easy/maps/map14.png|False": {
+    "source": "interface/countries/easy/maps/map14.png",
+    "file": "3d17d6d2b69b80306e07.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "5f606e02525da2a2ef10e547b830324fb22089a4d2c79e664ed30e9544e4c187"
+  },
+  "interface/countries/images/cy15.png|True": {
+    "source": "interface/countries/images/cy15.png",
+    "file": "d672d1d755115a318363.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "1acba789ba743b7d009fde14ccb8c62ec5daeb3aae71a4292d008a584e4ce53a"
+  },
+  "interface/countries/easy/maps/map15.png|False": {
+    "source": "interface/countries/easy/maps/map15.png",
+    "file": "761f0e7d6ccd602b8ee7.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "7573ba15c47097cf66f687329d67a543ae183aabc64903c536027c1ce9ec56c7"
+  },
+  "interface/countries/images/cy16.png|True": {
+    "source": "interface/countries/images/cy16.png",
+    "file": "33926e72132edd3612f2.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "c236becb2fcb94cae9b9a2ca786d3096f967783a9eaf8effadb189daca19e1fe"
+  },
+  "interface/countries/easy/maps/map16.png|False": {
+    "source": "interface/countries/easy/maps/map16.png",
+    "file": "0b0d5e1fcdef43bbf67d.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "5c899e84efce1ad6c3b652764d06f67c0df8d7091933cbc12684182ab579712d"
+  },
+  "interface/countries/images/cy17.png|True": {
+    "source": "interface/countries/images/cy17.png",
+    "file": "84ddeaa171f13aed8a47.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "23c732e37d910a6c329ad69c4e418b9e200f01c6d43e3491994be9c371946a11"
+  },
+  "interface/countries/easy/maps/map17.png|False": {
+    "source": "interface/countries/easy/maps/map17.png",
+    "file": "95fc131bc5bd788e9d1e.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "448d4400d2e001430524ad1f7e1e24a8af756ed9c324cab09eb0a88ad87f1245"
+  },
+  "interface/countries/images/cy18.png|True": {
+    "source": "interface/countries/images/cy18.png",
+    "file": "b1bf8a422db4e5e9a7a6.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "051359011fdf6f462f8243223194de9cb275a0168df36e2c8cf1a4a0effbf96b"
+  },
+  "interface/countries/easy/maps/map18.png|False": {
+    "source": "interface/countries/easy/maps/map18.png",
+    "file": "b0e9457ea8583c4fe460.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "5cca6bcbb0ae385351e098f16c7222199e7615bc666b6689b9be2a6f9c6921a6"
+  },
+  "interface/countries/images/cy19.png|True": {
+    "source": "interface/countries/images/cy19.png",
+    "file": "f43de0546e7682d82c0c.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "03b482fe0d4fa053105ee08a62d623027625fe791232396957c85d8d88badb0d"
+  },
+  "interface/countries/easy/maps/map19.png|False": {
+    "source": "interface/countries/easy/maps/map19.png",
+    "file": "878ffc01ccfdcdbd33fd.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "c9b0ea881614eb4a26835838741c2c865ca43dee20e4bb2f2bf8ce0b2297aa73"
+  },
+  "interface/countries/images/cy20.png|True": {
+    "source": "interface/countries/images/cy20.png",
+    "file": "7b1de3b7bf5c1da1272d.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "f1450c2a4d8ad4ade98b5ce2e53ed2436ec20920d883e51fc55071eae2646786"
+  },
+  "interface/countries/easy/maps/map20.png|False": {
+    "source": "interface/countries/easy/maps/map20.png",
+    "file": "f7c72d90a4fc5b31ac01.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "137b3b630d4fbf295a1b5c4ea9d2b41e4da47066a2c098cf330fdc209d4e5def"
+  },
+  "interface/countries/images/cy21.png|True": {
+    "source": "interface/countries/images/cy21.png",
+    "file": "203f154a77a7646710b8.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "6ef3a4b1aed1885ce8ce8e4b4ef9e1a1f65fefe64db9b5f1d68fcf5a59f43ab8"
+  },
+  "interface/countries/easy/maps/map21.png|False": {
+    "source": "interface/countries/easy/maps/map21.png",
+    "file": "da816a0fd5ad8c8bc7e3.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "1611eac280d8db83a12882032d744655899569fe1522ab3701902b7858590a32"
+  },
+  "interface/countries/images/cy22.png|True": {
+    "source": "interface/countries/images/cy22.png",
+    "file": "bd14ae15d0ac715cf54b.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "c5926c4ab5cfcc6e837c0ccd33390548a3999880f2de9ba8118f4581d3adb3c2"
+  },
+  "interface/countries/easy/maps/map22.png|False": {
+    "source": "interface/countries/easy/maps/map22.png",
+    "file": "dc05ca23ccdc301daa8e.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "37d2ef79394b85749fab2470a2b651715cf32a4715beec8a669339338c43bfcd"
+  },
+  "interface/countries/images/cy23.png|True": {
+    "source": "interface/countries/images/cy23.png",
+    "file": "0493b63b7fd4d8264cbe.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "946e932989dadec3c9ec8dcd1bc549f068ee7985fb22d0410a0d9f753d5d6d1f"
+  },
+  "interface/countries/easy/maps/map23.png|False": {
+    "source": "interface/countries/easy/maps/map23.png",
+    "file": "f4e9af0fca53015fd428.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "2261db3d495ef2a2449662aa42091d2f326813b5aa56799d70e4e79a16564f37"
+  },
+  "interface/countries/images/cy24.png|True": {
+    "source": "interface/countries/images/cy24.png",
+    "file": "04ae37f22c3ce46f7842.png",
+    "width": 135,
+    "height": 80,
+    "sourceSHA256": "5681afa3cdc5bca27a05334989d2f6839e7efd840e3876c08dafc40c74002ed7"
+  },
+  "interface/countries/easy/maps/map24.png|False": {
+    "source": "interface/countries/easy/maps/map24.png",
+    "file": "1d4167918bb9b1dae84a.png",
+    "width": 299,
+    "height": 224,
+    "sourceSHA256": "5f70d846747ae0c3766862ceb2f240bfc024eeb50f67f1cde662ca62487b620d"
+  },
   "sources/13source/fw/fw2.png|True": {
     "source": "sources/13source/fw/fw2.png",
     "file": "124af34f9c1692b24999.png",

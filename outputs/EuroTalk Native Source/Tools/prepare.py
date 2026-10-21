@@ -95,8 +95,17 @@ shutil.copy2(data/'interface/common/sounds/bing.wav',out/'audio/bing.wav')
 for src in (data/'targets/target13/sc').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
 shutil.copy2(data/'sources/7source/general/aif/7wdone.mp3',out/'audio/7wdone.mp3')
 
-help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [3,4,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}
+help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [3,4,10,11,12,13,14,15,16,17,18,19,20,21,22,23,33]}
 (out/'help.json').write_text(json.dumps(help_assets))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+country_easy={}
+for n in range(1,25):
+ country_easy[str(n)]={
+  'flag':asset({'DIB.FilePath':f'interface/countries/images/cy{n}.png','DIB.Transparent':True}),
+  'map':asset({'DIB.FilePath':f'interface/countries/easy/maps/map{n}.png'}),
+ }
+(out/'countries-easy.json').write_text(json.dumps(country_easy))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 
 # All learning sections; original recording IDs and ordering, no generated speech.
