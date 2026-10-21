@@ -124,3 +124,15 @@ for n in range(1,25):
  practice['Countries']['items'][str(n)]['flag']={'file':name,'width':135,'height':80}
 (out/'practice.json').write_text(json.dumps(practice))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+# Dynamic original artwork for the next porting target, Colours Easy.
+# The form contains only a few initial frames; handlers load all 12 variants.
+colour_easy={}
+for n in range(1,13):
+ colour_easy[str(n)]={
+  'colour':asset({'DIB.FilePath':f'interface/colours/easy/colours/co{n}.png','DIB.Transparent':True}),
+  'car':asset({'DIB.FilePath':f'interface/colours/easy/cars/co{n}x.png','DIB.Transparent':True}),
+  'brush':asset({'DIB.FilePath':f'interface/colours/easy/brushes/brush{n}.png','DIB.Transparent':True}),
+ }
+(out/'colours-easy.json').write_text(json.dumps(colour_easy))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
