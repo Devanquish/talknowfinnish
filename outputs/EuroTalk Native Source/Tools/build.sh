@@ -14,6 +14,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleShortVersionString</key><string>0.6</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Запись собственного произношения для сравнения с исходной записью курса.</string>
 </dict></plist>
 PLIST
 codesign --force --sign - "$app"

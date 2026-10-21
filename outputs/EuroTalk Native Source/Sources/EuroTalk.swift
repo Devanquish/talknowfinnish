@@ -72,7 +72,7 @@ final class CourseButtonAccessibility: NSAccessibilityElement {
     }
 }
 
-final class CourseView: NSView, AVAudioPlayerDelegate {
+final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     override var isFlipped: Bool { true }
     override var acceptsFirstResponder: Bool { true }
     let resources: URL
@@ -157,6 +157,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     var recordsOffset = 0
     var recordSelectedIndex = 0
     var lastClickPoint = NSPoint.zero
+    var speakCatalog: [String: [String: Any]] = [:]
+    var speakItems: [Int] = []
+    var speakIndex = 0
+    var speakVoice = "m"
+    var speakBusy = false
+    var speakGeneration = 0
+    var speakRecorder: AVAudioRecorder?
+    var speakPlayer: AVAudioPlayer?
+    var speakAnimationStart = 0.0
+    var languageReturnScreen = "TForm_Menu"
 
     let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
     var onScreenChanged: ((String) -> Void)?
@@ -184,7 +194,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         chooseActor(voice:"f",number:selectedFemaleActor)
         animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
             guard let self = self, self.window?.isVisible == true else { return }
-            if self.screen.hasSuffix("Practice") || self.isNativeGame { self.needsDisplay = true }
+            if self.screen.hasSuffix("Practice") || self.isNativeGame || self.screen == "TForm_Speak" { self.needsDisplay = true }
         }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { easyAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("colours-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { coloursEasyAssets = values }
@@ -194,6 +204,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("body-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { bodyEasyAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("shopping-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { shoppingEasyAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("quiz.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:[String:Any]]] { quizCatalog = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("speak.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { speakCatalog = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/frank/manifest.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] { frankFrameCount = values["count"] as? Int ?? 0 }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("country-pins.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { countryPins = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { practice = values }
@@ -205,6 +216,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
+        if screen == "TForm_Speak" { stopSpeakSession() }
         audio?.stop(); audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1; gameGeneration += 1
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
@@ -237,6 +249,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         if name == "TForm_QuizEasy" { startQuiz(hard: false) }
         if name == "TForm_QuizHard" { startQuiz(hard: true) }
         if name == "TForm_Actor" { configureActorScreen() }
+        if name == "TForm_Speak" { startSpeak() }
+        if name == "TForm_Award" { configureAwardScreen() }
+        if name == "TForm_Language" { root.find("DIBI_Cursor")?.properties["Visible"] = true }
         if name == "TForm_FoodEasy" { startEasyGame() }
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
         needsDisplay = true
@@ -256,8 +271,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         transform.scale(by: canvasScale); transform.concat()
         NSRect(x: 0, y: 0, width: 1024, height: 768).clip()
         hitRegions.removeAll()
+        if screen == "TForm_Speak" { updateSpeakAnimation() }
         render(root, offset: .zero, isRoot: true)
         if screen == "TForm_Records" { renderRecordsNames() }
+        if screen == "TForm_Speak" { renderSpeakStrip() }
+        if screen == "TForm_Award" { renderAwardScores() }
+        if screen == "TForm_Language" { renderInstalledLanguage() }
         NSGraphicsContext.restoreGraphicsState()
         if let window = window {
             var children: [CourseButtonAccessibility] = []
@@ -415,6 +434,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     }
     func activate(_ node: Element) {
         let event = node.string("OnClick").isEmpty ? node.string("OnMouseDown") : node.string("OnClick")
+        if screen == "TForm_Speak", handleSpeakEvent(event,tag:Int(node.number("Tag"))) { return }
+        if screen == "TForm_Award", event == "DIBBS_PrintClick" { printAward(); return }
+        if screen == "TForm_Language" {
+            if event == "DIBI_ListClick" || event == "DIBBS_ExitClick" { show(languageReturnScreen); return }
+            if event == "DIBBS_UpMouseDown" || event == "DIBBS_DownMouseDown" { return }
+        }
         if screen == "TForm_Records", handleRecordsEvent(event) { return }
         if screen == "TForm_QuizMenu", event == "DIBBS_EasyClick" || event == "DIBBS_HardClick" {
             quizCategory = Int(node.number("Tag")); show(event == "DIBBS_EasyClick" ? "TForm_QuizEasy" : "TForm_QuizHard"); return
@@ -427,12 +452,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
             if event == "DIBI_LThumbClick" { chooseActor(voice:"m",number:Int(node.number("Tag"))); configureActorScreen(); return }
             if event == "DIBI_RThumbClick" { chooseActor(voice:"f",number:Int(node.number("Tag"))); configureActorScreen(); return }
         }
-        if ["TForm_Actor","TForm_Award","TForm_Language"].contains(screen), event.contains("ExitClick") { show("TForm_Menu"); return }
+        if ["TForm_Actor","TForm_Award"].contains(screen), event.contains("ExitClick") { show("TForm_Menu"); return }
+        if screen == "TForm_Start", event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
         if screen == "TForm_Start", event == "DIBBS_StartClick" {
             show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")
             if learnerProfiles.isEmpty { requestNewLearnerName() }
             return
         }
+        if screen == "TForm_Start", event == "DIBBS_InformationClick" { showHelp(page:5); return }
+        if screen == "TForm_Start", event == "DIBBS_LicenceClick" { showOriginalDocument("Licence.rtf",title:"Лицензия EuroTalk"); return }
+        if screen == "TForm_Start", event == "DIBBS_ReadMeClick" { showOriginalDocument("PCReadMe.rtf",title:"О программе EuroTalk"); return }
         if otherPractice && activatePractice(node) { return }
         if screen == "TForm_CountriesEasy" {
             if event == "FlagClick" { answerCountriesEasy(Int(node.number("Tag")) - 1); return }
@@ -555,7 +584,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         } else if event.contains("HelpClick") { showHelp()
         } else if event.contains("ActorClick") { show("TForm_Actor")
         } else if event.contains("AwardClick") { show("TForm_Award")
-        } else if event.contains("LanguageClick") || event.contains("ChangeLangClick") { show("TForm_Language")
+        } else if event.contains("LanguageClick") || event.contains("ChangeLangClick") { languageReturnScreen = screen; show("TForm_Language")
         } else if event.contains("RecordsClick") { show("TForm_Records")
         } else if event.contains("StartClick") { show("TForm_NewUser"); requestNewLearnerName()
         } else if event.contains("QuitClick") || event.contains("ExitClick") {

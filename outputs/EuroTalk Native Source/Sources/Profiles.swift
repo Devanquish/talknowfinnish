@@ -154,6 +154,7 @@ extension CourseView {
             }
             return true
         case "DIBBS_ExitClick": show("TForm_Start"); return true
+        case "DIBBS_PrintClick": printLearnerRecords(); return true
         default: return false
         }
     }

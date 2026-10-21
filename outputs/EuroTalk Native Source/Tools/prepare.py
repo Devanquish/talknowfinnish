@@ -101,7 +101,7 @@ shutil.copy2(data/'interface/body/easy/sparkfx.wav',out/'audio/sparkfx.wav')
 for src in (data/'targets/target13/sc').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
 shutil.copy2(data/'sources/7source/general/aif/7wdone.mp3',out/'audio/7wdone.mp3')
 
-help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,27,28,29,30,32,33,34,35,39]}
+help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,27,28,29,30,32,33,34,35,36,39]}
 (out/'help.json').write_text(json.dumps(help_assets))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 
@@ -160,6 +160,36 @@ for voice,folder in [('m','videom'),('f','videof')]:
   }
 (out/'actors.json').write_text(json.dumps(actor_catalog,ensure_ascii=False))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+speak_catalog={}
+for section,prefix,folder,order in [
+ ('Words','fw','firstwords',list(range(1,45))),('Food','fd','food',list(range(1,42))),
+ ('Colours','co','colours',list(range(1,13))),('Phrases','use','phrases',list(range(1,31))),
+ ('Body','fg','body',list(range(1,19))),('Numbers','nu','numbers',list(range(1,21))),
+ ('Time','t','time',json.loads((out/'practice-tables.json').read_text())['time'][1::2]),
+ ('Shopping','sh','shopping',json.loads((out/'practice-tables.json').read_text())['shopping']),
+ ('Countries','cy','countries',list(range(1,25)))]:
+ items={}
+ for n in order:
+  filename=f'{prefix}{n}.png' if section!='Shopping' else f'{n}.png'
+  items[str(n)]=asset({'DIB.FilePath':f'interface/{folder}/smallimages/{filename}','DIB.Transparent':True,'DIB.TransparentColor':33554431})
+ speak_catalog[section]={'prefix':prefix,'order':order,'items':items}
+(out/'speak.json').write_text(json.dumps(speak_catalog,ensure_ascii=False))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+award_assets={}
+for name in ('awardok','awardno','batext','satext','gatext'):
+ award_assets[name]=asset({'DIB.FilePath':f'sources/7source/general/{name}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431})
+for name in ('toplogo','botlogo','leftsig','rightsig','bronze','silver','gold','score'):
+ award_assets[name]=asset({'DIB.FilePath':f'interface/award/certificate/{name}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431})
+(out/'award.json').write_text(json.dumps(award_assets,ensure_ascii=False))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+for name in ('bading.WAV','sading.WAV','gading.WAV','scale.WAV'):
+ shutil.copy2(data/'interface/award'/name,out/'audio'/name.lower())
+
+(out/'docs').mkdir(exist_ok=True)
+for name in ('Licence.rtf','PCReadMe.rtf'):
+ shutil.copy2(data.parent/name,out/'docs'/name)
 
 country_easy={}
 for n in range(1,25):

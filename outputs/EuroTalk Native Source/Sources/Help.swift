@@ -16,10 +16,10 @@ final class OriginalHelpView: NSView {
 }
 
 extension CourseView {
-    func helpContent() -> NSImage? {
+    func helpContent(page: Int? = nil) -> NSImage? {
         // Original help IDs: Menu=4, Submenu=3, FoodPractice=11,
         // FoodEasy=21; FoodHard initializer 005030bc receives 22 at 005460c2.
-        let ids = ["TForm_Menu": 4, "TForm_FoodMenu": 3, "TForm_FoodPractice": 11,
+        let ids = ["TForm_Start":1,"TForm_Language":36,"TForm_Menu": 4, "TForm_FoodMenu": 3, "TForm_FoodPractice": 11,
                    "TForm_FoodEasy": 21, "TForm_FoodHard": 22,
                    "TForm_WordsEasy":19,"TForm_WordsHard":20,"TForm_ColoursEasy":23,"TForm_ColoursHard":24,
                    "TForm_CountriesEasy":33,"TForm_CountriesHard":34,
@@ -29,18 +29,19 @@ extension CourseView {
                    "TForm_ShoppingEasy":32,
                    "TForm_QuizMenu":7,"TForm_QuizEasy":8,"TForm_QuizHard":9,
                    "TForm_NewUser":35,"TForm_Records":39,
+                   "TForm_Speak":6,
                    "TForm_WordsPractice":10,"TForm_PhrasesPractice":13,"TForm_ColoursPractice":12,
                    "TForm_BodyPractice":14,"TForm_NumbersPractice":15,"TForm_TimePractice":16,
                    "TForm_ShoppingPractice":17,"TForm_CountriesPractice":18]
-        guard let id = ids[screen],
+        guard let id = page ?? ids[screen],
               let data = try? Data(contentsOf: resources.appendingPathComponent("help.json")),
               let assets = try? JSONSerialization.jsonObject(with: data) as? [String: [String: Any]],
               let file = assets[String(id)]?["file"] as? String else { return nil }
         return NSImage(contentsOf: resources.appendingPathComponent("assets/" + file))
     }
-    func showHelp() {
+    func showHelp(page: Int? = nil) {
         guard helpPanel == nil, let window = window else { return }
-        guard let content = helpContent(),
+        guard let content = helpContent(page:page),
               let imageLists = forms["THelpDlg"]?["imageLists"] as? [String: [[String: Any]]],
               let entries = imageLists["DIBVIL_Help"], entries.count >= 2,
               let bg = entries[0]["file"] as? String, let exit = entries[1]["file"] as? String,
