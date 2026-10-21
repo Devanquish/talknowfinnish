@@ -101,9 +101,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     var audioCompletion: (() -> Void)?
     var easyAssets: [String: [String: Any]] = [:]
     var coloursEasyAssets: [String: [String: Any]] = [:]
+    var coloursHardAssets: [String: [String: Any]] = [:]
     var coloursWeights: [Int:Int] = [:]
     var wordsWeights: [Int:Int] = [:]
     var countriesEasyAssets: [String:[String:Any]] = [:]
+    var countryPins: [String:[Int]] = [:]
     var countriesWeights: [Int:Int] = [:]
     var practice: [String:[String:Any]] = [:]
     var practiceTables: [String:[Int]] = [:]
@@ -154,7 +156,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { easyAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("colours-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { coloursEasyAssets = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("colours-hard.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { coloursHardAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("countries-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { countriesEasyAssets = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("country-pins.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { countryPins = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { practice = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice-tables.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { practiceTables = values }
         if let words = forms["TForm_WordsPractice"] { forms["TForm_PhrasesPractice"] = words }
@@ -182,7 +186,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         if name == "TForm_WordsHard" { startWordsHard() }
         if name == "TForm_WordsEasy" { startWordsEasy() }
         if name == "TForm_ColoursEasy" { startColoursEasy() }
+        if name == "TForm_ColoursHard" { startColoursHard() }
         if name == "TForm_CountriesEasy" { startCountriesEasy() }
+        if name == "TForm_CountriesHard" { startCountriesHard() }
         if name == "TForm_FoodEasy" { startEasyGame() }
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
         needsDisplay = true
@@ -353,6 +359,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
                 if !gameBusy { sayCountryQuestion(event.contains("MaleSpeaker") ? "m" : (event.contains("FemaleSpeaker") ? "f" : nil)) }; return
             }
         }
+        if screen == "TForm_CountriesHard" {
+            if event == "FlagClick" { answerCountriesHard(Int(node.number("Tag")) - 1); return }
+            if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
+                if !gameBusy { sayCountryHardQuestion(event.contains("MaleSpeaker") ? "m" : (event.contains("FemaleSpeaker") ? "f" : nil)) }; return
+            }
+        }
         if screen == "TForm_WordsHard" {
             if event == "ImageClick" { answerWordsHard(Int(node.number("Tag")) - 1); return }
             if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
@@ -370,6 +382,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
             if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
                 if !gameBusy { sayColoursQuestion(event.contains("MaleSpeaker") ? "m" : (event.contains("FemaleSpeaker") ? "f" : nil)) }; return
             }
+        }
+        if screen == "TForm_ColoursHard" {
+            if event == "DIBButtonClick" { answerColoursHard(Int(node.number("Tag"))); return }
+            if event == "DIBButton_PlayClick" { if !gameBusy { sayColoursHardQuestion() }; return }
         }
         if screen == "TForm_FoodEasy" {
             if event == "ItemClick" { answerEasyGame(Int(node.number("Tag"))-1); return }
@@ -411,6 +427,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         } else if event.contains("EasyClick") && section == "Countries" { show("TForm_CountriesEasy")
         } else if event.contains("HardClick") && section == "Food" { show("TForm_FoodHard")
         } else if event.contains("HardClick") && section == "Words" { show("TForm_WordsHard")
+        } else if event.contains("HardClick") && section == "Countries" { show("TForm_CountriesHard")
+        } else if event.contains("HardClick") && section == "Colours" { show("TForm_ColoursHard")
         } else if event.contains("EasyClick") || event.contains("HardClick") {
             notice("Игра ещё переносится из оригинального кода. В этой проверочной сборке она пока не запускается.")
         } else if event.contains("HelpClick") { showHelp()
@@ -591,6 +609,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
             for i in 1...4 { root.find("DIBI_Colour\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Brush", "DIBI_Picture", "EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }
         }
+        if screen == "TForm_ColoursHard" {
+            root.find("DIBI_Big")?.properties["Visible"] = false
+            root.find("DIBI_Camera")?.properties["Visible"] = false
+        }
         if screen == "TForm_WordsHard" {
             for i in 1...10 { root.find("DIBImage\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Target", "DIBI_TLIT", "DIBI_Lozenge"] { root.find(n)?.properties["Visible"] = false }
@@ -602,6 +624,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         if screen == "TForm_CountriesEasy" {
             for i in 1...4 { root.find("DIBI_Flag\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Map", "DIBI_Screen"] { root.find(n)?.properties["Visible"] = false }
+        }
+        if screen == "TForm_CountriesHard" {
+            for i in 1...4 { root.find("DIBI_Flag\(i)")?.properties["Visible"] = false }
+            root.find("DIBI_Arm")?.properties["Visible"] = false
         }
         if screen == "TForm_FoodHard", let base = forms["TForm_FoodHard"]?["imageLists"] as? [String: [Any]], let background = base["DIBVIL_General"]?.first { replaceAsset(0, background) }
         for n in ["DIBI_Tick", "DIBI_Cross", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }

@@ -91,12 +91,23 @@ easy['potBackground']=asset({'DIB.FilePath':'interface/food/easy/cauldronbg.png'
 for src in (data/'interface/food/easy/sounds').iterdir():
  if src.suffix.lower()=='.wav':shutil.copy2(src,out/'audio'/src.name.lower())
 shutil.copy2(data/'interface/common/sounds/bing.wav',out/'audio/bing.wav')
+shutil.copy2(data/'interface/common/sounds/camera.WAV',out/'audio/camera.wav')
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 for src in (data/'targets/target13/sc').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
 shutil.copy2(data/'sources/7source/general/aif/7wdone.mp3',out/'audio/7wdone.mp3')
 
-help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [3,4,10,11,12,13,14,15,16,17,18,19,20,21,22,23,33]}
+help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [3,4,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,33,34]}
 (out/'help.json').write_text(json.dumps(help_assets))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+colours_hard={}
+for n in range(1,13):
+ colours_hard[str(n)]={
+  'carCovered':asset({'DIB.FilePath':f'interface/colours/hard/cars/car{n}b.png'}),
+  'car':asset({'DIB.FilePath':f'interface/colours/hard/cars/car{n}.png'}),
+  'camera':asset({'DIB.FilePath':f'interface/colours/hard/cameras/camera{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}),
+ }
+(out/'colours-hard.json').write_text(json.dumps(colours_hard))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 
 country_easy={}
