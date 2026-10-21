@@ -5865,6 +5865,27 @@
     "height": 251,
     "sourceSHA256": "113459fef9f8e7409bfb86b61f136a95a0b52ac52d78db8c831c1a5bfa95d4ad"
   },
+  "sources/7source/help/help7.png|True": {
+    "source": "sources/7source/help/help7.png",
+    "file": "069a74afa3e11114559f.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "d584407ecad9d7f9e86c41f28780c0780797b72248c1f5a7f7a1574f5e4ce215"
+  },
+  "sources/7source/help/help8.png|True": {
+    "source": "sources/7source/help/help8.png",
+    "file": "28dcaa80b8b32ae480ad.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "b8bd89d384d9ef86803d281491608cc28a0bc8d6d5d16a7f5fa41471864fd143"
+  },
+  "sources/7source/help/help9.png|True": {
+    "source": "sources/7source/help/help9.png",
+    "file": "446d4d2fc78705dbb250.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "9538e4b24a6212fc8c4d21b1ee817411134ece86c076906133ead646303406d7"
+  },
   "sources/7source/help/help10.png|True": {
     "source": "sources/7source/help/help10.png",
     "file": "7f1af5f22d1075a51fed.png",
@@ -5970,6 +5991,41 @@
     "height": 251,
     "sourceSHA256": "3e53eba7cfce6ea6aabcddc8d219c58d7cb2f389abc409a01bd98dfa3c7fb668"
   },
+  "sources/7source/help/help27.png|True": {
+    "source": "sources/7source/help/help27.png",
+    "file": "66895e6aec84b0baa0ec.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "3515af2e0b5d637ef94653e2a5ff475cf605cad080460388615128eaa91b86b5"
+  },
+  "sources/7source/help/help28.png|True": {
+    "source": "sources/7source/help/help28.png",
+    "file": "e485620a9b369df4afb9.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "8b87a06ebf59041e55d5a523ee464b7e4dc8f66c9e2a40318852880d253adce3"
+  },
+  "sources/7source/help/help29.png|True": {
+    "source": "sources/7source/help/help29.png",
+    "file": "0a48c79b25165ca06a55.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "4c1a023cae0b4ff9eaecab733809724049e2b0f65cbf94c89129c3e0dc52656d"
+  },
+  "sources/7source/help/help30.png|True": {
+    "source": "sources/7source/help/help30.png",
+    "file": "ea0ffa77f4e08a8fe509.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "c6bf66b4e5b9e44ebebe8caaa91b857c91a553667e2cfe3113c95304228bb858"
+  },
+  "sources/7source/help/help32.png|True": {
+    "source": "sources/7source/help/help32.png",
+    "file": "e8c14b80bf978630cfad.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "5b77c01b94baefd18eabef6b591d6842007ae65db20706bd20315e2e7fdf7089"
+  },
   "sources/7source/help/help33.png|True": {
     "source": "sources/7source/help/help33.png",
     "file": "6b0854d3c6d8fa9c267f.png",
@@ -5983,6 +6039,20 @@
     "width": 334,
     "height": 251,
     "sourceSHA256": "c0c0e6c9753f39512569aa33c72948d36ade8271b1e6490f9bba193912009ca1"
+  },
+  "sources/7source/help/help35.png|True": {
+    "source": "sources/7source/help/help35.png",
+    "file": "eb7f060803f168bd286d.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "537f900027703b8e6baaae18a2498b5a998729ffc7e470551d51f8b741657cbc"
+  },
+  "sources/7source/help/help39.png|True": {
+    "source": "sources/7source/help/help39.png",
+    "file": "9a276ec6788853e73580.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "3c97852714f553bdb94319877669845a84a88517aabfc544129675d44ccaa3d4"
   },
   "interface/colours/hard/cars/car1b.png|False": {
     "source": "interface/colours/hard/cars/car1b.png",
@@ -6221,6 +6291,2463 @@
     "width": 36,
     "height": 29,
     "sourceSHA256": "04cfca435a5416019117d133f9fe3ebab8011ef58b333b99d1b6a3c9dc3a24bb"
+  },
+  "interface/numbers/easy/table/5.png|True": {
+    "source": "interface/numbers/easy/table/5.png",
+    "file": "6c82214f13b2ae6adc85.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "7d5b9a270f92b4944fd2167ca5123fca27a7b3a7a2d6a65d6d11a5bbe93db8d0"
+  },
+  "interface/numbers/easy/table/6.png|True": {
+    "source": "interface/numbers/easy/table/6.png",
+    "file": "ec9291d537504f10742e.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "7c0eb956b3fb6cdcca30feb41989d2b3b2f4e4241b2458a57d2d2e1770ecc9b6"
+  },
+  "interface/numbers/easy/table/7.png|True": {
+    "source": "interface/numbers/easy/table/7.png",
+    "file": "5663c9c4df5eaeac671e.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "aa3f386978bbaac6492f99f5a9091b61334a1806dbbf26551821339a727f315b"
+  },
+  "interface/numbers/easy/table/8.png|True": {
+    "source": "interface/numbers/easy/table/8.png",
+    "file": "7f8d867263ef79f39ba6.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "312702f34c6a40aa06d73d942d7613d1ebeaa25021de3a004e49c2092f74b987"
+  },
+  "interface/numbers/easy/table/9.png|True": {
+    "source": "interface/numbers/easy/table/9.png",
+    "file": "8bdc584a4f9383c80d9d.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "baf02bad958ab1bdac8a642c980ef79f15ec6fa141df9df357516537a5652e95"
+  },
+  "interface/numbers/easy/table/10.png|True": {
+    "source": "interface/numbers/easy/table/10.png",
+    "file": "681db4bb148cf2908588.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "284ee42d82ca992acbd35e51b987416f42c02da34ce01241aae0300052dd0bc0"
+  },
+  "interface/numbers/easy/table/11.png|True": {
+    "source": "interface/numbers/easy/table/11.png",
+    "file": "5eacb0362b3bfc0f9efc.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "1eb0b9ee7baa7f44558a33c2968b52f1965b907a218e20378e1cfd708fec4fe1"
+  },
+  "interface/numbers/easy/table/12.png|True": {
+    "source": "interface/numbers/easy/table/12.png",
+    "file": "11f342eead06200d3e5b.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "f1392765b466eb2f4fb9116ea68590eaf171a074dd810a25b4e8efbe78b12858"
+  },
+  "interface/numbers/easy/table/13.png|True": {
+    "source": "interface/numbers/easy/table/13.png",
+    "file": "1b74ba184619bd62aed8.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "041645ff2a5f1cf7ea0278a317ba63f93c8afb9b78f11679a5e1a7edfb3692d7"
+  },
+  "interface/numbers/easy/table/14.png|True": {
+    "source": "interface/numbers/easy/table/14.png",
+    "file": "95a121aafefbb058abae.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "c6212cd21036fbc1989f0993b692ffac196009f1bbf3411c229e3af3c6aa2951"
+  },
+  "interface/numbers/easy/table/15.png|True": {
+    "source": "interface/numbers/easy/table/15.png",
+    "file": "1e0dea3085df87e04371.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "c351daff9147f1799464a71f19fdbd2defa62cccee84c7877de06ad275f46a12"
+  },
+  "interface/numbers/easy/table/16.png|True": {
+    "source": "interface/numbers/easy/table/16.png",
+    "file": "57da86c78619631f0285.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "5f86bf03e990b0d87d447453d8a32e6dffb60ce4913ffbfb09fe63fddd8b64b6"
+  },
+  "interface/numbers/easy/table/17.png|True": {
+    "source": "interface/numbers/easy/table/17.png",
+    "file": "3affa5051999345168c2.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "7f88286670be663f78adaf26d71d7c9f52e356c761ee5d5e52b29bf31d482087"
+  },
+  "interface/numbers/easy/table/18.png|True": {
+    "source": "interface/numbers/easy/table/18.png",
+    "file": "deb1d6f38fbdb8c7593c.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "d1c784c9ec465f40ba8175864bfc346dff56738981e32d184b64d93683c6b125"
+  },
+  "interface/numbers/easy/table/19.png|True": {
+    "source": "interface/numbers/easy/table/19.png",
+    "file": "6e3bb6453f4d518af95c.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "190c20c30041f188acd7162313279f3621a6e81b726d24c5a0304dacc1c2336b"
+  },
+  "interface/numbers/easy/table/20.png|True": {
+    "source": "interface/numbers/easy/table/20.png",
+    "file": "a53d977ae023878b837e.png",
+    "width": 43,
+    "height": 29,
+    "sourceSHA256": "1de8e8b54efdd11240f721bf56838dc4955c4d2d93bf2fa0825e99c4bb79ca10"
+  },
+  "interface/body/easy/jars/fg1.png|True": {
+    "source": "interface/body/easy/jars/fg1.png",
+    "file": "35adffe6f2894b9f9c6b.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "fcf21797bba2d367f1c4103de4f194af9394e9f7cb5d260ad1784bd6b8c627b5"
+  },
+  "interface/body/easy/jars/fg2.png|True": {
+    "source": "interface/body/easy/jars/fg2.png",
+    "file": "6a81fca578e53604d655.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "13a3532cf43ef3f54330589ef0ad97a1912b073987eeb6757980735e4f037fda"
+  },
+  "interface/body/easy/jars/fg3.png|True": {
+    "source": "interface/body/easy/jars/fg3.png",
+    "file": "78d01b46774ae67e8466.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "c7f7882e4dd882ef3353b0275044ce49cf23e6270aa4ec95aba1c4b854a55a92"
+  },
+  "interface/body/easy/jars/fg4.png|True": {
+    "source": "interface/body/easy/jars/fg4.png",
+    "file": "689eaffa0944a03e25f5.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "eb67f28807f4a239c7db6fc643431d1a9eba4bf2a2193860b54d36ee8b6a5d61"
+  },
+  "interface/body/easy/jars/fg5.png|True": {
+    "source": "interface/body/easy/jars/fg5.png",
+    "file": "2e7ba1ef2734ba1481b4.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "241381513b9bc5d6718162c77b5f223c3cd1ccfed31a2a8853fa7cadb996f56c"
+  },
+  "interface/body/easy/jars/fg6.png|True": {
+    "source": "interface/body/easy/jars/fg6.png",
+    "file": "8d0eaaa51481c5c39b26.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "6ef45dde7a0232c80eb8688e8b55b5562eb8c661a263023a98c01f1c4e440e2b"
+  },
+  "interface/body/easy/jars/fg7.png|True": {
+    "source": "interface/body/easy/jars/fg7.png",
+    "file": "e24836927c771a36065d.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "30a2d2007aab7ab16cdb6cdc0472c749e1d8d8b5d05b6ea9d17d3522c57641e5"
+  },
+  "interface/body/easy/jars/fg8.png|True": {
+    "source": "interface/body/easy/jars/fg8.png",
+    "file": "47be5a52bb41d2106d98.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "bb6f0f95f47806fbaa37e582fd8cf092f274f93cd84ecbfe3f65d2b626ada2c0"
+  },
+  "interface/body/easy/jars/fg9.png|True": {
+    "source": "interface/body/easy/jars/fg9.png",
+    "file": "ddb70ba2ad7090a41342.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "d0029c50ef24803a34022d563c877f432177eba0d89a73fcabf7f07b9c466b48"
+  },
+  "interface/body/easy/jars/fg10.png|True": {
+    "source": "interface/body/easy/jars/fg10.png",
+    "file": "eaf7759fd5c315900446.png",
+    "width": 99,
+    "height": 139,
+    "sourceSHA256": "759b2ff0569b20ffcf2a19cb8254c91c1284b0385925159e56a775910dfb5e9e"
+  },
+  "interface/shopping/smallimages/1.png|True": {
+    "source": "interface/shopping/smallimages/1.png",
+    "file": "0b5709c5fa5b7c7698c4.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "40e70ea148a21e3240e513b54d43c8818ffd13a7f83e39eed888610da9b90836"
+  },
+  "interface/shopping/smallimages/5.png|True": {
+    "source": "interface/shopping/smallimages/5.png",
+    "file": "4148998824ae5c3bf4e4.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "892b8fb7c85fd251f6eda4a0b207064d5a086c78e3840c3d8fc82624d7c033ec"
+  },
+  "interface/shopping/smallimages/6.png|True": {
+    "source": "interface/shopping/smallimages/6.png",
+    "file": "d016a12e7cd42e8665ec.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "c75bcb496ad10fac74ca356c8cda1870df9d86b3cda99ece170fc4c9adb1c50c"
+  },
+  "interface/shopping/smallimages/7.png|True": {
+    "source": "interface/shopping/smallimages/7.png",
+    "file": "07a88135f38455ca76af.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "932c140bec7e8e1f9214e2c75859992d5960355627de00676ce9abb892c6c349"
+  },
+  "interface/shopping/smallimages/8.png|True": {
+    "source": "interface/shopping/smallimages/8.png",
+    "file": "a7e815dd6d76f5105f3c.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "eaac4968941f93ef82b06b9a79f00ce1d4c9a83441306f31715918a7f89b2c63"
+  },
+  "interface/shopping/smallimages/9.png|True": {
+    "source": "interface/shopping/smallimages/9.png",
+    "file": "5e9299e2cdad77d6e2bc.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "02bbe77948b947e42de14b42139782f0e695d2713169942d66a195eb6a406fd2"
+  },
+  "interface/shopping/smallimages/10.png|True": {
+    "source": "interface/shopping/smallimages/10.png",
+    "file": "c53b8ced6e1c0a02348a.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "d0a9a66d208da2c3e58d58c5813bcdd64948e13dc32613412883dcf1659fa2d5"
+  },
+  "interface/shopping/smallimages/11.png|True": {
+    "source": "interface/shopping/smallimages/11.png",
+    "file": "78c79e353b494e91fc07.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "c8cad6f306cd4211f904540f0c63baea881464c42b6a04cf296b80ee08231f5c"
+  },
+  "interface/shopping/easy/conveyor/small11.png|True": {
+    "source": "interface/shopping/easy/conveyor/small11.png",
+    "file": "3871cf4b27bc2dc177fe.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "fe87d651d5ff99edb321338ed29926b731d14c0bd3985fc85a7c7889f12358e9"
+  },
+  "interface/shopping/smallimages/12.png|True": {
+    "source": "interface/shopping/smallimages/12.png",
+    "file": "4bd8d0b06d861814e211.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "b941dcc6311f2e27c3efeb5d71cd47e5e1abb84b64625e827c362aa9d083cb55"
+  },
+  "interface/shopping/easy/conveyor/small12.png|True": {
+    "source": "interface/shopping/easy/conveyor/small12.png",
+    "file": "0c1dddb50d72344aed41.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "5164a946d1e06343e53d3e749ff26d0526f375145fa61a26d334da08e2f09e62"
+  },
+  "interface/shopping/smallimages/13.png|True": {
+    "source": "interface/shopping/smallimages/13.png",
+    "file": "7dc59765cef9d4b721f3.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "a9a3e0c3cc96149849b9ff53fdfb4b3f15819f2b2c53b212023cded13f2cc013"
+  },
+  "interface/shopping/easy/conveyor/small13.png|True": {
+    "source": "interface/shopping/easy/conveyor/small13.png",
+    "file": "db51620d7366b1062425.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "b75ed1269332ecea3ab66b7f8ebf0963c1c0f23bea30b7a5cdc05f1b63ea7f0c"
+  },
+  "interface/shopping/smallimages/14.png|True": {
+    "source": "interface/shopping/smallimages/14.png",
+    "file": "b567eb09afb9de861740.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "0280bb704eb79497886a8c9a8dd88a4f7aefab10e6197bef226f7222da5bf8f1"
+  },
+  "interface/shopping/easy/conveyor/small14.png|True": {
+    "source": "interface/shopping/easy/conveyor/small14.png",
+    "file": "e889f6f707c001e91e1b.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "8a69c415554ff622437cb7784c6998b4aee14e223b81a27a064ccb37323f2595"
+  },
+  "interface/shopping/smallimages/15.png|True": {
+    "source": "interface/shopping/smallimages/15.png",
+    "file": "f3c52c2dcbb4c58e67c5.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "8b3af267912927e5d9bae161b4dcac4b5e35e618d3b0645072567ec957e141f2"
+  },
+  "interface/shopping/easy/conveyor/small15.png|True": {
+    "source": "interface/shopping/easy/conveyor/small15.png",
+    "file": "856e0bf204c3135e8db7.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "bc9135c1c8954b3e484bb43d8aa98ef068cc2af18af664add0bf68c2c7ed1a4f"
+  },
+  "interface/shopping/smallimages/16.png|True": {
+    "source": "interface/shopping/smallimages/16.png",
+    "file": "be44149777449e5a831b.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "5169d81cfc436be6222ecbe1e851f3d33787750c17da82459e1693b979251ab2"
+  },
+  "interface/shopping/easy/conveyor/small16.png|True": {
+    "source": "interface/shopping/easy/conveyor/small16.png",
+    "file": "b81197f6d6d4ff0ae23e.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "b8587a20e6334fe82aff2c2687fc2011a699baf74ff11c5faead66fca05fe3c6"
+  },
+  "interface/shopping/smallimages/17.png|True": {
+    "source": "interface/shopping/smallimages/17.png",
+    "file": "ba2dd7c0637620f3fd07.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "e4ed591b27d5d05f1bef7a20fb9dc67236facebe16c15cbaa96c28293947ba59"
+  },
+  "interface/shopping/easy/conveyor/small17.png|True": {
+    "source": "interface/shopping/easy/conveyor/small17.png",
+    "file": "c7bf063b26c20576ec59.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "eaea4ff0f7f44dfc03b544e6434b2fcecd1e6bdb425e7f75dbd9539ac8e668a5"
+  },
+  "interface/shopping/smallimages/18.png|True": {
+    "source": "interface/shopping/smallimages/18.png",
+    "file": "f1558512c1beacb7f99c.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "a62b42715a10b0f148348fcaba46c374fbf540533bfc9160a16b18c4a97e1b64"
+  },
+  "interface/shopping/easy/conveyor/small18.png|True": {
+    "source": "interface/shopping/easy/conveyor/small18.png",
+    "file": "2493fec3027f26b2e70c.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "aca4f2cd0c4901949b311898cefb68b98e732968ad0426b16a8f218f4b29e806"
+  },
+  "interface/shopping/smallimages/19.png|True": {
+    "source": "interface/shopping/smallimages/19.png",
+    "file": "d23b5f8c810814726cf0.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "69afaa95f75043a00658b84a47bd93e97c7c94484101072dadb0b03b95eece0f"
+  },
+  "interface/shopping/easy/conveyor/small19.png|True": {
+    "source": "interface/shopping/easy/conveyor/small19.png",
+    "file": "401f0338e10864d2e981.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "afbd7b5f831545c8a1ac5c3fa9a6c5db8c7675b39a0ff531a39d43d6c96ce5c4"
+  },
+  "interface/shopping/easy/conveyor/small20.png|True": {
+    "source": "interface/shopping/easy/conveyor/small20.png",
+    "file": "55d0101f9659ec93fa84.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "135da7a610aec2de94253b738608077dca391257fb58af27ac0f2766a47fb9ff"
+  },
+  "interface/shopping/smallimages/21.png|True": {
+    "source": "interface/shopping/smallimages/21.png",
+    "file": "215afc21f694f39cdcc4.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "a193d4696799db2ba3c4dd146801dd2b7eabbd15994899d990741038d8040125"
+  },
+  "interface/shopping/easy/conveyor/small21.png|True": {
+    "source": "interface/shopping/easy/conveyor/small21.png",
+    "file": "4fafd5a7057c5f814df7.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "eb796ce2875149f60e887e2af59a526df2f59f19e8b2dd16d7fc4195edcbde8c"
+  },
+  "interface/shopping/smallimages/22.png|True": {
+    "source": "interface/shopping/smallimages/22.png",
+    "file": "20c8964b1e149194f28d.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "27ce0f0d9009434af663de8d5cbc32ded880849b081e692b427108d14ed8feb2"
+  },
+  "interface/shopping/easy/conveyor/small22.png|True": {
+    "source": "interface/shopping/easy/conveyor/small22.png",
+    "file": "a0eb5ad8cefaf1306563.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "4c06c5fae07149b250dbacb032fd4c07f371add1fe840ed06cfbefbee503a651"
+  },
+  "interface/shopping/smallimages/23.png|True": {
+    "source": "interface/shopping/smallimages/23.png",
+    "file": "fc88942ceac0734bed14.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "9903645d3b4fe5eaaf9a7e9b566d692295a04c3a1b142da48188182b68217b84"
+  },
+  "interface/shopping/easy/conveyor/small23.png|True": {
+    "source": "interface/shopping/easy/conveyor/small23.png",
+    "file": "9637f8d3ea7b96ac081c.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "20355777c6ef6713825afa72271436e6739f8504c7728e13e23e1a86ae6f8732"
+  },
+  "interface/shopping/smallimages/24.png|True": {
+    "source": "interface/shopping/smallimages/24.png",
+    "file": "0c2f0e506e75e3febcda.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "d3074156fa78a4397f2dc8d5ca71323bb3774486a29ffa61ec8d005ae77eba7e"
+  },
+  "interface/shopping/easy/conveyor/small24.png|True": {
+    "source": "interface/shopping/easy/conveyor/small24.png",
+    "file": "44053e02f3b1da17bc1f.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "0d4123b5a5e9bb2f45868b898e1641021017cd4464bf91961f4c750a518f67ca"
+  },
+  "interface/shopping/smallimages/25.png|True": {
+    "source": "interface/shopping/smallimages/25.png",
+    "file": "75f2e889f9029fb10047.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "bc7458466dd46f3d7e51a802177d8a0e45dac08a592f2a752a9f3b45f79d48a5"
+  },
+  "interface/shopping/easy/conveyor/small25.png|True": {
+    "source": "interface/shopping/easy/conveyor/small25.png",
+    "file": "c35aebf395ad3df4266b.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "65a917b4171998f12ef2e2be6da7aeda1605c75bd37562308335579e3b7abe95"
+  },
+  "interface/shopping/smallimages/26.png|True": {
+    "source": "interface/shopping/smallimages/26.png",
+    "file": "126bd5f1ada0c8350c9e.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "1345587896b0064115097b604ea248bdc609c0601ad5550d6b08794b7c091ed1"
+  },
+  "interface/shopping/easy/conveyor/small26.png|True": {
+    "source": "interface/shopping/easy/conveyor/small26.png",
+    "file": "3c98f3521dcfd0984e0e.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "aea4e4e73f7a422a6875d53cae2dd3a78be36926fe8e976368d09e92ccccc4b6"
+  },
+  "interface/shopping/smallimages/27.png|True": {
+    "source": "interface/shopping/smallimages/27.png",
+    "file": "a0f723b4624da13be423.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "5be31b0908770a7b6bc87f46e249797cee613ee2ff837369f2ed6e3839d9fdcd"
+  },
+  "interface/shopping/easy/conveyor/small27.png|True": {
+    "source": "interface/shopping/easy/conveyor/small27.png",
+    "file": "eccf8dcbbbcb333ecf8a.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "158fd4d7307d34e26422c0d4bf23e1bddccb4bc6451507f41212af96f71a3782"
+  },
+  "interface/shopping/smallimages/28.png|True": {
+    "source": "interface/shopping/smallimages/28.png",
+    "file": "a44523a0b57cd632332b.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "e2d720333f48c16f12a8f6736bc447e6bc802099d03a707b97193f5788778813"
+  },
+  "interface/shopping/easy/conveyor/small28.png|True": {
+    "source": "interface/shopping/easy/conveyor/small28.png",
+    "file": "cb9fd315f13e97f68efd.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "b9f2f9a531d0abd4546f279c04b508387e713ada5563afce0cb06c14615bb6a1"
+  },
+  "interface/shopping/smallimages/29.png|True": {
+    "source": "interface/shopping/smallimages/29.png",
+    "file": "0c323f2681f775ee5101.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "86f4dd8fb46ddc375401605b8538de2f44171ffc78a9ae1bd011a4492481e7b1"
+  },
+  "interface/shopping/easy/conveyor/small29.png|True": {
+    "source": "interface/shopping/easy/conveyor/small29.png",
+    "file": "cad690b3690d0b7e0bde.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "88f83c9fbf3a3f7c3f9770f1aaf85db7e422743902eea8a5815402c948278b3b"
+  },
+  "interface/shopping/smallimages/30.png|True": {
+    "source": "interface/shopping/smallimages/30.png",
+    "file": "215c7ce7d67b1dea0a50.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "5a230592d2e1e1e8caa54b9cffe5de333a6b48be88befe8e5c27a7c6e06d4c9d"
+  },
+  "interface/shopping/easy/conveyor/small30.png|True": {
+    "source": "interface/shopping/easy/conveyor/small30.png",
+    "file": "f9a37e363fb7fe57dc55.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "c819daf1b36b0b4621e0d3bc0613ed7c6545b21dacd68c17f00137b13485a16e"
+  },
+  "interface/shopping/smallimages/31.png|True": {
+    "source": "interface/shopping/smallimages/31.png",
+    "file": "ce12e71ab0c4a9903467.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "36155200000f3536a773d73037c6a85888570f797bfc1f9e17736bc82215b0f3"
+  },
+  "interface/shopping/easy/conveyor/small31.png|True": {
+    "source": "interface/shopping/easy/conveyor/small31.png",
+    "file": "d65973f10773514a764d.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "dae3ad192a6985b5c356d14454a233aebcfa030f89069df206e83772fb430f4f"
+  },
+  "interface/shopping/smallimages/32.png|True": {
+    "source": "interface/shopping/smallimages/32.png",
+    "file": "2c714c0922c018b851ce.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "9dda23f08e7be2dab4953797590f573320aead45edb6662cdb296289c4653915"
+  },
+  "interface/shopping/easy/conveyor/small32.png|True": {
+    "source": "interface/shopping/easy/conveyor/small32.png",
+    "file": "7f80c20284a3d7ca40f0.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "b27befc4c3b6e281d52bfd37a8afe85c0df4261c386ae79fb095c0fbe165527f"
+  },
+  "interface/shopping/smallimages/33.png|True": {
+    "source": "interface/shopping/smallimages/33.png",
+    "file": "0bad286c482734c221eb.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "25ea08624e49b6c7c21c491221d54e39c3cacc94f40b31988cbbb669e5fe0b4b"
+  },
+  "interface/shopping/easy/conveyor/small33.png|True": {
+    "source": "interface/shopping/easy/conveyor/small33.png",
+    "file": "b2b5a11f907c01576495.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "0da45ce9e59301da9b35d703590e93e18bb4b1ffa2035a4596f91570ea9bee52"
+  },
+  "interface/shopping/smallimages/34.png|True": {
+    "source": "interface/shopping/smallimages/34.png",
+    "file": "01cc5f3f8a94b33f1514.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "29b0994fdb5c91f8a393f9b137c401919d78fbe0b357fe7cbbe572449ce099b7"
+  },
+  "interface/shopping/easy/conveyor/small34.png|True": {
+    "source": "interface/shopping/easy/conveyor/small34.png",
+    "file": "357d1e9eb0f9398c4211.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "6da08ffb8caa59e4a90d28f4eedeff7ba53186d33100b79979e12545570c204b"
+  },
+  "interface/shopping/smallimages/35.png|True": {
+    "source": "interface/shopping/smallimages/35.png",
+    "file": "856a7fa8238422b78dea.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "20e673f53386641cec222c62aab8f5e63a80e50ea7f947cb6f4c6a047840bdde"
+  },
+  "interface/shopping/easy/conveyor/small35.png|True": {
+    "source": "interface/shopping/easy/conveyor/small35.png",
+    "file": "a89a3e1ebb2a9e3502d9.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "5eddfb01cab4bc1fa4451661f3bf0459778f62fc6a3f46ce4678070f12224e69"
+  },
+  "interface/shopping/smallimages/36.png|True": {
+    "source": "interface/shopping/smallimages/36.png",
+    "file": "7323625aacb9df75defc.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "0307ebf976aef1ecfb40bfb5675b22387464b60615084beabd508f4b07802f5f"
+  },
+  "interface/shopping/easy/conveyor/small36.png|True": {
+    "source": "interface/shopping/easy/conveyor/small36.png",
+    "file": "0169f68d245cfc558cde.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "244d5336db8ef959b6d98dc51c2a2c8a3119dd619d77c0b7883ad2fd3c24f208"
+  },
+  "interface/shopping/smallimages/37.png|True": {
+    "source": "interface/shopping/smallimages/37.png",
+    "file": "8e18a700d00cb31b65e6.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "5ecb7a68a54fa11a30072a772732830d1417e4a6f4bc8d67178f93125b881aab"
+  },
+  "interface/shopping/easy/conveyor/small37.png|True": {
+    "source": "interface/shopping/easy/conveyor/small37.png",
+    "file": "529f293dcd9f6a9285a1.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "e6f5ca5147aec4b397d0d7248a8c9910cba8ec5e231aa55f711a5d046d2fa24c"
+  },
+  "interface/shopping/smallimages/38.png|True": {
+    "source": "interface/shopping/smallimages/38.png",
+    "file": "ab176729792b72d20da1.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "bf2ce7068d17ee7248eef7b01cbd469d10e4ecd96a8bd75d3ccc262356b70ace"
+  },
+  "interface/shopping/easy/conveyor/small38.png|True": {
+    "source": "interface/shopping/easy/conveyor/small38.png",
+    "file": "0f4c6cb256366e1077cd.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "c0d713b30b8cdaf841666faed66203eb1b5cfc651e6a10d04632c899e281ed4f"
+  },
+  "interface/shopping/smallimages/39.png|True": {
+    "source": "interface/shopping/smallimages/39.png",
+    "file": "9a1af013904324cb0a1c.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "3f8d865b8e99961fee8535f9441fea5c5fa9cee8ee73b0b664f34471000ece2a"
+  },
+  "interface/shopping/easy/conveyor/small39.png|True": {
+    "source": "interface/shopping/easy/conveyor/small39.png",
+    "file": "a0f51817c4d806f10ab4.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "a7351af54d376120efcf846a5b4ab932ecfd14a268187cdb3fed915e51920406"
+  },
+  "interface/shopping/smallimages/40.png|True": {
+    "source": "interface/shopping/smallimages/40.png",
+    "file": "3def813cf9d233cca8bc.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "d330b8aa7ad52d43339f1ce9e44df13a371a322a362a9472623a5b4fa4872b45"
+  },
+  "interface/shopping/easy/conveyor/small40.png|True": {
+    "source": "interface/shopping/easy/conveyor/small40.png",
+    "file": "5394e4b63f271cdb01f5.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "286ea0f7b1418ac2cb7198c07042dd4418e2c2a283210cb1c82623fa60c4283a"
+  },
+  "interface/shopping/smallimages/41.png|True": {
+    "source": "interface/shopping/smallimages/41.png",
+    "file": "d701a0eb728a18589c17.png",
+    "width": 125,
+    "height": 130,
+    "sourceSHA256": "e3526c9a535d879d3905e9fb9ff2b39b74c31334af623ee01dbc4f2648dbf63a"
+  },
+  "interface/shopping/easy/conveyor/small41.png|True": {
+    "source": "interface/shopping/easy/conveyor/small41.png",
+    "file": "689e115d62ea098b85e6.png",
+    "width": 68,
+    "height": 82,
+    "sourceSHA256": "f450b866522d03277bb146b7d97c55fd924535b78523ab0f74bd657b580a5f99"
+  },
+  "interface/memory/pics/fw/fw1.png|True": {
+    "source": "interface/memory/pics/fw/fw1.png",
+    "file": "c2465f01e40cc4cefef5.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "0fbc0524fb1d54d2b6601859f57befbc5cab98f582c3d8cd03f505b4dff02cc6"
+  },
+  "interface/memory/pics/fw/fw2.png|True": {
+    "source": "interface/memory/pics/fw/fw2.png",
+    "file": "17568e6fe557b8c99b87.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "56022680d7e53531608f107d5cfcc027f14a27344e4a2660b0052929e9845a5b"
+  },
+  "interface/memory/pics/fw/fw3.png|True": {
+    "source": "interface/memory/pics/fw/fw3.png",
+    "file": "084e63ba71ca3c0f5941.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "2c4c9206cd6c1b6a2945b2a0eab7cb364a6f700d36d4483048f8763fba587bc4"
+  },
+  "interface/memory/pics/fw/fw4.png|True": {
+    "source": "interface/memory/pics/fw/fw4.png",
+    "file": "31eeebcac081c4f6df98.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "a9e5b39ab4efb952a449663d6006b1c4c1919853b907b3ebd9c8e0919a1acaec"
+  },
+  "interface/memory/pics/fw/fw5.png|True": {
+    "source": "interface/memory/pics/fw/fw5.png",
+    "file": "c543e930a14471afbf2e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6ecca49aa023431d7d17248801f40f7a83f88261a11ab553fa27cc2e0a82e797"
+  },
+  "interface/memory/pics/fw/fw6.png|True": {
+    "source": "interface/memory/pics/fw/fw6.png",
+    "file": "6addae5f30798b554fb3.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "aec96109a10b5fe923dd3344615adaf232346d0a2274858bb1275028f96a1496"
+  },
+  "interface/memory/pics/fw/fw7.png|True": {
+    "source": "interface/memory/pics/fw/fw7.png",
+    "file": "0d490a85fa29899aa485.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d3f25c78211b79bc09954040a0a3b5f1909316a68241fe69fd654a17493ad220"
+  },
+  "interface/memory/pics/fw/fw8.png|True": {
+    "source": "interface/memory/pics/fw/fw8.png",
+    "file": "c0f695c695ae024d679f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "20d7b6c3bc157966eefccfdd6adf41e67d2eda69e6521b7f9b68ac0df0e29b87"
+  },
+  "interface/memory/pics/fw/fw9.png|True": {
+    "source": "interface/memory/pics/fw/fw9.png",
+    "file": "61ba42f497e26c12e4f8.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d2f3ff1c87a90af2c1ea2aca56d6b9126ac3ebf55d298d75affd8d7e451c1b33"
+  },
+  "interface/memory/pics/fw/fw10.png|True": {
+    "source": "interface/memory/pics/fw/fw10.png",
+    "file": "7d632d5d034e12cadefa.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f9636da4f228cbc55fb387943f64ea64a18a7b7f96f8f293f655f4a817ba2d1a"
+  },
+  "interface/memory/pics/fw/fw11.png|True": {
+    "source": "interface/memory/pics/fw/fw11.png",
+    "file": "51922347aaceba868ada.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "80c562fbddd9579f71a54a364a38ffb8d4fbd01df217e2a1a2f8d6395debddf6"
+  },
+  "interface/memory/pics/fw/fw12.png|True": {
+    "source": "interface/memory/pics/fw/fw12.png",
+    "file": "9c92892c0c21f77e7dd3.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d1460d9ef3ab3f76dbf66bf31915c231040b8ea66ff97ac54a5b2916ff265da2"
+  },
+  "interface/memory/pics/fw/fw13.png|True": {
+    "source": "interface/memory/pics/fw/fw13.png",
+    "file": "a5f5e662234d0c57846f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "25e7eda29dd247100b0c089a7955483c6041c8e4416f8f72bd4505fcc9e13143"
+  },
+  "interface/memory/pics/fw/fw14.png|True": {
+    "source": "interface/memory/pics/fw/fw14.png",
+    "file": "0ec2d0c47bcf07638657.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b3579425420a41228cdc38bec9a94e31633dd8a7fc26378d4c691db4bf514a39"
+  },
+  "interface/memory/pics/fw/fw15.png|True": {
+    "source": "interface/memory/pics/fw/fw15.png",
+    "file": "e2d7f206f86456fba427.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "8552b9adc05aa55f5ca808eb3c9b6d6fc094a97078bf54c64289c0fc381b04ad"
+  },
+  "interface/memory/pics/fw/fw16.png|True": {
+    "source": "interface/memory/pics/fw/fw16.png",
+    "file": "8502b0708429f6805900.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "85aca392ed3eab242ed1d91e1d6df56f9e8864c6514962b59fd1b5a750a131f4"
+  },
+  "interface/memory/pics/fw/fw17.png|True": {
+    "source": "interface/memory/pics/fw/fw17.png",
+    "file": "57b7cc3ed7713f0527b1.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "29acb4fe4d320e0ebfece18444885321ad0efbb68cc5c3d31ba60be04caf2906"
+  },
+  "interface/memory/pics/fw/fw18.png|True": {
+    "source": "interface/memory/pics/fw/fw18.png",
+    "file": "c50c9a070b75528b598f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ab5d1929b32e01589708e03f2f7e476808d0eb5ec118c82d1b68f9f3730a1645"
+  },
+  "interface/memory/pics/fw/fw19.png|True": {
+    "source": "interface/memory/pics/fw/fw19.png",
+    "file": "ff9bd3a8d69d0a4989dd.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "1ddb4e60be190cdb74caa22d2c1213c229772e6ca5368c00b38e6402adf93063"
+  },
+  "interface/memory/pics/fw/fw20.png|True": {
+    "source": "interface/memory/pics/fw/fw20.png",
+    "file": "ad7b1e9b2144168a246c.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "c43976621b45153f398f97d5d457818001115d23d25c2b96e8e719db786789e2"
+  },
+  "interface/memory/pics/fw/fw21.png|True": {
+    "source": "interface/memory/pics/fw/fw21.png",
+    "file": "dcaecb8d922a6cd6f87a.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "8c1f0ab2b8bb79ec9ea374f16dc988dd80de92b0386b7a14f852842f2f20b336"
+  },
+  "interface/memory/pics/fw/fw22.png|True": {
+    "source": "interface/memory/pics/fw/fw22.png",
+    "file": "d9dc42748194ab540d07.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "fdbb49894fdc24a7c69eff5d07a74f44413ba4bf15abfa6fa09b11cb5e699176"
+  },
+  "interface/memory/pics/fw/fw23.png|True": {
+    "source": "interface/memory/pics/fw/fw23.png",
+    "file": "e47871e8ec70eb3ba2e6.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "34dafb6611f3cb40512f2f275bcb42878228a69631411b140a5d0f5e123998b7"
+  },
+  "interface/memory/pics/fw/fw24.png|True": {
+    "source": "interface/memory/pics/fw/fw24.png",
+    "file": "b4c39affe77b0ee4cacf.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f01f9056e02fa8358dfff048d239f31b18ae8ffdf03960b9933b53db34253521"
+  },
+  "interface/memory/pics/fw/fw25.png|True": {
+    "source": "interface/memory/pics/fw/fw25.png",
+    "file": "a61ed5e4c62744e5a2a1.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "438d6e0a9979da0bed993e81dba5a87feaa923c79951c03d6e5a270abb6f6965"
+  },
+  "interface/memory/pics/fw/fw26.png|True": {
+    "source": "interface/memory/pics/fw/fw26.png",
+    "file": "e047ce70243737000f37.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "98c50050a87b09b607a525eb99e2b9180983fa2dafa1e31628db37a9d29ea322"
+  },
+  "interface/memory/pics/fw/fw27.png|True": {
+    "source": "interface/memory/pics/fw/fw27.png",
+    "file": "8d03425fe3d0cc157688.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "8460ca5f1952ab510c26fa14207cba20c864325a9349d5358d62d1f30eb4de83"
+  },
+  "interface/memory/pics/fw/fw28.png|True": {
+    "source": "interface/memory/pics/fw/fw28.png",
+    "file": "58063d6ba08cda21fda5.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "5c9b022d57774c014a462d15fa85982fc907526570ee2c3e463e443cf6a26d32"
+  },
+  "interface/memory/pics/fw/fw29.png|True": {
+    "source": "interface/memory/pics/fw/fw29.png",
+    "file": "c3dc064ae1191593d020.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ee611ac75199aa9e124d930641646d7fe7de97a86f02f13dc588e5d7ab70feb1"
+  },
+  "interface/memory/pics/fw/fw30.png|True": {
+    "source": "interface/memory/pics/fw/fw30.png",
+    "file": "3f9e3acfa59fb284d7d8.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b7c9d6110a179c67c09183a65304868fb6e9032e00e64528a630eba1a2dada62"
+  },
+  "interface/memory/pics/fw/fw31.png|True": {
+    "source": "interface/memory/pics/fw/fw31.png",
+    "file": "1d74026dac66f21681f6.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "122c66460ebf68f57e562ce7163edb6ac7d23c1103166e745b04d320d0358c64"
+  },
+  "interface/memory/pics/fw/fw32.png|True": {
+    "source": "interface/memory/pics/fw/fw32.png",
+    "file": "77921ab861b66f13a519.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "a271616018b64102d4790753907dfbfbc5bdcd2866c07ccf71991f627000854a"
+  },
+  "interface/memory/pics/fw/fw33.png|True": {
+    "source": "interface/memory/pics/fw/fw33.png",
+    "file": "2f091d31dd7bd15e07cd.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "94b42336bc4b5de784710de1c11ce02e2eb5e031b9505f6e250a7ef048ffe278"
+  },
+  "interface/memory/pics/fw/fw34.png|True": {
+    "source": "interface/memory/pics/fw/fw34.png",
+    "file": "d5af3c82dd57dbdf63cc.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "96f334ec9afd981f3d756bd5988acdfbb762ab4ec1f16a8924fad82c2af2ac01"
+  },
+  "interface/memory/pics/fw/fw35.png|True": {
+    "source": "interface/memory/pics/fw/fw35.png",
+    "file": "07374b2e82e5c691de9b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "be232fce8fff1d772469ef8c6bb1272cd9007eb085de238cbaff92094d8e33f5"
+  },
+  "interface/memory/pics/fw/fw36.png|True": {
+    "source": "interface/memory/pics/fw/fw36.png",
+    "file": "d787f46785b9243cb209.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "1de895c12fb15593b559b2d7a9206d4debfbe854ca459cdf9ae8d5d52dd195b8"
+  },
+  "interface/memory/pics/fw/fw37.png|True": {
+    "source": "interface/memory/pics/fw/fw37.png",
+    "file": "50912032f4955e1f81f3.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "002527e1fae44f8bd142e50b09c9c0993dc3cb0155722f1903d822d131533788"
+  },
+  "interface/memory/pics/fw/fw38.png|True": {
+    "source": "interface/memory/pics/fw/fw38.png",
+    "file": "c0ca1e1531465db4a55b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6170e04228c38c541d2c076312fbfb3e31fec4706f670d5de44ea29547992b35"
+  },
+  "interface/memory/pics/fw/fw39.png|True": {
+    "source": "interface/memory/pics/fw/fw39.png",
+    "file": "67efba6dfb25541fa7cc.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "92b3bf58c00563ddf6038fe0ed019520ab8f4a1e96e104af36d1ee287af1b982"
+  },
+  "interface/memory/pics/fw/fw40.png|True": {
+    "source": "interface/memory/pics/fw/fw40.png",
+    "file": "84202efe6c33301713c6.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "cf8ad95ab64d27dd99401895e02bdd8075cbbde1a02437b3a20ba7de9bc85323"
+  },
+  "interface/memory/pics/fw/fw41.png|True": {
+    "source": "interface/memory/pics/fw/fw41.png",
+    "file": "bbf4e5ade28e7138d197.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f1d583f72cbf1617c8051427deab0c0c4e7b510fcd7352189b746a36c2ce6a3a"
+  },
+  "interface/memory/pics/fw/fw42.png|True": {
+    "source": "interface/memory/pics/fw/fw42.png",
+    "file": "7681e3111db6db0c77d0.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ce27759bf17ad23fabafe2b41be799a8e8f0ae0c18488a4603dd082fe1e7466e"
+  },
+  "interface/memory/pics/fw/fw43.png|True": {
+    "source": "interface/memory/pics/fw/fw43.png",
+    "file": "eb933a05340e768c1b57.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "83202fb755880d67bc729c350bac42458d1ed1d27fc7be5a2ae2b121569dd087"
+  },
+  "interface/memory/pics/fw/fw44.png|True": {
+    "source": "interface/memory/pics/fw/fw44.png",
+    "file": "50a2f92d632417247797.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "249b16174cd19ae35f9cf6da2050fb49f3b5f4df221e76416a3d0efd8a2524d0"
+  },
+  "interface/memory/icons/fwicon.png|True": {
+    "source": "interface/memory/icons/fwicon.png",
+    "file": "a441b135cddf99aaa316.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "81ae6420f031f006754335eae0ad3052acf33c1cf236c821a5480fc87a1c37b9"
+  },
+  "interface/memory/pics/fd/fd1.png|True": {
+    "source": "interface/memory/pics/fd/fd1.png",
+    "file": "ff94a25d9a99bbb12b6f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "48e56538ebf48ff5648e8029b8cd3c3f465bb03e0c29c51fd6661100c92af599"
+  },
+  "interface/memory/pics/fd/fd2.png|True": {
+    "source": "interface/memory/pics/fd/fd2.png",
+    "file": "559398f3059f5667d345.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "472e31c3a7d3bceb2a2657fb528a218e780ff10c373d3c3471d0fcab8720f3f8"
+  },
+  "interface/memory/pics/fd/fd3.png|True": {
+    "source": "interface/memory/pics/fd/fd3.png",
+    "file": "380fb2dac5e550329442.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "cab7ae512e9e15c6707776148f0ccd17e71441003a2fd42e717434e34fa14777"
+  },
+  "interface/memory/pics/fd/fd4.png|True": {
+    "source": "interface/memory/pics/fd/fd4.png",
+    "file": "3253c1c93fba6da64f3f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d7df192b59bcacfe6c2dc0ef7c9a84a95ef48167ee3270b4abf916424fbbaa35"
+  },
+  "interface/memory/pics/fd/fd5.png|True": {
+    "source": "interface/memory/pics/fd/fd5.png",
+    "file": "fc04744ce4a2fcc7d001.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d81f81ef66d334a1745533a1c6276d5fdceb562080f19572299478ffb0bec504"
+  },
+  "interface/memory/pics/fd/fd6.png|True": {
+    "source": "interface/memory/pics/fd/fd6.png",
+    "file": "4c08d5f94f7aec5848ab.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "49ebcafc0d97eb39059036d7626f780df4b83cd403021734e10d880ba0bf3d93"
+  },
+  "interface/memory/pics/fd/fd7.png|True": {
+    "source": "interface/memory/pics/fd/fd7.png",
+    "file": "538f95d5e600fb43f610.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "33ec52a196fb280ac37064245f57b63d536feafd0e5d18e9ae7d332b6f47aa72"
+  },
+  "interface/memory/pics/fd/fd8.png|True": {
+    "source": "interface/memory/pics/fd/fd8.png",
+    "file": "95e8e6c81d63b7362925.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d8bc331d669e8a6cb6585868bbd55ebb5837f987688b4b2b65e8d363d715e8aa"
+  },
+  "interface/memory/pics/fd/fd9.png|True": {
+    "source": "interface/memory/pics/fd/fd9.png",
+    "file": "d9f03ff3d3df13628231.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b032b40292ab3a255690f0cb61c22ca5dfb75af1f340bcd65a633472398f0cfc"
+  },
+  "interface/memory/pics/fd/fd10.png|True": {
+    "source": "interface/memory/pics/fd/fd10.png",
+    "file": "4fba91023270d70a8254.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "518b56d5767540d11a8d52f16198483582933bf66f632878dd223a162023eeb9"
+  },
+  "interface/memory/pics/fd/fd11.png|True": {
+    "source": "interface/memory/pics/fd/fd11.png",
+    "file": "014f648a6df1adafb787.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "a62fb8a505ad8319ca4da5eb5bbd29b392d4a96ae8dffbcf687408ab4f453d15"
+  },
+  "interface/memory/pics/fd/fd12.png|True": {
+    "source": "interface/memory/pics/fd/fd12.png",
+    "file": "3fda0e204431b2942b21.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "842bbe2efbad768423a194cca337d2891db859b080459570808635e73bdad36d"
+  },
+  "interface/memory/pics/fd/fd13.png|True": {
+    "source": "interface/memory/pics/fd/fd13.png",
+    "file": "2badc436ffbd7cdfa397.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d6d896831cc0d1fdfd0e8caacad0fc6757a875059639054f7eb2e1e03b3420c3"
+  },
+  "interface/memory/pics/fd/fd14.png|True": {
+    "source": "interface/memory/pics/fd/fd14.png",
+    "file": "81a61809b4947cb8e4e7.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "e102eb178c83572ae0d5641b4ae4bc7e837a0a5e5d27deab593932a1890d7e95"
+  },
+  "interface/memory/pics/fd/fd15.png|True": {
+    "source": "interface/memory/pics/fd/fd15.png",
+    "file": "f8b74fd7c12d25c56de5.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "1f2499dbe9d8e4764300ef9a060fea7b0915a44a186e69a91ef200f300d630f3"
+  },
+  "interface/memory/pics/fd/fd16.png|True": {
+    "source": "interface/memory/pics/fd/fd16.png",
+    "file": "64cbbefb6a5470a0eea0.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "53855117d1acbe749f3559f229942aca490ef3a5b9e71c59f38c6eff2353d701"
+  },
+  "interface/memory/pics/fd/fd17.png|True": {
+    "source": "interface/memory/pics/fd/fd17.png",
+    "file": "bedc7d42ebefc84cfd63.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "021289658355f7e3853aacd3abb1d571a72d25563271530be0bde13405dde13a"
+  },
+  "interface/memory/pics/fd/fd18.png|True": {
+    "source": "interface/memory/pics/fd/fd18.png",
+    "file": "b363aaba046a435ac456.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4246ff5aa2e56e197970d75e48e23ac077b91fe7644f73190791eda131cff321"
+  },
+  "interface/memory/pics/fd/fd19.png|True": {
+    "source": "interface/memory/pics/fd/fd19.png",
+    "file": "7cf5867db07ead22938a.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "cd3a71ba669a4d4a7db919cf9721cebdfc2307e65d700937faebf6881448fd4b"
+  },
+  "interface/memory/pics/fd/fd20.png|True": {
+    "source": "interface/memory/pics/fd/fd20.png",
+    "file": "bb941ba67e679a45960f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d18c9b82898d395c19d347e67ec2976004572ae28b0a466ebf84bc0731178799"
+  },
+  "interface/memory/pics/fd/fd21.png|True": {
+    "source": "interface/memory/pics/fd/fd21.png",
+    "file": "02ac65018da65919d510.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "484bbd3abbbfbbd49b1139732164954ae881636e7eec549aafd2f98c25d6ad92"
+  },
+  "interface/memory/pics/fd/fd22.png|True": {
+    "source": "interface/memory/pics/fd/fd22.png",
+    "file": "8e558611b36d52aa60f9.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "e33b7cca091e6df699d60fb2352b75400c6e0efd329df6eebad6daddbe87cab0"
+  },
+  "interface/memory/pics/fd/fd23.png|True": {
+    "source": "interface/memory/pics/fd/fd23.png",
+    "file": "37c44195497d1b798494.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6b80700cc2564cae4e5c0f90d5914249df105e14ec6d7bc921f533b9a120c7c8"
+  },
+  "interface/memory/pics/fd/fd24.png|True": {
+    "source": "interface/memory/pics/fd/fd24.png",
+    "file": "a1de480fa69e93bdc40e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "714ea6f13350ec040a6a4c6ca46a9b7b2604814c6161473ae1961f9f399a2bff"
+  },
+  "interface/memory/pics/fd/fd25.png|True": {
+    "source": "interface/memory/pics/fd/fd25.png",
+    "file": "1647199667ed91e01b45.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "5744d5225bafe21234263a32e4032368753f15ef66695a396a54c0612321e675"
+  },
+  "interface/memory/pics/fd/fd26.png|True": {
+    "source": "interface/memory/pics/fd/fd26.png",
+    "file": "60715b7f11408ab18e55.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ca28abc7741cdf06f8dee06eb486161a7a1afd1bc3ed67f1f99176f86bd8846c"
+  },
+  "interface/memory/pics/fd/fd27.png|True": {
+    "source": "interface/memory/pics/fd/fd27.png",
+    "file": "ec0582e4859e96fc3ac1.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4b6ef4845057fa18cb20bdb5ccc135e0ba80b5d5a77a742643938fb381340659"
+  },
+  "interface/memory/pics/fd/fd28.png|True": {
+    "source": "interface/memory/pics/fd/fd28.png",
+    "file": "3d918583ea3de59276c0.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "c8ffd5cd72c1024474ea8f366705f970f6dcf829ac9898e17d14b70dcd6dcd60"
+  },
+  "interface/memory/pics/fd/fd29.png|True": {
+    "source": "interface/memory/pics/fd/fd29.png",
+    "file": "2d436c02c0cf0e9fc05f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "00ebe832b78a1a542a3b97c95a86c93cd4cee5e7b6916caf6acefe5759378729"
+  },
+  "interface/memory/pics/fd/fd30.png|True": {
+    "source": "interface/memory/pics/fd/fd30.png",
+    "file": "873757f323ea502cdb96.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "2c34b48185b1661d6d9819e7d6a1975c61c86329b5e968fb2f82b060df33be0f"
+  },
+  "interface/memory/pics/fd/fd31.png|True": {
+    "source": "interface/memory/pics/fd/fd31.png",
+    "file": "dffc160bb91569d39808.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d6c9497e5514e982c474ef6a16f305b70a2799262c53e0453dc023a7257c82e0"
+  },
+  "interface/memory/pics/fd/fd32.png|True": {
+    "source": "interface/memory/pics/fd/fd32.png",
+    "file": "2e294fcabea6acb4e70f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "756cacfe8ff84317f96183a5e27d7546bed8bb7e7770aa5017e9bf53c508d2a0"
+  },
+  "interface/memory/pics/fd/fd33.png|True": {
+    "source": "interface/memory/pics/fd/fd33.png",
+    "file": "fa5a9224da9a31960906.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "58ddc603baf202ff8732fc0f3f53fafa57b0f11c6cd63bad44e5fbffa3709279"
+  },
+  "interface/memory/pics/fd/fd34.png|True": {
+    "source": "interface/memory/pics/fd/fd34.png",
+    "file": "34b25246ea205b5236f4.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "3233b562c85d6dc01c4ada9cba539c0cdd40846b2be9d3861b1704c2c13edd41"
+  },
+  "interface/memory/pics/fd/fd35.png|True": {
+    "source": "interface/memory/pics/fd/fd35.png",
+    "file": "7257ce946bcc6085aa0e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4d8b7fe54e122d58f64cd0ea20651097943a6fa915e76f57ab496f331a30c6af"
+  },
+  "interface/memory/pics/fd/fd36.png|True": {
+    "source": "interface/memory/pics/fd/fd36.png",
+    "file": "cf8d5a48b8e8b9cc2e9e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b01086ecb848600a008a1dadeee914e119360b2c2792286e6bc53e7bddc57dfc"
+  },
+  "interface/memory/pics/fd/fd37.png|True": {
+    "source": "interface/memory/pics/fd/fd37.png",
+    "file": "e235273f7ab9e52ddf3d.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6dcce6d4dce7278030d3476256812e6f7f07f89d879c98312546efb99a54ddfe"
+  },
+  "interface/memory/pics/fd/fd38.png|True": {
+    "source": "interface/memory/pics/fd/fd38.png",
+    "file": "4370b36370ec8b25e698.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "0668f01a7a48c404dc0f161b344f08f8ccfecceb1c1fd710a7864bb92e7070cc"
+  },
+  "interface/memory/pics/fd/fd39.png|True": {
+    "source": "interface/memory/pics/fd/fd39.png",
+    "file": "930fca00646414099749.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d74646f4ffa7e0628814b10cdaac1b9ecb296f3ab2e8c05bb2466c4eab019dfb"
+  },
+  "interface/memory/pics/fd/fd40.png|True": {
+    "source": "interface/memory/pics/fd/fd40.png",
+    "file": "d131662a8188ec9b26f2.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "0987d5f5dea54e28dd4bc2204fbb989b68a243d2aef47e937bd5e6a07ce22e7b"
+  },
+  "interface/memory/pics/fd/fd41.png|True": {
+    "source": "interface/memory/pics/fd/fd41.png",
+    "file": "d1fdb5dcf20086445cc3.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "83413681efd5c057fde4964d9f8867e2008259622cc7ee057a0d895fe880fa76"
+  },
+  "interface/memory/icons/fdicon.png|True": {
+    "source": "interface/memory/icons/fdicon.png",
+    "file": "b712e2f618966b57f465.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "4c928362009582b876ca288868f7996e40f4cedd495ae9554ba2a6698770485b"
+  },
+  "interface/memory/pics/co/co1.png|True": {
+    "source": "interface/memory/pics/co/co1.png",
+    "file": "650741a2b0a736156df2.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "da814ae01acf1fd702df01b635f37922880ce018ecb609f52cc167d64126a8a0"
+  },
+  "interface/memory/pics/co/co2.png|True": {
+    "source": "interface/memory/pics/co/co2.png",
+    "file": "0b3b53eb31908c7d6730.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "2f26e34a0a426bb8e7cf7b8372b261370c4bb2cfea2faddfe5ef028b10e9960b"
+  },
+  "interface/memory/pics/co/co3.png|True": {
+    "source": "interface/memory/pics/co/co3.png",
+    "file": "38a02f678901e2b92244.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "07b6af37eb854baaab3d1d8917859301700129988f92b6e576f1a1f9ade10c59"
+  },
+  "interface/memory/pics/co/co4.png|True": {
+    "source": "interface/memory/pics/co/co4.png",
+    "file": "3004256677410409e3e4.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "34bb9ed31757e54608cb40dc50b9029be7b94d6a7669290858cca641c2a616c1"
+  },
+  "interface/memory/pics/co/co5.png|True": {
+    "source": "interface/memory/pics/co/co5.png",
+    "file": "1b1ee792316e289ae293.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "1ba73fa804409e9332b163dd8bd83ef6a86c03369e1d24b427cb5270efb12f26"
+  },
+  "interface/memory/pics/co/co6.png|True": {
+    "source": "interface/memory/pics/co/co6.png",
+    "file": "e1fe14a26936ef1ad973.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "c7f26f934772e94ac77b421f8be77bcf4d1234e249108c2465eb2f2db03510a5"
+  },
+  "interface/memory/pics/co/co7.png|True": {
+    "source": "interface/memory/pics/co/co7.png",
+    "file": "91192c876d5242ce464e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "253b972ad55981db60af4ea181644e4023fc278aa894a16d1742921270e508e5"
+  },
+  "interface/memory/pics/co/co8.png|True": {
+    "source": "interface/memory/pics/co/co8.png",
+    "file": "71a7f1ef98e46d76dd1c.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "90b82ff0deb918633998fd9dbcd1555ccfe24e05342dd3928a0355dc53192ebf"
+  },
+  "interface/memory/pics/co/co9.png|True": {
+    "source": "interface/memory/pics/co/co9.png",
+    "file": "321af2089d957605d3a0.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "72c95a16dff40354a7d64a1bfaacc5730578f68b9d6c6ccc1623d36b6e049d35"
+  },
+  "interface/memory/pics/co/co10.png|True": {
+    "source": "interface/memory/pics/co/co10.png",
+    "file": "1eebe41a2fc35298dd5b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f226c15e923d4292699b5290d7b6c230b1447b0d1e9cb46578d1e68a05bdc270"
+  },
+  "interface/memory/pics/co/co11.png|True": {
+    "source": "interface/memory/pics/co/co11.png",
+    "file": "b9d287d310363b64b244.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "c2b01261e8e123bb92ce2ed49016189eabc4c20278d7f2c0abd0bd3c6ebfb4b8"
+  },
+  "interface/memory/pics/co/co12.png|True": {
+    "source": "interface/memory/pics/co/co12.png",
+    "file": "490eccc11aef474ca4b3.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "2ac91256638637e7e62d7566994487cb7520dfd6ac269a1a382830aacd2508a4"
+  },
+  "interface/memory/icons/coicon.png|True": {
+    "source": "interface/memory/icons/coicon.png",
+    "file": "3d6790d95f41a9aec0f1.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "d79bd54e98be5497f414a4e7686e4703e9ef24293fa18d1e97a09aaaa06b599f"
+  },
+  "interface/memory/pics/fg/fg1.png|True": {
+    "source": "interface/memory/pics/fg/fg1.png",
+    "file": "7fd0fd9af6c2dc3a34b6.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "58835fef77a015e0a5747cad4b611983b1df5a086c51a23df654c6053f69d656"
+  },
+  "interface/memory/pics/fg/fg2.png|True": {
+    "source": "interface/memory/pics/fg/fg2.png",
+    "file": "b89234ac971eaf560a3b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "45472913a6ddba6d83f8360c0a630da930c4739a80556ce4b9459ec44aa705e5"
+  },
+  "interface/memory/pics/fg/fg3.png|True": {
+    "source": "interface/memory/pics/fg/fg3.png",
+    "file": "fe5c4274b577b9c7dc9b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "9d54c8e9c8521b26257b69eb77964f8a6af99b97cffe87d69f5f908fae0ddb6a"
+  },
+  "interface/memory/pics/fg/fg4.png|True": {
+    "source": "interface/memory/pics/fg/fg4.png",
+    "file": "1f4a2ae3ecca19649f6c.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "30f10a00cfab8c8ebaf366a1a7aac6d64fb1b2858299f5d34280cd3b067f15f2"
+  },
+  "interface/memory/pics/fg/fg5.png|True": {
+    "source": "interface/memory/pics/fg/fg5.png",
+    "file": "40f6fa3e8658a57b0bd9.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "45f6d7b3b9262d9a87293dc4aacc1a5629fc443401e61ab00be5beea77631ffa"
+  },
+  "interface/memory/pics/fg/fg6.png|True": {
+    "source": "interface/memory/pics/fg/fg6.png",
+    "file": "95c7a04cac6265c0e1fa.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ba9cf37854c2385222a49ecead30e68543d5132fb764460b86c0941c2cbfda33"
+  },
+  "interface/memory/pics/fg/fg7.png|True": {
+    "source": "interface/memory/pics/fg/fg7.png",
+    "file": "f30dc8585bb78c51e8db.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "9e612062707c1154baea0ff0e27ff64197f8d5b11a26ad2041f3795fc8e51244"
+  },
+  "interface/memory/pics/fg/fg8.png|True": {
+    "source": "interface/memory/pics/fg/fg8.png",
+    "file": "7a41effb72d4d169235f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "953805de0543a80b8e101f1ff21f0cd1f39d5e95c49f58f501ef11a65d5c1240"
+  },
+  "interface/memory/pics/fg/fg9.png|True": {
+    "source": "interface/memory/pics/fg/fg9.png",
+    "file": "43a237ceb93e05032180.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6ecde2cf3c48b9d95f5b1907bb1e84813649aeb8d9607823b9dd03745ff295a5"
+  },
+  "interface/memory/pics/fg/fg10.png|True": {
+    "source": "interface/memory/pics/fg/fg10.png",
+    "file": "9a351f56e63e1e7fc5f8.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "8e0f26ab970d40b88e99daa3203a406f101adc70ed1bbed71d8793bf389c78c4"
+  },
+  "interface/memory/pics/fg/fg11.png|True": {
+    "source": "interface/memory/pics/fg/fg11.png",
+    "file": "e1b261d8ca053e379a69.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "89bbc70d420402b8f11f27948a1309d0d4ef1a1dd7afc2f84364871adcc868e1"
+  },
+  "interface/memory/pics/fg/fg12.png|True": {
+    "source": "interface/memory/pics/fg/fg12.png",
+    "file": "935597002b094855f8cb.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "e2b1733742ef10fe3359e80a951ae83bc2fad0dc01225f14591a4a47ce4af352"
+  },
+  "interface/memory/pics/fg/fg13.png|True": {
+    "source": "interface/memory/pics/fg/fg13.png",
+    "file": "19683cc825016ec63535.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f93a2ecc4a3fa2d1eb12379521809da36e77ec4bd86b72ff7510b9584676ba9f"
+  },
+  "interface/memory/pics/fg/fg14.png|True": {
+    "source": "interface/memory/pics/fg/fg14.png",
+    "file": "383445fea718800d1bb3.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d3d7479962518ddf470f58f59f8f246427bd49f62fd71659a576dd675fca3c2f"
+  },
+  "interface/memory/pics/fg/fg15.png|True": {
+    "source": "interface/memory/pics/fg/fg15.png",
+    "file": "3f12fce7fd7cc79143e8.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "363f740c057c6ad6a993fe177f791a218f4d4b94a84b1db0e2df77d138a96456"
+  },
+  "interface/memory/pics/fg/fg16.png|True": {
+    "source": "interface/memory/pics/fg/fg16.png",
+    "file": "9d46c1a3f3f68a3b88fc.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "8732cba9bc2f990ede59eb2889eeafccf7f2f16b66d5c153361ce5be6df93484"
+  },
+  "interface/memory/pics/fg/fg17.png|True": {
+    "source": "interface/memory/pics/fg/fg17.png",
+    "file": "7db3fd864e8b21a80aa4.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f02d2fd694a2c32713d626743e4edaa35c7111e5c05f205874bb3ce44e6d3552"
+  },
+  "interface/memory/pics/fg/fg18.png|True": {
+    "source": "interface/memory/pics/fg/fg18.png",
+    "file": "a4afcd98cac507912f3b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "7e83db201328752baca6a10de2911263faf43b85a91d2780f42f53aa227f63b1"
+  },
+  "interface/memory/icons/fgicon.png|True": {
+    "source": "interface/memory/icons/fgicon.png",
+    "file": "af6f170226b92bc3e3a2.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "bd210e3ce064f3a580011ceef070359ff3276ae37cc27c1d78c8119903e07d9f"
+  },
+  "interface/memory/pics/sc/sc1.png|True": {
+    "source": "interface/memory/pics/sc/sc1.png",
+    "file": "75a4aa605e9f30fc246a.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "8cd661f8f59b866b24e4f3746e32b0eb957d3317e9e4c5391b5ef73e343cb0e6"
+  },
+  "interface/memory/pics/sc/sc2.png|True": {
+    "source": "interface/memory/pics/sc/sc2.png",
+    "file": "31fe0586d1401b8070ab.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "7c688542cd1940159ec2f78cd4e8e37afd453a4b11b3702b419e7105593a4dff"
+  },
+  "interface/memory/pics/sc/sc3.png|True": {
+    "source": "interface/memory/pics/sc/sc3.png",
+    "file": "bc82ea89956b06654e16.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "31a5ada7d71df9ac70cef2983a74ff047542e200e506a23d8c0e0ca7c23a55ce"
+  },
+  "interface/memory/pics/sc/sc4.png|True": {
+    "source": "interface/memory/pics/sc/sc4.png",
+    "file": "01121720103a9567eb57.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "78e334e3ad7c1a6d0611a410876407e06503c4c47c75f9964feef7f8cc1f8af7"
+  },
+  "interface/memory/pics/sc/sc5.png|True": {
+    "source": "interface/memory/pics/sc/sc5.png",
+    "file": "096fc1e0c5e758c26a55.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "252785eee3940b6fa9136ea6077948d23509487b387fb36a67516f0ab849aae2"
+  },
+  "interface/memory/pics/sc/sc6.png|True": {
+    "source": "interface/memory/pics/sc/sc6.png",
+    "file": "d7a7c2fdfa6e8d25f59b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "3884995c4ccb0da814aeb4e9426f7a36b77815df56e0d78a57f1af9da3dc50ff"
+  },
+  "interface/memory/pics/sc/sc7.png|True": {
+    "source": "interface/memory/pics/sc/sc7.png",
+    "file": "a54a145f3ba99bb4f1fc.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "64803c4215225e2a4558ac63beaace33e7bb1e1cd5b65e4da4bd1973be1ff091"
+  },
+  "interface/memory/pics/sc/sc8.png|True": {
+    "source": "interface/memory/pics/sc/sc8.png",
+    "file": "0d0f7698beb3cd56f220.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "1e98f698745fd0f1748897eeea80fbe92b5ccde768c097aa32a1b56c84846e1d"
+  },
+  "interface/memory/pics/sc/sc9.png|True": {
+    "source": "interface/memory/pics/sc/sc9.png",
+    "file": "1523185604f8f918d367.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "5f8cdc9877f55c30ed71bbcda8a788f0036288003fbf9e92364762c5f5576a53"
+  },
+  "interface/memory/pics/sc/sc10.png|True": {
+    "source": "interface/memory/pics/sc/sc10.png",
+    "file": "6abe525995035f2710a9.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "16db9e901e5f1e60cc945f1a0f723f29d676ca1082844c2c4fcdbf2a9945318d"
+  },
+  "interface/memory/pics/sc/sc11.png|True": {
+    "source": "interface/memory/pics/sc/sc11.png",
+    "file": "2bfefa42d56477f0fe69.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "44e83041796e9b1a8b6e02c63273d7aad6fd835655fb548974f9c419b43bfe7b"
+  },
+  "interface/memory/pics/sc/sc12.png|True": {
+    "source": "interface/memory/pics/sc/sc12.png",
+    "file": "a2e7331609429439c8e8.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "845843a8106c9cff1208b0f565083f2fdd5a5b6e233efb22abc64646b0b7b1a8"
+  },
+  "interface/memory/pics/sc/sc13.png|True": {
+    "source": "interface/memory/pics/sc/sc13.png",
+    "file": "c41042b42ee3287b896d.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4119c2a79e8688fc397bd2fdedc719114883a1818a4fcb9e375985f63d76f3c6"
+  },
+  "interface/memory/pics/sc/sc14.png|True": {
+    "source": "interface/memory/pics/sc/sc14.png",
+    "file": "669ae8265ec2d8b63e0b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "95e54a9db284f0089e2b7278cca6c7826f2f42c2d50a02ae54db2648e9e6e59b"
+  },
+  "interface/memory/pics/sc/sc15.png|True": {
+    "source": "interface/memory/pics/sc/sc15.png",
+    "file": "18425797f7dde739409e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "82769e2078c5d72e83db33620afa703d8cd976277170ca1882dface0bc9ad845"
+  },
+  "interface/memory/pics/sc/sc16.png|True": {
+    "source": "interface/memory/pics/sc/sc16.png",
+    "file": "3aadde24869f1a26fa64.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "7d2fb5131c3cd5b0290127369237b3caabc7caf41a486762c5be853fbfd45d54"
+  },
+  "interface/memory/pics/sc/sc17.png|True": {
+    "source": "interface/memory/pics/sc/sc17.png",
+    "file": "4d091be4a77f584d6b47.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "693587c9761f226f8f3e1817269102ab9b5ebf6415b960ccbd76f5f452717a61"
+  },
+  "interface/memory/pics/sc/sc18.png|True": {
+    "source": "interface/memory/pics/sc/sc18.png",
+    "file": "27db107f257d76c68e71.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "0f77a9030387ca836f69de8ac52a3e2c47e39d95b26b6d602406f2772b8691ca"
+  },
+  "interface/memory/pics/sc/sc19.png|True": {
+    "source": "interface/memory/pics/sc/sc19.png",
+    "file": "bcffc8b7aa05449fb31d.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "14759f5fd452d7a1e5551d371e3c69971706ebc50003f54d677d0a5943aa5b4e"
+  },
+  "interface/memory/pics/sc/sc20.png|True": {
+    "source": "interface/memory/pics/sc/sc20.png",
+    "file": "e755045c6347964157de.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "3886f4948be0e6c147b8c1c3895b50364fd7af28b0f9ec1d337dffbd851561a3"
+  },
+  "interface/memory/icons/scicon.png|True": {
+    "source": "interface/memory/icons/scicon.png",
+    "file": "eb807aae3d002fd66742.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "331d2ef86684240342cb8d77b1f02aeca4a7448838bac56d8ee0e4fa3316e52f"
+  },
+  "interface/memory/pics/t/t1.png|True": {
+    "source": "interface/memory/pics/t/t1.png",
+    "file": "c6a59e1457b522365cae.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "c81dee2709fddcc80c3c93deafe98ed5dba1cc114cfeb27cba286c33e4a52c57"
+  },
+  "interface/memory/pics/t/t2.png|True": {
+    "source": "interface/memory/pics/t/t2.png",
+    "file": "a7180a3cf0b562a25b57.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4339908ba60503c690cb703de15b864bc6f551b68c8906a327f4d1ce30d378f3"
+  },
+  "interface/memory/pics/t/t3.png|True": {
+    "source": "interface/memory/pics/t/t3.png",
+    "file": "7e2a3333b2ace9933ddc.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d53368eb3330cb3977eb991865dac232cc71ce7d9e42e37545c1df957832d347"
+  },
+  "interface/memory/pics/t/t4.png|True": {
+    "source": "interface/memory/pics/t/t4.png",
+    "file": "944db0cbe9605ec830de.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "8065b770e19b01ac99da2c7f6e32a4b844254bdb37d3acca0a08c01de3412096"
+  },
+  "interface/memory/pics/t/t5.png|True": {
+    "source": "interface/memory/pics/t/t5.png",
+    "file": "47c01a8f3044b8bd0f82.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "3796b90f1e5d35f4e60d99a40739dddd210a0ea6729e3e43dcb0a0f0d46c1857"
+  },
+  "interface/memory/pics/t/t6.png|True": {
+    "source": "interface/memory/pics/t/t6.png",
+    "file": "5236daaa05c69461e360.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f579588b596864c7ff261c4dc507727657063f10ee93e731444c98506a08bc8e"
+  },
+  "interface/memory/pics/t/t7.png|True": {
+    "source": "interface/memory/pics/t/t7.png",
+    "file": "f0e2deb054447e790ff5.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "151333be2d2778241b26409fa6dfdf41d65067f9f38ddb129af60d3adddd7a23"
+  },
+  "interface/memory/pics/t/t8.png|True": {
+    "source": "interface/memory/pics/t/t8.png",
+    "file": "deef38dbc3ac64c4b390.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "931805bbc380e0113f4e703620d79a59bbc5581d9e0b5aec43d48955ce007807"
+  },
+  "interface/memory/pics/t/t9.png|True": {
+    "source": "interface/memory/pics/t/t9.png",
+    "file": "959b0008d5ef5e582834.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "fad5585892459a2949724e485af4a8aab43973085b179d9b225319ac0e920149"
+  },
+  "interface/memory/pics/t/t10.png|True": {
+    "source": "interface/memory/pics/t/t10.png",
+    "file": "cb360d0e3c0dff0d1497.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "61126ed4d365dd1db74d704d526937846c3ae7f8f020e6f42729f8c79737d830"
+  },
+  "interface/memory/pics/t/t11.png|True": {
+    "source": "interface/memory/pics/t/t11.png",
+    "file": "b93094ffe44eaa1d1d19.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "57641ff2c43e648fca3ec10c80b77cf2e10bd2730dc339bdc6e2413217e8ccf3"
+  },
+  "interface/memory/pics/t/t12.png|True": {
+    "source": "interface/memory/pics/t/t12.png",
+    "file": "420d6eed8df70b0f81ae.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "1dfc1f67d324f96477192577165d82f68bed038fd2279136ec827af8205e0ad9"
+  },
+  "interface/memory/pics/t/t13.png|True": {
+    "source": "interface/memory/pics/t/t13.png",
+    "file": "fc4e08d656a757c1b451.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6b7c27d453315d1089b778e8774561928fd9a04608f4b32b113efb37fc80ee55"
+  },
+  "interface/memory/pics/t/t14.png|True": {
+    "source": "interface/memory/pics/t/t14.png",
+    "file": "e3ab62eee72bf1cfd486.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4b2dd21a10c9bd8a4f7e1c0f1818306349e411a21c328386c32b5c67c09e0643"
+  },
+  "interface/memory/pics/t/t15.png|True": {
+    "source": "interface/memory/pics/t/t15.png",
+    "file": "fb1e483cfc1488ad9236.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "bae856148baae5f75bea52f1fbeabd54e5e4c3cce8664f57acdd5b012365d9bc"
+  },
+  "interface/memory/pics/t/t16.png|True": {
+    "source": "interface/memory/pics/t/t16.png",
+    "file": "0d113eff025178766ac2.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "bce1c7b8cd07cbcb676f735b087e0712a2c0673705194c65b5f132bf5b9b9ad2"
+  },
+  "interface/memory/pics/t/t17.png|True": {
+    "source": "interface/memory/pics/t/t17.png",
+    "file": "ff738c7470439ad3b236.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "3e6ff8954a4b27c1b851c7a50de9ece8860abc180f2453f912c215be93527b2d"
+  },
+  "interface/memory/pics/t/t18.png|True": {
+    "source": "interface/memory/pics/t/t18.png",
+    "file": "9c2c5b8fe04d84387bff.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "e7f98ead28bc8612a35c8c1c43a4d6c3d5816d920416c6b86e0ed24fff77153a"
+  },
+  "interface/memory/pics/t/t19.png|True": {
+    "source": "interface/memory/pics/t/t19.png",
+    "file": "2975f4d9e06a97a3f92c.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "c5f0bc4ebcea29310805bea4e678f708126e7150bfe4524e1a142f5ced616be7"
+  },
+  "interface/memory/pics/t/t20.png|True": {
+    "source": "interface/memory/pics/t/t20.png",
+    "file": "d79f7adbdb99b2f22528.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "348f6918fadd8b787b252ae5b96abf247af7cc37538e8af132bd573272a4a81a"
+  },
+  "interface/memory/pics/t/t21.png|True": {
+    "source": "interface/memory/pics/t/t21.png",
+    "file": "491150913a76d2d869b6.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "0545380a2cf6f8adbccfa388e50f9bf193ed10a46042144735e9f36741958c84"
+  },
+  "interface/memory/pics/t/t22.png|True": {
+    "source": "interface/memory/pics/t/t22.png",
+    "file": "0a62b67068e781c471a8.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ad864f4840cbda7623c0ba0a3e1336b3b851ac248c6d3d97a1c93a7d3063b1ec"
+  },
+  "interface/memory/pics/t/t23.png|True": {
+    "source": "interface/memory/pics/t/t23.png",
+    "file": "494bde74377c4f92d202.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "db89d6906eca69f27f454cbf243eeabb5e2b1739a98bfc01d5200aafee642d4d"
+  },
+  "interface/memory/pics/t/t24.png|True": {
+    "source": "interface/memory/pics/t/t24.png",
+    "file": "7cb383533232fb82c81b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "45cbc8985eefac57ce7dc29b35ba3daf5377b5fdf66fefb23f32c06437a3ee5d"
+  },
+  "interface/memory/pics/t/t25.png|True": {
+    "source": "interface/memory/pics/t/t25.png",
+    "file": "7f059d971ee89676aa0f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "276ce95d9b9d0a0b1e7fb6da71f9d0664f490d4e5890e69c0cd00270bb373a44"
+  },
+  "interface/memory/pics/t/t26.png|True": {
+    "source": "interface/memory/pics/t/t26.png",
+    "file": "a835df78299e79550508.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ba2f5019005675fc29656115621ee47deec7fcee216f83aa82dbe4692241cb67"
+  },
+  "interface/memory/pics/t/t27.png|True": {
+    "source": "interface/memory/pics/t/t27.png",
+    "file": "6e2359e5a900a4ba4023.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "9945cb50c5c309ee49744a9d29a20fffd14bd3b60393f804fca0c377351daf67"
+  },
+  "interface/memory/pics/t/t28.png|True": {
+    "source": "interface/memory/pics/t/t28.png",
+    "file": "ca9ebd8ca0fe605bc915.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "145708f1fd086af571e735c6d6e6fe2dc1196f74ae2c23bd493619ab7ece442c"
+  },
+  "interface/memory/pics/t/t29.png|True": {
+    "source": "interface/memory/pics/t/t29.png",
+    "file": "f43fd321b4df34a50751.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ce0d2e125a02984d2c973675078281f1940c997dba97466a3f452c0ab7ceead3"
+  },
+  "interface/memory/pics/t/t30.png|True": {
+    "source": "interface/memory/pics/t/t30.png",
+    "file": "3262f75d108bd7bccb1e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "021ed61936302f44ecbe0e8ec9fcd046a84f5f2381eb0309deb6a2efb771548c"
+  },
+  "interface/memory/pics/t/t31.png|True": {
+    "source": "interface/memory/pics/t/t31.png",
+    "file": "b4670e2a25634a4080e7.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "a30ed48514ad6eaa0486eaddddc8a862d8a88c835d1b4856efc124e1d901f136"
+  },
+  "interface/memory/pics/t/t32.png|True": {
+    "source": "interface/memory/pics/t/t32.png",
+    "file": "a17e112f402ae9f5c5c8.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "a58703d75749436cf49fbd1592d31e98b5617bb598441b36d9407a7c7d18979f"
+  },
+  "interface/memory/pics/t/t33.png|True": {
+    "source": "interface/memory/pics/t/t33.png",
+    "file": "851b42bece8f3f2ae303.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b1fa455d14edad513db106208f2262c1af2cb13768bf3fa6f860aeaa21da3f39"
+  },
+  "interface/memory/pics/t/t34.png|True": {
+    "source": "interface/memory/pics/t/t34.png",
+    "file": "4e42836948b06378dad1.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "33c0e51c3f747b805308c60684c2d4f02b6a3d117284036d82619b52b949f30a"
+  },
+  "interface/memory/pics/t/t35.png|True": {
+    "source": "interface/memory/pics/t/t35.png",
+    "file": "cc880fbb3e56de011e40.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "5cc6722ce06589c2fcbba631376b41bfaef34c35f44b904930bb5c3fb74de422"
+  },
+  "interface/memory/pics/t/t36.png|True": {
+    "source": "interface/memory/pics/t/t36.png",
+    "file": "b8c1bba1bf12c86b7ab7.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "45686ba01c46337a8688c4dd93e322e67e1c5a57ab63a8e2b763090e1e13ef36"
+  },
+  "interface/memory/icons/ticon.png|True": {
+    "source": "interface/memory/icons/ticon.png",
+    "file": "0e427136967e99ee72cf.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "937e29a8185a3721f574194cf00ba5a66245b21124f4f464214ecae969649667"
+  },
+  "interface/memory/pics/sh/sh1.png|True": {
+    "source": "interface/memory/pics/sh/sh1.png",
+    "file": "49322eabc65b26a0645f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "5872c84151c80d27e0b4950ae06a1fd71205194e39b0247d23524bec1605f2f4"
+  },
+  "interface/memory/pics/sh/sh2.png|True": {
+    "source": "interface/memory/pics/sh/sh2.png",
+    "file": "a720295f3af63c4ff95b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "e56310d1e0e97226a863c355261fa0df8b4d7167f146830fe6cdcf317b520016"
+  },
+  "interface/memory/pics/sh/sh3.png|True": {
+    "source": "interface/memory/pics/sh/sh3.png",
+    "file": "abce8020aa306012ce59.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "e1b58b2ee3267b23c16bf1b04ffea5855d2e56d1672284f04f34735253f4e3c2"
+  },
+  "interface/memory/pics/sh/sh4.png|True": {
+    "source": "interface/memory/pics/sh/sh4.png",
+    "file": "dd250a8e1b6d37ec07f0.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6420cba9c0366f4e3d3380ce2117883db58fb580d941f12393d561d62150d714"
+  },
+  "interface/memory/pics/sh/sh5.png|True": {
+    "source": "interface/memory/pics/sh/sh5.png",
+    "file": "5bd52b074f9360801b06.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4b192d84dac79db0ddf3931938fdd225d25474712cbd638096a5a1f8ca0628bd"
+  },
+  "interface/memory/pics/sh/sh6.png|True": {
+    "source": "interface/memory/pics/sh/sh6.png",
+    "file": "7d19be93fd7257cfff98.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d3000ee39b55fe793b5b4b8cb26e98e33460e260017c3de222a03e6989424b3c"
+  },
+  "interface/memory/pics/sh/sh7.png|True": {
+    "source": "interface/memory/pics/sh/sh7.png",
+    "file": "396b465337854f24dbf7.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6ec8be3f2cf34f2f4266a218f3a8530abd362917c95bf58541ae4e32916d0c7f"
+  },
+  "interface/memory/pics/sh/sh8.png|True": {
+    "source": "interface/memory/pics/sh/sh8.png",
+    "file": "c97959314298c36b1373.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4a1bca7df8788e6e8e626431a6317465edf48d6b19101bd52071396335b2f04e"
+  },
+  "interface/memory/pics/sh/sh9.png|True": {
+    "source": "interface/memory/pics/sh/sh9.png",
+    "file": "836775e01ceec700ea19.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "dbdfbfd6806ab256e1c7b7d2f7d0abcf2d367091efcbd8a0010585b2e05c85ad"
+  },
+  "interface/memory/pics/sh/sh10.png|True": {
+    "source": "interface/memory/pics/sh/sh10.png",
+    "file": "fe35fb443e7918afc2b9.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ec1ff5ad49b0b75b6685ae9a7595b12f5f60066bda026c394f97ab14943eb280"
+  },
+  "interface/memory/pics/sh/sh11.png|True": {
+    "source": "interface/memory/pics/sh/sh11.png",
+    "file": "92bcaabedaa3696b7c85.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "da7908ca7d4434c4dc6738b44490ee88ed75c9bc0cd772d3533743092a47c633"
+  },
+  "interface/memory/pics/sh/sh12.png|True": {
+    "source": "interface/memory/pics/sh/sh12.png",
+    "file": "75256855631714b1f7e0.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "a14e2a3cb7bccb773f2c2029ddbbbc9136861c97000d4137ee8ea691c30692cb"
+  },
+  "interface/memory/pics/sh/sh13.png|True": {
+    "source": "interface/memory/pics/sh/sh13.png",
+    "file": "98e9a23234326db82e29.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "074e6fd604562b11de508effca7072774b10156d7b525dfcada11bce0eccb032"
+  },
+  "interface/memory/pics/sh/sh14.png|True": {
+    "source": "interface/memory/pics/sh/sh14.png",
+    "file": "e3c12871c5493937f8f5.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "33f461dd9a3a7aec43b01476cf6349dc34194a5e1e9d14453d92d801b6c9d582"
+  },
+  "interface/memory/pics/sh/sh15.png|True": {
+    "source": "interface/memory/pics/sh/sh15.png",
+    "file": "9439714186e8b56bc764.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4dc7b53462b592436e93837c968f76997f446cc8176d8d59677d30f4bc6d1285"
+  },
+  "interface/memory/pics/sh/sh16.png|True": {
+    "source": "interface/memory/pics/sh/sh16.png",
+    "file": "3f2534c33114631cb245.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "55d6fcac51cab99f6a6918b7af73368989c3d2f902c6880da57fd78bf2b6e8af"
+  },
+  "interface/memory/pics/sh/sh17.png|True": {
+    "source": "interface/memory/pics/sh/sh17.png",
+    "file": "c874448b6ac46fc6c868.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "94593c1374be546cf8c1a8ba09dbbf39e441d5a346c0638e2458ac7d8c578160"
+  },
+  "interface/memory/pics/sh/sh18.png|True": {
+    "source": "interface/memory/pics/sh/sh18.png",
+    "file": "57bab8c4ff9414e5d289.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f3b43808710904a530e378465394109ee2272eeb5a565a3380f5fdc9610661f0"
+  },
+  "interface/memory/pics/sh/sh19.png|True": {
+    "source": "interface/memory/pics/sh/sh19.png",
+    "file": "d47daf7c730c61310603.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "56ee22dc99a5f88ce9a0d4b603e6ac1a6abc08e2ac84d00ff0c96d13484b87a0"
+  },
+  "interface/memory/pics/sh/sh20.png|True": {
+    "source": "interface/memory/pics/sh/sh20.png",
+    "file": "bfda8eb3e154001d05bf.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "d9b88b49d50f35ec0cb0831f0939aed9cb6dfa3039eafdbf8189bb50fb7906fb"
+  },
+  "interface/memory/pics/sh/sh21.png|True": {
+    "source": "interface/memory/pics/sh/sh21.png",
+    "file": "8bbc3396e40485b13382.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "46147e9281d8f383e45a99ff4cfeb377335fdf572ec069bccd6fe7a85ce4bfdb"
+  },
+  "interface/memory/pics/sh/sh22.png|True": {
+    "source": "interface/memory/pics/sh/sh22.png",
+    "file": "bcd078a06c370b5325fd.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "1103f3709454cc8f40a796deba0d82ff9342a058e550f1cd58e858d9555e6bf8"
+  },
+  "interface/memory/pics/sh/sh23.png|True": {
+    "source": "interface/memory/pics/sh/sh23.png",
+    "file": "6336cec2f49b6125620f.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "17729d54d5f9948f645ea1c6809875a5fd8b4c4acf20a3fe8c743c93415035dd"
+  },
+  "interface/memory/pics/sh/sh24.png|True": {
+    "source": "interface/memory/pics/sh/sh24.png",
+    "file": "5d35b00d709c1722529a.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "0eb478fba23beb636e6f6e05b7ca26cc648393230ef9abdc353da52eb21f20b5"
+  },
+  "interface/memory/pics/sh/sh25.png|True": {
+    "source": "interface/memory/pics/sh/sh25.png",
+    "file": "ad9678d9ffb2bdc25785.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "327f2df8edbd2a7d14822d03d3629800d0988b1ad57a830fa2cc6b627a3ae21e"
+  },
+  "interface/memory/pics/sh/sh26.png|True": {
+    "source": "interface/memory/pics/sh/sh26.png",
+    "file": "fb8f35fd95cd185e2915.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "90316f26a49b0db81638cd0e9f2ea6ca6eac0d66719dabdfcab25464db43894b"
+  },
+  "interface/memory/pics/sh/sh27.png|True": {
+    "source": "interface/memory/pics/sh/sh27.png",
+    "file": "bcf04bdb6a028b021358.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "5a5035b4fac7b2056c934cd618796793e44ea0e63c8f540cce36c5cd2e5082f2"
+  },
+  "interface/memory/pics/sh/sh28.png|True": {
+    "source": "interface/memory/pics/sh/sh28.png",
+    "file": "a5533e99a75ab5332c77.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4355761873ade86781c829f8e720e51221d951d165314a4fd1350ff89864c1c0"
+  },
+  "interface/memory/pics/sh/sh29.png|True": {
+    "source": "interface/memory/pics/sh/sh29.png",
+    "file": "524bc2a2e9deabf771b7.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "01e833f9c5bac71b3a98dad9ff607a98ca0bdc49dcd83b6b4b21cddbd58a350c"
+  },
+  "interface/memory/pics/sh/sh30.png|True": {
+    "source": "interface/memory/pics/sh/sh30.png",
+    "file": "1f42590be5e027fc10d1.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b60bfc0a66696c3e20fae5722b0a08d7a7b6994aecae527cc1d857ced1fee1a2"
+  },
+  "interface/memory/pics/sh/sh31.png|True": {
+    "source": "interface/memory/pics/sh/sh31.png",
+    "file": "622f8831d9a403211607.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "15abf6696ecacb619f945f7216dbb9b83c798b288228f95622f89e7f9ff081b4"
+  },
+  "interface/memory/pics/sh/sh32.png|True": {
+    "source": "interface/memory/pics/sh/sh32.png",
+    "file": "1c193d4ab6e414b8917d.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "818b620c3bebc3e47250d27b77cf322605d27739466ad6fdfdab7ca7e6f3af07"
+  },
+  "interface/memory/pics/sh/sh33.png|True": {
+    "source": "interface/memory/pics/sh/sh33.png",
+    "file": "393182fadcdc6cbfa0d6.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "cd3548c9b5e36c221d5068a51d3dbd8778b77a836a8f4ae99e1ab772f84e765c"
+  },
+  "interface/memory/pics/sh/sh34.png|True": {
+    "source": "interface/memory/pics/sh/sh34.png",
+    "file": "103103309a4ffedd5825.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "4a4b958a0d69e97d99512eaddd1e6ec3dd038a4d8f6e3bfbc26af984b00752f0"
+  },
+  "interface/memory/pics/sh/sh35.png|True": {
+    "source": "interface/memory/pics/sh/sh35.png",
+    "file": "c1bb8745184447392570.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "0fe90f17e8cbc9b8f028ea0ec9a85a74993cc33ea92bc89ccf48293d52db9b2f"
+  },
+  "interface/memory/pics/sh/sh36.png|True": {
+    "source": "interface/memory/pics/sh/sh36.png",
+    "file": "2ce522ba2708a1d2e3d6.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "120985a6a127c6b8d8049b9c1a3f9030fd2ef8652a67cdbecbdea736335e1cd2"
+  },
+  "interface/memory/pics/sh/sh37.png|True": {
+    "source": "interface/memory/pics/sh/sh37.png",
+    "file": "a8c311b0f9f2bb51fe17.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b1316e69c8b12375cc57a0e3f9c55649b45291be02908ab71fd3fdc294ae7e6d"
+  },
+  "interface/memory/pics/sh/sh38.png|True": {
+    "source": "interface/memory/pics/sh/sh38.png",
+    "file": "62b948b6928c81413353.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "cc7fa2d8967c8f202456a2545e846f3615130e354c725df6a03530b19649c9b1"
+  },
+  "interface/memory/pics/sh/sh39.png|True": {
+    "source": "interface/memory/pics/sh/sh39.png",
+    "file": "2e1e8f544378d30a8c74.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "137ab2c002ad3d9b318d640d489090dc252facc7a5327f146155ab5e2454c563"
+  },
+  "interface/memory/pics/sh/sh40.png|True": {
+    "source": "interface/memory/pics/sh/sh40.png",
+    "file": "953800ffe1d54fff9777.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "5bb64c94a1465b7933373469607e0b971e2fb4950ffb28ed13f3edbadd406c94"
+  },
+  "interface/memory/pics/sh/sh41.png|True": {
+    "source": "interface/memory/pics/sh/sh41.png",
+    "file": "27ca609412cfa38f7938.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "c7166f191ce283065cd6a64cf0ec0ec4be13407027a492b8ae9a69ebde7f68ef"
+  },
+  "interface/memory/pics/sh/sh42.png|True": {
+    "source": "interface/memory/pics/sh/sh42.png",
+    "file": "fe1ab4003ecb7d7ce032.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "9e587370d8e7ce989368f04933f23517121ee358ae4c0b8a730b73eb7f68eef4"
+  },
+  "interface/memory/pics/sh/sh43.png|True": {
+    "source": "interface/memory/pics/sh/sh43.png",
+    "file": "d03874fda7186a476e2a.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "aa6e9f1bb677f813c72afaaebf50651f8a2f74018464fdbc60d79355dc632f4f"
+  },
+  "interface/memory/pics/sh/sh44.png|True": {
+    "source": "interface/memory/pics/sh/sh44.png",
+    "file": "784d6be4510de183f241.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b9837a0844a2191119f26a95d98cfd31d1645967b54eec127bef0b4bcb57197d"
+  },
+  "interface/memory/pics/sh/sh45.png|True": {
+    "source": "interface/memory/pics/sh/sh45.png",
+    "file": "a0d6a5ee68de2074824b.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "724138fe12680be2ff2f0bd7924360c6befabb99cd738c8b9c17c79406e612d1"
+  },
+  "interface/memory/pics/sh/sh46.png|True": {
+    "source": "interface/memory/pics/sh/sh46.png",
+    "file": "b872280d6a5222df6532.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "31c4ad2adadf669531ca7dce2c5b49d90dcb19a8dc08987ca35349b3be063ac9"
+  },
+  "interface/memory/pics/sh/sh47.png|True": {
+    "source": "interface/memory/pics/sh/sh47.png",
+    "file": "30c4502552a1a5fec3b5.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "3e3bd2423f5cb8b872623f8a9b5db2d7bc959a34779fa2e718aeb478bdaf905f"
+  },
+  "interface/memory/pics/sh/sh48.png|True": {
+    "source": "interface/memory/pics/sh/sh48.png",
+    "file": "b0d183ab6c711498107e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "8b9d63bf709f4eeedeac3927df25b6a5690dbd4de9f9a4639f46b45c3124a19a"
+  },
+  "interface/memory/pics/sh/sh49.png|True": {
+    "source": "interface/memory/pics/sh/sh49.png",
+    "file": "7980018f42be840ce568.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "0ae7fed9ee373fe555361a14456b5de28bd1daacc5f5be5c5d55915b7390eb6b"
+  },
+  "interface/memory/icons/shicon.png|True": {
+    "source": "interface/memory/icons/shicon.png",
+    "file": "2fe3ce0a10d557e64c28.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "41e7c1ad4bde645ea20849d7ac5da74ae7b11032386b79a4274634f4efadcef0"
+  },
+  "interface/memory/pics/cy/cy1.png|True": {
+    "source": "interface/memory/pics/cy/cy1.png",
+    "file": "ad9fc25893ff0049b040.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "f2abc9e370ff1e3a45b703f441ee7f6ba4d7784881c1220f28e2c01c036279a6"
+  },
+  "interface/memory/pics/cy/cy2.png|True": {
+    "source": "interface/memory/pics/cy/cy2.png",
+    "file": "706c860612c2b080f0ee.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "7279ff32a2abc2ca8eb7fa0d727bacc563c9f699dd714495bc374c72ac668b96"
+  },
+  "interface/memory/pics/cy/cy3.png|True": {
+    "source": "interface/memory/pics/cy/cy3.png",
+    "file": "cb5bf0c17b6a8454e684.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "289818c11c042246755a063e81e871a58d51a192738d7a5b57057680d94e5d17"
+  },
+  "interface/memory/pics/cy/cy4.png|True": {
+    "source": "interface/memory/pics/cy/cy4.png",
+    "file": "3b73e9697a4a4e33bb71.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "52509f93350b75736d4b910e27e588d043483cb44b1ea82fd2c76bd4637d4644"
+  },
+  "interface/memory/pics/cy/cy5.png|True": {
+    "source": "interface/memory/pics/cy/cy5.png",
+    "file": "38362fc005bcde7a7c08.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "7066733b2b8af7fef4f4bbe369ab323274e589901b7278461fb8a84986b32d2e"
+  },
+  "interface/memory/pics/cy/cy6.png|True": {
+    "source": "interface/memory/pics/cy/cy6.png",
+    "file": "132683506874c326dee7.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "40f7f6a81b8b4348acb112b0a4bb22738a3428921a70c4168ec6057f552ae835"
+  },
+  "interface/memory/pics/cy/cy7.png|True": {
+    "source": "interface/memory/pics/cy/cy7.png",
+    "file": "99b5bd258ffb9276366d.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "120f4318bafde59d9d353e1e512e4c73140dbdadbdf0bf58a6077a500c0cc221"
+  },
+  "interface/memory/pics/cy/cy8.png|True": {
+    "source": "interface/memory/pics/cy/cy8.png",
+    "file": "2a41747dff83c3f6c487.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "2b524a802cfe1e7844b14d972564adc7993d58bb2ec7b35d7912ceb56064d8a9"
+  },
+  "interface/memory/pics/cy/cy9.png|True": {
+    "source": "interface/memory/pics/cy/cy9.png",
+    "file": "4051f8383f3ced46577c.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "dda51916fc1ba7112896787298ae7c6d70824dcc99b0cfc31f53ae474d9ee1f0"
+  },
+  "interface/memory/pics/cy/cy10.png|True": {
+    "source": "interface/memory/pics/cy/cy10.png",
+    "file": "8fd0be2f100112c3f0b6.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "714cc33dcc4cf4a47ed3ab6159373859bca05a8bff360682e213bf2ade4d7882"
+  },
+  "interface/memory/pics/cy/cy11.png|True": {
+    "source": "interface/memory/pics/cy/cy11.png",
+    "file": "9b4e100bc14f2a407fb2.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "74d2536b20d960eb2f3b2db2c216d9f47d95532edaf01e90d213af01206bae55"
+  },
+  "interface/memory/pics/cy/cy12.png|True": {
+    "source": "interface/memory/pics/cy/cy12.png",
+    "file": "414decada9f1292a9a4c.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "28dfe801b65f510a1d8b1ea35be8dd6ddb2fc78ebe7e1563bd0d16b250975534"
+  },
+  "interface/memory/pics/cy/cy13.png|True": {
+    "source": "interface/memory/pics/cy/cy13.png",
+    "file": "ed492f8361f0bf4b7a1d.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "b6cee91da45a9d43b380d4a18325bcb899da35c0d591c9efdceb3557dbad340a"
+  },
+  "interface/memory/pics/cy/cy14.png|True": {
+    "source": "interface/memory/pics/cy/cy14.png",
+    "file": "be7f9d20c371ea05add1.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "c2f434dad041abba6d23ca203aaf53d326ac9d41cd1ea2629a37b79da4299dce"
+  },
+  "interface/memory/pics/cy/cy15.png|True": {
+    "source": "interface/memory/pics/cy/cy15.png",
+    "file": "edaa5139a99a9d17b784.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "44b89227d649269e0ed690106d864542152287da99a9f7311e906d0aa7e2ea0d"
+  },
+  "interface/memory/pics/cy/cy16.png|True": {
+    "source": "interface/memory/pics/cy/cy16.png",
+    "file": "afc80b4543e45044c517.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "fe5a1c25885ead2266171cb7c4711b9fc8a6a9dee741c1318fe7500315a33a06"
+  },
+  "interface/memory/pics/cy/cy17.png|True": {
+    "source": "interface/memory/pics/cy/cy17.png",
+    "file": "87ce008c06b1ffb8ce40.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "a44e1eaac0af5de99eeeff849b099b5611e6e4ac92117a3a0c3cc5c81e88698f"
+  },
+  "interface/memory/pics/cy/cy18.png|True": {
+    "source": "interface/memory/pics/cy/cy18.png",
+    "file": "bcab24521e08032062e2.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ee60fed9311c1964f1536fdeeeaff84e19ff48774979183e857122480085a814"
+  },
+  "interface/memory/pics/cy/cy19.png|True": {
+    "source": "interface/memory/pics/cy/cy19.png",
+    "file": "9f2d8eacd9264a342778.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "2b8cd0e21549c5183f197eb60b8893d193d3c4ea73580f8818dd60041f7bb9d7"
+  },
+  "interface/memory/pics/cy/cy20.png|True": {
+    "source": "interface/memory/pics/cy/cy20.png",
+    "file": "4c3bbc850797d25528ad.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "088e3b7b85b2a25f640240fda154613b9e7afadb78ee10f73ef83d29bd837cef"
+  },
+  "interface/memory/pics/cy/cy21.png|True": {
+    "source": "interface/memory/pics/cy/cy21.png",
+    "file": "b6d4c5b646af6470499a.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "22f5c437b23b2bd3c489510840b858c7ff95f13047b7fe5275d752131ededcb1"
+  },
+  "interface/memory/pics/cy/cy22.png|True": {
+    "source": "interface/memory/pics/cy/cy22.png",
+    "file": "649eb1c7d6b7d6334a06.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "ea7d89a663f517bf8e46022567536d861817baafc836a0024ebc505af451ef85"
+  },
+  "interface/memory/pics/cy/cy23.png|True": {
+    "source": "interface/memory/pics/cy/cy23.png",
+    "file": "71ef1f83e3142d5dbe8e.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "6fec67aa6142b219c130e4c7630a8d58ec5aedb1575ba64fdd74b6568d77c0cc"
+  },
+  "interface/memory/pics/cy/cy24.png|True": {
+    "source": "interface/memory/pics/cy/cy24.png",
+    "file": "12a90e202dbdbdd76165.png",
+    "width": 66,
+    "height": 64,
+    "sourceSHA256": "039a6a370c0f7b0c0a36198c2d06f5ca0caffce81934273bf9ec916bd4cb61d2"
+  },
+  "interface/memory/icons/cyicon.png|True": {
+    "source": "interface/memory/icons/cyicon.png",
+    "file": "a17f0bff6e99284ea68f.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "95447c3220a4815e3b41a7744aca614a1491a0251883b5bdf81990df423cbf6f"
+  },
+  "interface/memory/icons/allicon.png|True": {
+    "source": "interface/memory/icons/allicon.png",
+    "file": "58baf0cf3ce5c17d2afa.png",
+    "width": 72,
+    "height": 75,
+    "sourceSHA256": "d43668fb419823b0d86d140f500d7f8782a4c0cbacb3fe6420abe19b647f653d"
+  },
+  "videom/male2/thumb.png|True": {
+    "source": "videom/male2/thumb.png",
+    "file": "d9d071f5f479181a8b87.png",
+    "width": 75,
+    "height": 90,
+    "sourceSHA256": "a62dd0f58139fa08c5fbaef38566cba6790760205110a11ef0d49c99638abce6"
+  },
+  "videom/male2/actor.png|True": {
+    "source": "videom/male2/actor.png",
+    "file": "a2555725a3c2a3ce1eb8.png",
+    "width": 213,
+    "height": 255,
+    "sourceSHA256": "d27e907c1d44d5a47abbbf21328fa6cbcd647fca05bb38eca31537d9f2b00f06"
+  },
+  "videof/female2/thumb.png|True": {
+    "source": "videof/female2/thumb.png",
+    "file": "d9342f7d43d2d8066506.png",
+    "width": 75,
+    "height": 90,
+    "sourceSHA256": "09cd444ea4409584056239bc5ae48f3dcbf9476e24a9f34498c1216d667851d4"
+  },
+  "videof/female2/actor.png|True": {
+    "source": "videof/female2/actor.png",
+    "file": "badced61147b5a9f0deb.png",
+    "width": 213,
+    "height": 255,
+    "sourceSHA256": "43a009482a4324b9f773103c840eafe60ee2097bf1a4c4b63641ff53a711985d"
   },
   "interface/countries/easy/maps/map2.png|False": {
     "source": "interface/countries/easy/maps/map2.png",

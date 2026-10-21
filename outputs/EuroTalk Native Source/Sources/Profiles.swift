@@ -1,0 +1,164 @@
+import AppKit
+
+struct LearnerProfile: Codable {
+    var id: String
+    var name: String
+    var createdAt: Date
+    var lastUsed: Date
+    var sessions: Int
+    var bestScores: [String: Int]
+    var total: Int { bestScores.values.reduce(0,+) }
+}
+
+extension CourseView {
+    var currentLearner: LearnerProfile? {
+        learnerProfiles.first { $0.id == currentProfileID }
+    }
+
+    var learnerStoreURL: URL {
+        FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
+            .appendingPathComponent("EuroTalk Finnish Native",isDirectory:true)
+            .appendingPathComponent("learners.json")
+    }
+
+    func loadLearnerProfiles() {
+        if let data = try? Data(contentsOf:learnerStoreURL),
+           let saved = try? JSONDecoder().decode([LearnerProfile].self,from:data) {
+            learnerProfiles = saved
+        }
+        let selected = UserDefaults.standard.string(forKey:"SelectedLearnerID")
+        currentProfileID = learnerProfiles.contains(where:{$0.id == selected}) ? selected : learnerProfiles.first?.id
+    }
+
+    func saveLearnerProfiles() {
+        do {
+            let folder = learnerStoreURL.deletingLastPathComponent()
+            try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+            try JSONEncoder().encode(learnerProfiles).write(to:learnerStoreURL,options:.atomic)
+            UserDefaults.standard.set(currentProfileID,forKey:"SelectedLearnerID")
+        } catch { notice("Не удалось сохранить результаты: \(error.localizedDescription)") }
+    }
+
+    func selectLearner(_ index: Int) {
+        guard learnerProfiles.indices.contains(index) else { return }
+        currentProfileID = learnerProfiles[index].id
+        learnerProfiles[index].sessions += 1
+        learnerProfiles[index].lastUsed = Date()
+        recordSelectedIndex = index
+        saveLearnerProfiles()
+        configureRecordsScreen()
+    }
+
+    func requestNewLearnerName() {
+        guard let window = window else { return }
+        let alert = NSAlert()
+        alert.messageText = "Новый ученик"
+        alert.informativeText = "Введите имя для сохранения результатов игр."
+        alert.addButton(withTitle:"Создать")
+        alert.addButton(withTitle:"Отмена")
+        let input = NSTextField(frame:NSRect(x:0,y:0,width:280,height:25))
+        input.placeholderString = "Имя"
+        alert.accessoryView = input
+        alert.beginSheetModal(for:window) { [weak self] response in
+            guard let self = self else { return }
+            let name = input.stringValue.trimmingCharacters(in:.whitespacesAndNewlines)
+            if response == .alertFirstButtonReturn && !name.isEmpty {
+                let now = Date()
+                let profile = LearnerProfile(id:UUID().uuidString,name:name,createdAt:now,lastUsed:now,sessions:1,bestScores:[:])
+                self.learnerProfiles.append(profile)
+                self.currentProfileID = profile.id
+                self.recordSelectedIndex = self.learnerProfiles.count-1
+                self.saveLearnerProfiles()
+                self.show("TForm_Menu")
+            } else { self.show(self.learnerProfiles.isEmpty ? "TForm_Start" : "TForm_Records") }
+        }
+    }
+
+    func recordGameResult() {
+        if currentProfileID == nil {
+            let now = Date()
+            let profile = LearnerProfile(id:UUID().uuidString,name:"Ученик",createdAt:now,lastUsed:now,sessions:1,bestScores:[:])
+            learnerProfiles.append(profile)
+            currentProfileID = profile.id
+        }
+        guard let index = learnerProfiles.firstIndex(where:{$0.id == currentProfileID}) else { return }
+        let game = screen.hasPrefix("TForm_Quiz") ? "\(screen)-\(quizCategory)" : screen
+        learnerProfiles[index].bestScores[game] = max(gameScore,learnerProfiles[index].bestScores[game] ?? 0)
+        learnerProfiles[index].lastUsed = Date()
+        saveLearnerProfiles()
+    }
+
+    func configureRecordsScreen() {
+        guard screen == "TForm_Records" else { return }
+        if !learnerProfiles.indices.contains(recordSelectedIndex) {
+            recordSelectedIndex = max(0,learnerProfiles.count-1)
+        }
+        if let selected = learnerProfiles[safe:recordSelectedIndex] {
+            root.find("Label_Name")?.properties["Caption"] = selected.name
+            root.find("Label_Score")?.properties["Caption"] = String(selected.total)
+            root.find("Label_Sessions")?.properties["Caption"] = String(selected.sessions)
+            let date = DateFormatter(); date.dateStyle = .medium; date.timeStyle = .none
+            root.find("Label_LastUsed")?.properties["Caption"] = date.string(from:selected.lastUsed)
+        } else {
+            for name in ["Label_Name","Label_Score","Label_Sessions","Label_LastUsed"] {
+                root.find(name)?.properties["Caption"] = ""
+            }
+        }
+        root.find("DIBI_Cover")?.properties["Visible"] = learnerProfiles.isEmpty
+        needsDisplay = true
+    }
+
+    func renderRecordsNames() {
+        let font = NSFont(name:"Arial",size:14) ?? NSFont.systemFont(ofSize:14)
+        let visible = learnerProfiles.dropFirst(recordsOffset).prefix(12)
+        for (offset,profile) in visible.enumerated() {
+            let index = recordsOffset+offset
+            let rect = NSRect(x:226,y:253+offset*18,width:188,height:18)
+            if index == recordSelectedIndex {
+                NSColor(calibratedRed:0.8,green:0.9,blue:1,alpha:0.55).setFill()
+                rect.fill()
+            }
+            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:NSColor.black])
+        }
+    }
+
+    func handleRecordsEvent(_ event: String) -> Bool {
+        switch event {
+        case "DIBI_ListClick":
+            let row = Int((lastClickPoint.y-253)/18)
+            let index = recordsOffset+row
+            if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) { recordSelectedIndex = index; configureRecordsScreen() }
+            return true
+        case "DIBBS_UpMouseDown":
+            recordsOffset = max(0,recordsOffset-12); needsDisplay = true; return true
+        case "DIBBS_DownMouseDown":
+            recordsOffset = min(max(0,learnerProfiles.count-12),recordsOffset+12); needsDisplay = true; return true
+        case "DIBBS_CreateClick":
+            show("TForm_NewUser"); requestNewLearnerName(); return true
+        case "DIBBS_FlagClick":
+            if learnerProfiles.indices.contains(recordSelectedIndex) { selectLearner(recordSelectedIndex); show("TForm_Menu") }
+            return true
+        case "DIBBS_DeleteClick":
+            guard learnerProfiles.indices.contains(recordSelectedIndex), let window = window else { return true }
+            let alert = NSAlert()
+            alert.messageText = "Удалить запись ученика?"
+            alert.informativeText = learnerProfiles[recordSelectedIndex].name
+            alert.addButton(withTitle:"Удалить")
+            alert.addButton(withTitle:"Отмена")
+            alert.beginSheetModal(for:window) { [weak self] answer in
+                guard let self = self, answer == .alertFirstButtonReturn else { return }
+                let deleted = self.learnerProfiles.remove(at:self.recordSelectedIndex)
+                if self.currentProfileID == deleted.id { self.currentProfileID = self.learnerProfiles.first?.id }
+                self.recordSelectedIndex = max(0,min(self.recordSelectedIndex,self.learnerProfiles.count-1))
+                self.saveLearnerProfiles(); self.configureRecordsScreen()
+            }
+            return true
+        case "DIBBS_ExitClick": show("TForm_Start"); return true
+        default: return false
+        }
+    }
+}
+
+private extension Collection {
+    subscript(safe index: Index) -> Self.Element? { indices.contains(index) ? self[index] : nil }
+}

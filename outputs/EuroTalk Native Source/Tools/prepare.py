@@ -91,12 +91,17 @@ easy['potBackground']=asset({'DIB.FilePath':'interface/food/easy/cauldronbg.png'
 for src in (data/'interface/food/easy/sounds').iterdir():
  if src.suffix.lower()=='.wav':shutil.copy2(src,out/'audio'/src.name.lower())
 shutil.copy2(data/'interface/common/sounds/bing.wav',out/'audio/bing.wav')
+shutil.copy2(data/'interface/common/sounds/applause.WAV',out/'audio/applause.wav')
 shutil.copy2(data/'interface/common/sounds/camera.WAV',out/'audio/camera.wav')
+shutil.copy2(data/'interface/common/sounds/click.WAV',out/'audio/click.wav')
+shutil.copy2(data/'interface/numbers/hard/spin.WAV',out/'audio/spin.wav')
+shutil.copy2(data/'interface/numbers/hard/pop.WAV',out/'audio/pop.wav')
+shutil.copy2(data/'interface/body/easy/sparkfx.wav',out/'audio/sparkfx.wav')
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 for src in (data/'targets/target13/sc').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
 shutil.copy2(data/'sources/7source/general/aif/7wdone.mp3',out/'audio/7wdone.mp3')
 
-help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [3,4,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,33,34]}
+help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [3,4,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,27,28,29,30,32,33,34,35,39]}
 (out/'help.json').write_text(json.dumps(help_assets))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 
@@ -108,6 +113,52 @@ for n in range(1,13):
   'camera':asset({'DIB.FilePath':f'interface/colours/hard/cameras/camera{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}),
  }
 (out/'colours-hard.json').write_text(json.dumps(colours_hard))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+numbers_easy={}
+for n in range(1,21):
+ numbers_easy[str(n)]=asset({'DIB.FilePath':f'interface/numbers/easy/table/{n}.png','DIB.Transparent':True,'DIB.TransparentColor':30212095})
+(out/'numbers-easy.json').write_text(json.dumps(numbers_easy))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+body_easy={}
+for n in range(1,11):
+ body_easy[str(n)]=asset({'DIB.FilePath':f'interface/body/easy/jars/fg{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431})
+(out/'body-easy.json').write_text(json.dumps(body_easy))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+shopping_easy={}
+for n in range(1,42):
+ shopping_easy[str(n)]={
+  'small':asset({'DIB.FilePath':f'interface/shopping/smallimages/{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}),
+  'shelf':asset({'DIB.FilePath':f'interface/shopping/easy/conveyor/small{n}.png','DIB.Transparent':True,'DIB.TransparentColor':17308201}),
+ }
+(out/'shopping-easy.json').write_text(json.dumps(shopping_easy))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+shutil.copy2(data/'interface/shopping/easy/cashtill.wav',out/'audio/cashtill.wav')
+
+# The quiz stores its picture catalog in eight 100-ID ranges. Menu Tag=0
+# selects the whole catalog; Tags 1...8 select one original category.
+quiz_catalog={}
+for category,prefix,count in [(1,'fw',44),(2,'fd',41),(3,'co',12),(4,'fg',18),(5,'sc',20),(6,'t',36),(7,'sh',49),(8,'cy',24)]:
+ quiz_catalog[str(category)]={str(n):asset({'DIB.FilePath':f'interface/memory/pics/{prefix}/{prefix}{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in range(1,count+1)}
+ quiz_catalog[str(category)]['icon']=asset({'DIB.FilePath':f'interface/memory/icons/{prefix}icon.png','DIB.Transparent':True,'DIB.TransparentColor':33554431})
+quiz_catalog['0']={'icon':asset({'DIB.FilePath':'interface/memory/icons/allicon.png','DIB.Transparent':True,'DIB.TransparentColor':33554431})}
+(out/'quiz.json').write_text(json.dumps(quiz_catalog,ensure_ascii=False))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+for name in ('gong.wav','dingding.wav'):
+ shutil.copy2(data/'interface/memory/hard'/name,out/'audio'/name)
+
+actor_catalog={}
+for voice,folder in [('m','videom'),('f','videof')]:
+ actor_catalog[voice]={}
+ for n in (1,2):
+  base=f'{folder}/{"male" if voice=="m" else "female"}{n}'
+  actor_catalog[voice][str(n)]={
+   'thumb':asset({'DIB.FilePath':f'{base}/thumb.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}),
+   'portrait':asset({'DIB.FilePath':f'{base}/actor.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}),
+  }
+(out/'actors.json').write_text(json.dumps(actor_catalog,ensure_ascii=False))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 
 country_easy={}

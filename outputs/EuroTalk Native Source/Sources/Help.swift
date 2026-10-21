@@ -23,6 +23,12 @@ extension CourseView {
                    "TForm_FoodEasy": 21, "TForm_FoodHard": 22,
                    "TForm_WordsEasy":19,"TForm_WordsHard":20,"TForm_ColoursEasy":23,"TForm_ColoursHard":24,
                    "TForm_CountriesEasy":33,"TForm_CountriesHard":34,
+                   "TForm_NumbersEasy":28,"TForm_NumbersHard":29,
+                   "TForm_TimeEasy":30,"TForm_TimeHard":30,
+                   "TForm_BodyEasy":27,
+                   "TForm_ShoppingEasy":32,
+                   "TForm_QuizMenu":7,"TForm_QuizEasy":8,"TForm_QuizHard":9,
+                   "TForm_NewUser":35,"TForm_Records":39,
                    "TForm_WordsPractice":10,"TForm_PhrasesPractice":13,"TForm_ColoursPractice":12,
                    "TForm_BodyPractice":14,"TForm_NumbersPractice":15,"TForm_TimePractice":16,
                    "TForm_ShoppingPractice":17,"TForm_CountriesPractice":18]

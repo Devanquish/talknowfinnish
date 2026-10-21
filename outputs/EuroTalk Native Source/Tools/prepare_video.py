@@ -7,12 +7,19 @@ root=Path(__file__).resolve().parents[1];data=root.parents[1]/'outputs/EuroTalk 
 manifest={}
 def tc(s):
  h,m,s,f=map(int,s.split(':'));return h*3600+m*60+s+f/30
-for voice,folder,name in [('m','videom/male2','male'),('f','videof/female2','female')]:
- src=data/folder/(name+'.mov');dest=out/voice;dest.mkdir(exist_ok=True)
+for voice,folder,name in [('m1','videom/male1','male'),('m2','videom/male2','male'),('f1','videof/female1','female'),('f2','videof/female2','female')]:
+ src=data/folder/(name+'.mov')
+ probe=subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name','-of','default=nw=1',str(src)],capture_output=True,text=True)
+ if probe.returncode!=0:src=data/folder/(name+'.avi')
+ dest=out/voice;dest.mkdir(exist_ok=True)
  subprocess.run(['ffmpeg','-y','-v','error','-i',str(src),'-vf','fps=25','-fps_mode','cfr','-start_number','0',str(dest/'%04d.png')],check=True)
  cues={}
  for line in (data/folder/(name+'.txt')).read_text().splitlines():
   kind,start,end=line.split('|');cues[kind]=[tc(start),tc(end)]
  manifest[voice]={'fps':25,'count':len(list(dest.glob('*.png'))),'cues':cues,'sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest()}
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
+frank_source=data/'interface/body/easy/frank.avi'
+frank_dest=out/'frank';frank_dest.mkdir(exist_ok=True)
+subprocess.run(['ffmpeg','-y','-v','error','-i',str(frank_source),'-vf','fps=25','-fps_mode','cfr','-start_number','0',str(frank_dest/'%04d.png')],check=True)
+(frank_dest/'manifest.json').write_text(json.dumps({'fps':25,'count':len(list(frank_dest.glob('*.png'))),'sourceSHA256':hashlib.sha256(frank_source.read_bytes()).hexdigest()}))
 print(manifest)
