@@ -1,0 +1,126 @@
+from pathlib import Path
+import json,copy,re,hashlib,shutil
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[1]; WORK=ROOT.parents[1]; recovery=WORK/'outputs/EuroTalk Source Recovery/Windows';data=WORK/'outputs/EuroTalk Data/Disc/data'
+out=ROOT/'Resources';out.mkdir(exist_ok=True);(out/'assets').mkdir(exist_ok=True)
+forms={o['className'].lower():o for f in (recovery/'forms').glob('*.json') for o in [json.loads(f.read_text())]}
+classes={o['name'].lower():o for o in json.loads((recovery/'classes.json').read_text())}
+files={str(p.relative_to(data)).lower():p for p in data.rglob('*') if p.is_file()}; assets={};missing=[]
+def merge(base,child):
+ b=copy.deepcopy(base);b.update({k:v for k,v in child.items() if k not in ('children','properties')});b['properties'].update(child['properties']);lookup={c['name'].lower():i for i,c in enumerate(b['children'])}
+ for c in child['children']:
+  if c['name'].lower() in lookup:
+   i=lookup[c['name'].lower()];b['children'][i]=merge(b['children'][i],c)
+  else:b['children'].append(copy.deepcopy(c))
+ return b
+def resolve(k):
+ o=forms[k];parent=(classes.get(k,{}).get('parent') or '').lower()
+ return merge(resolve(parent),o) if o['inherited'] and parent in forms else copy.deepcopy(o)
+def walk(o):
+ yield o
+ for c in o['children']:yield from walk(c)
+def asset(props):
+ path=props.get('DIB.FilePath','').replace('\\','/').lower();path=re.sub(r'sources/(\d+)source/', lambda m: 'sources/13source/' if m.group(1)=='6' else 'sources/7source/',path)
+ path=re.sub(r'/learn\d+\.png$', '/learn13.png', path)
+ if not path:return None
+ src=files.get(path)
+ if not src:
+  missing.append(path);return None
+ key=path+'|'+str(props.get('DIB.Transparent',False));name=hashlib.sha256(key.encode()).hexdigest()[:20]+'.png'
+ if key not in assets:
+  try:
+   im=Image.open(src).convert('RGBA')
+   if props.get('DIB.Transparent'):
+    corner=im.getpixel((0,im.height-1))[:3]
+    color=props.get('DIB.TransparentColor')
+    if isinstance(color,int):corner=(color & 255,(color >> 8) & 255,(color >> 16) & 255)
+    elif color=='clWhite':corner=(255,255,255)
+    pixels=im.load()
+    for y in range(im.height):
+     for x in range(im.width):
+      p=pixels[x,y]
+      if p[:3]==corner:pixels[x,y]=(p[0],p[1],p[2],0)
+   im.save(out/'assets'/name);assets[key]={'source':path,'file':name,'width':im.width,'height':im.height,'sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest()}
+  except Exception as e:missing.append(path+':'+str(e));return None
+ return assets[key]
+compiled={}
+for k in forms:
+ o=resolve(k);lists={}
+ for n in walk(o):
+  p=n['properties']
+  if 'DIBImages' in p:lists[n['name']]=[asset(c['properties']) for c in p['DIBImages']['collection']]
+ o['imageLists']=lists;compiled[o['className']]=o
+(out/'forms.json').write_text(json.dumps(compiled,ensure_ascii=False))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+(out/'unresolved-assets.json').write_text(json.dumps(sorted(set(missing)),ensure_ascii=False,indent=2))
+print('Forms',len(compiled),'assets',len(assets),'unresolved',len(set(missing)),flush=True)
+
+# Food practice dynamic images and audio are addressed by the original item IDs.
+food={}
+for n in range(1,42):
+ item={}
+ for key,path,transparent in [('button',f'interface/food/practice/foodbuts/btn{n}.png',True),('picture',f'interface/food/images/fd{n}.png',False),('source',f'sources/7source/fd/fd{n}.png',True),('target',f'sources/13source/fd/fd{n}.png',True)]:
+  # Already-localized dynamic resources bypass source-language replacement.
+  props={'DIB.FilePath':path,'DIB.Transparent':transparent}
+  if key=='target':props['DIB.FilePath']=f'sources/6source/fd/fd{n}.png'
+  item[key]=asset(props)
+ for voice in ['m','f']:
+  src=files[f'targets/target13/fd/{voice}fd{n}.aif']
+  (out/'audio').mkdir(exist_ok=True);shutil.copy2(src,out/'audio'/src.name)
+ food[str(n)]=item
+(out/'food.json').write_text(json.dumps(food,ensure_ascii=False))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+for voice,sub,name in [('m','videom/male2','actor.png'),('f','videof/female2','actor.png')]:
+ im=Image.open(data/sub/name).convert('RGBA');im.save(out/f'{voice}-actor.png')
+
+# Original hard-game screens and button placement, not reconstructed artwork.
+import configparser
+cfg=configparser.ConfigParser();cfg.read(data/'interface/food/hard/game.ini')
+hard=[]
+for n in range(1,11):
+ hard.append({'background':asset({'DIB.FilePath':f'interface/food/hard/screens/bg{n}.png'}), 'buttons':[list(map(int,v.split(','))) for k,v in cfg[f'screen{n}'].items()]})
+(out/'food-hard.json').write_text(json.dumps(hard))
+for src in (data/'targets/target13/common').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+easy={}
+for n in range(1,42):
+ easy[str(n)]={k:asset({'DIB.FilePath':path,'DIB.Transparent':True}) for k,path in [('small',f'interface/food/smallimages/fd{n}.png'),('shelf',f'interface/food/easy/shelf/fd{n}shel.png')]}
+easy['potBackground']=asset({'DIB.FilePath':'interface/food/easy/cauldronbg.png'})
+(out/'food-easy.json').write_text(json.dumps(easy))
+for src in (data/'interface/food/easy/sounds').iterdir():
+ if src.suffix.lower()=='.wav':shutil.copy2(src,out/'audio'/src.name.lower())
+shutil.copy2(data/'interface/common/sounds/bing.wav',out/'audio/bing.wav')
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+for src in (data/'targets/target13/sc').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
+shutil.copy2(data/'sources/7source/general/aif/7wdone.mp3',out/'audio/7wdone.mp3')
+
+help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [3,4,10,11,12,13,14,15,16,17,18,21,22]}
+(out/'help.json').write_text(json.dumps(help_assets))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+# All learning sections; original recording IDs and ordering, no generated speech.
+tables=json.loads((out/'practice-tables.json').read_text())
+configs={'Words':('fw','firstwords',list(range(1,45))), 'Phrases':('use','phrases',list(range(1,31))), 'Colours':('co','colours',list(range(1,13))), 'Body':('fg','body',list(range(1,19))), 'Numbers':('nu','numbers',list(range(21))), 'Time':('t','time',tables['time'][1::2]), 'Shopping':('sh','shopping',tables['shopping']), 'Countries':('cy','countries',list(range(1,25)))}
+practice={}
+for section,(prefix,folder,order) in configs.items():
+ items={}
+ for n in order:
+  item={}
+  for key,lang in [('source',7),('target',6)]:
+   item[key]=asset({'DIB.FilePath':f'sources/{lang}source/{prefix}/{prefix}{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431})
+  picture={'Words':f'interface/firstwords/images/fw{n}.png','Phrases':f'interface/phrases/images/use{n}.png','Colours':f'interface/colours/images/co{n}.png','Numbers':f'interface/numbers/images/{n}.png','Shopping':f'interface/shopping/images/{n}.png','Countries':f'interface/countries/practice/mgcountries/mg{n}.png'}.get(section)
+  if picture:item['picture']=asset({'DIB.FilePath':picture,'DIB.Transparent':section=='Countries','DIB.TransparentColor':33554431})
+  if section=='Shopping':item['button']=asset({'DIB.FilePath':f'interface/shopping/practice/shopbuts/{n}.png','DIB.Transparent':True})
+  for voice in ['m','f']:
+   src=files[f'targets/target13/{prefix}/{voice}{prefix}{n}.aif'];shutil.copy2(src,out/'audio'/src.name)
+  assert all(v is not None for v in item.values()), (section,n,item)
+  items[str(n)]=item
+ practice[section]={'prefix':prefix,'order':order,'items':items}
+# Flags are a horizontal strip with original 135-pixel hit cells.
+flags=Image.open(files['interface/countries/practice/flagsx24.png']).convert('RGBA')
+for n in range(1,25):
+ name=f'country-flag-{n}.png';flags.crop(((n-1)*135,0,n*135,80)).save(out/'assets'/name)
+ practice['Countries']['items'][str(n)]['flag']={'file':name,'width':135,'height':80}
+(out/'practice.json').write_text(json.dumps(practice))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))

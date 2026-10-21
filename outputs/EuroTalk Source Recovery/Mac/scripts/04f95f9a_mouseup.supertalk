@@ -1,0 +1,13 @@
+on mouseup
+put the loc of cd grc "picloc" into picloc
+repeat with n = 1 to 10
+put "belt"&n into b
+put "belt"&n-1 into bm
+put the width of cd grc b into bw
+move cd grc b to trunc((the left of cd grc bm)-((width of cd grc b)/2)),item 2 of the loc of cd grc b
+end repeat
+wait 1 second
+repeat with n = 10 down to 1
+move cd grc ("belt"&n) to picloc
+end repeat
+end mouseup

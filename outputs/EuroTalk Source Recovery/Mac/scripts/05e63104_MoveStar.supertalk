@@ -1,0 +1,60 @@
+on MoveStar
+watch
+global score,TNprojpath,targetlang,lang,FolderForPrefs
+
+Put "495,373,531,406" & return &¬
+"491,368,535,411" & return &¬
+"488,366,538,412" & return &¬
+"484,369,541,408" & return &¬
+"479,378,546,400" & return &¬
+"475,385,552,395" & return &¬
+"469,368,557,414" & return &¬
+"461,349,564,434" & return &¬
+"453,332,573,450" & return &¬
+"443,319,583,457" & return &¬
+"431,317,595,452" & return &¬
+"416,333,610,433" & return &¬
+"401,374,627,402" & return &¬
+"385,358,642,445" & return &¬
+"371,312,655,510" & return &¬
+"364,269,663,546" & return &¬
+"360,238,667,545" into circCoords
+set the rect of cd grc "scoreCirc" to line 1 of circCoords
+show cd grc "ScoreCirc"
+repeat with n = 1 to 17
+wait 3
+set the rect of cd grc "scoreCirc" to line n of circCoords
+end repeat
+
+show cd grc "ScoreCircShad"
+hide cd grc "ScoreCirc"
+
+put score into cd fld "TheScore"
+show cd fld "TheScore"
+
+put "M,F" into mf
+
+put TNprojpath & "Data:Targets:MLTarget" &targetlang &":SC:" &item random (2) of mf & "sc" & score &".aif" into zzz 
+play file zzz 
+
+
+wait until the sound is "done"
+if score ≥ 50 then
+wait 10
+
+put TNprojpath & "Data:SOURCES:" & lang &"SOURCE:GENERAL:AIF:" &lang &"WDONE.mp3" into zzz 
+play file zzz
+
+wait until the sound is "done"
+else
+wait 60
+end if
+
+hand
+
+hide cd grc "ScoreCircShad"
+hide cd fld "TheScore"
+set the loc of cd grc "scoreCirc" to 1212,188
+end MoveStar
+
+

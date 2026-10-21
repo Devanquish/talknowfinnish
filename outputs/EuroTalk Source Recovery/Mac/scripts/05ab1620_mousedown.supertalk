@@ -1,0 +1,28 @@
+on mousedown
+global volumelevel
+
+put the soundvolume into tempvolumelevel
+put number of items in tempvolumelevel into numchannels
+if (numchannels > 1) then
+put 0 into averagevolumelevel
+repeat with x = 1 to numchannels
+put averagevolumelevel + item x of tempvolumelevel into averagevolumelevel
+end repeat
+put round (averagevolumelevel / numchannels) into volumelevel
+if (volumelevel > 256) then put 0 into volumeLevel
+end if
+put item 1 of the mouseloc - (item 1 of the rect of me) ¬
+into relativehorizontal
+if relativehorizontal < 0 then
+put 0 into relativehorizontal
+else if relativehorizontal > width of me then
+put width of me into relativehorizontal
+end if
+put round(relativehorizontal / width of me * 256) into volumelevel
+move cd graphic "slider" ¬
+to left of me + (width of me * volumelevel div 256),item 2 of loc of me nudge 2
+set the soundvolume to volumelevel
+play "bing"
+end mousedown
+
+

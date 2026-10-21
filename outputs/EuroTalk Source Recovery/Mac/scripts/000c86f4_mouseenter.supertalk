@@ -1,0 +1,51 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+
+global lang,allscores,recordspath,studentname,whatdone,returncard,weight,uses
+put 0 into uses
+
+put char 1 to 20 of cd field "name" into studentname
+
+
+
+if studentname ≠ "" then
+newstudent
+-- new lines to fix bug?
+put "x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x" into allscores
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into whatdone
+put ""  into weight
+
+if cd field "name" is empty then exit mouseup
+put empty into cd field "name"
+go cd "firsttimeuser"
+exit mouseup
+else
+
+put char 1 to 20 of cd field "oldname" into studentname
+if studentname ≠ "" then
+readrecords
+else
+exit mouseup
+end if
+end if
+
+if uses = 0 then
+go cd "firsttimeuser"
+else
+go cd "menu"
+end if
+
+end mouseup

@@ -1,0 +1,914 @@
+object Form_QuizMenu: TForm_QuizMenu
+  Left = 182
+  Top = 259
+  BorderStyle = "bsNone"
+  Caption = "Form_QuizMenu"
+  ClientHeight = 768
+  ClientWidth = 1024
+  Color = "clBtnFace"
+  Font.Charset = "DEFAULT_CHARSET"
+  Font.Color = "clWindowText"
+  Font.Height = -11
+  Font.Name = "MS Sans Serif"
+  Font.Style = {"set": []}
+  OldCreateOrder = false
+  Scaled = false
+  ShowHint = true
+  OnCreate = "FormCreate"
+  OnDestroy = "FormDestroy"
+  PixelsPerInch = 96
+  TextHeight = 13
+  object DIBImageContainer1: TDIBImageContainer
+    Left = 0
+    Top = 0
+    Width = 1024
+    Height = 768
+    DIBImageList = "DIBVIL_General"
+    IndexImage.DIBImageList = "DIBVIL_General"
+    IndexImage.DIBIndex = 0
+    TileMethod = "tmCenter"
+    Align = "alClient"
+    BorderDrawPosition = "bdOverControls"
+    TabOrder = 0
+    UseDockManager = true
+    OnMouseMove = "DIBImageContainer1MouseMove"
+    object DIBButton_Help: TDIBButtonStrip
+      Left = 22
+      Top = 708
+      Width = 47
+      Height = 46
+      Accelerator = "\u0000"
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBButton_HelpClick"
+    end
+    object DIBButton_Quit: TDIBButtonStrip
+      Left = 959
+      Top = 708
+      Width = 47
+      Height = 46
+      Accelerator = "\u0000"
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBButton_QuitClick"
+    end
+    object DIBBS_Easy1: TDIBButtonStrip
+      Tag = 1
+      Left = 49
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Easy2: TDIBButtonStrip
+      Tag = 2
+      Left = 98
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Easy3: TDIBButtonStrip
+      Tag = 3
+      Left = 147
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Easy4: TDIBButtonStrip
+      Tag = 4
+      Left = 196
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Easy5: TDIBButtonStrip
+      Tag = 5
+      Left = 245
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Easy6: TDIBButtonStrip
+      Tag = 6
+      Left = 293
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Easy7: TDIBButtonStrip
+      Tag = 7
+      Left = 342
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Easy8: TDIBButtonStrip
+      Tag = 8
+      Left = 391
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Easy9: TDIBButtonStrip
+      Left = 440
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_EasyClick"
+    end
+    object DIBBS_Hard1: TDIBButtonStrip
+      Tag = 1
+      Left = 542
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBBS_Hard2: TDIBButtonStrip
+      Tag = 2
+      Left = 591
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBBS_Hard3: TDIBButtonStrip
+      Tag = 3
+      Left = 640
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBBS_Hard4: TDIBButtonStrip
+      Tag = 4
+      Left = 689
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBBS_Hard5: TDIBButtonStrip
+      Tag = 5
+      Left = 738
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBBS_Hard6: TDIBButtonStrip
+      Tag = 6
+      Left = 787
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBBS_Hard7: TDIBButtonStrip
+      Tag = 7
+      Left = 836
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBBS_Hard8: TDIBButtonStrip
+      Tag = 8
+      Left = 885
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBBS_Hard9: TDIBButtonStrip
+      Left = 934
+      Top = 520
+      Width = 44
+      Height = 45
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBBS_HardClick"
+    end
+    object DIBIS_EasyDeal: TDIBImageStrip
+      Left = 194
+      Top = 174
+      Width = 116
+      Height = 159
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 7
+      NumImagesX = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBIS_EasyHead: TDIBImageStrip
+      Left = 226
+      Top = 139
+      Width = 47
+      Height = 44
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 8
+      NumImagesX = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBIS_HardDeal: TDIBImageStrip
+      Left = 722
+      Top = 167
+      Width = 112
+      Height = 116
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 10
+      NumImagesX = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBIS_HardHead: TDIBImageStrip
+      Left = 773
+      Top = 135
+      Width = 45
+      Height = 41
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 11
+      NumImagesX = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBI_HardLightOff: TDIBImage
+      Left = 632
+      Top = 58
+      Width = 211
+      Height = 318
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 12
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_EasyLightOff: TDIBImage
+      Left = 188
+      Top = 53
+      Width = 222
+      Height = 329
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 9
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBImage1: TDIBImage
+      Left = 227
+      Top = 667
+      Width = 570
+      Height = 18
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 13
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object Label_Easy1: TLabel
+      Left = 57
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Easy2: TLabel
+      Left = 106
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Easy3: TLabel
+      Left = 155
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Easy4: TLabel
+      Left = 204
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Easy5: TLabel
+      Left = 253
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Easy6: TLabel
+      Left = 302
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Easy7: TLabel
+      Left = 351
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Easy8: TLabel
+      Left = 400
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Easy9: TLabel
+      Left = 449
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard1: TLabel
+      Left = 551
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard2: TLabel
+      Left = 600
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard3: TLabel
+      Left = 649
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard4: TLabel
+      Left = 698
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard5: TLabel
+      Left = 747
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard6: TLabel
+      Left = 796
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard7: TLabel
+      Left = 845
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard8: TLabel
+      Left = 894
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Hard9: TLabel
+      Left = 943
+      Top = 486
+      Width = 26
+      Height = 19
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = -16
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsBold"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_Total: TLabel
+      Left = 476
+      Top = 651
+      Width = 72
+      Height = 49
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clWhite"
+      Font.Height = -43
+      Font.Name = "Arial"
+      Font.Style = {"set": []}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+  end
+  object DIBVIL_General: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Background", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 768, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 16777216, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1024, "DIB.FilePath": "Interface\\Memory\\SubMenu\\SubMenuBg.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "EasyGreen", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 45, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 29946065, "DIB.TransparentMode": "tmAuto", "DIB.Width": 176, "DIB.FilePath": "Interface\\Memory\\SubMenu\\EasyGreen.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "EasyWhite", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 45, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 176, "DIB.FilePath": "Interface\\Memory\\SubMenu\\EasyWhite.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Exit", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 45, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 18552404, "DIB.TransparentMode": "tmAuto", "DIB.Width": 176, "DIB.FilePath": "Interface\\Memory\\SubMenu\\Exit.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "HardPink", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 45, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 29937392, "DIB.TransparentMode": "tmAuto", "DIB.Width": 176, "DIB.FilePath": "Interface\\Memory\\SubMenu\\HardPink.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "HardWhite", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 45, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 176, "DIB.FilePath": "Interface\\Memory\\SubMenu\\HardWhite.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_006.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Help", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 45, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 17911067, "DIB.TransparentMode": "tmAuto", "DIB.Width": 176, "DIB.FilePath": "Interface\\Memory\\SubMenu\\Help.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_007.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "EasyDeal", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 159, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 16777216, "DIB.TransparentMode": "tmAuto", "DIB.Width": 696, "DIB.FilePath": "Interface\\Memory\\SubMenu\\EasyDeal.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_008.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "EasyHead", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 44, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 30453667, "DIB.TransparentMode": "tmAuto", "DIB.Width": 141, "DIB.FilePath": "Interface\\Memory\\SubMenu\\EasyHead.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_009.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "EasyLightOff", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 329, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 20270713, "DIB.TransparentMode": "tmAuto", "DIB.Width": 222, "DIB.FilePath": "Interface\\Memory\\SubMenu\\EasyLightOff.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_010.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "HardDeal", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 116, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 23747449, "DIB.TransparentMode": "tmAuto", "DIB.Width": 672, "DIB.FilePath": "Interface\\Memory\\SubMenu\\HardDeal.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_011.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "HardHead", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 41, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 17703543, "DIB.TransparentMode": "tmAuto", "DIB.Width": 135, "DIB.FilePath": "Interface\\Memory\\SubMenu\\HardHead.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_012.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "HardLightOff", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 318, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 19735948, "DIB.TransparentMode": "tmAuto", "DIB.Width": 211, "DIB.FilePath": "Interface\\Memory\\SubMenu\\HardLightOff.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_013.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Labels", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 18, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 570, "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\MEMLABEL.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZMENU_014.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 9
+    Top = 8
+  end
+  object Timer1: TTimer
+    Enabled = false
+    OnTimer = "Timer1Timer"
+    Left = 44
+    Top = 48
+  end
+end

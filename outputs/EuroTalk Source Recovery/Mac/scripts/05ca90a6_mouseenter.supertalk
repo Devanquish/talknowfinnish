@@ -1,0 +1,33 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+global recordspath
+put cd field "name" into cardname
+
+if cardname ≠"" then
+
+lock screen
+show cd grc "dlog"
+show cd grc "yes"
+show cd grc "no"
+show cd grc "bin closed"
+show cd grc "binfront"
+unlock screen
+
+else 
+
+end if
+
+end mouseup

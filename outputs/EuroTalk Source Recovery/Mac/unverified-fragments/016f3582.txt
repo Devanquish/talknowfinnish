@@ -1,0 +1,20 @@
+ò
+
+--
+--on closecard 
+--  
+--  
+--  -- these can be deleted when project is locked
+--  if the number of this cd > 1 then
+--    repeat with x = 1 to 10
+--      set the picturedata of cd grc ("atext"&x) to none
+--      set the picturedata of cd grc ("btext"&x) to none
+--    end repeat
+--    set the picturedata of cd graphic cdtext to none
+--  end if
+--  
+--  
+--  
+--end closecard 
+--
+

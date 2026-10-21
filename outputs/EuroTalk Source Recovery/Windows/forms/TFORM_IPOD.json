@@ -1,0 +1,395 @@
+{
+  "className": "TForm_iPod",
+  "name": "Form_iPod",
+  "inherited": false,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 435,
+    "Top": 400,
+    "BorderStyle": "bsNone",
+    "ClientHeight": 119,
+    "ClientWidth": 403,
+    "Color": "clBtnFace",
+    "TransparentColor": true,
+    "TransparentColorValue": "clRed",
+    "Font.Charset": "DEFAULT_CHARSET",
+    "Font.Color": "clWindowText",
+    "Font.Height": -11,
+    "Font.Name": "MS Sans Serif",
+    "Font.Style": {
+      "set": []
+    },
+    "OldCreateOrder": false,
+    "OnClose": "FormClose",
+    "OnCreate": "FormCreate",
+    "OnDestroy": "FormDestroy",
+    "OnShow": "FormShow",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 0,
+        "Top": 0,
+        "Width": 403,
+        "Height": 119,
+        "IndexImage.DIBIndex": -1,
+        "TileMethod": "tmCenter",
+        "Align": "alClient",
+        "BorderDrawPosition": "bdOverControls",
+        "Color": "clRed",
+        "TabOrder": 2,
+        "UseDockManager": true
+      },
+      "children": [
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Cancel",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 0,
+            "Top": 12,
+            "Width": 60,
+            "Height": 60,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_PopUp",
+            "IndexMain.DIBImageList": "DIBVIL_PopUp",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBBS_CancelClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_MP3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 156,
+            "Top": 77,
+            "Width": 121,
+            "Height": 38,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_PopUp",
+            "IndexMain.DIBImageList": "DIBVIL_PopUp",
+            "IndexMain.DIBIndex": 2,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBBS_MP3Click"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Scroll",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 62,
+            "Top": 4,
+            "Width": 339,
+            "Height": 71,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_PopUp",
+            "IndexMain.DIBImageList": "DIBVIL_PopUp",
+            "IndexMain.DIBIndex": 0,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_iTunes",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 274,
+            "Top": 77,
+            "Width": 121,
+            "Height": 38,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_PopUp",
+            "IndexMain.DIBImageList": "DIBVIL_PopUp",
+            "IndexMain.DIBIndex": 3,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBBS_iTunesClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TPanel",
+          "name": "Panel1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 85,
+            "Top": 14,
+            "Width": 293,
+            "Height": 52,
+            "TabOrder": 0
+          },
+          "children": [
+            {
+              "className": "TProgressBar",
+              "name": "ProgressBar",
+              "inherited": false,
+              "inline": false,
+              "childPosition": null,
+              "properties": {
+                "Left": 9,
+                "Top": 17,
+                "Width": 273,
+                "Height": 17,
+                "Step": 1,
+                "TabOrder": 0
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "className": "TEtRamWav",
+      "name": "EtRamWav1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 60,
+        "Top": 82,
+        "Width": 32,
+        "Height": 32,
+        "DoubleBuffered": true,
+        "NumImages": 9,
+        "Visible": false,
+        "ImageIndex": 1
+      },
+      "children": []
+    },
+    {
+      "className": "TEtRamWav",
+      "name": "EtRamWav2",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 94,
+        "Top": 81,
+        "Width": 32,
+        "Height": 32,
+        "DoubleBuffered": true,
+        "NumImages": 9,
+        "Visible": false,
+        "ImageIndex": 1
+      },
+      "children": []
+    },
+    {
+      "className": "TdeAudioConvertor",
+      "name": "deAudioConvertor",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "FormatIn.FormatBuffer": {
+          "binary": "binary/TFORM_IPOD_001.bin",
+          "bytes": 512,
+          "sha256": "8d16edf0cddbf787edede0dab80ddc58270b212dcfa8047c57fa8bc6716b9520"
+        },
+        "FormatOut.FormatBuffer": {
+          "binary": "binary/TFORM_IPOD_002.bin",
+          "bytes": 512,
+          "sha256": "380414211bd34fb9c2c0d4bee92590c71946c9481b6911c9a9124f27ed7c217e"
+        },
+        "OnAudioConverted": "deAudioConvertorAudioConverted",
+        "RequestRealTime": false,
+        "Left": 30,
+        "Top": 85
+      },
+      "children": []
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_PopUp",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Scroll",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 71,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 20914478,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 339,
+                "DIB.FilePath": "Interface\\iPod\\iPScroll.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_IPOD_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Cancel",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 60,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 20914734,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 240,
+                "DIB.FilePath": "Interface\\iPod\\iPCancel.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_IPOD_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "MP3",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 38,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 20191781,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 484,
+                "DIB.FilePath": "Interface\\iPod\\iPMP3.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_IPOD_005.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "iTunes",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 38,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 20257574,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 484,
+                "DIB.FilePath": "Interface\\iPod\\iPiTunes.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_IPOD_006.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Top": 85
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_IPOD",
+  "parsedBytes": 4346,
+  "resourceBytes": 4346
+}

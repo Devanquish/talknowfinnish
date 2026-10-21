@@ -1,0 +1,56 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+
+if the scroll  of cd field names = 0 then
+show cd grc "updisable"
+exit mousedown
+else
+put the textsize of cd field "names" * 1.35 into th
+--    if th = "auto" then put the textsize of cd field "names"*1.35 into th
+hide cd grc "downdisable"
+repeat with n = 1 to th/2
+set the scroll of cd field names to the scroll of cd field names - 2
+end repeat
+wait 3
+end if
+
+end mousedown
+
+
+on mousestilldown
+if the scroll  of cd field names = 0 then
+show cd grc "updisable"
+exit mousestilldown
+else
+hide cd grc "downdisable"
+put the textsize of cd field "names" * 1.35 into th
+--    if th = "auto" then put the textsize of cd field "names"*1.35 into th
+repeat 2 times
+set the scroll of cd field names to the scroll of cd field names - (th/2)
+end repeat
+end if
+end mousestilldown
+
+
+
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+
+
+end mouseup
+
+
+--put the number of lines of cd field "names" into nl
+--put the textsize of cd field "names" * 1.35 into textheightccd
+--if nl*textheightccd > the height of cd field "names" then hide cd grc "downdisable"
+

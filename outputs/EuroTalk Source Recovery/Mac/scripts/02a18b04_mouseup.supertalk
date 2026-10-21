@@ -1,0 +1,8 @@
+on mouseup
+changevoice
+
+playvideoq
+
+
+end mouseup
+

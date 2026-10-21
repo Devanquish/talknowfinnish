@@ -1,0 +1,18 @@
+on mousedown
+show bg grc "Buttin"
+end mousedown
+
+on mouseleave
+hide bg grc "buttin"
+end mouseleave
+
+on mouseup
+hide bg grc "buttin"
+get the mouseclick
+get hasmemory(8000000)
+
+close this wd
+play stop
+
+end mouseup
+ 

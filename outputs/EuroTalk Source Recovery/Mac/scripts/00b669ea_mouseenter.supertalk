@@ -1,0 +1,7 @@
+on mouseenter
+global onetouse
+put "h" into onetouse
+
+hideallcards
+
+end mouseenter

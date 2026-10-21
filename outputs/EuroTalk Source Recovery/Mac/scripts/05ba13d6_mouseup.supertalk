@@ -1,0 +1,7 @@
+on mouseup
+put "" into cd field "coords"
+repeat with n = 1 to 8
+put the loc of cd grc ("lthumb"&n) & " " after last char of cd field "coords"
+end repeat
+
+end mouseup

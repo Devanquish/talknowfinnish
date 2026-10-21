@@ -1,0 +1,1860 @@
+{
+  "className": "TForm_ColoursHard",
+  "name": "Form_ColoursHard",
+  "inherited": true,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 174,
+    "Top": 208,
+    "Caption": "Form_ColoursHard",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": true,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBIndex": 0
+      },
+      "children": [
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Help",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_HelpClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Quit",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_QuitClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Play",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_PlayClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 7,
+          "properties": {
+            "Tag": 1,
+            "Left": 45,
+            "Top": 126,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 15,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 8,
+          "properties": {
+            "Tag": 3,
+            "Left": 139,
+            "Top": 126,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 17,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton6",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 9,
+          "properties": {
+            "Tag": 6,
+            "Left": 45,
+            "Top": 218,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 20,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton11",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 10,
+          "properties": {
+            "Tag": 11,
+            "Left": 139,
+            "Top": 218,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 25,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton5",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 11,
+          "properties": {
+            "Tag": 5,
+            "Left": 45,
+            "Top": 311,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton7",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 12,
+          "properties": {
+            "Tag": 7,
+            "Left": 139,
+            "Top": 311,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 21,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 13,
+          "properties": {
+            "Tag": 4,
+            "Left": 45,
+            "Top": 403,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 18,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton8",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 14,
+          "properties": {
+            "Tag": 8,
+            "Left": 139,
+            "Top": 403,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 22,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 15,
+          "properties": {
+            "Tag": 2,
+            "Left": 45,
+            "Top": 496,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 16,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton9",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 16,
+          "properties": {
+            "Tag": 9,
+            "Left": 139,
+            "Top": 496,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 23,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton12",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 17,
+          "properties": {
+            "Tag": 12,
+            "Left": 45,
+            "Top": 588,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 26,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton10",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 18,
+          "properties": {
+            "Tag": 10,
+            "Left": 139,
+            "Top": 588,
+            "Width": 95,
+            "Height": 93,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 24,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 19,
+          "properties": {
+            "Left": 291,
+            "Top": 395,
+            "Width": 94,
+            "Height": 70,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 20,
+          "properties": {
+            "Left": 388,
+            "Top": 385,
+            "Width": 95,
+            "Height": 71,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 4,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage6",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 21,
+          "properties": {
+            "Left": 281,
+            "Top": 465,
+            "Width": 98,
+            "Height": 75,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 6,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 22,
+          "properties": {
+            "Left": 382,
+            "Top": 457,
+            "Width": 98,
+            "Height": 75,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage5",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 23,
+          "properties": {
+            "Left": 270,
+            "Top": 542,
+            "Width": 104,
+            "Height": 81,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 5,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage12",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 24,
+          "properties": {
+            "Left": 378,
+            "Top": 535,
+            "Width": 104,
+            "Height": 81,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 12,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 25,
+          "properties": {
+            "Left": 511,
+            "Top": 389,
+            "Width": 104,
+            "Height": 81,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 3,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage8",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 26,
+          "properties": {
+            "Left": 610,
+            "Top": 400,
+            "Width": 104,
+            "Height": 81,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 8,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage11",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 27,
+          "properties": {
+            "Left": 518,
+            "Top": 460,
+            "Width": 104,
+            "Height": 81,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage9",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 28,
+          "properties": {
+            "Left": 619,
+            "Top": 471,
+            "Width": 104,
+            "Height": 81,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 9,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage7",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 29,
+          "properties": {
+            "Left": 518,
+            "Top": 535,
+            "Width": 106,
+            "Height": 88,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 7,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage10",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 30,
+          "properties": {
+            "Left": 620,
+            "Top": 546,
+            "Width": 106,
+            "Height": 88,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 10,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Big",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 31,
+          "properties": {
+            "Left": 321,
+            "Top": 97,
+            "Width": 367,
+            "Height": 248,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 13,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": true,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Score",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 32,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_EndScore",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 33,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Camera",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 34,
+          "properties": {
+            "Left": 73,
+            "Top": 157,
+            "Width": 36,
+            "Height": 29,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 14,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Cross",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 35,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Tick",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 36,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_FemaleSpeaker",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_PlayClick"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_General",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Background",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 768,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 16777216,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1024,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColHardBG.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small1",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 70,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 18944557,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 94,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car1A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small2",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 75,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 24803198,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 98,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car2A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small3",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 81,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 16842751,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 104,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car3A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small4",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 71,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 24277621,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 95,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car4A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_005.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small5",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 81,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 20001599,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 104,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car5A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_006.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small6",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 75,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 18752042,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 98,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car6A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_007.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small7",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 88,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 16842751,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 106,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car7A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_008.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small8",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 81,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 16842751,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 104,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car8A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_009.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small9",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 81,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 16842751,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 104,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car9A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_010.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small10",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 88,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 16842751,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 106,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car10A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_011.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small11",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 81,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 16842751,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 104,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car11A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_012.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Small12",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 81,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 23355502,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 104,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car12A.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_013.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Big",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 248,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 367,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cars\\Car1.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_014.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Camera",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 29,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 36,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\Cameras\\Camera1.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_015.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button1",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33534347,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn1.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_016.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button2",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn2.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_017.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button3",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33533835,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn3.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_018.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button4",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn4.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_019.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button5",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33553144,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn5.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_020.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button6",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33544132,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn6.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_021.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button7",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33553145,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn7.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_022.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button8",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn8.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_023.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button9",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn9.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_024.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button10",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn10.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_025.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button11",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33544133,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn11.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_026.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button12",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 93,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 380,
+                "DIB.FilePath": "Interface\\Colours\\Hard\\ColButs\\CButn12.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_COLOURSHARD_027.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 6,
+        "Top": 92
+      },
+      "children": []
+    },
+    {
+      "className": "TEtStateList",
+      "name": "EtStateList1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "States": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "Name": "ShowPic",
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1ShowPicEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Speak",
+                "Triggers": {
+                  "set": [
+                    "ettMouseAction"
+                  ]
+                },
+                "OnEntry": "EtStateList1SpeakEntry",
+                "OnExit": "EtStateList1SpeakExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Wrong",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WrongEntry",
+                "OnExit": "EtStateList1WrongExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "No",
+                "NextName": "Speak",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1NoEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Right",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1RightEntry",
+                "OnExit": "EtStateList1RightExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Click",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1ClickEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Yes",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1YesEntry",
+                "OnExit": "EtStateList1YesExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "IncScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1IncScoreEntry",
+                "OnExit": "EtStateList1IncScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Fly",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1FlyEntry",
+                "OnExit": "EtStateList1FlyExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "NextPic",
+                "OnEntry": "EtStateList1NextPicEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "ShowScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1ShowScoreEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 1000,
+                "OnEntry": "EtStateList1SayScoreEntry",
+                "OnExit": "EtStateList1SayScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WellDone",
+                "Triggers": {
+                  "set": [
+                    "ettNext",
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WellDoneEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Finished"
+              }
+            }
+          ]
+        },
+        "OnStart": "EtStateList1Start",
+        "OnStop": "EtStateList1Stop",
+        "Left": 208,
+        "Top": 6
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_COLOURSHARD",
+  "parsedBytes": 16623,
+  "resourceBytes": 16623
+}

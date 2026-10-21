@@ -1,0 +1,220 @@
+on opencard
+global tnprojpath,lang,targetlang,userdetails,allhelplangs,volumelevel,folderforprefs,tlit,thetargets,allhelplangs,whatdone
+lock screen
+put the soundvolume into volumelevel
+
+------••••••••••
+set itemdel to "|"
+put tnprojpath & "data:targets:" into thedir
+get dir(thedir,false,false,return,folders)
+put it into thetargets
+
+
+open file tnprojpath & "data:langlist.txt"
+read from file tnprojpath & "data:langlist.txt" until eof
+put it into langlist
+close file tnprojpath & "data:langlist.txt"
+
+
+repeat with n = 1 to number of lines in thetargets
+delete char 1 to 6 of line n of thetargets
+end repeat
+
+-- ••• "thetargets" is a return delimited list of targets on the disc
+-- ••• "langlist" is a return delimited list of language number|language name (in english)
+
+set the ink of cd grc "mask" to alpha
+set the ink of cd grc "ipod" to alpha
+set the ink of cd grc "panel" to alpha
+set the picturedata of cd grc "panel" to tnprojpath & "data:interface:start:panel.png"
+set the picturedata of cd grc "ipodNormal" to tnprojpath & "data:interface:start:ipNormal.png"
+set the picturedata of cd grc "ipodHilite" to tnprojpath & "data:interface:start:ipHilite.png"
+set the picturedata of cd grc "ipodDown" to tnprojpath & "data:interface:start:ipDown.png"
+set the picturedata of cd grc "mask" to tnprojpath & "data:interface:start:blackmask.png"
+set the picturedata of cd grc "ipod" to the picturedata of cd grc "ipodNormal"
+
+
+if the number of lines in thetargets = 1 then
+put abs(item 1 of line 1 of thetargets) into targetlang
+hide cd grc "langframe"
+hide cd fld "thetargets"
+set the loc of cd grc "ipod" to 851,358
+else
+show cd grc "langframe"
+show cd field "thetargets"
+set the loc of cd grc "ipod" to 860,553
+put the itemdel into deltemp
+set the itemdel to "|"
+repeat with n = 1 to number of lines in langlist
+repeat with x = 1 to number of lines in thetargets
+if line x of thetargets = item 1 of line n of langlist then put line n of langlist into line x of thetargets
+end repeat
+end repeat
+put sortfieldbyitem (thetargets,2) into thetargets
+repeat with x = 1 to number of lines in thetargets
+put item 2 of line x of thetargets into line x of thetargetnames
+end repeat
+set the itemdel to deltemp
+put thetargetnames into cd field "thetargets"
+-- •••••••••••••••••• select 1st line of target list
+set the textcolor of cd field "thetargets" to 136
+global targetlang, thetargets
+put the itemdel into deltemp
+set the itemdel to "|"
+put abs(item 1 of line 1 of thetargets) into targetlang
+set the textcolor of line 1 of cd field "thetargets" to 22
+set the itemdel to deltemp
+-- •••••••
+end if
+setitup
+--unlock screen with visual "dissolve"
+
+
+end opencard
+
+
+on setitup
+global tnprojpath,lang,targetlang,userdetails,allhelplangs,volumelevel,folderforprefs,tlit
+put the soundvolume into volumelevel
+if volumelevel = 0 then put 1 into volumelevel
+set the picturedata of cd graphic "cdfront" to tnprojpath & "data:sources:" &targetlang & "source:general:" & "cdfront" & ".png"
+if exists (file,tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png") then
+set the picturedata of cd graphic "cdtext" to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+else
+set the picturedata of cd graphic "cdtext" to tnprojpath & "data:sources:" &targetlang & "source:general:" & "default" & targetlang & ".png"
+end if
+set the picturedata of cd graphic "labels" to tnprojpath & "data:sources:" &lang & "source:general:" & "labels" & ".png"
+open file tnprojpath & "data:sources:sources.txt"
+read from file tnprojpath & "data:sources:sources.txt" until eof
+put it into temp
+close file tnprojpath & "data:sources:sources.txt"
+set itemdel to ","
+repeat with x = 1 to number of lines in temp
+put line x of temp into item x of allhelplangs
+end repeat
+unlock screen with visual "dissolve"
+copyTarget
+if exists (file,tnprojpath & "data:targets:target" & targetlang & ":tlit:co:co1.png") then put "true" into tlit 
+global tnprojpath,allscores,whatdone,theprefs,targetlang,folderforprefs
+
+--this makes a prefs file if it doesn't already exist
+put folderforprefs &targetlang &"tnprefs"into theprefs
+if exists (file,theprefs) = "false" then 
+open file theprefs
+close file theprefs
+end if
+setfont
+applyfont
+hand
+set the idleticks to 30
+
+end setitup
+
+on additunes
+global tnprojpath, targetlang, lang
+put script(do, AppleScript, cd fld "itunesScript") into tstatus
+if (tstatus = quote & "success" & quote) then
+put shell ("arch") into tarch
+put getKey (readFile (tnprojpath & "data:langlist.txt"), 1, 2, targetlang) into langName
+get shell ("mkdir -p /Library/Python/2.3/site-packages")
+if (char 4 of systemVersion() = 3) then
+get shell ("ditto '" & HFStoPOSIX (tnprojpath & "data:bin:appscript_panther") & "' /Library/Python/2.3/site-packages/")
+else if (char 4 of systemVersion() = 5) then
+alert sheet caution "This version of Talk Now! iPod is incompatible with Mac OS X 10.5"
+else
+get shell ("ditto '" & HFStoPOSIX (tnprojpath & "data:bin:appscript_" & tarch) & "' /Library/Python/2.3/site-packages/")
+end if
+put shell ("/usr/bin/pythonw" && "'" & HFStoPOSIX (tnprojpath & "data:bin:tnipod.py") & "' '" & HFStoPOSIX (tnprojpath) & "/'" && lang && targetlang && "'" & langName & "'" && tarch) into tstatus
+else if (tstatus = quote & "error" & quote) then
+alert sheet caution "There is a problem with iTunes. Please check it is correctly installed."
+else
+alert sheet caution "Please upgrade iTunes to the latest version" with "Update" or "Cancel"
+end if
+end additunes
+
+on sheetButton tbut
+if (tbut = "Update") then openURL "http://www.apple.com/itunes/download/"
+end sheetButton
+
+On CopyFolder SourceFolder, DestFolder
+global HadToCopy,TNprojpath,FolderForPrefs,copyprogress
+put "Yes" into HadToCopy
+show cd grc "mask"
+show cd grc "progbg"
+show cd field "progtext"
+show cd btn "ProgBar"
+
+
+-- •••• FIRST MAKE THE FOLDERS
+get dir(SourceFolder,false,true,return,Folders)
+put it into FoldersToMake
+
+put number of lines in FoldersToMake into FolderNum
+put replace(FoldersToMake, TNprojpath & "data:", FolderForPrefs, 0, FolderNum) into FoldersToMake
+
+put the itemdel into deltemp
+set the itemdel to ":"
+repeat with L = 1 to FolderNum
+repeat with i = 1 to number of items in line L of FoldersToMake
+put item 1 to i of line L of FoldersToMake into tempFolder
+if not exists (folder,tempFolder) then new folder tempFolder
+end repeat
+end repeat
+set the itemdel to deltemp
+
+-- ••• NOW COPY THE FILES
+get dir(SourceFolder,false,true,return,Files)
+put it into sourceFilestoCopy
+put replace(sourceFilestoCopy, TNprojpath & "data:", FolderForPrefs, 0, number of lines in sourceFilestoCopy) into DestFilesTopCopy
+repeat with n = 1 to number of lines in sourceFilestoCopy
+get filecopy (line n of sourceFilestoCopy, line n of DestFilesTopCopy)
+put (50/number of lines in sourceFilestoCopy)+ copyprogress into copyprogress
+set the currentvalue of cd btn "progBar" to copyprogress
+end repeat
+
+end CopyFolder
+
+on copyTarget
+global TNprojpath,FolderForPrefs,targetlang,HadToCopy,copyprogress
+put 0 into copyprogress
+put "No" into HadToCopy
+watch
+put TNprojpath & "data:videof:" into SourceFolder
+put FolderForPrefs into DestFolder
+if not exists (folder,FolderForPrefs&"videof") then CopyFolder SourceFolder, DestFolder
+put 50 into copyprogress
+put TNprojpath & "data:videom:" into SourceFolder
+put FolderForPrefs into DestFolder
+if not exists (folder,FolderForPrefs&"videom") then CopyFolder SourceFolder, DestFolder
+if HadToCopy = "Yes" then
+hand
+end if
+hide cd grc "progbg"
+hide cd field "progtext"
+hide cd btn "ProgBar"
+hide cd grc "mask"
+get hasmemory(80000000)
+get the mouseclick
+end copyTarget
+
+on idle
+global flashstate
+if flashstate = "dis" then exit idle
+if flashstate is empty or flashstate = "off" then
+set the sourcerect of cd grc "arrowbut" to (the width of cd grc "arrowbut"*3),0,(the width of cd grc "arrowbut"*4),the height of cd grc "arrowbut"
+put "on" into flashstate
+else
+set the sourcerect of cd grc "arrowbut" to 0,0,(the width of cd grc "arrowbut"),the height of cd grc "arrowbut"
+put "off" into flashstate
+end if
+end idle 
+
+
+on closecard
+lock screen
+hide cd grc "panel"
+hide cd field "text"
+hide cd grc "arrow"
+unlock screen
+set the idleticks to 0
+end closecard

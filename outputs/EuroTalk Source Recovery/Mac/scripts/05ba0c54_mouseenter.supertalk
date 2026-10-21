@@ -1,0 +1,17 @@
+on mouseenter
+thumbenter
+end mouseenter
+
+on mouseleave
+thumbleave
+end mouseleave
+
+on mousedown
+thumbdown
+end mousedown
+
+on mouseup
+thumbup
+end mouseup
+
+

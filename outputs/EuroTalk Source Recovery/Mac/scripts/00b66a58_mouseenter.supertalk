@@ -1,0 +1,7 @@
+on mouseenter
+global onetouse
+put "e" into onetouse
+
+hideallcards
+
+end mouseenter

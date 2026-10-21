@@ -1,0 +1,65 @@
+import AppKit
+
+final class OriginalHelpView: NSView {
+    override var isFlipped: Bool { true }
+    let background: NSImage
+    let content: NSImage
+    init(background: NSImage, content: NSImage) {
+        self.background = background; self.content = content
+        super.init(frame: NSRect(x: 0, y: 0, width: 455, height: 381))
+    }
+    required init?(coder: NSCoder) { fatalError("Not used") }
+    override func draw(_ dirtyRect: NSRect) {
+        background.draw(in: bounds, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+        content.draw(in: NSRect(x: 61, y: 71, width: 334, height: 251), from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+    }
+}
+
+extension CourseView {
+    func helpContent() -> NSImage? {
+        // Original help IDs: Menu=4, Submenu=3, FoodPractice=11,
+        // FoodEasy=21; FoodHard initializer 005030bc receives 22 at 005460c2.
+        let ids = ["TForm_Menu": 4, "TForm_FoodMenu": 3, "TForm_FoodPractice": 11,
+                   "TForm_FoodEasy": 21, "TForm_FoodHard": 22,
+                   "TForm_WordsPractice":10,"TForm_PhrasesPractice":13,"TForm_ColoursPractice":12,
+                   "TForm_BodyPractice":14,"TForm_NumbersPractice":15,"TForm_TimePractice":16,
+                   "TForm_ShoppingPractice":17,"TForm_CountriesPractice":18]
+        guard let id = ids[screen],
+              let data = try? Data(contentsOf: resources.appendingPathComponent("help.json")),
+              let assets = try? JSONSerialization.jsonObject(with: data) as? [String: [String: Any]],
+              let file = assets[String(id)]?["file"] as? String else { return nil }
+        return NSImage(contentsOf: resources.appendingPathComponent("assets/" + file))
+    }
+    func showHelp() {
+        guard helpPanel == nil, let window = window else { return }
+        guard let content = helpContent(),
+              let imageLists = forms["THelpDlg"]?["imageLists"] as? [String: [[String: Any]]],
+              let entries = imageLists["DIBVIL_Help"], entries.count >= 2,
+              let bg = entries[0]["file"] as? String, let exit = entries[1]["file"] as? String,
+              let background = NSImage(contentsOf: resources.appendingPathComponent("assets/" + bg)),
+              let strip = NSImage(contentsOf: resources.appendingPathComponent("assets/" + exit)),
+              let cg = strip.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
+            notice("Оригинальная справка для этого раздела ещё не перенесена."); return
+        }
+        let view = OriginalHelpView(background: background, content: content)
+        let button = NSButton(frame: NSRect(x: 205, y: 326, width: 48, height: 50))
+        button.isBordered = false; button.title = ""; button.setButtonType(.momentaryChange)
+        if let crop = cg.cropping(to: CGRect(x: 0, y: 0, width: 48, height: 50)) {
+            button.image = NSImage(cgImage: crop, size: NSSize(width: 48, height: 50))
+        }
+        if let crop = cg.cropping(to: CGRect(x: 96, y: 0, width: 48, height: 50)) {
+            button.alternateImage = NSImage(cgImage: crop, size: NSSize(width: 48, height: 50))
+        }
+        button.setAccessibilityLabel("Закрыть справку")
+        button.target = self; button.action = #selector(closeOriginalHelp)
+        button.keyEquivalent = "\u{1b}"
+        view.addSubview(button)
+        let panel = NSPanel(contentRect: view.bounds, styleMask: [.borderless], backing: .buffered, defer: false)
+        panel.isReleasedWhenClosed = false; panel.title = "Справка EuroTalk"; panel.contentView = view
+        helpPanel = panel; window.beginSheet(panel)
+    }
+    @objc func closeOriginalHelp() {
+        guard let panel = helpPanel else { return }
+        panel.sheetParent?.endSheet(panel); panel.orderOut(nil); helpPanel = nil
+    }
+}

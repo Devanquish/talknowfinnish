@@ -1,0 +1,23 @@
+/* DECOMPILED PSEUDOCODE, NOT ORIGINAL SOURCE.
+   Delphi method: TForm_BodyEasy.EtStateList1RightEntry at 0x0051c324.
+   Types, prototypes and exception handling require verification. */
+
+
+/* Recovered Delphi RTTI method name; types and calling convention need manual verification. */
+
+void TForm_BodyEasy__EtStateList1RightEntry(int param_1)
+
+{
+  if (*(char *)(param_1 + 0x4a1) == '\0') {
+    FUN_005493c8(*(undefined4 *)PTR_DAT_00552a08,4,*(undefined4 *)(param_1 + 0x490));
+    *(undefined1 *)(param_1 + 0x4a1) = 1;
+  }
+  (**(code **)(**(int **)(param_1 + 0x30c) + 100))(*(int **)(param_1 + 0x30c),0);
+  *(undefined4 *)(param_1 + 0x49c) = 0;
+  FUN_004de83c(*(undefined4 *)(param_1 + 0x37c),
+               *(undefined4 *)(param_1 + 0x400 + *(int *)(param_1 + 0x494) * 4));
+  FUN_004618a4(*(undefined4 *)(param_1 + 0x37c));
+  FUN_00403b3c(param_1,2);
+  return;
+}
+

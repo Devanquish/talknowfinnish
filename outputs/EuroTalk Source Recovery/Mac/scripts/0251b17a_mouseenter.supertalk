@@ -1,0 +1,27 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+
+show cd grc ("red" & word 2 of the short name of me)
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+
+hide cd grc ("red" & word 2 of the short name of me)
+end mouseleave
+
+on mouseup
+
+
+clickonitem
+--  wait until the sound is "done"
+--  set the sourcerect of me to 0,0,the width of me,the height of me
+--  hide cd grc ("red" &  word 2 of the short name of me)
+end mouseup
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+show cd grc ("red" & word 2 of the short name of me)
+
+end mousedown

@@ -1,0 +1,15 @@
+on mouseenter
+send "mouseenter" to cd grc ("button" & word 2 of the short name of me)
+end mouseenter
+
+on mousedown
+send "mousedown" to cd grc ("button" & word 2 of the short name of me)
+end mousedown
+
+on mouseleave
+send "mouseleave" to cd grc ("button" & word 2 of the short name of me)
+end mouseleave
+
+on mouseup
+send "mouseup" to cd grc ("button" & word 2 of the short name of me)
+end mouseup

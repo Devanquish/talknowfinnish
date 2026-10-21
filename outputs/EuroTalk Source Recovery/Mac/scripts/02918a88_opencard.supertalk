@@ -1,0 +1,192 @@
+on opencard
+global sndtoplay,flagpos,voice,movierefglobe,tnprojpath,geogtimerticks,oldmouseloc,tlit
+if tlit = "true" then show cd grc "tlozenge"
+
+put the mouseloc into oldmouseloc
+put the ticks into geogtimerticks
+put "f" into voice
+put 0 into flagpos
+set the sourcerect of cd grc "flagstrip" to 0,0,715,80
+
+put "stop" into sndtoplay
+openmovies
+
+
+play movie  tnprojpath & "data:macmovies:globe.mov" at the loc of cd grc "globe" with inv controller
+put it into movierefglobe 
+
+spinglobe
+
+
+
+
+
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+--  set the idleticks to 400
+get the mouseclick
+end opencard 
+
+
+
+
+
+
+on clickonflag
+global countryid,movierefglobe,tlit,folderforprefs
+--stop the world! i want to get off
+get movie(movierefglobe,stop)
+
+hide cd grc "recd"
+hide cd grc "seqd"
+show cd grc "playd"
+
+global tnprojpath,sndtoplay,targetlang,lang
+play stop
+
+put "cy" & countryid into sndtoplaytemp
+--  if sndtoplaytemp ≠ sndtoplay then hide cd grc "play"  of wd 1
+put sndtoplaytemp into sndtoplay
+
+
+
+set the picturedata of cd graphic "word" to tnprojpath & "data:sources:" &targetlang & "source:cy:" & sndtoplay & ".png"
+set the picturedata of cd graphic wordownlang to tnprojpath & "data:sources:" &lang & "source:cy:" & sndtoplay & ".png"
+if tlit = "true" then set the picturedata of cd graphic "tword" to tnprojpath & "data:targets:target" &targetlang & ":tlit:cy:" & sndtoplay & ".png"
+
+set the picturedata of cd graphic "mag" to tnprojpath & "data:interface:countries:practice:mgcountries:mg"&countryid&".png"
+--  put countryid
+
+get hasmemory (800000000)
+
+changevoice
+get hasmemory (800000000)
+
+
+stopglobe
+playvideoq
+
+--  set the idleticks to 400
+end clickonflag
+
+
+on idle
+global geogtimerticks,oldmouseloc,movierefglobe,seqstatus
+put the mouseloc into oldmouseloc
+if the mouseloc≠oldmouseloc or seqstatus = "true" then -- don't spin the globe!
+put the mouseloc into oldmouseloc
+put the ticks into geogtimerticks
+else
+if the ticks ≥ geogtimerticks + 800 then
+
+--      set the picturedata of cd graphic "word" to none
+--      set the picturedata of cd graphic wordownlang to none
+--      get movie(movierefglobe,get, playrate)
+if  movie(movierefglobe,get, playrate) ≠ 1 then spinglobe
+put the ticks into geogtimerticks
+
+end if
+end if
+
+if seqstatus = "true" then
+global sndtoplay
+
+
+put sndtoplay into temp
+put empty into char 1 to 2 of temp
+
+
+if temp >0 and temp <20 then
+send mousedown to cd grc "left"
+send mouseup to cd grc "left"
+else if temp = 20 then
+send mouseup to cd btn "flagpic2"
+put "cy21" into sndtoplay
+else if temp = 21 then
+send mouseup to cd btn "flagpic3"
+put "cy22" into sndtoplay
+else if temp = 22 then
+send mouseup to cd btn "flagpic4"
+put "cy23" into sndtoplay
+else if temp = 23 then
+send mouseup to cd btn "flagpic5"
+put "cy24" into sndtoplay
+else if temp = 23 then
+send mouseup to cd btn "flagpic1"
+put "cy24" into sndtoplay
+else if temp = 24 then 
+-- scrollback
+send mousedown to cd grc "right"
+repeat 23 times
+send mousestilldown to cd grc "right"
+end repeat
+send mouseleave to cd grc "right"
+send mouseup to cd btn "flagpic1"
+end if
+end if
+end idle
+
+
+--
+--on idle
+--  global sndtoplay,vout
+--  if the vis of cd grc "autostop" is true then -- autoplay active
+--    hide bg grc "record"
+--    hide bg grc "play"
+--    put 1 into vout
+--    put sndtoplay into temp
+--    put empty into char 1 to 2 of temp
+--    set the scroll of wd 3 to (temp-1)*100,0
+--    put temp into n
+--    if the mouse is down or the mouseclick or vout = 999 then 
+--      hide cd grc "autostop"
+--      show bg grc "record"
+--      hand
+--      exit idle
+--    end if
+--    send mouseup to cd grc ("cy"&n) of cd 2 of wd 3
+--    put the ticks into x
+--    repeat until the ticks ≥ x+40
+--      if the mouse is down or the mouseclick or vout = 999 then 
+--        hide cd grc "autostop"
+--        show cd grc "record"
+--        hand
+--        exit idle
+--      end if
+--    end repeat
+--    click at the loc of cd grc "right"
+--    
+--    if n > 1 then
+--      subtract 1 from n
+--    else
+--      put 24 into n
+--      show cd grc "right"
+--      repeat with l = 1 to 48
+--        set the scroll of wd 3 to (l)*50,0
+--      end repeat
+--    end if
+--    put "cy"&n into sndtoplay
+--    
+--    
+--  end if
+--  
+--end idle
+
+
+
+
+on closecard
+global whatdone
+put 1 into item 17 of whatdone
+remove movies
+--temp till locked
+set the picturedata of cd  grc "globe" to none
+set the picturedata of cd  grc "mag" to none
+
+end closecard 
+
+ 

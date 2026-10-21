@@ -1,0 +1,29 @@
+on mouseenter
+set the loc of cd grc "highlight" to 590,437
+end mouseenter
+
+on mousedown
+set the loc of cd grc "highlight" to 590,437
+show cd grc (the short name of me & "in")
+end mousedown
+
+on mouseleave
+set the loc of cd grc "highlight" to 945,845
+hide cd grc (the short name of me & "in")
+end mouseleave
+
+on mouseup
+watch
+wait 20 ticks
+set the loc of cd grc "highlight" to 945,845
+hide cd grc (the short name of me & "in")
+global chosen
+put empty into chosen
+repeat with x = 1 to 10
+put x into item x of chosen
+end repeat
+put shuffle (chosen) into chosen
+go cd ("quiz,food,hard"& item 1 of chosen)
+--go cd ("quiz,food,hard1")
+end mouseup
+

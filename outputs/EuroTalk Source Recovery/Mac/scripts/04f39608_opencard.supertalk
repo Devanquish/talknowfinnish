@@ -1,0 +1,257 @@
+on opencard
+global score,beenasked,quesno,chosen,voice
+put "m" into voice
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+
+put empty into chosen
+
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into beenasked
+put 0 into score
+put 0 into quesno
+showscore
+
+repeat with x = 1 to 10
+
+set the loc of cd grc ("belt" & x) to 100,192
+set the picturedata of cd grc ("belt" & x) to none
+
+end repeat
+
+
+
+startshuffle
+
+end opencard
+
+on unjumble
+-- this unjumbles the 4 pictures
+
+put "410,617,617,410" into xx   --  ***********   new coords
+put "565,565,378,378" into yy   --  ***********   new coords
+
+
+repeat with x = 1 to 4
+put "picture" &  x into temp
+set the loc of cd graphic temp to item x of xx,item x of yy
+end repeat
+
+end unjumble
+
+
+
+on jumble
+
+-- this jumbles the 4 pictures
+
+put "1234" into temp
+repeat with n = 4 down to 1
+put random (n) into rx
+put char rx of temp into char 5-n of temp2
+put empty into char rx of temp
+end repeat
+
+put "410,617,617,410" into xx   --  ***********   new coords
+put "565,565,378,378" into yy   --  ***********   new coords
+
+repeat with x = 1 to 4
+put "picture" & char x of temp2 into temp
+set the loc of cd graphic temp to item x of xx,item x of yy
+end repeat
+get hasmemory (800000000)
+
+end jumble
+
+
+
+on startshuffle
+watch
+global tnprojpath,sndtoplay,chosen,theonetoask,beenasked,quesno
+put empty into chosen
+put quesno + 1 into quesno
+
+if quesno = 11 then
+
+-- end game routine  -- put in some beeps or something
+
+
+
+play sound using QuickTime file tnprojpath & "data:interface:shopping:easy:cashtill.wav"
+show cd grc "tilltray"
+wait 60 ticks
+hide cd grc "tilltray"
+repeat with n = 10 down to 1
+move cd grc ("belt"&n) to 1080,192 nudge 4
+end repeat
+get hasmemory (8000000)
+go cd "sub menu,shopping"
+
+exit startshuffle
+end if
+show cd grc ("q"&quesno)
+
+unjumble
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+
+
+-- first choose theonetoask
+put 1 into zz
+repeat until zz ≠ 1
+put random(30) into x
+put item x of beenasked into zz
+end repeat
+put x into item 1 of chosen
+put x into theonetoask
+--now make sure that beenasked is updated
+put 1 into item theonetoask of beenasked
+
+
+--now choose three more from any of the others (except the chosen one
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into allofthem
+put 1 into item theonetoask of allofthem
+
+repeat with temp = 2 to 4
+put 1 into zz
+repeat until zz ≠ 1
+put random(30) into x
+put item x of allofthem into zz
+end repeat
+put 1 into item x of allofthem
+put x into item temp of chosen
+
+end repeat
+
+put shuffle (chosen) into chosen  -- calls a function in project script to shuffle string
+
+repeat with temp = 1 to 4
+
+put "picture" & temp into picturetoshow
+put item temp of chosen into x
+set the picturedata of cd graphic picturetoshow to  tnprojpath &"data:interface:shopping:images:" & x & ".png"
+
+put "sh" & x into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+end repeat
+
+
+
+jumble
+put "sh" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+end startshuffle
+
+on clickonitem
+global tnprojpath,sndtoplay,chosen,theonetoask,score,quesno
+if score<0 then exit clickonitem
+watch
+put last char of the short name of the target into temp
+if item temp of chosen = theonetoask then
+show cd graphic "tick" at the loc of the target
+--
+playvideoy
+hide cd graphic "tick"
+
+--  show and slide items on conveyor here... ********************
+put quesno into n
+put "belt"&n into b
+set the picturedata of cd graphic b to tnprojpath &"data:interface:shopping:easy:conveyor:small" & theonetoask & ".png"
+
+
+move cd grc b to line n of cd fld "beltloc" nudge 2
+
+--    
+
+
+repeat with x = 1 to 5
+put score + 1 into score
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat
+
+put score * (-1) into score
+--
+exit clickonitem
+
+else
+
+put "sh" & item temp of chosen into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+show cd graphic "cross" at the loc of the target
+playvideon
+hide cd graphic "cross"
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+
+put "sh" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+end if
+hand
+end clickonitem
+
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+startshuffle
+end if
+end idle
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+
+on closecard
+global allscores,score
+remove movies
+movestar
+if (score = 0 and item 15 of allscores = "x") or (score > 0) then put score into item 15 of allscores
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+hide cd graphic "tick"
+hide cd graphic "cross"
+
+-- movestar
+
+
+-- temp until locked
+repeat with x = 1 to 10
+hide cd grc( "q" & x)
+end repeat
+repeat with x = 1 to 10
+
+set the loc of cd grc ("belt" & x) to 100,192
+set the picturedata of cd grc ("belt" & x) to none
+
+end repeat
+
+end closecard  

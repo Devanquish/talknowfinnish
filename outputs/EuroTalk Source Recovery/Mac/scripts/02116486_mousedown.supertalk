@@ -1,0 +1,17 @@
+on mousedown
+show cd grc "autoin"
+end mousedown 
+
+on mouseleave
+hide cd grc "autoin"
+end mouseleave
+
+on mouseup
+global vout,sndtoplay
+if sndtoplay = empty or sndtoplay = "stop" then put "fd1" into sndtoplay
+hide cd grc "autoin"
+hide bg grc "record"
+hide bg grc "play"
+show cd grc "autostop"
+put 1 into vout
+end mouseup 

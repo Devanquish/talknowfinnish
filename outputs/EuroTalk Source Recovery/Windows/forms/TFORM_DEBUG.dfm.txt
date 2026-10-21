@@ -1,0 +1,61 @@
+object Form_Debug: TForm_Debug
+  Left = 974
+  Top = 908
+  Width = 220
+  Height = 260
+  BorderStyle = "bsSizeToolWin"
+  Caption = "TalkNow Debug"
+  Color = "clBtnFace"
+  Font.Charset = "DEFAULT_CHARSET"
+  Font.Color = "clWindowText"
+  Font.Height = -11
+  Font.Name = "MS Sans Serif"
+  Font.Style = {"set": []}
+  FormStyle = "fsStayOnTop"
+  OldCreateOrder = false
+  OnCreate = "FormCreate"
+  PixelsPerInch = 96
+  TextHeight = 13
+  object ListBox1: TListBox
+    Left = 0
+    Top = 0
+    Width = 212
+    Height = 185
+    Align = "alClient"
+    ItemHeight = 13
+    TabOrder = 0
+  end
+  object Panel1: TPanel
+    Left = 0
+    Top = 185
+    Width = 212
+    Height = 41
+    Align = "alBottom"
+    TabOrder = 1
+    object Button_Clear: TButton
+      Left = 8
+      Top = 8
+      Width = 75
+      Height = 25
+      Caption = "Clear"
+      TabOrder = 0
+      OnClick = "Button_ClearClick"
+    end
+    object Button_Save: TButton
+      Left = 90
+      Top = 8
+      Width = 75
+      Height = 25
+      Caption = "Save"
+      TabOrder = 1
+      OnClick = "Button_SaveClick"
+    end
+  end
+  object SaveDialog1: TSaveDialog
+    DefaultExt = "txt"
+    Filter = "text files|*.txt"
+    Options = {"set": ["ofHideReadOnly", "ofNoChangeDir", "ofEnableSizing"]}
+    Left = 30
+    Top = 42
+  end
+end

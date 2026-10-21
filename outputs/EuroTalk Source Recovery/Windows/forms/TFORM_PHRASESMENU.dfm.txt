@@ -1,0 +1,62 @@
+inherited Form_PhrasesMenu: TForm_PhrasesMenu
+  Left = 115
+  Top = 237
+  Caption = "Form_PhrasesMenu"
+  OldCreateOrder = true
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    DIBImageList = "DIBVIL_General"
+    IndexImage.DIBImageList = "DIBVIL_General"
+    IndexImage.DIBIndex = 0
+    inherited DIBImage_Captions: TDIBImage
+      Left = 365
+      Top = 310
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+    end
+    inherited DIBBS_Practice: TDIBButtonStrip
+      Left = 405
+      Top = 238
+      Width = 81
+      Height = 79
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      OnClick = "DIBBS_PracticeClick"
+    end
+    inherited DIBBS_Speak: TDIBButtonStrip
+      OnClick = "DIBBS_SpeakClick"
+    end
+    inherited DIBBS_Easy: TDIBButtonStrip
+      Left = 392
+      Top = 348
+      Width = 101
+      Height = 70
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 3
+      OnClick = "DIBBS_EasyClick"
+    end
+    inherited DIBBS_Hard: TDIBButtonStrip
+      Left = 550
+      Top = 344
+      Width = 81
+      Height = 80
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      OnClick = "DIBBS_HardClick"
+    end
+    inherited DIBBS_Print: TDIBButtonStrip
+      OnClick = "DIBBS_PrintClick"
+    end
+  end
+  object DIBVIL_General: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Background", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 768, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 16777216, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1024, "DIB.FilePath": "Interface\\Phrases\\SubMenu\\PhrasesSubMenu.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_PHRASESMENU_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Captions", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 240, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 302, "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\SUBMENU.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_PHRASESMENU_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Practice", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 79, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 324, "DIB.FilePath": "Interface\\Phrases\\SubMenu\\PracBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_PHRASESMENU_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Easy", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 70, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 404, "DIB.FilePath": "Interface\\Phrases\\SubMenu\\EasyBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_PHRASESMENU_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Hard", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 80, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 324, "DIB.FilePath": "Interface\\Phrases\\SubMenu\\HardBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_PHRASESMENU_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 9
+    Top = 52
+  end
+end

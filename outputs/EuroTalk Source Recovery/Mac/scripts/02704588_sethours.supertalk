@@ -1,0 +1,303 @@
+
+
+on sethours
+put item 1 of the loc of cd grc "clockcentre" into originx
+put item 2 of the loc of cd grc "clockcentre" into originy
+
+--  put 320 into originx
+--  put 250 into originy
+
+global hours,minutes
+
+
+
+
+--now set hours
+put hours*5 + (minutes/60)*5 into temp
+put 65 into hypoptenuse
+put 55 into middlehypotenuse
+put 0 into smallhypotenuse
+
+--  put 15 into hypoptenuse
+--  put 13 into middlehypotenuse
+--  put 2 into smallhypotenuse
+put ((temp-5)*pi)/ 30 into angle1
+put ((temp+5)*pi)/ 30 into angle2
+put (temp*pi)/ 30 into angle3
+put ((temp-1.1)*pi)/ 30 into angle4
+put ((temp+1.1)*pi)/ 30 into angle5
+
+put  round(smallhypotenuse * the sin of angle1) into x1
+put  round(smallhypotenuse * the cos of angle1) into y1
+put  round(smallhypotenuse * the sin of angle2) into x5
+put  round(smallhypotenuse * the cos of angle2) into y5
+
+
+
+put  round(hypoptenuse * the sin of angle3) into x3
+put  round(hypoptenuse * the cos of angle3) into y3
+
+put  round(middlehypotenuse * the sin of angle4) into x2
+put  round(middlehypotenuse * the cos of angle4) into y2
+put  round(middlehypotenuse * the sin of angle5) into x4
+put  round(middlehypotenuse * the cos of angle5) into y4
+
+set the points of cd graphic "small" to originx+x1,originy-y1,originx+x2,originy-y2,originx+x3,originy-y3,originx+x4,originy-y4,originx+x5,originy-y5,originx+x1,originy-y1
+
+
+end sethours
+
+
+on setminutes
+put item 1 of the loc of cd grc "clockcentre" into originx
+put item 2 of the loc of cd grc "clockcentre" into originy
+
+--  put 320 into originx
+--  put 250 into originy
+
+global minutes
+put 90 into hypoptenuse
+put 75 into middlehypotenuse
+put 0 into smallhypotenuse
+
+--  put 25 into hypoptenuse
+--  put 20 into middlehypotenuse
+--  put 3 into smallhypotenuse
+put ((minutes-4)*pi)/ 30 into angle1
+put ((minutes+4)*pi)/ 30 into angle2
+put (minutes*pi)/ 30 into angle3
+put ((minutes-0.5)*pi)/ 30 into angle4
+put ((minutes+0.5)*pi)/ 30 into angle5
+
+put  round(smallhypotenuse * the sin of angle1) into x1
+put  round(smallhypotenuse * the cos of angle1) into y1
+put  round(smallhypotenuse * the sin of angle2) into x5
+put  round(smallhypotenuse * the cos of angle2) into y5
+
+
+
+put  round(hypoptenuse * the sin of angle3) into x3
+put  round(hypoptenuse * the cos of angle3) into y3
+
+put  round(middlehypotenuse * the sin of angle4) into x2
+put  round(middlehypotenuse * the cos of angle4) into y2
+put  round(middlehypotenuse * the sin of angle5) into x4
+put  round(middlehypotenuse * the cos of angle5) into y4
+
+set the points of cd graphic "big" to originx+x1,originy-y1,originx+x2,originy-y2,originx+x3,originy-y3,originx+x4,originy-y4,originx+x5,originy-y5,originx+x1,originy-y1
+
+end setminutes
+
+
+
+on settime
+sethours
+setminutes
+end settime
+
+
+--on idle
+--  global clicked,hours
+--  if clicked = 0 then set the vis of cd grc "flash" to not the vis of cd grc "flash"
+--  if clicked = 1 then set the vis of cd grc "flashr" to not the vis of cd grc "flashr"
+--end idle 
+
+on opencard
+global hours,minutes,clicked,sndtoplay,tlit
+if tlit = "true" then show cd grc "tlozenge"
+
+put "stop" into sndtoplay
+put 0 into clicked
+put 1 into hours
+put 0 into minutes 
+settime
+set the idleticks to 40
+
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+get the mouseclick
+end opencard
+
+
+on  hideminbuts
+--  lock screen
+repeat with x = 0 to 11
+hide cd grc ("m"&x)
+end repeat
+--  unlock screen
+end  hideminbuts
+
+
+
+function converttime yuktime
+repeat with n = 1 to 36
+if item n of cd fld "timelookup" = yuktime then 
+put ("t"&n) into newtime
+exit repeat
+end if
+end repeat
+--  put yuktime & " = " & newtime
+return newtime
+end converttime
+
+
+
+
+on clickonitem
+watch
+global hours,minutes,movieid,sndtoplay,clicked,lang,targetlang,tnprojpath,tlit,folderforprefs
+
+put sndtoplay into checkchange
+hide cd grc "seqd"
+hide cd grc "recd"
+show cd grc "playd"
+
+--show cd grc ("m0")
+hide cd grc "flash"
+hide cd grc "flashr"
+--  hide bg grc "play"
+add 1 to clicked
+if char 1 of the short name of the target = "h" then
+--    hide cd grc "play"
+--    hide cd grc "record"
+set the picturedata of cd graphic "word" to none
+set the picturedata of cd graphic "tword" to none
+set the picturedata of cd graphic "wordownlang" to none
+put "stop" into sndtoplay
+put the short name of the target into hours
+put empty into char 1 of hours
+put 0 into minutes
+put 0 into mins
+hideminbuts
+show cd grc ("m0")
+show cd grc ("m" & item 1 of line hours of cd field "minutes")
+show cd grc ("m" & item 2 of line hours of cd field "minutes")
+show cd grc "small"
+hide cd grc "big"
+sethours
+else
+if the vis of cd grc "autostop" = false then show cd grc "record"
+put the short name of the target into mins
+put empty into char 1 of mins
+put mins*5 into minutes
+play stop
+show cd grc "big"
+settime
+put "h" & hours & "m" & mins into sndtoplay
+
+put converttime (sndtoplay) into sndtoplay
+
+--    if sndtoplay ≠ checkchange then hide cd grc "play"
+if sndtoplay ≠ checkchange then show cd grc "playd"
+
+set the picturedata of cd graphic "word" to tnprojpath & "data:sources:" &targetlang & "source:t:" & sndtoplay & ".png"
+set the picturedata of cd graphic "wordownlang" to tnprojpath & "data:sources:" &lang & "source:t:" & sndtoplay & ".png"
+if tlit = "true" then set the picturedata of cd graphic "tword" to tnprojpath & "data:targets:target" &targetlang & ":tlit:t:" & sndtoplay & ".png"
+
+
+changevoice
+playvideoq
+end if
+
+
+get hasmemory (800000000)
+
+hand
+end clickonitem
+
+on idle
+
+
+global vout,sndtoplay,hours,minutes,clicked,hours,seqstatus
+if seqstatus ≠ "true" then
+set the idleticks to 40
+
+if clicked = 0 then 
+set the vis of cd grc "flash" to not the vis of cd grc "flash"
+end if
+
+if clicked = 1 then 
+set the vis of cd grc "flashr" to not the vis of cd grc "flashr"
+end if
+
+
+
+else   -- autoplay is active
+set the idleticks to 0
+put 1 into vout
+if the mouse is down or the mouseclick or vout = 999 or seqstatus = "false" then 
+put "false" into seqstatus
+hide cd grc "autostop"
+show bg grc "record"
+hand
+get hasmemory(8000000)
+exit idle
+end if
+if hours = 99 then put 1 into hours
+repeat with h = hours to 12
+set the sourcerect of cd grc ("h"&h) to (the width of cd grc ("h"&h)*3),0,(the width of cd grc ("h"&h)*4),the height of cd grc ("h"&h)
+send mouseup to cd grc ("h"&h)
+set the sourcerect of cd grc "m0" to (the width of cd grc "m0"*3),0,(the width of cd grc "m0"*4),the height of cd grc "m0"
+send mouseup to cd grc "m0"
+put the ticks into x
+repeat until the ticks ≥ x+40
+if the mouse is down or the mouseclick or vout = 999 or seqstatus = "false" then 
+put "false" into seqstatus
+hide cd grc "autostop"
+show cd grc "record"
+hand
+exit idle
+end if
+end repeat
+set the sourcerect of cd grc "m0" to 0,0,the width of cd grc "m0",the height of cd grc "m0"
+repeat with mtemp = 1 to 2
+send mouseenter to cd grc ("m" & item mtemp of line h of cd field "minutes")
+wait 10
+send mouseup to cd grc ("m" & item mtemp of line h of cd field "minutes")
+put the ticks into x
+repeat until the ticks ≥ x+40
+if the mouse is down or the mouseclick or vout = 999 or seqstatus = "false" then 
+put "false" into seqstatus
+hide cd grc "autostop"
+show cd grc "record"
+hand
+exit idle
+end if
+end repeat
+set the sourcerect of cd grc ("m" & item mtemp of line h of cd field "minutes") to 0,0,the width of cd grc ("m" & item mtemp of line h of cd field "minutes"),the height of cd grc ("m" & item mtemp of line h of cd field "minutes")
+end repeat
+set the sourcerect of cd grc ("h"&h) to 0,0,the width of cd grc ("h"&h),the height of cd grc ("h"&h)
+
+put 99 into hours
+end repeat 
+end if
+get hasmemory (8000000)
+end idle
+
+on closecard
+global whatdone
+get hasmemory(8000000)
+put 1 into item 13 of whatdone
+set the idleticks to 0
+--temp until locked
+set the picturedata of cd graphic "word" to none
+set the picturedata of cd graphic "wordownlang" to none
+set the picturedata of cd graphic "tword" to none
+hide cd grc "tlozenge"
+
+hideminbuts
+
+hide cd grc "big"
+hide cd grc "small"
+
+show cd grc "playd"
+show cd grc "recd"
+show cd grc "seqd"
+show cd grc "play"
+
+remove movies
+end closecard 

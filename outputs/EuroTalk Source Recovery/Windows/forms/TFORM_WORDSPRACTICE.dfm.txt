@@ -1,0 +1,183 @@
+inherited Form_WordsPractice: TForm_WordsPractice
+  Caption = "Form_WordsPractice"
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    DIBImageList = "DIBVIL_General"
+    IndexImage.DIBImageList = "DIBVIL_General"
+    IndexImage.DIBIndex = 0
+    object DIBI_Cursor: TDIBImage
+      Left = 342
+      Top = 376
+      Width = 300
+      Height = 32
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 9
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBI_List: TDIBImage
+      Left = 342
+      Top = 376
+      Width = 300
+      Height = 224
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      OnClick = "DIBI_ListClick"
+      OnMouseMove = "DIBI_ListMouseMove"
+    end
+    inherited DIBButton_Help: TDIBButtonStrip
+      OnClick = "DIBButton_HelpClick"
+    end
+    inherited DIBButton_Quit: TDIBButtonStrip
+      OnClick = "DIBButton_QuitClick"
+    end
+    object DIBI_Target: TDIBImage
+      Left = 465
+      Top = 212
+      Width = 300
+      Height = 24
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_ImageClick"
+    end
+    object DIBI_Image: TDIBImage
+      Left = 209
+      Top = 150
+      Width = 186
+      Height = 145
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_ImageClick"
+    end
+    object DIBI_Lozenge: TDIBImage
+      Left = 460
+      Top = 234
+      Width = 361
+      Height = 49
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_TLIT: TDIBImage
+      Left = 485
+      Top = 242
+      Width = 300
+      Height = 24
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_ImageClick"
+    end
+    object DIBBS_Up: TDIBButtonStrip
+      Left = 678
+      Top = 372
+      Width = 48
+      Height = 54
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 7
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnMouseDown = "DIBBS_UpMouseDown"
+      OnMouseUp = "DIBBS_UpMouseUp"
+    end
+    object DIBBS_Down: TDIBButtonStrip
+      Left = 678
+      Top = 564
+      Width = 48
+      Height = 54
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 8
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnMouseDown = "DIBBS_DownMouseDown"
+      OnMouseUp = "DIBBS_DownMouseUp"
+    end
+  end
+  object DIBVIL_General: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Background", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 768, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 16777216, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1024, "DIB.FilePath": "Interface\\FirstWords\\Practice\\pracbg.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Source", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 24, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 300, "DIB.FilePath": "SOURCES\\2SOURCE\\FW\\FW1.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Target", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 24, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 300, "DIB.FilePath": "SOURCES\\6SOURCE\\FW\\FW1.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Image", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 145, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 186, "DIB.FilePath": "Interface\\FirstWords\\Images\\FW1.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Lozenge", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 49, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": "clWhite", "DIB.TransparentMode": "tmFixed", "DIB.Width": 361, "DIB.FilePath": "Interface\\FirstWords\\Practice\\loz2.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "TLIT", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 24, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 300, "DIB.FilePath": "TARGETS\\Target40\\TLIT\\FW\\FW1.PNG", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_006.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "List", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 1, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 16826587, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1, "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_007.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Up", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 54, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33533577, "DIB.TransparentMode": "tmAuto", "DIB.Width": 192, "DIB.FilePath": "Interface\\FirstWords\\Practice\\UpArrow.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_008.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Down", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 54, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33533577, "DIB.TransparentMode": "tmAuto", "DIB.Width": 192, "DIB.FilePath": "Interface\\FirstWords\\Practice\\downArrow.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_009.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Cursor", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 32, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": "clWhite", "DIB.TransparentMode": "tmFixed", "DIB.Width": 300, "DIB.FilePath": "Interface\\FirstWords\\Practice\\Cursor.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_WORDSPRACTICE_010.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 10
+    Top = 48
+  end
+end

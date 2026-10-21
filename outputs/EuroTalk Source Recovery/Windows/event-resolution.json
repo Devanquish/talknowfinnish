@@ -1,0 +1,5442 @@
+{
+  "resolved": [
+    {
+      "form": "DeleteDlg",
+      "object": "DeleteDlg",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00525d64"
+    },
+    {
+      "form": "DeleteDlg",
+      "object": "DeleteDlg",
+      "event": "OnShow",
+      "handler": "FormShow",
+      "address": "0x00525d80"
+    },
+    {
+      "form": "DeleteDlg",
+      "object": "DIBBS_Tick",
+      "event": "OnClick",
+      "handler": "DIBBS_TickClick",
+      "address": "0x00525d98"
+    },
+    {
+      "form": "DeleteDlg",
+      "object": "DIBBS_Cross",
+      "event": "OnClick",
+      "handler": "DIBBS_CrossClick",
+      "address": "0x00525ddc"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "Form_Actor",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00508edc"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick",
+      "address": "0x0050993c"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_Slider",
+      "event": "OnMouseDown",
+      "handler": "DIBI_SliderMouseDown",
+      "address": "0x005099dc"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_Slider",
+      "event": "OnMouseMove",
+      "handler": "DIBI_SliderMouseMove",
+      "address": "0x00509aa8"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_Slider",
+      "event": "OnMouseUp",
+      "handler": "DIBI_SliderMouseUp",
+      "address": "0x005099fc"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_LThumb1",
+      "event": "OnClick",
+      "handler": "DIBI_LThumbClick",
+      "address": "0x00509b54"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_LThumb2",
+      "event": "OnClick",
+      "handler": "DIBI_LThumbClick",
+      "address": "0x00509b54"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_LThumb3",
+      "event": "OnClick",
+      "handler": "DIBI_LThumbClick",
+      "address": "0x00509b54"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_LThumb4",
+      "event": "OnClick",
+      "handler": "DIBI_LThumbClick",
+      "address": "0x00509b54"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_LThumb5",
+      "event": "OnClick",
+      "handler": "DIBI_LThumbClick",
+      "address": "0x00509b54"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_LThumb6",
+      "event": "OnClick",
+      "handler": "DIBI_LThumbClick",
+      "address": "0x00509b54"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_LThumb7",
+      "event": "OnClick",
+      "handler": "DIBI_LThumbClick",
+      "address": "0x00509b54"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_LThumb8",
+      "event": "OnClick",
+      "handler": "DIBI_LThumbClick",
+      "address": "0x00509b54"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_RThumb1",
+      "event": "OnClick",
+      "handler": "DIBI_RThumbClick",
+      "address": "0x00509cf4"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_RThumb2",
+      "event": "OnClick",
+      "handler": "DIBI_RThumbClick",
+      "address": "0x00509cf4"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_RThumb3",
+      "event": "OnClick",
+      "handler": "DIBI_RThumbClick",
+      "address": "0x00509cf4"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_RThumb4",
+      "event": "OnClick",
+      "handler": "DIBI_RThumbClick",
+      "address": "0x00509cf4"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_RThumb5",
+      "event": "OnClick",
+      "handler": "DIBI_RThumbClick",
+      "address": "0x00509cf4"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_RThumb6",
+      "event": "OnClick",
+      "handler": "DIBI_RThumbClick",
+      "address": "0x00509cf4"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_RThumb7",
+      "event": "OnClick",
+      "handler": "DIBI_RThumbClick",
+      "address": "0x00509cf4"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "DIBI_RThumb8",
+      "event": "OnClick",
+      "handler": "DIBI_RThumbClick",
+      "address": "0x00509cf4"
+    },
+    {
+      "form": "Form_Actor",
+      "object": "EtMixerPanel1",
+      "event": "OnControlChange",
+      "handler": "EtMixerPanel1ControlChange",
+      "address": "0x00509b10"
+    },
+    {
+      "form": "Form_Award",
+      "object": "Form_Award",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00524f38"
+    },
+    {
+      "form": "Form_Award",
+      "object": "Form_Award",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x00525318"
+    },
+    {
+      "form": "Form_Award",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick",
+      "address": "0x00525348"
+    },
+    {
+      "form": "Form_Award",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x00525a70"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0051ba30"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x0051b980"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x0051b9ac"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "DIBI_Item1",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051b9fc"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "DIBI_Item2",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051b9fc"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "DIBI_Item3",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051b9fc"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "DIBI_Item4",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051b9fc"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "PaintBox_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x0051b9c0"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "PaintBox_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x0051b9d4"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x0051b9c0"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x0051b9d4"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "Button1",
+      "event": "OnClick",
+      "handler": "Button1Click",
+      "address": "0x0051b9e8"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "EtCM_Frank",
+      "event": "OnMediaComplete",
+      "handler": "EtCM_FrankMediaComplete",
+      "address": "0x0051ba20"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x0051bcc0"
+    },
+    {
+      "form": "Form_BodyEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x0051bd94"
+    },
+    {
+      "form": "Form_BodyMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x00511dc8"
+    },
+    {
+      "form": "Form_BodyMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x00511ddc"
+    },
+    {
+      "form": "Form_BodyMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x00511df0"
+    },
+    {
+      "form": "Form_BodyMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x00511e04"
+    },
+    {
+      "form": "Form_BodyMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x00511e18"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage15",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage1",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage7",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage5",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0051452c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x005142e0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBI_Source",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip1",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip1",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip1",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip2",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip2",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip2",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip3",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip3",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip3",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip4",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip4",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip4",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip5",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip5",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip5",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip6",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip6",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip6",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip7",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip7",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip7",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip8",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip8",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip8",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip9",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip9",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip9",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip10",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip10",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip10",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip11",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip11",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip11",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip12",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip12",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip12",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip13",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip13",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip13",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip14",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip14",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip14",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip15",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip15",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip15",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip16",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip16",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip16",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip17",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip17",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip17",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage2",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage3",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage6",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage10",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage11",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage13",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage14",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip18",
+      "event": "OnClick",
+      "handler": "DIBButtonStripClick",
+      "address": "0x0051431c"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip18",
+      "event": "OnMouseEnter",
+      "handler": "DIBButtonStripMouseEnter",
+      "address": "0x00514390"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBButtonStrip18",
+      "event": "OnMouseLeave",
+      "handler": "DIBButtonStripMouseLeave",
+      "address": "0x005143b0"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage12",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage9",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage8",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage4",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage16",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage17",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBImage18",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_BodyPractice",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBImageClick",
+      "address": "0x00514540"
+    },
+    {
+      "form": "Form_Certificate",
+      "object": "Form_Certificate",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00524154"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "Form_ChooseName",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x0050c1d4"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "Form_ChooseName",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x0050c504"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick",
+      "address": "0x0050c514"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBBS_Help",
+      "event": "OnClick",
+      "handler": "DIBBS_HelpClick",
+      "address": "0x0050c52c"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBBS_Up",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_UpMouseDown",
+      "address": "0x0050c558"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBBS_Up",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_UpMouseUp",
+      "address": "0x0050c578"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBBS_Down",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_DownMouseDown",
+      "address": "0x0050c588"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBBS_Down",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_DownMouseUp",
+      "address": "0x0050c5a8"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBI_List",
+      "event": "OnClick",
+      "handler": "DIBI_ListClick",
+      "address": "0x0050c718"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBI_List",
+      "event": "OnDblClick",
+      "handler": "DIBI_ListDblClick",
+      "address": "0x0050c92c"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBI_List",
+      "event": "OnMouseMove",
+      "handler": "DIBI_ListMouseMove",
+      "address": "0x0050c774"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "DIBBS_Button",
+      "event": "OnClick",
+      "handler": "DIBBS_ButtonClick",
+      "address": "0x0050c784"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "Edit_Name",
+      "event": "OnChange",
+      "handler": "Edit_NameChange",
+      "address": "0x0050c888"
+    },
+    {
+      "form": "Form_ChooseName",
+      "object": "Edit_Name",
+      "event": "OnKeyPress",
+      "handler": "Edit_NameKeyPress",
+      "address": "0x0050c94c"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0051a3f4"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x0051a368"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x0051a394"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "DIBI_Colour1",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051a3d0"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "DIBI_Colour2",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051a3d0"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "DIBI_Colour3",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051a3d0"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "DIBI_Colour4",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051a3d0"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x0051a3a8"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x0051a3bc"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x0051a400"
+    },
+    {
+      "form": "Form_ColoursEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x0051a4d4"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00510210"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x005101bc"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x005101a8"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton1",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton3",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton6",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton11",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton5",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton7",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton4",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton8",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton2",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton9",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton12",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "DIBButton10",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00510444"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x005101a8"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x0051021c"
+    },
+    {
+      "form": "Form_ColoursHard",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x005108f4"
+    },
+    {
+      "form": "Form_ColoursMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x00510fc0"
+    },
+    {
+      "form": "Form_ColoursMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x00510fd4"
+    },
+    {
+      "form": "Form_ColoursMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x00510fe8"
+    },
+    {
+      "form": "Form_ColoursMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x00510ffc"
+    },
+    {
+      "form": "Form_ColoursMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x00511010"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00517088"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x0051704c"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton1",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton2",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton3",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton4",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton5",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton6",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton7",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton8",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton9",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton10",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton11",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBButton12",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00516fd8"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBI_Source",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x0051709c"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x0051709c"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBI_Picture",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x0051709c"
+    },
+    {
+      "form": "Form_ColoursPractice",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x0051709c"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00515f00"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x00515f0c"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x00515f38"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBI_Flag1",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x00515f74"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBI_Flag2",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x00515f74"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBI_Flag3",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x00515f74"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBI_Flag4",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x00515f74"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBBS_Button1",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x00515f74"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBBS_Button2",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x00515f74"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBBS_Button3",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x00515f74"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "DIBBS_Button4",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x00515f74"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x00515f4c"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x00515f60"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x00515f98"
+    },
+    {
+      "form": "Form_CountriesEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x0051607c"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0051f358"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x0051f364"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBI_Flag1",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x0051f3cc"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBI_Flag2",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x0051f3cc"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBI_Flag3",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x0051f3cc"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBI_Flag4",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x0051f3cc"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBBS_Button1",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x0051f3cc"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBBS_Button2",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x0051f3cc"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBBS_Button3",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x0051f3cc"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBBS_Button4",
+      "event": "OnClick",
+      "handler": "FlagClick",
+      "address": "0x0051f3cc"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x0051f390"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x0051f3a4"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x0051f3b8"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x0051f3f0"
+    },
+    {
+      "form": "Form_CountriesHard",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x0051f4c4"
+    },
+    {
+      "form": "Form_CountriesMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x00513a08"
+    },
+    {
+      "form": "Form_CountriesMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x00513a1c"
+    },
+    {
+      "form": "Form_CountriesMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x00513a30"
+    },
+    {
+      "form": "Form_CountriesMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x00513a44"
+    },
+    {
+      "form": "Form_CountriesMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x00513a58"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBI_Glass",
+      "event": "OnClick",
+      "handler": "DIBI_GlassClick",
+      "address": "0x005155b0"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0051559c"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x00515240"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBI_GlassClick",
+      "address": "0x005155b0"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBI_Source",
+      "event": "OnClick",
+      "handler": "DIBI_GlassClick",
+      "address": "0x005155b0"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBBS_Back",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_BackMouseDown",
+      "address": "0x005154bc"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBBS_Back",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_BackMouseUp",
+      "address": "0x005154dc"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBBS_Forward",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_ForwardMouseDown",
+      "address": "0x00515530"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBBS_Forward",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_ForwardMouseUp",
+      "address": "0x00515550"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBI_Flags",
+      "event": "OnClick",
+      "handler": "DIBI_FlagsClick",
+      "address": "0x00515294"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBI_Flags",
+      "event": "OnMouseMove",
+      "handler": "DIBI_FlagsMouseMove",
+      "address": "0x00515284"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBI_GlassClick",
+      "address": "0x005155b0"
+    },
+    {
+      "form": "Form_CountriesPractice",
+      "object": "EtCM_Globe",
+      "event": "OnMediaComplete",
+      "handler": "EtCM_GlobeMediaComplete",
+      "address": "0x00514de8"
+    },
+    {
+      "form": "Form_CustomEnd",
+      "object": "Form_CustomEnd",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00528b04"
+    },
+    {
+      "form": "Form_CustomEnd",
+      "object": "DIBImageContainer1",
+      "event": "OnClick",
+      "handler": "DIBImageContainer1Click",
+      "address": "0x00528c7c"
+    },
+    {
+      "form": "Form_CustomEnd",
+      "object": "DIBImageContainer1",
+      "event": "OnMouseMove",
+      "handler": "DIBImageContainer1MouseMove",
+      "address": "0x00528c04"
+    },
+    {
+      "form": "Form_CustomStart",
+      "object": "Form_CustomStart",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x0052843c"
+    },
+    {
+      "form": "Form_CustomStart",
+      "object": "DIBImageContainer1",
+      "event": "OnClick",
+      "handler": "DIBImageContainer1Click",
+      "address": "0x005285b8"
+    },
+    {
+      "form": "Form_CustomStart",
+      "object": "DIBImageContainer1",
+      "event": "OnMouseMove",
+      "handler": "DIBImageContainer1MouseMove",
+      "address": "0x00528540"
+    },
+    {
+      "form": "Form_Debug",
+      "object": "Form_Debug",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x004cd7f4"
+    },
+    {
+      "form": "Form_Debug",
+      "object": "Button_Clear",
+      "event": "OnClick",
+      "handler": "Button_ClearClick",
+      "address": "0x004cd7e4"
+    },
+    {
+      "form": "Form_Debug",
+      "object": "Button_Save",
+      "event": "OnClick",
+      "handler": "Button_SaveClick",
+      "address": "0x004cd92c"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00501b78"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x00501ac8"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x00501af4"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBBS_Button1",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00501b54"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBBS_Button2",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00501b54"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBBS_Button3",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00501b54"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBBS_Button4",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00501b54"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBI_Item1",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00501b54"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBI_Item2",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00501b54"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBI_Item3",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00501b54"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "DIBI_Item4",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00501b54"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x00501b08"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x00501b1c"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "Button1",
+      "event": "OnClick",
+      "handler": "Button1Click",
+      "address": "0x00501b30"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x00501b84"
+    },
+    {
+      "form": "Form_FoodEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x00501c58"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00503260"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x00503210"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x0050326c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBBS_1",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x0050323c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBBS_2",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x0050323c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBBS_3",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x0050323c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBBS_4",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x0050323c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBBS_5",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x0050323c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBBS_6",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x0050323c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBBS_7",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x0050323c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "DIBBS_8",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x0050323c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x0050326c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x0050332c"
+    },
+    {
+      "form": "Form_FoodHard",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x00503398"
+    },
+    {
+      "form": "Form_FoodMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x004f83d4"
+    },
+    {
+      "form": "Form_FoodMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x004f83e8"
+    },
+    {
+      "form": "Form_FoodMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x004f83fc"
+    },
+    {
+      "form": "Form_FoodMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x004f8410"
+    },
+    {
+      "form": "Form_FoodMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x004f8424"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x004e9d00"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x004e9cc4"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton_Left",
+      "event": "OnClick",
+      "handler": "DIBButton_LeftClick",
+      "address": "0x004e9c04"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton1",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton2",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton3",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton4",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton5",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton6",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton7",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton8",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton9",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton10",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton11",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton12",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton13",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton14",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton15",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton16",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton17",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton18",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x004e9c3c"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBButton_Right",
+      "event": "OnClick",
+      "handler": "DIBButton_RightClick",
+      "address": "0x004e9c20"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBI_Source",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x004e9d14"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x004e9d14"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBI_Picture",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x004e9d14"
+    },
+    {
+      "form": "Form_FoodPractice",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x004e9d14"
+    },
+    {
+      "form": "Form_InsertCD",
+      "object": "Form_InsertCD",
+      "event": "OnClose",
+      "handler": "FormClose",
+      "address": "0x004df470"
+    },
+    {
+      "form": "Form_InsertCD",
+      "object": "Form_InsertCD",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x004df428"
+    },
+    {
+      "form": "Form_InsertCD",
+      "object": "Form_InsertCD",
+      "event": "OnShow",
+      "handler": "FormShow",
+      "address": "0x004df284"
+    },
+    {
+      "form": "Form_InsertCD",
+      "object": "BitBtn_OK",
+      "event": "OnClick",
+      "handler": "BitBtn_OKClick",
+      "address": "0x004df2f8"
+    },
+    {
+      "form": "Form_InsertCD",
+      "object": "BitBtn_Cancel",
+      "event": "OnClick",
+      "handler": "BitBtn_CancelClick",
+      "address": "0x004df35c"
+    },
+    {
+      "form": "Form_InsertCD",
+      "object": "BitBtn_Browse",
+      "event": "OnClick",
+      "handler": "BitBtn_BrowseClick",
+      "address": "0x004df368"
+    },
+    {
+      "form": "Form_InsertCD",
+      "object": "Timer1",
+      "event": "OnTimer",
+      "handler": "Timer1Timer",
+      "address": "0x004df294"
+    },
+    {
+      "form": "Form_iPod",
+      "object": "Form_iPod",
+      "event": "OnClose",
+      "handler": "FormClose",
+      "address": "0x0053f92c"
+    },
+    {
+      "form": "Form_iPod",
+      "object": "Form_iPod",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x0053f7b4"
+    },
+    {
+      "form": "Form_iPod",
+      "object": "Form_iPod",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x0053f8d8"
+    },
+    {
+      "form": "Form_iPod",
+      "object": "Form_iPod",
+      "event": "OnShow",
+      "handler": "FormShow",
+      "address": "0x0053f8f4"
+    },
+    {
+      "form": "Form_iPod",
+      "object": "DIBBS_Cancel",
+      "event": "OnClick",
+      "handler": "DIBBS_CancelClick",
+      "address": "0x0053f988"
+    },
+    {
+      "form": "Form_iPod",
+      "object": "DIBBS_MP3",
+      "event": "OnClick",
+      "handler": "DIBBS_MP3Click",
+      "address": "0x005410f8"
+    },
+    {
+      "form": "Form_iPod",
+      "object": "DIBBS_iTunes",
+      "event": "OnClick",
+      "handler": "DIBBS_iTunesClick",
+      "address": "0x0053ff44"
+    },
+    {
+      "form": "Form_iPod",
+      "object": "deAudioConvertor",
+      "event": "OnAudioConverted",
+      "handler": "deAudioConvertorAudioConverted",
+      "address": "0x00541a84"
+    },
+    {
+      "form": "Form_Language",
+      "object": "Form_Language",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00506ca8"
+    },
+    {
+      "form": "Form_Language",
+      "object": "Form_Language",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x005070bc"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick",
+      "address": "0x005070d0"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBBS_Help",
+      "event": "OnClick",
+      "handler": "DIBBS_HelpClick",
+      "address": "0x00507118"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBI_List",
+      "event": "OnClick",
+      "handler": "DIBI_ListClick",
+      "address": "0x005076ec"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBI_List",
+      "event": "OnMouseMove",
+      "handler": "DIBI_ListMouseMove",
+      "address": "0x005077a4"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBBS_Up",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_UpMouseDown",
+      "address": "0x00507124"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBBS_Up",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_UpMouseUp",
+      "address": "0x00507144"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBBS_Down",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_DownMouseDown",
+      "address": "0x00507154"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBBS_Down",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_DownMouseUp",
+      "address": "0x00507174"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBI_Slider",
+      "event": "OnMouseDown",
+      "handler": "DIBI_SliderMouseDown",
+      "address": "0x005077b4"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBI_Slider",
+      "event": "OnMouseMove",
+      "handler": "DIBI_SliderMouseMove",
+      "address": "0x005077f0"
+    },
+    {
+      "form": "Form_Language",
+      "object": "DIBI_Slider",
+      "event": "OnMouseUp",
+      "handler": "DIBI_SliderMouseUp",
+      "address": "0x005077d4"
+    },
+    {
+      "form": "Form_Language",
+      "object": "EtMixerPanel1",
+      "event": "OnControlChange",
+      "handler": "EtMixerPanel1ControlChange",
+      "address": "0x00507858"
+    },
+    {
+      "form": "Form_Main",
+      "object": "Form_Main",
+      "event": "OnCloseQuery",
+      "handler": "FormCloseQuery",
+      "address": "0x00547c24"
+    },
+    {
+      "form": "Form_Main",
+      "object": "Form_Main",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00547320"
+    },
+    {
+      "form": "Form_Main",
+      "object": "Form_Main",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x00547ca8"
+    },
+    {
+      "form": "Form_Main",
+      "object": "Form_Main",
+      "event": "OnKeyPress",
+      "handler": "FormKeyPress",
+      "address": "0x00547ab0"
+    },
+    {
+      "form": "Form_Main",
+      "object": "Form_Main",
+      "event": "OnShow",
+      "handler": "FormShow",
+      "address": "0x00547948"
+    },
+    {
+      "form": "Form_Main",
+      "object": "Timer_Inactivity",
+      "event": "OnTimer",
+      "handler": "Timer_InactivityTimer",
+      "address": "0x00549a34"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "Form_Menu",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x0050de54"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "Form_Menu",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x0050e464"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBImageContainer1",
+      "event": "OnMouseMove",
+      "handler": "DIBImageContainer1MouseMove",
+      "address": "0x0050e6c4"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBI_Menu1",
+      "event": "OnMouseMove",
+      "handler": "DIBImageContainer1MouseMove",
+      "address": "0x0050e6c4"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick",
+      "address": "0x0050e494"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBBS_Help",
+      "event": "OnClick",
+      "handler": "DIBBS_HelpClick",
+      "address": "0x0050e4d4"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect1",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect1",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect1",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect2",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect2",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect2",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect3",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect3",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect3",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect4",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect4",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect4",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect5",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect5",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect5",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect6",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect6",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect6",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect7",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect7",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect7",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect8",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect8",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect8",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect9",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect9",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect9",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect10",
+      "event": "OnClick",
+      "handler": "SectClick",
+      "address": "0x0050e4e0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect10",
+      "event": "OnMouseEnter",
+      "handler": "SectMouseEnter",
+      "address": "0x0050e5d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBIS_Sect10",
+      "event": "OnMouseLeave",
+      "handler": "SectMouseLeave",
+      "address": "0x0050e628"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBBS_Actor",
+      "event": "OnClick",
+      "handler": "DIBBS_ActorClick",
+      "address": "0x0050ea48"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBBS_Award",
+      "event": "OnClick",
+      "handler": "DIBBS_AwardClick",
+      "address": "0x0050e7ec"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBBS_Language",
+      "event": "OnClick",
+      "handler": "DIBBS_LanguageClick",
+      "address": "0x0050e7d4"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBBS_WWW",
+      "event": "OnClick",
+      "handler": "DIBBS_WWWClick",
+      "address": "0x0050e804"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBI_Slider",
+      "event": "OnMouseDown",
+      "handler": "DIBI_SliderMouseDown",
+      "address": "0x0050e8d0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBI_Slider",
+      "event": "OnMouseMove",
+      "handler": "DIBI_SliderMouseMove",
+      "address": "0x0050e99c"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "DIBI_Slider",
+      "event": "OnMouseUp",
+      "handler": "DIBI_SliderMouseUp",
+      "address": "0x0050e8f0"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "EtMixerPanel1",
+      "event": "OnControlChange",
+      "handler": "EtMixerPanel1ControlChange",
+      "address": "0x0050ea04"
+    },
+    {
+      "form": "Form_Menu",
+      "object": "Timer_Idle",
+      "event": "OnTimer",
+      "handler": "Timer_IdleTimer",
+      "address": "0x0050e704"
+    },
+    {
+      "form": "Form_NewUser",
+      "object": "Form_NewUser",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00507be0"
+    },
+    {
+      "form": "Form_NewUser",
+      "object": "Form_NewUser",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x005080a0"
+    },
+    {
+      "form": "Form_NewUser",
+      "object": "DIBBS_Help",
+      "event": "OnClick",
+      "handler": "DIBBS_HelpClick",
+      "address": "0x00507f7c"
+    },
+    {
+      "form": "Form_NewUser",
+      "object": "Timer1",
+      "event": "OnTimer",
+      "handler": "Timer1Timer",
+      "address": "0x00508084"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x005234f0"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x00522878"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x005228a4"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "DIBI_Item1",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00522978"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "DIBI_Item2",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00522978"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "DIBI_Item3",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00522978"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "DIBI_Item4",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00522978"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x005228b8"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x005228cc"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "Button1",
+      "event": "OnClick",
+      "handler": "Button1Click",
+      "address": "0x005228e0"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x005229f4"
+    },
+    {
+      "form": "Form_NumbersEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x00522ac8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00518c24"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x0051848c"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x00518c30"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox1",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox2",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox3",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox4",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox5",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox6",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox7",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox8",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox9",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox10",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox11",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox12",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox13",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox14",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox15",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox16",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox17",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox18",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox19",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "PaintBox20",
+      "event": "OnClick",
+      "handler": "NumberClick",
+      "address": "0x005184b8"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x00518c44"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x00518c58"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x005184dc"
+    },
+    {
+      "form": "Form_NumbersHard",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x005185b0"
+    },
+    {
+      "form": "Form_NumbersMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x005124d8"
+    },
+    {
+      "form": "Form_NumbersMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x005124ec"
+    },
+    {
+      "form": "Form_NumbersMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x00512500"
+    },
+    {
+      "form": "Form_NumbersMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x00512514"
+    },
+    {
+      "form": "Form_NumbersMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x00512528"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00517980"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x00517944"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton1",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton2",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton3",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton4",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton5",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton6",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton7",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton8",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton9",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton10",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton11",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton12",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBI_Source",
+      "event": "OnClick",
+      "handler": "DIBI_TargetClick",
+      "address": "0x00517a28"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBI_TargetClick",
+      "address": "0x00517a28"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBI_Picture",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x00517994"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBI_TargetClick",
+      "address": "0x00517a28"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton13",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton14",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton15",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton16",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton17",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton18",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton19",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton20",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_NumbersPractice",
+      "object": "DIBButton21",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x005178d0"
+    },
+    {
+      "form": "Form_PhrasesMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x005116cc"
+    },
+    {
+      "form": "Form_PhrasesMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x005116e0"
+    },
+    {
+      "form": "Form_PhrasesMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x005116f4"
+    },
+    {
+      "form": "Form_PhrasesMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x00511708"
+    },
+    {
+      "form": "Form_PhrasesMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x0051171c"
+    },
+    {
+      "form": "Form_Practice",
+      "object": "DIBButton_Record",
+      "event": "OnClick",
+      "handler": "DIBButton_RecordClick",
+      "address": "0x004e8b90"
+    },
+    {
+      "form": "Form_Practice",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x004e8cd4"
+    },
+    {
+      "form": "Form_Practice",
+      "object": "DIBButton_Seq",
+      "event": "OnClick",
+      "handler": "DIBButton_SeqClick",
+      "address": "0x004e8e00"
+    },
+    {
+      "form": "Form_Practice",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x004e8d8c"
+    },
+    {
+      "form": "Form_Practice",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x004e8da4"
+    },
+    {
+      "form": "Form_Print",
+      "object": "Form_Print",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x004f7b78"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x004fc508"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x004fc830"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card1",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card2",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card3",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card4",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card5",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card6",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card7",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card8",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card9",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card10",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBIS_Card11",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic1",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic2",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic3",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic4",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic5",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic6",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic7",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic8",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic9",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic10",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "DIBI_Pic11",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x004fc85c"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "PaintBox1",
+      "event": "OnClick",
+      "handler": "PaintBox1Click",
+      "address": "0x004fc514"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x004fcaa0"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x004fcacc"
+    },
+    {
+      "form": "Form_QuizEasy",
+      "object": "Timer_Idle",
+      "event": "OnTimer",
+      "handler": "Timer_IdleTimer",
+      "address": "0x004fcec4"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00504dd4"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x005050fc"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card1",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card2",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card3",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card4",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card5",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card6",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card7",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card8",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card9",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card10",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBIS_Card11",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic1",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic2",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic3",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic4",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic5",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic6",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic7",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic8",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic9",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic10",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "DIBI_Pic11",
+      "event": "OnClick",
+      "handler": "DIBI_CardClick",
+      "address": "0x00505128"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "PaintBox1",
+      "event": "OnClick",
+      "handler": "PaintBox1Click",
+      "address": "0x00504de0"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x00505384"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x005053b0"
+    },
+    {
+      "form": "Form_QuizHard",
+      "object": "Timer_Idle",
+      "event": "OnTimer",
+      "handler": "Timer_IdleTimer",
+      "address": "0x00505954"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "Form_QuizMenu",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x0050f218"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "Form_QuizMenu",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x0050f564"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBImageContainer1",
+      "event": "OnMouseMove",
+      "handler": "DIBImageContainer1MouseMove",
+      "address": "0x0050f614"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0050f588"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x0050f570"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy1",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy2",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy3",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy4",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy5",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy6",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy7",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy8",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Easy9",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x0050f594"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard1",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard2",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard3",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard4",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard5",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard6",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard7",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard8",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "DIBBS_Hard9",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0050f5d4"
+    },
+    {
+      "form": "Form_QuizMenu",
+      "object": "Timer1",
+      "event": "OnTimer",
+      "handler": "Timer1Timer",
+      "address": "0x0050f724"
+    },
+    {
+      "form": "Form_Records",
+      "object": "Form_Records",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00527390"
+    },
+    {
+      "form": "Form_Records",
+      "object": "Form_Records",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x00527760"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick",
+      "address": "0x00527770"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Help",
+      "event": "OnClick",
+      "handler": "DIBBS_HelpClick",
+      "address": "0x005277b4"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Up",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_UpMouseDown",
+      "address": "0x005277c0"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Up",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_UpMouseUp",
+      "address": "0x005277e0"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Down",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_DownMouseDown",
+      "address": "0x005277f0"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Down",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_DownMouseUp",
+      "address": "0x00527810"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBI_List",
+      "event": "OnClick",
+      "handler": "DIBI_ListClick",
+      "address": "0x00527d50"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBI_List",
+      "event": "OnMouseMove",
+      "handler": "DIBI_ListMouseMove",
+      "address": "0x00527d90"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Create",
+      "event": "OnClick",
+      "handler": "DIBBS_CreateClick",
+      "address": "0x00527dc0"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Flag",
+      "event": "OnClick",
+      "handler": "DIBBS_FlagClick",
+      "address": "0x00527da0"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x00527ef0"
+    },
+    {
+      "form": "Form_Records",
+      "object": "DIBBS_Delete",
+      "event": "OnClick",
+      "handler": "DIBBS_DeleteClick",
+      "address": "0x00527de0"
+    },
+    {
+      "form": "Form_RecordsPrint",
+      "object": "Form_RecordsPrint",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x00526b60"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "Form_Screen",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x004e79c4"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "Form_Screen",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x004e7aec"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "EtRecordWav",
+      "event": "OnPlayDone",
+      "handler": "EtRecordWavPlayDone",
+      "address": "0x004e8328"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "EtRecordWav",
+      "event": "OnRecordDone",
+      "handler": "EtRecordWavRecordDone",
+      "address": "0x004e831c"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "EtRecordWav",
+      "event": "OnRecordProgress",
+      "handler": "EtRecordWavRecordProgress",
+      "address": "0x004e8334"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "EtMedia1",
+      "event": "OnMediaComplete",
+      "handler": "EtMedia1MediaComplete",
+      "address": "0x004e887c"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "Recordmixer1",
+      "event": "OnClick",
+      "handler": "Recordmixer1Click",
+      "address": "0x004e885c"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "PlayMixer1",
+      "event": "OnClick",
+      "handler": "PlayMixer1Click",
+      "address": "0x004e886c"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "PlayMixer2",
+      "event": "OnClick",
+      "handler": "PlayMixer1Click",
+      "address": "0x004e886c"
+    },
+    {
+      "form": "Form_Screen",
+      "object": "RecordMixer2",
+      "event": "OnClick",
+      "handler": "Recordmixer1Click",
+      "address": "0x004e885c"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x005212a8"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x005212b4"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x005212e0"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "DIBI_Item1",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00521330"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "DIBI_Item2",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00521330"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "DIBI_Item3",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00521330"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "DIBI_Item4",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x00521330"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x005212f4"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x00521308"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "Button1",
+      "event": "OnClick",
+      "handler": "Button1Click",
+      "address": "0x0052131c"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x00521354"
+    },
+    {
+      "form": "Form_ShoppingEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x00521428"
+    },
+    {
+      "form": "Form_ShoppingMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x005132f0"
+    },
+    {
+      "form": "Form_ShoppingMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x00513304"
+    },
+    {
+      "form": "Form_ShoppingMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x00513318"
+    },
+    {
+      "form": "Form_ShoppingMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x0051332c"
+    },
+    {
+      "form": "Form_ShoppingMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x00513340"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x00520824"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x005207e8"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton_Left",
+      "event": "OnClick",
+      "handler": "DIBButton_LeftClick",
+      "address": "0x00520728"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton1",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton2",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton3",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton4",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton5",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton6",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton7",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton8",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton9",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton10",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton11",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton12",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton13",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton14",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton15",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton16",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton17",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton18",
+      "event": "OnClick",
+      "handler": "DIBButtonClick",
+      "address": "0x00520760"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBButton_Right",
+      "event": "OnClick",
+      "handler": "DIBButton_RightClick",
+      "address": "0x00520744"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBI_Source",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x00520838"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x00520838"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBI_Picture",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x00520838"
+    },
+    {
+      "form": "Form_ShoppingPractice",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBI_PictureClick",
+      "address": "0x00520838"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x004fabf8"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "DIBBS_4",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x004fa0a0"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "DIBBS_8",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x004fa0a0"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "DIBBS_10",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x004fa0a0"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "DIBBS_Listen",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x004fa0a0"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "DIBBS_Record",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x004fa0a0"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "DIBBS_Play",
+      "event": "OnClick",
+      "handler": "ButtonClick",
+      "address": "0x004fa0a0"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x004fa05c"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x004fac04"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x004fac0c"
+    },
+    {
+      "form": "Form_Speak",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x004fa1f8"
+    },
+    {
+      "form": "Form_Start",
+      "object": "Form_Start",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x0050ab78"
+    },
+    {
+      "form": "Form_Start",
+      "object": "Form_Start",
+      "event": "OnDestroy",
+      "handler": "FormDestroy",
+      "address": "0x0050b160"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_Quit",
+      "event": "OnClick",
+      "handler": "DIBBS_QuitClick",
+      "address": "0x0050b30c"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_Help",
+      "event": "OnClick",
+      "handler": "DIBBS_HelpClick",
+      "address": "0x0050b398"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_Start",
+      "event": "OnClick",
+      "handler": "DIBBS_StartClick",
+      "address": "0x0050b3a4"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_Records",
+      "event": "OnClick",
+      "handler": "DIBBS_RecordsClick",
+      "address": "0x0050b3b0"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_Licence",
+      "event": "OnClick",
+      "handler": "DIBBS_LicenceClick",
+      "address": "0x0050b4b8"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_Information",
+      "event": "OnClick",
+      "handler": "DIBBS_InformationClick",
+      "address": "0x0050b62c"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_ReadMe",
+      "event": "OnClick",
+      "handler": "DIBBS_ReadMeClick",
+      "address": "0x0050b708"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_ChangeLang",
+      "event": "OnClick",
+      "handler": "DIBBS_ChangeLangClick",
+      "address": "0x0050b87c"
+    },
+    {
+      "form": "Form_Start",
+      "object": "DIBBS_BoxExit",
+      "event": "OnClick",
+      "handler": "DIBBS_BoxExitClick",
+      "address": "0x0050b3cc"
+    },
+    {
+      "form": "Form_Start",
+      "object": "EtMedia_Intro",
+      "event": "OnMediaComplete",
+      "handler": "EtMedia_IntroMediaComplete",
+      "address": "0x0050b218"
+    },
+    {
+      "form": "Form_Start",
+      "object": "ListBox_Lang",
+      "event": "OnClick",
+      "handler": "ListBox_LangClick",
+      "address": "0x0050baf0"
+    },
+    {
+      "form": "Form_Start",
+      "object": "ListBox_Lang",
+      "event": "OnDrawItem",
+      "handler": "ListBox_LangDrawItem",
+      "address": "0x0050b928"
+    },
+    {
+      "form": "Form_Start",
+      "object": "Button_GoWrong",
+      "event": "OnClick",
+      "handler": "Button_GoWrongClick",
+      "address": "0x0050b888"
+    },
+    {
+      "form": "Form_StartNew",
+      "object": "DIBBS_iPodUpper",
+      "event": "OnClick",
+      "handler": "DIBBS_iPodClick",
+      "address": "0x00542344"
+    },
+    {
+      "form": "Form_StartNew",
+      "object": "DIBBS_iPodLower",
+      "event": "OnClick",
+      "handler": "DIBBS_iPodClick",
+      "address": "0x00542344"
+    },
+    {
+      "form": "Form_StartNew",
+      "object": "DIBBS_iPodMulti",
+      "event": "OnClick",
+      "handler": "DIBBS_iPodClick",
+      "address": "0x00542344"
+    },
+    {
+      "form": "Form_SubMenu",
+      "object": "Form_SubMenu",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x004ea15c"
+    },
+    {
+      "form": "Form_SubMenu",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x004ea18c"
+    },
+    {
+      "form": "Form_SubMenu",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x004ea178"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0051d0c0"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x0051d05c"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x0051d088"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "DIBIS_Hands1",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051d09c"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "DIBIS_Hands2",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051d09c"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "DIBIS_Hands3",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051d09c"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "DIBIS_Hands4",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051d09c"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x0051d088"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x0051d0cc"
+    },
+    {
+      "form": "Form_TimeEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x0051d1a0"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0051e16c"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x0051e140"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x0051e178"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "DIBIS_Hands1",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051e1b4"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "DIBIS_Hands2",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051e1b4"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "DIBIS_Hands3",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051e1b4"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "DIBIS_Hands4",
+      "event": "OnClick",
+      "handler": "ItemClick",
+      "address": "0x0051e1b4"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x0051e18c"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x0051e1a0"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x0051e1d8"
+    },
+    {
+      "form": "Form_TimeHard",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x0051e2ac"
+    },
+    {
+      "form": "Form_TimeMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x00512bd4"
+    },
+    {
+      "form": "Form_TimeMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x00512be8"
+    },
+    {
+      "form": "Form_TimeMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x00512bfc"
+    },
+    {
+      "form": "Form_TimeMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x00512c10"
+    },
+    {
+      "form": "Form_TimeMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x00512c24"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x005196b4"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x00519678"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBI_Source",
+      "event": "OnClick",
+      "handler": "DIBI_TargetClick",
+      "address": "0x00519b74"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBI_TargetClick",
+      "address": "0x00519b74"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBI_TargetClick",
+      "address": "0x00519b74"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour1",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour2",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour3",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour4",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour5",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour6",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour7",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour8",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour9",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour10",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour11",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Hour12",
+      "event": "OnClick",
+      "handler": "DIBBS_HourClick",
+      "address": "0x00519718"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min0",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min5",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min10",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min15",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min20",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min25",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min30",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min35",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min40",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min45",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min50",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "DIBBS_Min55",
+      "event": "OnClick",
+      "handler": "DIBBS_MinClick",
+      "address": "0x00519784"
+    },
+    {
+      "form": "Form_TimePractice",
+      "object": "Timer_Flash",
+      "event": "OnTimer",
+      "handler": "Timer_FlashTimer",
+      "address": "0x00519980"
+    },
+    {
+      "form": "Form_TypeName",
+      "object": "Form_TypeName",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x0050cc6c"
+    },
+    {
+      "form": "Form_TypeName",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick",
+      "address": "0x0050cf90"
+    },
+    {
+      "form": "Form_TypeName",
+      "object": "DIBBS_Help",
+      "event": "OnClick",
+      "handler": "DIBBS_HelpClick",
+      "address": "0x0050cfb4"
+    },
+    {
+      "form": "Form_TypeName",
+      "object": "DIBBS_Button",
+      "event": "OnClick",
+      "handler": "DIBBS_ButtonClick",
+      "address": "0x0050cfdc"
+    },
+    {
+      "form": "Form_TypeName",
+      "object": "Edit_Name",
+      "event": "OnChange",
+      "handler": "Edit_NameChange",
+      "address": "0x0050d0b8"
+    },
+    {
+      "form": "Form_TypeName",
+      "object": "Edit_Name",
+      "event": "OnKeyPress",
+      "handler": "Edit_NameKeyPress",
+      "address": "0x0050d134"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x0050031c"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x00500204"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x005003d8"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "DIBI_Word5",
+      "event": "OnClick",
+      "handler": "WordClick",
+      "address": "0x00500230"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "DIBI_Word6",
+      "event": "OnClick",
+      "handler": "WordClick",
+      "address": "0x00500230"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "DIBI_Word7",
+      "event": "OnClick",
+      "handler": "WordClick",
+      "address": "0x00500230"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "DIBI_Word8",
+      "event": "OnClick",
+      "handler": "WordClick",
+      "address": "0x00500230"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x005003d8"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x005003ec"
+    },
+    {
+      "form": "Form_WordsEasy",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x00500500"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x004feea0"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x004fee74"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBButton_Play",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x004feeac"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x004feeac"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBButton_PlayClick",
+      "address": "0x004feeac"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage1",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage2",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage3",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage4",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage5",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage6",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage7",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage8",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage9",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "DIBImage10",
+      "event": "OnClick",
+      "handler": "ImageClick",
+      "address": "0x004feee8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "EtCM_MaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_MaleSpeakerClick",
+      "address": "0x004feec0"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "EtCM_FemaleSpeaker",
+      "event": "OnClick",
+      "handler": "EtCM_FemaleSpeakerClick",
+      "address": "0x004feed4"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "EtStateList1",
+      "event": "OnStart",
+      "handler": "EtStateList1Start",
+      "address": "0x004fefd4"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "EtStateList1",
+      "event": "OnStop",
+      "handler": "EtStateList1Stop",
+      "address": "0x004ff0e8"
+    },
+    {
+      "form": "Form_WordsHard",
+      "object": "Timer_Test",
+      "event": "OnTimer",
+      "handler": "Timer_TestTimer",
+      "address": "0x004ff61c"
+    },
+    {
+      "form": "Form_WordsMenu",
+      "object": "DIBBS_Practice",
+      "event": "OnClick",
+      "handler": "DIBBS_PracticeClick",
+      "address": "0x004f8afc"
+    },
+    {
+      "form": "Form_WordsMenu",
+      "object": "DIBBS_Speak",
+      "event": "OnClick",
+      "handler": "DIBBS_SpeakClick",
+      "address": "0x004f8b10"
+    },
+    {
+      "form": "Form_WordsMenu",
+      "object": "DIBBS_Easy",
+      "event": "OnClick",
+      "handler": "DIBBS_EasyClick",
+      "address": "0x004f8b24"
+    },
+    {
+      "form": "Form_WordsMenu",
+      "object": "DIBBS_Hard",
+      "event": "OnClick",
+      "handler": "DIBBS_HardClick",
+      "address": "0x004f8b38"
+    },
+    {
+      "form": "Form_WordsMenu",
+      "object": "DIBBS_Print",
+      "event": "OnClick",
+      "handler": "DIBBS_PrintClick",
+      "address": "0x004f8b4c"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBI_List",
+      "event": "OnClick",
+      "handler": "DIBI_ListClick",
+      "address": "0x004fe10c"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBI_List",
+      "event": "OnMouseMove",
+      "handler": "DIBI_ListMouseMove",
+      "address": "0x004fe0fc"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBButton_Help",
+      "event": "OnClick",
+      "handler": "DIBButton_HelpClick",
+      "address": "0x004fe3b4"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBButton_Quit",
+      "event": "OnClick",
+      "handler": "DIBButton_QuitClick",
+      "address": "0x004fdd44"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBI_Target",
+      "event": "OnClick",
+      "handler": "DIBI_ImageClick",
+      "address": "0x004fe3d0"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBI_Image",
+      "event": "OnClick",
+      "handler": "DIBI_ImageClick",
+      "address": "0x004fe3d0"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBI_TLIT",
+      "event": "OnClick",
+      "handler": "DIBI_ImageClick",
+      "address": "0x004fe3d0"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBBS_Up",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_UpMouseDown",
+      "address": "0x004fde74"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBBS_Up",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_UpMouseUp",
+      "address": "0x004fde94"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBBS_Down",
+      "event": "OnMouseDown",
+      "handler": "DIBBS_DownMouseDown",
+      "address": "0x004fdea4"
+    },
+    {
+      "form": "Form_WordsPractice",
+      "object": "DIBBS_Down",
+      "event": "OnMouseUp",
+      "handler": "DIBBS_DownMouseUp",
+      "address": "0x004fdec4"
+    },
+    {
+      "form": "HelpDlg",
+      "object": "HelpDlg",
+      "event": "OnCreate",
+      "handler": "FormCreate",
+      "address": "0x004e91e8"
+    },
+    {
+      "form": "HelpDlg",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick",
+      "address": "0x004e9090"
+    },
+    {
+      "form": "LoginDialog",
+      "object": "LoginDialog",
+      "event": "OnShow",
+      "handler": "FormShow",
+      "address": "0x0052dfa8"
+    },
+    {
+      "form": "PasswordDialog",
+      "object": "OKButton",
+      "event": "OnClick",
+      "handler": "OKButtonClick",
+      "address": "0x0052e510"
+    },
+    {
+      "form": "PasswordDialog",
+      "object": "Edit",
+      "event": "OnChange",
+      "handler": "EditChange",
+      "address": "0x0052e380"
+    },
+    {
+      "form": "PasswordDialog",
+      "object": "AddButton",
+      "event": "OnClick",
+      "handler": "AddButtonClick",
+      "address": "0x0052e408"
+    },
+    {
+      "form": "PasswordDialog",
+      "object": "RemoveButton",
+      "event": "OnClick",
+      "handler": "RemoveButtonClick",
+      "address": "0x0052e480"
+    },
+    {
+      "form": "PasswordDialog",
+      "object": "RemoveAllButton",
+      "event": "OnClick",
+      "handler": "RemoveAllButtonClick",
+      "address": "0x0052e4f0"
+    }
+  ],
+  "unresolved": [
+    {
+      "form": "Form_Link",
+      "object": "Form_Link",
+      "event": "OnCreate",
+      "handler": "FormCreate"
+    },
+    {
+      "form": "Form_Link",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick"
+    },
+    {
+      "form": "Form_Link",
+      "object": "DIBBS_Button",
+      "event": "OnClick",
+      "handler": "DIBBS_ButtonClick"
+    }
+  ]
+}

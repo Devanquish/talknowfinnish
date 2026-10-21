@@ -1,0 +1,13 @@
+on mouseup
+global tnprojpath,allhelplangs,lang,targetlang
+put (trunc((item 2 of the clickloc-the top of cd grc "theflags")/30))+1 into lineclicked
+set the top of cd grc "cover" to the top of cd grc "theflags" + (lineclicked -1)*30
+put item lineclicked of allhelplangs into lang
+--  set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+if exists (file,tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png") then
+set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+else
+set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &targetlang & "source:general:" & "default" & targetlang & ".png"
+end if
+hello
+end mouseup

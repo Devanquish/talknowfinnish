@@ -1,0 +1,7 @@
+on mouseup
+repeat with n = 1 to 8
+set the loc of cd grc ("lthumb"&n) to word n of "110,464 220,464 329,464 438,464 110,581 220,581 329,581 438,581"
+set the left of cd grc ("rthumb"&n) to the left of cd grc ("lthumb"&n) + 472
+end repeat
+
+end mouseup

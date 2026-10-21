@@ -1,0 +1,16 @@
+on mouseup
+send mouseup to cd grc "menu"
+end mouseup
+
+on mousedown
+send mousedown to cd grc "menu"
+end mousedown 
+
+on mouseenter
+send mouseenter to cd grc "menu"
+end mouseenter
+
+on mouseleave
+send mouseleave to cd grc "menu"
+end mouseleave
+

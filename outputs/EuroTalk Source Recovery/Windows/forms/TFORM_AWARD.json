@@ -1,0 +1,833 @@
+{
+  "className": "TForm_Award",
+  "name": "Form_Award",
+  "inherited": false,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 194,
+    "Top": 237,
+    "BorderStyle": "bsNone",
+    "Caption": "Form_Award",
+    "ClientHeight": 768,
+    "ClientWidth": 1024,
+    "Color": "clBtnFace",
+    "Font.Charset": "DEFAULT_CHARSET",
+    "Font.Color": "clWindowText",
+    "Font.Height": -11,
+    "Font.Name": "MS Sans Serif",
+    "Font.Style": {
+      "set": []
+    },
+    "OldCreateOrder": false,
+    "Scaled": false,
+    "ShowHint": true,
+    "OnCreate": "FormCreate",
+    "OnDestroy": "FormDestroy",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 0,
+        "Top": 0,
+        "Width": 1024,
+        "Height": 768,
+        "DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBIndex": 0,
+        "TileMethod": "tmCenter",
+        "Align": "alClient",
+        "BorderDrawPosition": "bdOverControls",
+        "TabOrder": 0,
+        "UseDockManager": true
+      },
+      "children": [
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Exit",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 959,
+            "Top": 708,
+            "Width": 48,
+            "Height": 43,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBBS_ExitClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_List",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 138,
+            "Top": 546,
+            "Width": 293,
+            "Height": 180,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 7,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_SampleName",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 138,
+            "Top": 546,
+            "Width": 100,
+            "Height": 18,
+            "Caption": "Sample Name",
+            "Font.Charset": "DEFAULT_CHARSET",
+            "Font.Color": "clBlack",
+            "Font.Height": 18,
+            "Font.Name": "Arial",
+            "Font.Style": {
+              "set": []
+            },
+            "ParentFont": false,
+            "Transparent": true,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_YesNo",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 589,
+            "Top": 546,
+            "Width": 293,
+            "Height": 104,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 8,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Blob",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 395,
+            "Top": 449,
+            "Width": 18,
+            "Height": 18,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Bronze",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 561,
+            "Top": 87,
+            "Width": 101,
+            "Height": 110,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 3,
+            "NumImagesX": 12,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Silver",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 703,
+            "Top": 211,
+            "Width": 101,
+            "Height": 110,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 4,
+            "NumImagesX": 12,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Gold",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 728,
+            "Top": 393,
+            "Width": 101,
+            "Height": 110,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 5,
+            "NumImagesX": 12,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Print",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 474,
+            "Top": 677,
+            "Width": 77,
+            "Height": 76,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "Enabled": false,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 6,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBBS_PrintClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_Name",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 319,
+            "Top": 43,
+            "Width": 386,
+            "Height": 30,
+            "Alignment": "taCenter",
+            "AutoSize": false,
+            "Caption": "Chris Carroll-Davis",
+            "Color": "clWhite",
+            "Font.Charset": "DEFAULT_CHARSET",
+            "Font.Color": 8259082,
+            "Font.Height": 30,
+            "Font.Name": "Arial",
+            "Font.Style": {
+              "set": [
+                "fsBold"
+              ]
+            },
+            "ParentColor": false,
+            "ParentFont": false,
+            "Transparent": true
+          },
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_Score",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 426,
+            "Top": 342,
+            "Width": 172,
+            "Height": 89,
+            "Alignment": "taCenter",
+            "AutoSize": false,
+            "Caption": "1800",
+            "Color": "clWhite",
+            "Font.Charset": "DEFAULT_CHARSET",
+            "Font.Color": "clWhite",
+            "Font.Height": 90,
+            "Font.Name": "Arial",
+            "Font.Style": {
+              "set": [
+                "fsBold"
+              ]
+            },
+            "ParentColor": false,
+            "ParentFont": false,
+            "Transparent": true
+          },
+          "children": []
+        },
+        {
+          "className": "TEtRamWav",
+          "name": "EtRW_Background",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 41,
+            "Top": 8,
+            "Width": 32,
+            "Height": 32,
+            "DoubleBuffered": true,
+            "NumImages": 9,
+            "ImageIndex": 1
+          },
+          "children": []
+        },
+        {
+          "className": "TEtRamWav",
+          "name": "EtRW_Bronze",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 79,
+            "Top": 6,
+            "Width": 32,
+            "Height": 32,
+            "DoubleBuffered": true,
+            "NumImages": 9,
+            "ImageIndex": 1
+          },
+          "children": []
+        },
+        {
+          "className": "TEtRamWav",
+          "name": "EtRW_Silver",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 118,
+            "Top": 7,
+            "Width": 32,
+            "Height": 32,
+            "DoubleBuffered": true,
+            "NumImages": 9,
+            "ImageIndex": 1
+          },
+          "children": []
+        },
+        {
+          "className": "TEtRamWav",
+          "name": "EtRW_Gold",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 156,
+            "Top": 7,
+            "Width": 32,
+            "Height": 32,
+            "DoubleBuffered": true,
+            "NumImages": 9,
+            "ImageIndex": 1
+          },
+          "children": []
+        },
+        {
+          "className": "TEtRamWav",
+          "name": "EtRW_Perfect",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 194,
+            "Top": 7,
+            "Width": 32,
+            "Height": 32,
+            "DoubleBuffered": true,
+            "NumImages": 9,
+            "ImageIndex": 1
+          },
+          "children": []
+        },
+        {
+          "className": "TEtMedia",
+          "name": "EtMedia1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 232,
+            "Top": 8,
+            "Width": 41,
+            "Height": 41,
+            "Color": "clBlack",
+            "Visible": false
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_General",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Background",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 768,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 16777216,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1024,
+                "DIB.FilePath": "Interface\\Award\\AwardBG.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Exit",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 43,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 27022425,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 192,
+                "DIB.FilePath": "Interface\\Award\\AwardExit.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Blob",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 18,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 18,
+                "DIB.FilePath": "Interface\\Award\\Blob.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Bronze",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 110,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33532545,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1212,
+                "DIB.FilePath": "Interface\\Award\\BronzeSpin.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Silver",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 110,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 29008535,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1212,
+                "DIB.FilePath": "Interface\\Award\\SilverSpin.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_005.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Gold",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 110,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1212,
+                "DIB.FilePath": "Interface\\Award\\GoldSpin.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_006.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Print",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 76,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 25183305,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 308,
+                "DIB.FilePath": "Interface\\Award\\PrintStrip.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_007.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "List",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 1,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 25464842,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1,
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_008.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "YesNo",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 104,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 293,
+                "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\AWARDOK.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_AWARD_009.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 2,
+        "Top": 89
+      },
+      "children": []
+    },
+    {
+      "className": "TEtStateList",
+      "name": "EtStateList1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "States": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "Name": "NoAward",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1NoAwardEntry",
+                "OnExit": "EtStateList1NoAwardExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Bronze",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1BronzeEntry",
+                "OnExit": "EtStateList1BronzeExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Silver",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1SilverEntry",
+                "OnExit": "EtStateList1SilverExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Gold",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1GoldEntry",
+                "OnExit": "EtStateList1GoldExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Perfect",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 4000,
+                "OnEntry": "EtStateList1PerfectEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Finished",
+                "OnEntry": "EtStateList1FinishedEntry"
+              }
+            }
+          ]
+        },
+        "Top": 47
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_AWARD",
+  "parsedBytes": 7050,
+  "resourceBytes": 7050
+}

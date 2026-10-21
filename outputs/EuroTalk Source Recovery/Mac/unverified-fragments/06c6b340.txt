@@ -1,0 +1,882 @@
+Level or isopencard) then
+put newvol into volumelevel
+put number of items in volumelevel into numchannels
+if (numchannels > 1) then
+put 0 into averagevolumelevel
+repeat with x = 1 to numchannels
+put averagevolumelevel + item x of volumelevel into averagevolumelevel
+end repeat
+put round (averagevolumelevel / numchannels) into volumelevel
+end if
+if (volumelevel > 256) then put 0 into volumeLevel
+lock screen
+move graphic "slider" to left of btn "volume slider" + (width of btn "volume slider" * volumelevel div 256),item 2 of loc of btn "volume slider" nudge 2
+unlock screen
+end if
+end if
+end updateVolume
+
+on startup
+global gsoundhandle,lang,bd,tnprojpath,targetlang,tlit,mnum,fnum,folderforprefs
+set the cantmodify of this project to true
+set the autocenter of wd 1 to true
+insert menu "apple"
+setenvironment
+open resources
+open file tnprojpath & "data:video.txt"
+read from file tnprojpath&"data:video.txt" until eof
+put  it into videodata
+close file tnprojpath&"data:video.txt"
+put last char of line (lineoffset ("Male=",VideoData)) of VideoData into MNum
+put last char of line (lineoffset ("Female=",VideoData)) of VideoData into FNum
+if "12345678" contains mnum = false then put 2 into mnum
+if "12345678" contains fnum = false then put 2 into mnum
+get hasmemory (8000000)
+set the resizable of wd 1 to false
+put the screenrect into temp    
+if item 4 of temp < 901 then
+switchbackdrop
+else
+set the style of window 1 to standard
+end if
+hide menubar
+end startup
+
+on hiderecpanel
+if exists( cd grc "rec bar") then
+hide cd grc "rec bar"
+hide cd grc "rec top"
+hide cd grc "rec bg loz"
+else
+hide bg grc "rec bar"
+hide bg grc "rec top"
+hide bg grc "rec bg loz"
+end if
+
+end hiderecpanel
+
+on openURL tURL
+if (char 1 to 7 of tURL ≠ "http://") then put "http://" before tURL
+get script(do, AppleScript, "open location" && quote & tURL & quote)
+end openURL
+
+on ascopyfile sourcefile, destfile
+put the itemdel into deltemp
+set the itemdel to ":"
+put last item of sourcefile into sourcefilename
+put last item of destfile into destfilename
+put destfile into destfolder
+delete last item of destfolder
+
+put "tell application " & quote & "finder" & quote & return & ¬
+"duplicate file " & quote & sourcefile & quote & " to folder " & quote & destfolder & quote & return & ¬
+"set the name of file " & quote & sourcefilename & quote & " of folder " & quote & destfolder & quote & " to " & quote & destfilename & quote & return &¬
+"end tell" into theapplescript
+
+get script (do, applescript, theapplescript)
+
+if it is not empty then -- report any errors
+beep
+put it
+end if
+
+set the itemdel to deltemp
+end ascopyfile
+
+On ASCopyFolder SourceFolder, DestFolder
+global HadToCopy,TNprojpath,FolderForPrefs,copyprogress
+put "Yes" into HadToCopy
+show cd grc "copying of cd "first card"
+show cd grc "progbg"
+show cd field "progtext"
+show cd btn "ProgBar"
+
+-- •••• FIRST MAKE THE FOLDERS
+get dir(SourceFolder,false,true,return,Folders)
+put it into FoldersToMake
+
+put number of lines in FoldersToMake into FolderNum
+put replace(FoldersToMake, TNprojpath & "data:", FolderForPrefs, 0, FolderNum) into FoldersToMake
+
+put the itemdel into deltemp
+set the itemdel to ":"
+repeat with L = 1 to FolderNum
+repeat with i = 1 to number of items in line L of FoldersToMake
+put item 1 to i of line L of FoldersToMake into tempFolder
+if not exists (folder,tempFolder) then new folder tempFolder
+end repeat
+end repeat
+set the itemdel to deltemp
+
+-- ••• NOW COPY THE FILES
+get dir(SourceFolder,false,true,return,Files)
+put it into sourceFilestoCopy
+put replace(sourceFilestoCopy, TNprojpath & "data:", FolderForPrefs, 0, number of lines in sourceFilestoCopy) into DestFilesTopCopy
+repeat with n = 1 to number of lines in sourceFilestoCopy
+get filecopy (line n of sourceFilestoCopy, line n of DestFilesTopCopy)
+put (50/number of lines in sourceFilestoCopy)+ copyprogress into copyprogress
+set the currentvalue of cd btn "progBar" to copyprogress
+--    put copyprogress
+end repeat
+
+end ASCopyFolder
+
+on copydatatohd
+global TNprojpath,FolderForPrefs,targetlang,HadToCopy,copyprogress
+put 0 into copyprogress
+put "No" into HadToCopy
+watch
+put TNprojpath & "data:videof:" into SourceFolder
+put FolderForPrefs into DestFolder
+if exists (folder,FolderForPrefs&"videof") = "false" then ASCopyFolder SourceFolder, DestFolder
+put 50 into copyprogress
+put TNprojpath & "data:videom:" into SourceFolder
+put FolderForPrefs into DestFolder
+if exists (folder,FolderForPrefs&"videom") = "false" then ASCopyFolder SourceFolder, DestFolder
+
+if HadToCopy = "Yes" then
+hand
+hide cd grc "COPYING" of cd "FIRST CARD"
+show cd grc "CDFRONT" of cd "FIRST CARD"
+end if
+hide cd grc "progbg"
+hide cd field "progtext"
+hide cd btn "ProgBar"
+get hasmemory(80000000)
+get the mouseclick
+end copydatatohd
+
+
+
+on showrecpanel
+
+global tnprojpath,folderforprefs
+put folderforprefs & "tempfile" into audiofile
+play stop 
+play stop quicktime
+
+delete file audiofile                             -- delete old audio file
+
+
+if exists (cd grc "rec bg loz") then
+
+show cd grc "rec bg loz"
+get qtrecordsound (start,audiofile,rectime,"44khz","16")
+put 400 into rectime
+put the ticks into starttime
+put the ticks - starttime into tickspassed
+set the left of cd grc "rec bar" to the left of cd grc "rec top"
+show cd grc "rec top"
+show cd grc "rec bar"
+repeat until tickspassed≥rectime or the mouseclick
+get qtrecordsound (idle)
+put the ticks - starttime into tickspassed
+set the left of cd grc "rec bar"to the left of cd grc "rec top" + (tickspassed/rectime)*194
+end repeat
+get qtrecordsound (stop)
+else
+show bg grc "rec bg loz"
+get qtrecordsound (start,audiofile,rectime,"44khz","16")
+put 400 into rectime
+put the ticks into starttime
+put the ticks - starttime into tickspassed
+set the left of bg grc "rec bar" to the left of bg grc "rec top"
+show bg grc "rec top"
+show bg grc "rec bar"
+repeat until tickspassed≥rectime or the mouseclick
+get qtrecordsound (idle)
+put the ticks - starttime into tickspassed
+set the left of bg grc "rec bar"to the left of bg grc "rec top" + (tickspassed/rectime)*194
+end repeat
+get qtrecordsound (stop)
+end if
+
+
+hiderecpanel 
+end showrecpanel
+
+on mouseup
+global seqstatus
+if (the commandkey = "down") then switchbackdrop
+if seqstatus = "true" then 
+put "false" into seqstatus
+if exists(cd grc "autostop") then hide cd grc "autostop"
+if exists(bg grc "autostop") then hide bg grc "autostop"
+end if
+end mouseup
+
+
+on switchbackdrop
+global userwindowloc
+set the autocenter of wd 1 to false
+if the backdrop = "black" then
+if userwindowloc is empty then put the screenloc into userwindowloc
+set the loc of wd 1 to userwindowloc
+set the backdrop to none
+show menubar
+set the style of wd 1 to standard
+set the resizable of wd 1 to false
+set the zoombox of wd 1 to false
+else
+put the loc of wd 1 into userwindowloc
+hide menubar
+set the backdrop to black
+set the loc of wd 1 to the screenloc
+set the style of wd 1 to plain
+end if
+
+end switchbackdrop
+
+
+
+
+on hideplaybackpanel
+if exists  (cd grc "playbackbar") then
+hide cd grc "playbackbar"
+else
+hide bg grc "playbackbar"
+end if
+end hideplaybackpanel
+
+
+on showplaybackpanel
+if exists  (cd grc "playbackbar") then
+show cd grc "playbackbar"
+else
+show bg grc "playbackbar"
+end if
+end showplaybackpanel
+
+
+on setenvironment
+
+global tnprojpath,targetlang,lang,pathforlandr,glwhs,glhidewww,folderforprefs,jfpstate,jfpticks
+
+put findfolder(preferencesfolder,systemdisk) & "eurotalk:" into folderforprefs
+set the windowsize of wd 1 to "1024,768"
+if exists (folder,folderforprefs) = "false" then new folder (folderforprefs)
+put 0 into glwhs
+put 0 into glhidewww
+if environment() contains "supercard" then
+put projpath (this proj) into tnprojpath
+else
+put application() into tnprojpath
+put itemDel into oldDel
+set itemDel to ":"
+delete last item of tnprojpath
+put ":" after tnprojpath
+set itemDel to oldDel
+end if
+put getSysLang() into lang
+--now to detect the target lang
+repeat with t = 1 to 150
+if exists (folder,tnprojpath & "data:targets:target" & t) then exit repeat
+end repeat
+put t into targetlang
+
+end setenvironment
+
+
+Function getSysLang
+global tnprojpath
+put shell ("defaults read NSGlobalDomain AppleLanguages") into langstring
+delete first char of langstring
+put replace (langstring, cr, empty) into langstring
+put replace (langstring, " ", empty) into langstring
+put replace (langstring, quote, empty) into langstring
+put getKey (readFile (tnprojpath & "data:bin:syslangs.txt"), 1, 2, char 1 to 2 of langstring) into lang
+-- check for british english!
+if (lang = 1) then
+put shell ("defaults read NSGlobalDomain AppleLocale") into localestring
+repeat 3 times
+delete first char of localestring
+end repeat
+if (char 1 to 2 of localestring = "GB") then
+put 2 into lang
+end if
+else if (lang = empty or not isNumber (lang)) then
+put 2 into lang
+end if
+return lang
+end getSysLang
+
+
+on openmovies
+set the itemdel to "|"
+global tnprojpath,movieref,moviereff,mnum,fnum,vinmale,voutmale,vinidlemale,voutidlemale,vinyesmale,voutyesmale,vinnomale,voutnomale
+global vinfemale,voutfemale,vinidlefemale,voutidlefemale,vinyesfemale,voutyesfemale,vinnofemale,voutnofemale,folderforprefs
+open file folderforprefs&"videom:male"&mnum&":male.txt"
+read from file folderforprefs &"videom:male"&mnum&":male.txt" until eof
+put  it into thedata
+close file folderforprefs&"videom:male"&mnum&":male.txt"
+
+put item 2 of line 1 of thedata into vinmale
+put item 3 of line 1 of thedata into voutmale
+put item 2 of line 2 of thedata into vinidlemale
+put item 3 of line 2 of thedata into voutidlemale
+put item 2 of line 3 of thedata into vinyesmale
+put item 3 of line 3 of thedata into voutyesmale
+put item 2 of line 4 of thedata into vinnomale
+put item 3 of line 4 of thedata into voutnomale
+
+
+open file folderforprefs&"videof:female"&fnum&":female.txt"
+read from file folderforprefs&"videof:female"&fnum&":female.txt" until eof
+put  it into thedata
+close file folderforprefs&"videof:female"&fnum&":female.txt"
+
+put item 2 of line 1 of thedata into vinfemale
+put item 3 of line 1 of thedata into voutfemale
+put item 2 of line 2 of thedata into vinidlefemale
+put item 3 of line 2 of thedata into voutidlefemale
+put item 2 of line 3 of thedata into vinyesfemale
+put item 3 of line 3 of thedata into voutyesfemale
+put item 2 of line 4 of thedata into vinnofemale
+put item 3 of line 4 of thedata into voutnofemale
+
+
+set the movieidle to true  
+
+play movie  folderforprefs&"videom:male"&mnum &":" &"male.mov" at 1200,0 with inv controller
+put it into movieref
+
+
+play movie  folderforprefs&"videof:female"&fnum &":" &"female.mov" at 1200,0 with inv controller
+put it into moviereff 
+set the itemdel to ","
+
+
+end openmovies
+
+
+
+on movieclick clickedrefnum, movtime, whereclick
+
+global movieref
+if clickedrefnum = movieref then -- clicked on man movie
+get movie (movieref, start)
+stopglobe
+global voice
+put "m" into voice
+playvideoq
+end if
+
+global moviereff
+if clickedrefnum = moviereff then -- clicked on woman movie
+get movie (moviereff, start)
+stopglobe
+global voice
+put "f" into voice
+playvideoq
+end if
+
+global movierefglobe
+if clickedrefnum = movierefglobe then -- clicked on globe movie
+stopglobe
+changevoice
+playvideoq
+--send mouseup to cd grc "play"
+end if
+
+-- add any other movies here
+end movieclick
+
+on spinglobe
+set the picturedata of cd graphic "mag" to none
+
+global movierefglobe
+put "00:00:00:00" into vin
+put "00:00:02:12" into vout
+get movie(movierefglobe,set,editselection,vin,vout)
+get movie(movierefglobe,set,playselection,true)
+get movie(movierefglobe,set,looping,true)
+get movie(movierefglobe,start)
+end spinglobe
+
+on stopglobe
+--  set the picturedata of cd graphic "mag" to none
+
+global movierefglobe,geogtimerticks
+get movie(movierefglobe,stop)
+put the ticks into geogtimerticks
+end stopglobe
+
+
+on arrowkey direction
+if direction is "left" then
+if exists(cd grc "menu") then send mouseup to cd grc "menu" 
+if exists(bg grc "menu") then send mouseup to bg grc "menu" 
+if exists(bg grc "closehelp") then send mouseup to bg grc "closehelp" 
+end if
+end arrowkey
+
+
+function shuffle thestring
+put the number of items in thestring into l
+repeat with n = l down to 1
+put random(n) into rx
+put item rx of thestring into item l+1-n of jumbledstring
+delete item rx of thestring
+end repeat
+return jumbledstring
+end shuffle
+
+
+
+on closeproject
+play stop
+theend
+end closeproject 
+
+
+
+-- on scripterror theerror
+--  play stop
+--  answer "Talk Now! has encoutered an error: "&theerror & " at cd:" & the number of this cd & " e-mail support@eurotalk.com" with "menu"
+--  go cd "menu" of wd 1
+--  get hasmemory (8000000)
+-- end scripterror
+
+
+
+on menukey which
+if which = "q" then 
+play stop
+--go cd "credits" of wd 1
+--    theend
+close all windows
+end if
+if which = " " then set the vis of menubar to not the vis of menubar
+end menukey
+
+
+
+
+on watch
+get hasmemory(8000000)
+set the cursor to "watch"
+end watch
+
+on hand
+set the cursor to "hand"
+get hasmemory(8000000)
+end hand
+
+
+
+on changevoice
+global voice
+if voice="m" then
+put "f" into voice
+else
+put "m" into voice
+end if
+end changevoice
+
+
+
+
+on playfemaleidle
+global moviereff,vinidlefemale,voutidlefemale
+
+get movie(moviereff,set,editselection,vinidlefemale,voutidlefemale)
+get movie(moviereff,set,playselection,true)
+get movie(moviereff,set,loopispalindrome,true)
+get movie(moviereff,start)
+end playfemaleidle
+
+
+on playmaleidle
+global movieref,vinidlemale,voutidlemale
+
+get movie(movieref,set,editselection,vinidlemale,voutidlemale)
+get movie(movieref,set,playselection,true)
+get movie(movieref,set,loopispalindrome,true)
+get movie(movieref,start)
+end playmaleidle
+
+
+
+
+on playvideon
+global moviereff,tnprojpath,targetlang,vinnofemale,voutnofemale,folderforprefs
+
+put "f" & "no"&random(4) into xxx
+
+
+put tnprojpath&"data:targets:target" & targetlang &":" & "common:" &xxx&".aif" into zzz
+play file (folderforprefs&"videof:fix.aif")
+play file zzz
+
+get movie(moviereff,stop)
+get movie(moviereff,set,loopispalindrome,false)
+get movie(moviereff,set,looping,false)
+get movie(moviereff,set,editselection,vinnofemale,voutnofemale)
+get movie(moviereff,set,playselection,true)
+
+get movie(moviereff,start)
+
+
+put "" into temp
+repeat until temp = voutnofemale
+get movie(moviereff,idle)
+put movie(moviereff,get,currenttime) into temp
+end repeat
+
+wait until the sound is "done"
+playfemaleidle
+end playvideon
+
+on playvideoy
+
+global moviereff,tnprojpath,targetlang,vinyesfemale,voutyesfemale,folderforprefs
+get movie(moviereff,stop)
+
+put "f" & "yes"&random(4) into xxx
+put tnprojpath&"data:targets:target" & targetlang &":" & "common:" &xxx&".aif" into zzz
+play file (folderforprefs&"videof:fix.aif")
+play file zzz
+
+get movie(moviereff,set,loopispalindrome,false)
+get movie(moviereff,set,looping,false)
+
+
+get movie(moviereff,set,editselection,vinyesfemale,voutyesfemale)
+get movie(moviereff,set,playselection,true)
+
+
+get movie(moviereff,start)
+
+put "" into temp
+repeat until temp = voutyesfemale
+get movie(moviereff,idle)
+put movie(moviereff,get,currenttime) into temp
+end repeat
+
+
+playfemaleidle
+end playvideoy
+
+global vinfemale,voutfemale,vinidlefemale,voutidlefemale,vinyesfemale,voutyesfemale,vinnofemale,voutnofemale
+
+function tc2frames tc
+set the itemdel to ":"
+put (item 1 of tc*60*60*30) + (item 2 of tc*60*30) + (item 3 of tc*30) + (item 4 of tc) ¬
+into framecount
+set the itemdel to ","
+return framecount
+end tc2frames
+
+function frames2tc f
+put "00:00:00:00" into tc
+set the itemdel to ":"
+
+put trunc (f/(30*60*60)) into h
+put h into item 1 of tc
+subtract (h*60*60*30) from f
+
+put trunc (f/(30*60)) into m
+put m into item 2 of tc
+subtract (m*60*30) from f
+
+put trunc (f/30) into s
+put s into item 3 of tc
+subtract (s*30) from f
+
+put f into item 4 of tc
+
+set the itemdel to ","
+return tc
+end frames2tc
+
+
+
+on playvideoq
+global sndtoplay,vout,movieref,moviereff,voice,targetlang,topic,tnprojpath,vinfemale,voutfemale,vinmale,voutmale,folderforprefs
+if sndtoplay ="stop" or sndtoplay = "" then exit playvideoq
+
+
+get fileinfo (tnprojpath&"data:targets:target" & targetlang &":" &  topic & ":" &voice & sndtoplay&".aif")
+put line 4 of it into thesize
+
+
+set itemdel to "|"
+
+if voice = "m" then
+
+
+put vinmale into vin
+put voutmale into vout
+put movieref into themovie
+else
+put vinfemale into vin
+put voutfemale into vout
+put moviereff into themovie
+end if
+
+
+put  round ((thesize/44100)*30 )into soundlength
+put (tc2frames(vout) - soundlength) into startframes
+
+if startframes < 0 then
+put "00:00:00:00" into vin
+else
+--    if soundlength > 50   then put frames2tc(tc2frames(vout) - soundlength) into vin
+put frames2tc(tc2frames(vout) - soundlength) into vin
+end if
+
+play file (folderforprefs&"videof:fix.aif")
+play file (tnprojpath&"data:targets:target" & targetlang &":" &  topic & ":" &voice & sndtoplay&".aif")
+get movie(themovie,stop)
+get movie(themovie,set,loopispalindrome,false)
+get movie(themovie,set,looping,false)
+
+
+get movie(themovie,set,editselection,vin,vout)
+get movie(themovie,set,playselection,true)
+
+get movie(themovie,start)
+
+
+
+put "" into temp
+repeat until temp = vout
+get movie(themovie,idle)
+put movie(themovie,get,currenttime) into temp
+end repeat
+
+
+wait until the sound is "done"
+wait 1
+if voice = "m" then
+playmaleidle
+else
+
+playfemaleidle
+end if
+set itemdel to ","
+global seqstatus
+if seqstatus ≠ "true" then get the mouseclick
+end playvideoq
+
+
+on newstudent
+global recordspath,studentname,allscores,lang,returncard,theprefs
+
+put char 1 to 20 of cd field "name" into studentname
+put studentname into cd field "name"
+if studentname ="" then exit newstudent 
+
+
+
+set itemdel to "|"
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+
+put "" into temp
+repeat with x = 1 to number of lines in studentdata
+if item 1 of line x of studentdata = studentname then put "already" into temp
+end repeat
+
+if temp = "already" then
+
+
+beep
+repeat 5 times
+show grc "cross"
+wait 8 ticks
+hide cd grc "cross"
+wait 3 ticks
+end repeat
+
+repeat with n = 1 to the length of studentname
+put empty into last char of cd field "name"
+wait 3 ticks
+end repeat
+
+click at the loc of cd field "name"
+put "" into studentname
+exit newstudent
+
+else
+
+put ((number of lines in studentdata)+1) into newline
+put studentname into item 1 of line newline of studentdata
+--number of uses
+put 0 into item 6 of line newline of studentdata
+
+put number of lines in studentdata into noofstudents
+if noofstudents >40 then
+
+end if
+
+end if
+
+
+open file theprefs
+write studentdata to file theprefs
+close file theprefs
+updaterecords
+
+
+set itemdel to ","
+end newstudent
+
+
+on setfont
+global lang,fonttouse
+put "geneva" into fonttouse
+if lang = 7  then put "Geneva CY" into fonttouse
+if lang = 18 then put "»⁄œ«œ" into fonttouse
+if lang = 19 then put "apple lisung light" into fonttouse
+if lang = 20 then put "osaka" into fonttouse
+if lang = 14 then put "helvetica ce" into fonttouse
+end setfont
+
+
+on applyfont
+global fonttouse
+if exists (cd field "names") then
+set the textfont of cd field "names" to fonttouse
+set the textsize of cd field "names" to 18
+--    set the textheight of cd field "names" to 16
+end if
+
+if exists (cd field "scores") then
+set the textfont of cd field "scores" to fonttouse
+set the textsize of cd field "scores" to 12
+--    set the textheight of cd field "scores" to 16
+end if
+
+
+if exists (cd field "name") then
+set the textfont of cd field "name" to fonttouse
+set the textsize of cd field "name" to 18
+
+end if
+
+if exists (cd field "thename") then
+set the textfont of cd field "thename" to fonttouse
+set the textsize of cd field "thename" to 12
+end if
+
+if exists (cd field "user") then
+set the textfont of cd field "user" to fonttouse
+set the textsize of cd field "user" to 9
+end if
+
+end applyfont
+
+on readrecords
+global studentname,theprefs,allscores,whatdone,weight,uses
+set itemdel to "|"
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+
+put lineoffset (studentname,studentdata) into studentline
+get hasmemory (8000000)  
+
+
+if studentname≠""  then 
+put item 2 of line studentline of studentdata into allscores
+put item 3 of line studentline of studentdata into whatdone
+--put weight into item 4 of line studentline of studentdata
+--number of uses
+put item 6 of line studentline of studentdata into uses
+
+put 0 into total
+set itemdel to ","
+repeat with x = 1 to 38
+if item x of allscores ≠ "x" then add item x of allscores to total
+end repeat  
+set itemdel to "|"
+
+end if
+
+
+
+set itemdel to ","
+
+end readrecords
+
+on updaterecords
+global studentname,theprefs,allscores,whatdone,weight 
+set itemdel to "|"
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+
+put lineoffset (studentname&"|",studentdata) into studentline
+get hasmemory (8000000)  
+
+--  
+if studentname≠""  then 
+put allscores into item 2 of line studentline of studentdata
+put whatdone into item 3 of line studentline of studentdata
+--put weight into item 4 of line studentline of studentdata
+
+put 0 into total
+set itemdel to ","
+repeat with x = 1 to 38
+if item x of allscores ≠ "x" then add item x of allscores to total
+end repeat  
+set itemdel to "|"
+
+put total into item 5 of line studentline of studentdata
+end if
+
+open file theprefs
+write studentdata to file theprefs
+close file theprefs
+
+set itemdel to ","
+
+end updaterecords
+
+
+Function readFile S
+open file S
+read from file S until eof 
+put it into D
+close file S
+return D
+end readFile
+
+Function getKey D, SI, TI, S
+put itemDel into oldDel
+set itemDel to "|"
+put lineoffset (S, D) into x
+--  repeat with x = 1 to number of lines in D
+--    if (item SI of line x of D = S) then exit repeat
+--  end repeat
+return item TI of line x of D
+set itemDel to oldDel
+end getKey
+
+on theend
+
+get hasmemory (8000000)
+updaterecords
+global studentname,theprefs,allscores,whatdone,weight 
+set itemdel to "|"
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+put lineoffset (studentname&"|",studentdata) into studentline
+get hasmemory (8000000)
+if studentname≠""  then 
+put item 6 of line studentline of studentdata + 1 into item 6 of line studentline of studentdata
+put the short date into item 7 of line studentline of studentdata
+end if
+open file theprefs
+write studentdata to file theprefs
+close file theprefs
+set itemdel to ","
+
+end theend

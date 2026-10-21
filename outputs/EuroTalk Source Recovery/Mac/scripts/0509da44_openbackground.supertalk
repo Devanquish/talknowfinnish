@@ -1,0 +1,223 @@
+on openbackground
+global score,quesno
+put 0 into quesno
+put 0 into score
+showscore
+openmovies
+
+
+global movieref,moviereff,voice
+put "f" into voice
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+
+
+-- temp till locked
+
+repeat with x = 1 to 10
+hide bg grc ("q"&x)
+end repeat
+
+end openbackground 
+
+
+on opencard
+get the mouseclick
+
+showscore
+askques
+
+-- temp till locked
+--  set the textfont of bg fld "score" to helvetica
+--  set the textstyle of bg fld "score" to "bold"
+--  set the textsize of bg fld "score" to 48
+
+end opencard
+
+
+
+on askques
+watch
+put "1,0,1,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0" into line 1 of questions
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1" into line 2 of questions
+put "0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0" into line 3 of questions
+put "0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into line 4 of questions
+put "0,0,0,0,0,0,0,1,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into line 5 of questions
+put "0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into line 6 of questions
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into line 7 of questions
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0" into line 8 of questions
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,1,1,0,0,0,0" into line 9 of questions
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,1,0,0,0,0,0,0,0" into line 10 of questions
+
+--  lock screen
+
+global tnprojpath,sndtoplay,chosen,theonetoask,quesno
+
+add one to quesno
+put item quesno of chosen into cardnumber
+
+--  if quesno = 11 then
+--    go cd "sub menu,body"
+--    exit askques
+--  end if
+
+show bg grc ("q"&quesno)  
+
+
+
+put 0 into zz
+repeat until zz ≠ 0
+put random(49) into x
+put item x of line cardnumber of questions into zz
+end repeat
+
+
+
+put x into theonetoask
+put "sh" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+
+playvideoq
+end askques
+
+
+on movestar
+watch
+global score,tnprojpath,targetlang,lang,folderforprefs
+
+put "495,373,531,406" & return &¬
+"491,368,535,411" & return &¬
+"488,366,538,412" & return &¬
+"484,369,541,408" & return &¬
+"479,378,546,400" & return &¬
+"475,385,552,395" & return &¬
+"469,368,557,414" & return &¬
+"461,349,564,434" & return &¬
+"453,332,573,450" & return &¬
+"443,319,583,457" & return &¬
+"431,317,595,452" & return &¬
+"416,333,610,433" & return &¬
+"401,374,627,402" & return &¬
+"385,358,642,445" & return &¬
+"371,312,655,510" & return &¬
+"364,269,663,546" & return &¬
+"360,238,667,545" into circcoords
+set the rect of cd grc "scorecirc" to line 1 of circcoords
+show cd grc "scorecirc"
+repeat with n = 1 to 17
+wait 3
+set the rect of cd grc "scorecirc" to line n of circcoords
+end repeat
+
+show cd grc "scorecircshad"
+hide cd grc "scorecirc"
+
+put score into cd fld "thescore"
+show cd fld "thescore"
+
+put "m,f" into mf
+
+put tnprojpath & "data:targets:target" & targetlang &":sc:" &item random (2) of mf & "sc" & score &".aif" into zzz 
+play file zzz 
+
+
+wait until the sound is "done"
+if score ≥ 50 then
+wait 10
+
+put tnprojpath & "data:sources:" & lang &"source:general:aif:" &lang &"wdone.mp3" into zzz 
+play file zzz
+
+wait until the sound is "done"
+else
+wait 60
+end if
+
+hand
+
+hide cd grc "scorecircshad"
+hide cd fld "thescore"
+set the loc of cd grc "scorecirc" to 1212,188
+end movestar
+
+
+
+
+
+on clickonitem
+watch
+global tnprojpath,sndtoplay,chosen,theonetoask,score,quesno
+--set the loc of cd grc "hilite" to the loc of the target
+put the short name of the target into temp
+repeat with x = 1 to 6
+put empty into char 1 of temp
+end repeat
+
+if temp = theonetoask then
+show cd graphic "tick" at the loc of the target
+playvideoy
+repeat with x = 1 to 5
+put score + 1 into score
+
+play "bing"
+showscore
+wait until the sound is "done"
+
+
+end repeat
+
+
+
+
+
+hide cd graphic "tick"
+if quesno = 10 then
+go cd "sub menu,shopping"
+
+exit clickonitem
+end if
+
+go cd ("quiz,shopping,hard"& item quesno+1 of chosen)
+
+else
+put "sh" & temp into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+show cd graphic "cross" at the loc of the target
+playvideon
+hide cd graphic "cross"
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+
+put "sh" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+end if
+hand
+end clickonitem
+
+on showscore
+global score
+put score into bg field "score"
+end showscore
+
+on closecard
+get hasmemory (800000000)
+end closecard 
+
+on closebackground
+global allscores,score
+if (score = 0 and item 16 of allscores = "x") or (score > 0) then put score into item 16 of allscores
+hide cd graphic "tick"
+hide cd graphic "cross"
+movestar
+--  hide cd grc star
+--  hide cd fld "thescore"
+remove movies
+end closebackground 
+ 

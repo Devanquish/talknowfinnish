@@ -1,0 +1,312 @@
+
+on opencard
+global score,beenasked,quesno,chosen,voice
+put "f" into voice
+openmovies
+global movieref,moviereff
+--get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+--playmaleidle
+playfemaleidle
+
+put empty into chosen
+
+put "0,0,0,0,0,0,0,0,0,0,0,0" into beenasked
+put 0 into score
+put 0 into quesno
+showscore
+askques
+
+end opencard
+
+
+
+on etsettime originx,originy,etsize,etwatch
+
+put "small"& etwatch into minhand
+put "big"& etwatch into hourhand
+global hours,minutes
+
+put etsize + 15 into hypoptenuse
+put etsize+12 into middlehypotenuse
+put 3 into smallhypotenuse
+
+
+--now set hours
+put hours*5 + (minutes/60)*5 into temp
+
+put ((temp-5)*pi)/ 30 into angle1
+put ((temp+5)*pi)/ 30 into angle2
+put (temp*pi)/ 30 into angle3
+put ((temp-1.1)*pi)/ 30 into angle4
+put ((temp+1.1)*pi)/ 30 into angle5
+
+put  round(smallhypotenuse * the sin of angle1) into x1
+put  round(smallhypotenuse * the cos of angle1) into y1
+put  round(smallhypotenuse * the sin of angle2) into x5
+put  round(smallhypotenuse * the cos of angle2) into y5
+
+
+
+put  round(hypoptenuse * the sin of angle3) into x3
+put  round(hypoptenuse * the cos of angle3) into y3
+
+put  round(middlehypotenuse * the sin of angle4) into x2
+put  round(middlehypotenuse * the cos of angle4) into y2
+put  round(middlehypotenuse * the sin of angle5) into x4
+put  round(middlehypotenuse * the cos of angle5) into y4
+
+set the points of cd graphic minhand to originx+x1,originy-y1,originx+x2,originy-y2,originx+x3,originy-y3,originx+x4,originy-y4,originx+x5,originy-y5,originx+x1,originy-y1
+
+-- now this sets minutes
+
+
+global minutes
+put etsize + 25 into hypoptenuse
+put etsize+15 into middlehypotenuse
+put 3 into smallhypotenuse
+
+
+put ((minutes-5)*pi)/ 30 into angle1
+put ((minutes+5)*pi)/ 30 into angle2
+put (minutes*pi)/ 30 into angle3
+put ((minutes-1.1)*pi)/ 30 into angle4
+put ((minutes+1.1)*pi)/ 30 into angle5
+
+put  round(smallhypotenuse * the sin of angle1) into x1
+put  round(smallhypotenuse * the cos of angle1) into y1
+put  round(smallhypotenuse * the sin of angle2) into x5
+put  round(smallhypotenuse * the cos of angle2) into y5
+
+
+
+put  round(hypoptenuse * the sin of angle3) into x3
+put  round(hypoptenuse * the cos of angle3) into y3
+
+put  round(middlehypotenuse * the sin of angle4) into x2
+put  round(middlehypotenuse * the cos of angle4) into y2
+put  round(middlehypotenuse * the sin of angle5) into x4
+put  round(middlehypotenuse * the cos of angle5) into y4
+
+set the points of cd graphic hourhand to originx+x1,originy-y1,originx+x2,originy-y2,originx+x3,originy-y3,originx+x4,originy-y4,originx+x5,originy-y5,originx+x1,originy-y1
+
+end etsettime
+
+
+
+
+on askques
+watch
+global sndtoplay,chosen,theonetoask,score,beenasked,quesno,hours,minutes
+add 1 to quesno
+--put quesno
+if quesno = 11 then
+repeat with x = 1 to 3
+show cd grc "thumbup"
+wait 30
+hide cd grc "thumbup"
+wait 30
+end repeat
+
+go cd "sub menu,time"
+exit askques
+end if
+show cd grc ("q"&quesno)
+repeat with x = 1 to 4
+put random(12) into hours
+put (random(13)-1)*5 into minutes 
+put item 1 of the loc of cd grc "centre1" into x1
+put item 2 of the loc of cd grc "centre1" into y1
+etsettime x1,y1,14,1
+put random(12) into hours
+put (random(13)-1)*5 into minutes
+--etsettime 164,160,13,2
+put item 1 of the loc of cd grc "centre2" into x1
+put item 2 of the loc of cd grc "centre2" into y1
+etsettime x1,y1,13,2
+
+put random(12) into hours
+put (random(13)-1)*5 into minutes
+--etsettime 279,160,14,3
+put item 1 of the loc of cd grc "centre3" into x1
+put item 2 of the loc of cd grc "centre3" into y1
+etsettime x1,y1,14,3
+
+put random(12) into hours
+put (random(13)-1)*5 into minutes
+--etsettime 398,160,12,4
+put item 1 of the loc of cd grc "centre4" into x1
+put item 2 of the loc of cd grc "centre4" into y1
+etsettime x1,y1,12,4
+
+
+end repeat
+
+-- now choose a time from 1 to 12
+
+-- first choose theonetoask
+put 1 into zz
+repeat until zz ≠ 1
+put random(12) into x
+put item x of beenasked into zz
+end repeat
+put x into item 1 of chosen
+put x into theonetoask
+--now make sure that beenasked is updated
+put 1 into item theonetoask of beenasked
+
+--now choose three more from any of the others (except the chosen one
+put "0,0,0,0,0,0,0,0,0,0,0,0" into allofthem
+put 1 into item theonetoask of allofthem
+
+repeat with temp = 2 to 4
+put 1 into zz
+repeat until zz ≠ 1
+put random(10) into x
+put item x of allofthem into zz
+end repeat
+put 1 into item x of allofthem
+put x into item temp of chosen
+end repeat
+
+put shuffle(chosen) into chosen
+
+put 0 into minutes
+
+put item 1 of chosen into hours
+put item 1 of the loc of cd grc "centre1" into x1
+put item 2 of the loc of cd grc "centre1" into y1
+etsettime x1,y1,14,1
+
+put item 2 of chosen into hours
+put item 1 of the loc of cd grc "centre2" into x1
+put item 2 of the loc of cd grc "centre2" into y1
+etsettime x1,y1,13,2
+
+put item 3 of chosen into hours
+put item 1 of the loc of cd grc "centre3" into x1
+put item 2 of the loc of cd grc "centre3" into y1
+etsettime x1,y1,14,3
+
+put item 4 of chosen into hours
+put item 1 of the loc of cd grc "centre4" into x1
+put item 2 of the loc of cd grc "centre4" into y1
+etsettime x1,y1,12,4
+
+put theonetoask into hours
+
+put "h" & theonetoask & "m0" into sndtoplay
+
+put converttime (sndtoplay) into sndtoplay
+get hasmemory (800000000)
+playvideoq
+end askques
+
+
+function converttime yuktime
+repeat with n = 1 to 36
+if item n of cd fld "timelookup" = yuktime then 
+put ("t"&n) into newtime
+exit repeat
+end if
+end repeat
+return newtime
+end converttime
+
+
+on clickonitem
+
+global sndtoplay,chosen,theonetoask,score,quesno,tnprojpath
+if score<0 then exit clickonitem
+watch
+put the short name of the target into temp
+
+put empty into char 1 of temp
+
+if item temp of chosen = theonetoask then
+show cd graphic "tick" at the loc of the target
+wait 30
+playvideoy
+
+hide cd graphic "tick"
+--    put "1208,1146,1084,1022,960,898,836,774,712,712" into armpos
+put "1221,1151,1081,1011,941,871,801,731,661,521" into armpos
+put "1104,1038,968,903,837,770,703,636,577,521" into armpos
+
+set the loc of cd grc "arm" to item quesno of armpos,269
+
+
+repeat with x = 1 to 5
+put score + 1 into score
+
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat
+--if quesno < 10 then
+put score * (-1) into score
+get hasmemory (800000000)
+exit clickonitem
+--end if
+
+else
+put "h" &  item temp of chosen & "m0" into sndtoplay  
+put converttime (sndtoplay) into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+show cd graphic "cross" at the loc of the target
+playvideon
+hide cd graphic "cross"
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+
+put "h" & theonetoask & "m0" into sndtoplay
+
+put converttime (sndtoplay) into sndtoplay
+
+get hasmemory (800000000)
+playvideoq
+end if
+
+hand
+end clickonitem
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+askques
+end if
+end idle
+
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+
+
+
+on closecard
+global allscores,score
+remove movies
+if (score = 0 and item 13 of allscores = "x") or (score > 0) then put score into item 13 of allscores
+--  lock screen
+--  unlock screen
+movestar
+-- temp until locked
+repeat with x = 1 to 10
+hide cd grc( "q" & x)
+end repeat
+set the loc of cd grc "arm" to 1511,269
+
+--hide cd grc star
+-- hide cd fld "thescore"
+get hasmemory(8000000)
+end closecard 

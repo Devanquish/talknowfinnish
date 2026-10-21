@@ -1,0 +1,6 @@
+on mouseup
+global flagpos,countryid
+put flagpos  + 3 into countryid
+set the loc of cd grc "cursor" to the loc of me
+clickonflag
+end mouseup

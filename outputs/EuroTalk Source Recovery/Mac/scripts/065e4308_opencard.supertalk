@@ -1,0 +1,117 @@
+on opencard
+global tnprojpath,lang,studentname,allscores,flashstate
+put "dis" into flashstate
+put studentname into cd fld "name"
+
+set the idleticks to 30
+
+
+get the mouseclick
+get hasmemory(8000000)
+
+
+
+updaterecords
+global theprefs
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+
+set itemdel to "|"
+put sortfieldbyitem (studentdata,5) into studentdata
+
+applyfont
+set the textsize of cd field "scores" to 18
+
+repeat with x = 1 to 8
+put item 1 of line x of studentdata & return after cd fld "names"
+put item 5 of line x of studentdata & return after cd fld "scores"
+end repeat
+set itemdel to ","
+doblob
+
+end opencard 
+
+
+
+on doblob
+global flashstate
+set the picturedata of cd graphic "award" to none
+global tnprojpath, lang,allscores,flashprint,total
+play sound using QuickTime file tnprojpath & "data:interface:award:scale.WAV"
+put 0 into total
+repeat with x = 1 to 38
+if item x of allscores ≠ "x" then add item x of allscores to total
+end repeat
+
+put total into tempscore
+if (tempscore > 1800) then put 1800 into tempscore
+
+set the loc of cd grc "blob" to 2+item 1 of the points of cd grc "blobguide",3+item 2 of the points of cd grc "blobguide"
+put the points of cd grc "blobguide" into thepath
+put round(tempscore/1800 * 73) into pnum
+repeat with n = 1 to pnum
+move cd grc "blob" to 2+item n*2-1 of thepath,3+item n*2 of thepath nudge 1
+put round(1800/73 * n) into cd field "thescore"
+wait 2
+end repeat
+put tempscore into cd field "thescore"
+if tempscore < 900 then
+set the picturedata of cd graphic "award" to tnprojpath & "data:sources:" &lang & "source:general:" & "awardno.png"
+end if
+if tempscore ≥900 and tempscore <1200 then
+set the picturedata of cd graphic "award" to tnprojpath & "data:sources:" &lang & "source:general:" & "awardok.png"
+play sound using QuickTime file tnprojpath & "data:interface:award:bading.WAV"
+send mouseup to cd grc "bronzespin"
+end if
+if tempscore ≥1200 and tempscore <1500 then 
+set the picturedata of cd graphic "award" to tnprojpath & "data:sources:" &lang & "source:general:" & "awardok.png"
+play sound using QuickTime file tnprojpath & "data:interface:award:sading.WAV"
+send mouseup to cd grc "silverspin"
+end if
+if tempscore ≥1500 then 
+set the picturedata of cd graphic "award" to tnprojpath & "data:sources:" &lang & "source:general:" & "awardok.png"
+play sound using QuickTime file tnprojpath & "data:interface:award:gading.WAV"
+send mouseup to cd grc "goldspin"
+end if
+if tempscore = 1800 then
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:applause.wav""
+end if
+if tempscore ≥900 then
+put tnprojpath & "data:sources:" & lang &"source:general:aif:" &lang &"wrdk.mp3" into zzz
+put "yes" into flashprint
+put "on" into flashstate
+show cd grc "print"
+
+else
+put tnprojpath & "data:sources:" & lang &"source:general:aif:" &lang &"wrdn.mp3" into zzz 
+put "no" into flashprint
+
+end if
+play stop
+play file zzz
+
+
+end doblob
+
+on idle
+global flashprint,flashstate
+if flashstate = "dis" then exit idle
+if flashstate is empty or flashstate = "off" then
+set the sourcerect of cd grc "print" to (the width of cd grc "print"*3),0,(the width of cd grc "print"*4),the height of cd grc "print"
+put "on" into flashstate
+else
+set the sourcerect of cd grc "print" to 0,0,(the width of cd grc "print"),the height of cd grc "print"
+put "off" into flashstate
+end if
+end idle 
+
+
+
+
+on closecard
+set the idleticks to 0
+set the sourcerect of cd grc "print" to (the width of cd grc "print"),0,(the width of cd grc "print"*2),the height of cd grc "print"
+end closecard
+

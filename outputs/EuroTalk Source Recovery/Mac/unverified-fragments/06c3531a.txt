@@ -1,0 +1,15 @@
+property required_version : "6.0"
+tell application "iTunes"
+try
+with timeout of 30 seconds
+activate
+set this_version to the version as string
+if this_version is not greater than or equal to the required_version then
+return this_version
+end if
+end timeout
+on error
+return "error"
+end try
+return "success"
+end tellˇ˛

@@ -1,0 +1,101 @@
+on idle
+updateVolume false
+end idle
+
+on opencard
+set the idleTicks to 20
+updateVolume true
+
+global lang,tnprojpath,targetlang,scrollnum,allhelplangs
+
+set the picturedata of cd grc "theflags" to tnprojpath & "data:sources:theflags.png"
+--  --  --  set the picturedata of cd graphic cdfront to tnprojpath & "data:sources:" &targetlang & "source:general:" & "cdfront" & ".png"
+--  --  --  if exists (file,tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png") then
+--  --  --    set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+--  --  --  else
+--  --  --    set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &targetlang & "source:general:" & "default" & targetlang & ".png"
+--  --  --  end if
+
+set itemdel to ","
+
+repeat with n = 1 to number of items in allhelplangs
+if lang = item n of allhelplangs then exit repeat
+end repeat
+
+
+--set initial scroll of "theflags" here
+put the top of cd grc "theflags" into flagstarttop
+
+set the top of cd grc "theflags" to 485 - (n*30)
+
+if the bottom of cd grc "theflags"< 613 then set the bottom of cd grc "theflags" to 613
+if the top of cd grc "theflags">415 then set the top of cd grc "theflags" to 415
+
+--  if the top of cd grc "theflags">flagstarttop then set the top of cd grc "theflags" to flagstarttop
+show cd grc "theflags"
+
+
+if the top of cd grc "theflags" < flagstarttop then show cd grc "up"
+if the bottom of cd grc "theflags" > 324 then show cd grc "down"
+
+
+set the top of cd grc "cover" to the top of cd grc "theflags" + (n-1)*30
+
+set the picturedata of cd graphic cdfront to tnprojpath & "data:sources:" &targetlang & "source:general:" & "cdfront" & ".png"
+--  set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+if exists (file,tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png") then
+set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+else
+set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &targetlang & "source:general:" & "default" & targetlang & ".png"
+end if
+
+
+show cd grc "cover"
+set the cursor to "hand"
+end opencard 
+
+
+on showhilite
+global allhelplangs,lang
+repeat with n = 1 to number of items in allhelplangs
+if lang = item n of allhelplangs then exit repeat
+end repeat
+set the top of cd grc "cover" to the top of cd grc "theflags" + (n-1)*30
+show cd grc "cover"
+end showhilite
+
+
+on hello
+global lang,tnprojpath
+play stop
+get hasmemory (8000000)
+
+
+put the long time into items
+convert items to dateitems
+
+put item 4 of items into hourofday
+
+if hourofday < 12 then
+put "gm" into temp
+else
+if hourofday < 18 then
+put "ga" into temp
+else
+put "ge" into temp
+end if
+end if
+
+
+put tnprojpath &"data:sources:" & lang &"source:general:aif:"  & lang&temp & ".mp3" into zzz 
+play file zzz
+
+
+
+end hello
+
+
+on closecard
+setfont
+end closecard
+

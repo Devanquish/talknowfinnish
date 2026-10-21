@@ -1,0 +1,1103 @@
+{
+  "className": "TForm_TimeHard",
+  "name": "Form_TimeHard",
+  "inherited": true,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 161,
+    "Top": 305,
+    "Caption": "Form_TimeHard",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": true,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBIndex": 0
+      },
+      "children": [
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Help",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_HelpClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Quit",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_QuitClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Play",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_PlayClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Score",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 7,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_EndScore",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 8,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Hands1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 9,
+          "properties": {
+            "Tag": 1,
+            "Left": 176,
+            "Top": 165,
+            "Width": 106,
+            "Height": 111,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 36,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "ItemClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Hands2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 10,
+          "properties": {
+            "Tag": 2,
+            "Left": 358,
+            "Top": 204,
+            "Width": 106,
+            "Height": 111,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 36,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "ItemClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Hands3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 11,
+          "properties": {
+            "Tag": 3,
+            "Left": 546,
+            "Top": 202,
+            "Width": 106,
+            "Height": 111,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 36,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "ItemClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Hands4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 12,
+          "properties": {
+            "Tag": 4,
+            "Left": 712,
+            "Top": 179,
+            "Width": 106,
+            "Height": 111,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 36,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "ItemClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 13,
+          "properties": {
+            "Left": 263,
+            "Top": 467,
+            "Width": 42,
+            "Height": 69,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 14,
+          "properties": {
+            "Left": 312,
+            "Top": 472,
+            "Width": 48,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 3,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 15,
+          "properties": {
+            "Left": 361,
+            "Top": 478,
+            "Width": 45,
+            "Height": 58,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 4,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 16,
+          "properties": {
+            "Left": 410,
+            "Top": 474,
+            "Width": 38,
+            "Height": 62,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 5,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock5",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 17,
+          "properties": {
+            "Left": 459,
+            "Top": 477,
+            "Width": 48,
+            "Height": 59,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 6,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock6",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 18,
+          "properties": {
+            "Left": 507,
+            "Top": 475,
+            "Width": 47,
+            "Height": 61,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 7,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock7",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 19,
+          "properties": {
+            "Left": 556,
+            "Top": 469,
+            "Width": 52,
+            "Height": 67,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 8,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock8",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 20,
+          "properties": {
+            "Left": 605,
+            "Top": 470,
+            "Width": 54,
+            "Height": 66,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 9,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock9",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 21,
+          "properties": {
+            "Left": 654,
+            "Top": 463,
+            "Width": 45,
+            "Height": 73,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 10,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Clock10",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 22,
+          "properties": {
+            "Left": 703,
+            "Top": 437,
+            "Width": 47,
+            "Height": 99,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Cross",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 23,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Tick",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 24,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_MaleSpeaker",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "EtCM_MaleSpeakerClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_FemaleSpeaker",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "EtCM_FemaleSpeakerClick"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_General",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Background",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 768,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 16777216,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1024,
+                "DIB.FilePath": "Interface\\Time\\Hard\\TimeHardBG.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "ClockHands",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 111,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 3816,
+                "DIB.FilePath": "Interface\\Time\\Easy\\ClockHandStrip.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock1",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 69,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 19014178,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 42,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock1.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock2",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 32435950,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 48,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock2.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock3",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 58,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 19014178,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 45,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock3.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_005.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock4",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 62,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 26843596,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 38,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock4.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_006.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock5",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 59,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 26843596,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 48,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock5.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_007.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock6",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 61,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 23501209,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 47,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock6.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_008.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock7",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 67,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 26843596,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 52,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock7.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_009.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock8",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 66,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 20145817,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 54,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock8.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_010.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock9",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 73,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 22369621,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 45,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock9.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_011.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Clock10",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 99,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 47,
+                "DIB.FilePath": "Interface\\Time\\Hard\\Clocks\\Clock10.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEHARD_012.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 9,
+        "Top": 89
+      },
+      "children": []
+    },
+    {
+      "className": "TEtStateList",
+      "name": "EtStateList1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "States": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "Name": "PauseAtStart",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 500
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "StartQuestion",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1StartQuestionEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayWord",
+                "Triggers": {
+                  "set": [
+                    "ettMouseAction"
+                  ]
+                },
+                "OnEntry": "EtStateList1SayWordEntry",
+                "OnExit": "EtStateList1SayWordExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Wrong",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WrongEntry",
+                "OnExit": "EtStateList1WrongExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "No",
+                "NextName": "SayWord",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1NoEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Right",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1RightEntry",
+                "OnExit": "EtStateList1RightExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "ShowClock",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 200,
+                "OnEntry": "EtStateList1ShowClockEntry",
+                "OnExit": "EtStateList1ShowClockExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "IncScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1IncScoreEntry",
+                "OnExit": "EtStateList1IncScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Next",
+                "OnExit": "EtStateList1NextExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "PauseAtEnd",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "ShowScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1ShowScoreEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 1000,
+                "OnEntry": "EtStateList1SayScoreEntry",
+                "OnExit": "EtStateList1SayScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WellDone",
+                "Triggers": {
+                  "set": [
+                    "ettNext",
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WellDoneEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Finished"
+              }
+            }
+          ]
+        },
+        "OnStart": "EtStateList1Start",
+        "OnStop": "EtStateList1Stop",
+        "Left": 8,
+        "Top": 129
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_TIMEHARD",
+  "parsedBytes": 9208,
+  "resourceBytes": 9208
+}

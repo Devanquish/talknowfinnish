@@ -1,0 +1,6 @@
+on mouseup
+hide me
+click at the mouseloc
+show me
+end mouseup 
+

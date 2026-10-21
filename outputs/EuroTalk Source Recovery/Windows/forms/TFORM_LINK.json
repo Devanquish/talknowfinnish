@@ -1,0 +1,213 @@
+{
+  "className": "TForm_Link",
+  "name": "Form_Link",
+  "inherited": false,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 283,
+    "Top": 202,
+    "BorderStyle": "bsNone",
+    "Caption": "Form_Link",
+    "ClientHeight": 768,
+    "ClientWidth": 1024,
+    "Color": "clBtnFace",
+    "Font.Charset": "DEFAULT_CHARSET",
+    "Font.Color": "clWindowText",
+    "Font.Height": -11,
+    "Font.Name": "MS Sans Serif",
+    "Font.Style": {
+      "set": []
+    },
+    "OldCreateOrder": false,
+    "Scaled": false,
+    "ShowHint": true,
+    "OnCreate": "FormCreate",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 0,
+        "Top": 0,
+        "Width": 1024,
+        "Height": 768,
+        "DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBIndex": 0,
+        "TileMethod": "tmCenter",
+        "Align": "alClient",
+        "BorderDrawPosition": "bdOverControls",
+        "TabOrder": 0,
+        "UseDockManager": true
+      },
+      "children": [
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Exit",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 955,
+            "Top": 707,
+            "Width": 46,
+            "Height": 46,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBBS_ExitClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Button",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 148,
+            "Top": 499,
+            "Width": 98,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "DIBBS_ButtonClick"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_General",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Background",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 768,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 16777216,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1024,
+                "DIB.FilePath": "Interface\\Link\\LinkBG.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_LINK_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "ExitBtn",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 46,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 26303327,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 184,
+                "DIB.FilePath": "Interface\\Link\\exitbtn.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_LINK_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 98,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 23502928,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 392,
+                "DIB.FilePath": "Interface\\Link\\LinkStrip.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_LINK_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 2,
+        "Top": 89
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_LINK",
+  "parsedBytes": 2040,
+  "resourceBytes": 2040
+}

@@ -1,0 +1,49 @@
+on opencard
+global thetargets,tnprojpath,allhelplangs,tlit,allscores,whatdone,targetlang
+set itemdel to "|"
+
+
+
+
+global weblink
+-- first display the image if it exists.
+put tnprojpath&"data:interface:end:customend.txt" into filetouse
+
+if exists (file, filetouse) then
+open file filetouse
+read from file filetouse until eof
+put it into thedata
+close file filetouse
+
+put  tnprojpath&"data:interface:end:"& line 1 of thedata into pictodisplay
+set the picturedata of cd grc "thestartimage" to pictodisplay
+
+-- set up the start button
+set itemdel to "|"
+put lineoffset ("end|",thedata) into linetouse
+set the rect of cd btn "start" to item 2 of line linetouse of thedata
+show cd btn "start"
+
+-- set up the web button if this line exists in text file
+if thedata contains "web" then
+put lineoffset ("web",thedata) into linetouse
+set the rect of cd btn "web" to item 2 of line linetouse of thedata
+put item 3 of line linetouse of thedata  into weblink
+show cd btn "web"
+else
+hide cd btn "web"
+end if
+
+else
+close all windows
+
+
+end if
+
+
+
+
+
+end opencard
+
+

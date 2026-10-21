@@ -1,0 +1,5 @@
+on opencard
+global recordspath
+put cd field "network" of cd 1 of project recordspath into bg fld "licensee"
+
+end opencard 

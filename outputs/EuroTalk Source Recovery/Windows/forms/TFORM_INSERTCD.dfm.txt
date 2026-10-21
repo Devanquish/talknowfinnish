@@ -1,0 +1,100 @@
+object Form_InsertCD: TForm_InsertCD
+  Left = 456
+  Top = 532
+  BorderStyle = "bsDialog"
+  Caption = "Insert CD or DVD"
+  ClientHeight = 241
+  ClientWidth = 367
+  Color = "clBtnFace"
+  Font.Charset = "DEFAULT_CHARSET"
+  Font.Color = "clWindowText"
+  Font.Height = -11
+  Font.Name = "MS Sans Serif"
+  Font.Style = {"set": []}
+  OldCreateOrder = true
+  Position = "poScreenCenter"
+  OnClose = "FormClose"
+  OnCreate = "FormCreate"
+  OnShow = "FormShow"
+  PixelsPerInch = 96
+  TextHeight = 13
+  object Panel1: TPanel
+    Left = 7
+    Top = 8
+    Width = 352
+    Height = 195
+    BevelInner = "bvRaised"
+    BevelOuter = "bvLowered"
+    ParentColor = true
+    TabOrder = 0
+    object ProgramIcon: TImage
+      Left = 8
+      Top = 8
+      Width = 180
+      Height = 179
+      AutoSize = true
+      Picture.Data = {"binary": "binary/TFORM_INSERTCD_001.bin", "bytes": 37263, "sha256": "b8d117f8b9e85919da6edff609ad304231102ed493fba4bdf668d2dbd91f38ed"}
+      Stretch = true
+      IsControl = true
+    end
+    object Label1: TLabel
+      Left = 208
+      Top = 67
+      Width = 120
+      Height = 62
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "Label1"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clWindowText"
+      Font.Height = -13
+      Font.Name = "Arial"
+      Font.Style = {"set": []}
+      ParentFont = false
+      WordWrap = true
+    end
+  end
+  object BitBtn_OK: TBitBtn
+    Left = 199
+    Top = 210
+    Width = 75
+    Height = 25
+    Caption = "OK"
+    Default = true
+    TabOrder = 1
+    OnClick = "BitBtn_OKClick"
+    Glyph.Data = {"binary": "binary/TFORM_INSERTCD_002.bin", "bytes": 690, "sha256": "1ff06f64a342ac7d853359cf824c60e5c03aa4e905ba28e2f57832148650eab5"}
+  end
+  object BitBtn_Cancel: TBitBtn
+    Left = 282
+    Top = 210
+    Width = 75
+    Height = 25
+    Caption = "Cancel"
+    TabOrder = 2
+    OnClick = "BitBtn_CancelClick"
+    Glyph.Data = {"binary": "binary/TFORM_INSERTCD_003.bin", "bytes": 730, "sha256": "a86c74d5d02b3acbcd7c4415b730cbf7d8444493d99647ea9a81176a30089d61"}
+  end
+  object BitBtn_Browse: TBitBtn
+    Left = 9
+    Top = 210
+    Width = 75
+    Height = 25
+    Caption = "Browse"
+    TabOrder = 3
+    OnClick = "BitBtn_BrowseClick"
+    Glyph.Data = {"binary": "binary/TFORM_INSERTCD_004.bin", "bytes": 366, "sha256": "cb7a25afdfa0a4d37f24174509e4ea1a3183f14f7661beac59ffd2d578905e22"}
+  end
+  object Timer1: TTimer
+    Enabled = false
+    OnTimer = "Timer1Timer"
+    Left = 128
+    Top = 207
+  end
+  object OpenDialog1: TOpenDialog
+    FileName = "(any file)"
+    Title = "Please locate data directory"
+    Left = 164
+    Top = 206
+  end
+end

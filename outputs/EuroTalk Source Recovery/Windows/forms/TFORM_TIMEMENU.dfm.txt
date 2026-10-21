@@ -1,0 +1,60 @@
+inherited Form_TimeMenu: TForm_TimeMenu
+  Caption = "Form_TimeMenu"
+  OldCreateOrder = true
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    DIBImageList = "DIBVIL_General"
+    IndexImage.DIBImageList = "DIBVIL_General"
+    IndexImage.DIBIndex = 0
+    inherited DIBImage_Captions: TDIBImage
+      Left = 365
+      Top = 310
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+    end
+    inherited DIBBS_Practice: TDIBButtonStrip
+      Left = 406
+      Top = 236
+      Width = 76
+      Height = 78
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      OnClick = "DIBBS_PracticeClick"
+    end
+    inherited DIBBS_Speak: TDIBButtonStrip
+      OnClick = "DIBBS_SpeakClick"
+    end
+    inherited DIBBS_Easy: TDIBButtonStrip
+      Left = 398
+      Top = 346
+      Width = 96
+      Height = 71
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 3
+      OnClick = "DIBBS_EasyClick"
+    end
+    inherited DIBBS_Hard: TDIBButtonStrip
+      Left = 560
+      Top = 333
+      Width = 69
+      Height = 96
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      OnClick = "DIBBS_HardClick"
+    end
+    inherited DIBBS_Print: TDIBButtonStrip
+      OnClick = "DIBBS_PrintClick"
+    end
+  end
+  object DIBVIL_General: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Background", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 768, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 16777216, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1024, "DIB.FilePath": "Interface\\Time\\SubMenu\\TimeSubMenu.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_TIMEMENU_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Captions", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 240, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 302, "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\SUBMENU.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_TIMEMENU_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Practice", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 78, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 304, "DIB.FilePath": "Interface\\Time\\SubMenu\\TimePracBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_TIMEMENU_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Easy", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 71, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 384, "DIB.FilePath": "Interface\\Time\\SubMenu\\TimeEasyBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_TIMEMENU_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Hard", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 96, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 276, "DIB.FilePath": "Interface\\Time\\SubMenu\\timehardbtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_TIMEMENU_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 9
+    Top = 52
+  end
+end

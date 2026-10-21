@@ -1,0 +1,20 @@
+on mouseenter
+show cd grc ("roll"&the short name of me)
+end mouseenter
+
+
+on mousedown
+show cd grc ("in"&the short name of me)
+hide cd grc ("roll"&the short name of me)
+end mousedown
+
+on mouseleave
+hide cd grc ("roll"&the short name of me)
+hide cd grc ("in"&the short name of me)
+end mouseleave
+
+on mouseup
+clickonitem
+hide cd grc ("roll"&the short name of me)
+hide cd grc ("in"&the short name of me)
+end mouseup

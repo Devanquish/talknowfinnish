@@ -1,0 +1,27 @@
+on mouseup
+global vin,vout,movieidfrank
+get movie(movieidfrank,set,rectangle,rect of cd grc "fpics")
+set the movieidle to true
+
+put "00:00:00:02" into vin
+put "00:00:05:26" into vout
+
+
+get movie(movieidfrank,stop)
+get movie(movieidfrank,set,currenttime,vin)
+
+
+get movie(movieidfrank,start)
+
+put "" into temp
+repeat until temp = "true"
+get movie(movieidfrank,idle)
+put movie(movieidfrank,get,isdone) into temp
+end repeat
+get movie(movieidfrank,remove)
+
+--  put the ticks
+
+end mouseup
+
+

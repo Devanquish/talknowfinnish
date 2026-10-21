@@ -1,0 +1,52 @@
+
+
+
+
+on opencard
+global recordspath,tenblock,noofcards,tnprojpath,lang,theprefs,studentdata
+
+set the cursor to hand
+
+put "" into cd fld "names"
+
+set the picturedata of cd graphic "studrec1" to tnprojpath & "data:sources:" &lang & "source:general:" & "studrec1" & ".png"
+set the picturedata of cd graphic "studrec2" to tnprojpath & "data:sources:" &lang & "source:general:" & "studrec2" & ".png"
+set the picturedata of cd graphic "studrec3" to tnprojpath & "data:sources:" &lang & "source:general:" & "studrec3" & ".png"
+set the picturedata of cd graphic "studrec4" to tnprojpath & "data:sources:" &lang & "source:general:" & "studrec4" & ".png"
+
+--updaterecords
+
+
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+
+set itemdel to "|"
+
+repeat with x = 1 to number of lines in studentdata
+
+put item 1 of line x of studentdata into line x of cd fld "names"
+end repeat
+set itemdel to ","
+
+put the number of lines of cd field "names" into nl
+put the textsize of cd field "names" * 1.35 into textheightccd
+if nl*textheightccd > the height of cd field "names" then hide cd grc "downdisable"
+
+--  put "card scriopt" & return & studentdata & return & return after cd fld "theerrors"
+
+applyfont
+end opencard 
+
+
+
+on closecard
+show cd grc "boxcover"
+hide cd grc "bronzebig"
+hide cd grc "silverbig"
+hide cd grc "goldbig"
+end closecard 
+
+
+

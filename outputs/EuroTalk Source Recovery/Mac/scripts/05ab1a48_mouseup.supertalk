@@ -1,0 +1,3 @@
+on mouseup
+click at the topleft of cd btn "volume slider"
+end mouseup

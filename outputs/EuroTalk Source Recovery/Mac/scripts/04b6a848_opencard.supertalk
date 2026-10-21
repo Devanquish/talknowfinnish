@@ -1,0 +1,169 @@
+
+on opencard
+global score,beenasked,quesno,chosen,voice
+put "m" into voice
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+
+put empty into chosen
+
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into beenasked
+put 0 into score
+put 0 into quesno
+showscore
+askques
+
+end opencard
+
+
+
+on askques
+watch
+global sndtoplay,chosen,theonetoask,beenasked,quesno,tnprojpath
+set cursor to "watch"
+put quesno + 1 into quesno
+if quesno = 11 then
+
+show cd grc "cork" at 325,184
+wait 20 ticks
+play sound using QuickTime file tnprojpath & "data:interface:numbers:hard:pop.WAV"
+
+repeat with x = 1 to 100
+wait 1
+set the loc of cd grc "cork" to 325,184-2*x
+end repeat
+wait until the sound is "done"
+wait 30 ticks
+
+hide cd grc "object10"
+go cd "sub menu,numbers"
+exit askques
+end if
+show cd grc ("q"&quesno)
+
+--  setqtloc random(2)
+
+put 1 into zz
+repeat until zz ≠ 1
+put random(20) into x
+put item x of beenasked into zz
+end repeat
+
+put x into theonetoask
+--now make sure that beenasked is updated
+put 1 into item theonetoask of beenasked
+
+play sound using QuickTime file tnprojpath & "data:interface:numbers:hard:spin.WAV"
+show cd grc "spin1"
+repeat until the sound is "done"
+set the vis of cd grc "spin2" to not the vis of cd grc "spin2"
+wait 5
+end repeat
+hide cd grc "spin2"
+hide cd grc "spin1"
+
+set cursor to "hand"
+
+put  "sc" & x into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+end askques
+
+
+on clickonitem
+global sndtoplay,theonetoask,score,quesno,tnprojpath
+if score<0 then exit clickonitem
+watch
+put the short name of the target into placeno
+put empty into char 1 of placeno
+--put placeno
+play click
+put the loc of cd grc ("object"&quesno) into temploc
+show cd grc ("object"&quesno) at the loc of the target
+
+
+if  placeno = theonetoask then
+
+
+get hasmemory (800000000)
+changevoice
+playvideoy
+
+--play "click"
+move cd grc ("object"&quesno) to temploc jump 10
+wait until the sound is "done"
+
+repeat with x = 1 to 5
+put score + 1 into score
+
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat    
+--wait 10
+put score * (-1) into score
+get hasmemory (800000000)
+--exit clickonitem
+else
+put "sc" & placeno into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+playvideon
+put score -1 into score
+if score <0 then put 0 into score
+
+put score -1 into score
+if score <0 then put 0 into score
+hide cd grc ("object"&quesno)
+set the loc of cd grc ("object"&quesno) to temploc
+showscore
+put "sc" & theonetoask into sndtoplay
+
+get hasmemory (800000000)
+changevoice
+playvideoq
+end if
+hand
+end clickonitem
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+askques
+end if
+end idle
+
+
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+
+on closecard
+global allscores,score
+remove movies
+if (score = 0 and item 12 of allscores = "x") or (score > 0) then put score into item 12 of allscores
+movestar
+
+-- temp until locked
+repeat with x = 1 to 10
+hide cd grc( "q" & x)
+hide cd grc( "object" & x)
+end repeat
+
+
+
+
+end closecard 

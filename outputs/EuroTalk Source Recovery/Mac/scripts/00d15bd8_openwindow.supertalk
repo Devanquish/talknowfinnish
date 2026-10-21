@@ -1,0 +1,5 @@
+on openwindow
+set the loc of me to the loc of wd 1
+end openwindow 
+
+

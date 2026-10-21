@@ -1,0 +1,11 @@
+on mouseup
+get the mouseclick
+global lang,tnprojpath
+get hasmemory(8000000)
+close this wd
+play stop
+go cd menu
+
+put tnprojpath &"data:sources:" & lang &"source:general:aif:"  & lang& "help3" & ".mp3" into zzz 
+play file zzz
+end mouseup

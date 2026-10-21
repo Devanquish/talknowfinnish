@@ -1,0 +1,19 @@
+
+on mousedown
+repeat until the mouse is up
+
+put item 1 of the mouseloc into newhorizontal
+if newhorizontal < left of cd btn "volume slider"
+then put left of cd button "volume slider" into newhorizontal
+if newhorizontal > right of cd btn "volume slider"
+then put right of cd btn "volume slider" into newhorizontal
+put loc of me into newloc
+put newhorizontal into item 1 of newloc
+set loc of me to newloc
+
+end repeat
+end mousedown
+
+on mouseup
+send mousedown to cd btn "volume slider"
+end mouseup

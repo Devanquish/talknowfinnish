@@ -1,0 +1,70 @@
+{
+  "className": "TForm_Main",
+  "name": "Form_Main",
+  "inherited": false,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 383,
+    "Top": 157,
+    "AutoScroll": false,
+    "Caption": "TalkNow Plus!",
+    "ClientHeight": 768,
+    "ClientWidth": 1024,
+    "Color": "clBlack",
+    "Font.Charset": "DEFAULT_CHARSET",
+    "Font.Color": "clWindowText",
+    "Font.Height": -11,
+    "Font.Name": "MS Sans Serif",
+    "Font.Style": {
+      "set": []
+    },
+    "OldCreateOrder": false,
+    "Position": "poScreenCenter",
+    "Scaled": false,
+    "WindowState": "wsMaximized",
+    "OnCloseQuery": "FormCloseQuery",
+    "OnCreate": "FormCreate",
+    "OnDestroy": "FormDestroy",
+    "OnKeyPress": "FormKeyPress",
+    "OnShow": "FormShow",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TFormContainer",
+      "name": "FormContainer_Main",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 0,
+        "Top": 0,
+        "Width": 1024,
+        "Height": 768,
+        "ParentBackground": false,
+        "TabOrder": 0
+      },
+      "children": []
+    },
+    {
+      "className": "TTimer",
+      "name": "Timer_Inactivity",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Enabled": false,
+        "Interval": 5000,
+        "OnTimer": "Timer_InactivityTimer",
+        "Left": 32,
+        "Top": 16
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_MAIN",
+  "parsedBytes": 636,
+  "resourceBytes": 636
+}

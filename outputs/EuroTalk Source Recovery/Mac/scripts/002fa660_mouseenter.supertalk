@@ -1,0 +1,59 @@
+on mouseenter
+set the loc of cd grc "printhighlight" to 507,543
+end mouseenter
+
+on mousedown
+set the loc of cd grc "printhighlight" to 507,543
+show cd grc (the short name of me & "in")
+end mousedown
+
+on mouseleave
+set the loc of cd grc "printhighlight" to 759,798
+hide cd grc (the short name of me & "in")
+end mouseleave
+
+on mouseup
+global tnprojpath
+watch
+wait 20 ticks
+set the loc of cd grc "printhighlight" to 759,798
+hide cd grc (the short name of me & "in")
+open printing
+
+if the result ≠ "cancel" then printpages
+
+
+close wd 2 of project (tnprojpath&"mac:sourcesound")
+hide cd grc "watch1"
+hide cd grc "watch2"
+
+get hasmemory (8000000)
+hand
+end mouseup
+
+on printpages
+show cd grc "watch1"
+global tnprojpath,lang,whatdone,targetlang
+put the short name of this project into etname
+repeat with z = 1 to 4
+open invisible cd (6+z) of wd 2 of project (tnprojpath&"mac:sourcesound")
+get hasmemory (8000000)
+set the picturedata of cd graphic cdtext to tnprojpath & "sources:" &lang & "source:general:" & "learn" & targetlang & ".pct"
+
+
+repeat with x = 1 to 10
+set the vis of cd grc "watch2" of wd 1 of project etname to not the vis of cd grc "watch2" of wd 1 of project etname
+
+
+set the picturedata of cd grc ("atext"&x) to tnprojpath & "sources:" &targetlang & "source:fd:fd"& x+(z-1)*10& ".pct"
+set the picturedata of cd grc ("btext"&x) to tnprojpath & "sources:" &lang & "source:fd:fd"& x+(z-1)*10& ".pct"
+
+end repeat
+print card
+end repeat
+
+put 1 into item 20 of whatdone
+show cd grc "done3" of wd 1 of project etname
+
+end printpages
+

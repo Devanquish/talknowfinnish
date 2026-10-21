@@ -1,0 +1,61 @@
+on movestar
+watch
+global score,tnprojpath,targetlang,lang,folderforprefs
+
+put "495,373,531,406" & return &¬
+"491,368,535,411" & return &¬
+"488,366,538,412" & return &¬
+"484,369,541,408" & return &¬
+"479,378,546,400" & return &¬
+"475,385,552,395" & return &¬
+"469,368,557,414" & return &¬
+"461,349,564,434" & return &¬
+"453,332,573,450" & return &¬
+"443,319,583,457" & return &¬
+"431,317,595,452" & return &¬
+"416,333,610,433" & return &¬
+"401,374,627,402" & return &¬
+"385,358,642,445" & return &¬
+"371,312,655,510" & return &¬
+"364,269,663,546" & return &¬
+"360,238,667,545" into circcoords
+set the rect of cd grc "scorecirc" to line 1 of circcoords
+show cd grc "scorecirc"
+repeat with n = 1 to 17
+wait 3
+set the rect of cd grc "scorecirc" to line n of circcoords
+end repeat
+
+show cd grc "scorecircshad"
+hide cd grc "scorecirc"
+
+put score into cd fld "thescore"
+show cd fld "thescore"
+
+put "m,f" into mf
+
+put tnprojpath & "data:targets:target" & targetlang &":sc:" &item random (2) of mf & "sc" & score &".aif" into zzz 
+play file zzz 
+
+
+wait until the sound is "done"
+if score ≥ 50 then
+wait 10
+
+put tnprojpath & "data:sources:" & lang &"source:general:aif:" &lang &"wdone.aif" into zzz 
+play file zzz
+
+wait until the sound is "done"
+else
+wait 60
+end if
+
+hand
+
+hide cd grc "scorecircshad"
+hide cd fld "thescore"
+set the loc of cd grc "scorecirc" to 1212,188
+end movestar
+
+
+

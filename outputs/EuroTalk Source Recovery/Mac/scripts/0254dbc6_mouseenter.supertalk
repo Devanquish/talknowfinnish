@@ -1,0 +1,19 @@
+on mouseenter
+send "mouseenter" to cd grc ("but " & word 2 of the short name of me)
+end mouseenter
+
+on mouseleave
+send "mouseleave" to cd grc ("but " & word 2 of the short name of me)
+end mouseleave
+
+on mouseup
+send "mouseup" to cd grc ("but " & word 2 of the short name of me)
+
+end mouseup
+
+
+on mousedown
+send "mousedown" to cd grc ("but "& word 2 of the short name of me)
+end mousedown
+
+

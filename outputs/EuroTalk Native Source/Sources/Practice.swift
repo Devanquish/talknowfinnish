@@ -1,0 +1,150 @@
+import AppKit
+
+extension CourseView {
+    var otherPractice: Bool { screen.hasSuffix("Practice") && practice[section] != nil }
+    var practiceOrder: [Int] { practice[section]?["order"] as? [Int] ?? [] }
+    var practicePrefix: String { practice[section]?["prefix"] as? String ?? "" }
+    func practiceItem(_ id: Int) -> [String:Any] { (practice[section]?["items"] as? [String:[String:Any]])?[String(id)] ?? [:] }
+    func stopPracticeAudio() {
+        sequential = false; audio?.stop(); audioQueue = []; audioCompletion = nil; audioGeneration += 1
+        for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
+    }
+    func configurePractice() {
+        practiceIndex = -1; practiceStart = 0; practiceHour = 1
+        for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
+        // Recording/playback of the learner's voice is a separate, unfinished feature.
+        if section == "Words" || section == "Phrases" {
+            root.find("DIBI_List")?.properties["Visible"] = false
+            root.find("DIBI_Cursor")?.properties["Visible"] = false
+            root.find("DIBBS_Up")?.properties["OnClick"] = "PracticePrevious"
+            root.find("DIBBS_Down")?.properties["OnClick"] = "PracticeNext"
+        }
+        if section == "Countries" {
+            root.find("DIBI_Flags")?.properties["Visible"] = false
+            root.find("DIBBS_Back")?.properties["OnClick"] = "PracticePrevious"
+            root.find("DIBBS_Forward")?.properties["OnClick"] = "PracticeNext"
+        }
+        updatePracticePage()
+        if section == "Time" { setPracticeHour(1) }
+    }
+    func addPracticeCell(name: String, asset: Any, x: Double, y: Double, width: Double, height: Double, index: Int) {
+        root.children.append(Element(["name":name,"className":"TDIBImage","properties":["Left":x,"Top":y,"Width":width,"Height":height,"NativeAsset":asset,"OnClick":"PracticeSelect","Tag":index]]))
+    }
+    func updatePracticePage() {
+        root.children.removeAll { $0.name.hasPrefix("NativePractice") }
+        if section == "Words" || section == "Phrases" {
+            for slot in 0..<7 where practiceStart+slot < practiceOrder.count {
+                let index = practiceStart+slot
+                if let a = practiceItem(practiceOrder[index])["source"] {
+                    addPracticeCell(name:"NativePractice\(slot)",asset:a,x:342,y:380+Double(slot*32),width:300,height:24,index:index)
+                }
+            }
+            root.find("DIBBS_Up")?.properties["Visible"] = practiceStart > 0
+            root.find("DIBBS_Down")?.properties["Visible"] = practiceStart+7 < practiceOrder.count
+        } else if section == "Countries" {
+            for slot in 0..<5 where practiceStart+slot < practiceOrder.count {
+                let index = practiceStart+slot
+                if let a = practiceItem(practiceOrder[index])["flag"] {
+                    addPracticeCell(name:"NativePractice\(slot)",asset:a,x:152+Double(slot*135),y:69,width:135,height:80,index:index)
+                }
+            }
+            root.find("DIBBS_Back")?.properties["Visible"] = practiceStart > 0
+            root.find("DIBBS_Forward")?.properties["Visible"] = practiceStart+5 < practiceOrder.count
+        } else if section == "Shopping" {
+            for slot in 0..<18 {
+                let i = practiceStart+slot
+                root.find("DIBButton\(slot+1)")?.properties["Visible"] = i < practiceOrder.count
+                if i < practiceOrder.count, let a = practiceItem(practiceOrder[i])["button"] { replaceAsset(slot+6,a) }
+            }
+            root.find("DIBButton_Left")?.properties["Visible"] = practiceStart > 0
+            root.find("DIBButton_Right")?.properties["Visible"] = practiceStart+18 < practiceOrder.count
+        }
+        updatePracticeCursor()
+        needsDisplay = true
+    }
+    func updatePracticeCursor() {
+        guard ["Words","Phrases","Countries"].contains(section), let cursor = root.find("DIBI_Cursor") else { return }
+        let count = section == "Countries" ? 5 : 7
+        cursor.properties["Visible"] = (practiceStart..<practiceStart+count).contains(practiceIndex)
+        if section == "Countries" { cursor.properties["Left"] = 152+(practiceIndex-practiceStart)*135 }
+        else { cursor.properties["Top"] = 376+(practiceIndex-practiceStart)*32 }
+    }
+    func selectPractice(_ index: Int, play: Bool = true) {
+        guard practiceOrder.indices.contains(index) else { return }
+        practiceIndex = index
+        let id = practiceOrder[index], item = practiceItem(id)
+        for (i,key) in [(1,"source"),(2,"target")] { if let a = item[key] { replaceAsset(i,a) } }
+        for name in ["DIBI_Source", "DIBI_Target"] { root.find(name)?.properties["Visible"] = true }
+        if let a = item["picture"] {
+            replaceAsset(section == "Countries" ? 8 : 3,a)
+            for name in ["DIBI_Picture","DIBI_Image","DIBI_Glass"] { root.find(name)?.properties["Visible"] = true }
+        }
+        if section == "Body" {
+            for i in 1...18 { root.find("DIBImage\(i)")?.properties["Visible"] = i == id }
+        }
+        let size = section == "Shopping" ? 18 : (section == "Countries" ? 5 : 7)
+        if ["Words","Phrases","Shopping","Countries"].contains(section) && !(practiceStart..<practiceStart+size).contains(index) {
+            practiceStart = section == "Shopping" ? (index/size)*size : min((index/size)*size,max(0,practiceOrder.count-size)); updatePracticePage()
+        }
+        updatePracticeCursor()
+        if section == "Time", let times = practiceTables["time"] {
+            if let pair = stride(from:1,to:times.count,by:2).first(where:{ times[$0] == id }) {
+                setPracticeHour(pair/6+1)
+                let minutes = times[pair-1]
+                for (name,angle) in [("DIBI_LittleHand",Double(practiceHour*30)+Double(minutes)/2),("DIBI_BigHand",Double(minutes*6))] {
+                    root.find(name)?.properties["Visible"] = true; root.find(name)?.properties["PracticeRotation"] = angle
+                }
+            }
+        }
+        needsDisplay = true
+        if play { playPractice(["m","f"]) }
+    }
+    func setPracticeHour(_ hour: Int) {
+        practiceHour = hour
+        guard let times = practiceTables["time"] else { return }
+        let minutes = stride(from:(hour-1)*6,to:hour*6,by:2).map { times[$0] }
+        for m in stride(from:0,to:60,by:5) { root.find("DIBBS_Min\(m)")?.properties["Visible"] = minutes.contains(m) }
+        needsDisplay = true
+    }
+    func playPractice(_ voices: [String]) {
+        guard practiceOrder.indices.contains(practiceIndex) else { return }
+        audio?.stop(); audioGeneration += 1; audioCompletion = nil
+        audioQueue = voices.map { "\($0)\(practicePrefix)\(practiceOrder[practiceIndex]).aif" }; playNextAudio()
+    }
+    func activatePractice(_ node: Element) -> Bool {
+        let event = node.string("OnClick")
+        if event == "PracticeSelect" { stopPracticeAudio(); selectPractice(Int(node.number("Tag"))); return true }
+        if ["PracticePrevious","PracticeNext","DIBButton_LeftClick","DIBButton_RightClick"].contains(event) {
+            stopPracticeAudio()
+            let size = section == "Shopping" ? 18 : (section == "Countries" ? 5 : 7)
+            let step = section == "Shopping" ? 18 : 1
+            let back = event == "PracticePrevious" || event.contains("Left")
+            practiceStart = max(0,min(section == "Shopping" ? 36 : practiceOrder.count-size,practiceStart+(back ? -step : step)))
+            updatePracticePage(); return true
+        }
+        if event == "DIBButtonClick" || event == "DIBButtonStripClick" {
+            stopPracticeAudio(); selectPractice((section == "Shopping" ? practiceStart : 0)+Int(node.number("Tag"))-1); return true
+        }
+        if event == "DIBBS_HourClick" {
+            stopPracticeAudio(); let h = Int(node.number("Tag")); setPracticeHour(h)
+            selectPractice((h-1)*3); return true
+        }
+        if event == "DIBBS_MinClick", let times = practiceTables["time"] {
+            stopPracticeAudio()
+            let m = Int(node.number("Tag"))
+            if let p = stride(from:(practiceHour-1)*6,to:practiceHour*6,by:2).first(where:{times[$0]==m}), let i = practiceOrder.firstIndex(of:times[p+1]) { selectPractice(i) }
+            return true
+        }
+        if event == "DIBButton_SeqClick" {
+            if sequential { stopPracticeAudio() }
+            else { sequential = true; selectPractice(practiceIndex >= 0 ? practiceIndex : 0) }
+            return true
+        }
+        if event.contains("SpeakerClick") || ["DIBButton_PlayClick","DIBI_PictureClick","DIBI_TargetClick","DIBI_ImageClick","DIBI_GlassClick","DIBImageClick"].contains(event) {
+            stopPracticeAudio()
+            let voices = event.contains("FemaleSpeaker") ? ["f"] : (event.contains("MaleSpeaker") ? ["m"] : ["m","f"])
+            if practiceIndex < 0 { selectPractice(0,play:false) }; playPractice(voices); return true
+        }
+        return false
+    }
+}

@@ -1,0 +1,92 @@
+inherited Form_CountriesMenu: TForm_CountriesMenu
+  Left = 196
+  Top = 208
+  Caption = "Form_CountriesMenu"
+  OldCreateOrder = true
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    DIBImageList = "DIBVIL_General"
+    IndexImage.DIBImageList = "DIBVIL_General"
+    IndexImage.DIBIndex = 0
+    inherited DIBImage_Captions: TDIBImage
+      Left = 366
+      Top = 306
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+    end
+    inherited DIBBS_Practice: TDIBButtonStrip
+      Left = 406
+      Top = 231
+      Width = 82
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      OnClick = "DIBBS_PracticeClick"
+    end
+    inherited DIBBS_Speak: TDIBButtonStrip
+      Left = 539
+      Top = 245
+      OnClick = "DIBBS_SpeakClick"
+    end
+    inherited DIBBS_Easy: TDIBButtonStrip
+      Left = 394
+      Width = 106
+      Height = 81
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 3
+      OnClick = "DIBBS_EasyClick"
+    end
+    inherited DIBBS_Hard: TDIBButtonStrip
+      Left = 543
+      Top = 345
+      Width = 109
+      Height = 78
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      OnClick = "DIBBS_HardClick"
+    end
+    inherited DIBBS_Print: TDIBButtonStrip
+      Left = 466
+      Top = 451
+      OnClick = "DIBBS_PrintClick"
+    end
+    inherited DIBI_PracticeTick: TDIBImage
+      Left = 391
+      Top = 273
+    end
+    inherited DIBI_SpeakTick: TDIBImage
+      Left = 610
+      Top = 270
+    end
+    inherited DIBI_EasyScore: TDIBImage
+      Left = 362
+      Top = 340
+    end
+    inherited DIBI_HardScore: TDIBImage
+      Left = 624
+      Top = 380
+    end
+    inherited DIBI_PrintTick: TDIBImage
+      Left = 527
+      Top = 494
+    end
+    inherited Label_EasyScore: TLabel
+      Left = 371
+      Top = 352
+    end
+    inherited Label_HardScore: TLabel
+      Left = 633
+      Top = 392
+    end
+  end
+  object DIBVIL_General: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Background", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 768, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 16777216, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1024, "DIB.FilePath": "Interface\\Countries\\SubMenu\\CountriesSMBG.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_COUNTRIESMENU_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Captions", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 240, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 302, "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\SUBMENU.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_COUNTRIESMENU_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Practice", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 80, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 328, "DIB.FilePath": "Interface\\Countries\\SubMenu\\CountriesPracBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_COUNTRIESMENU_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Easy", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 81, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 424, "DIB.FilePath": "Interface\\Countries\\SubMenu\\CountriesEasyBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_COUNTRIESMENU_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Hard", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 78, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 436, "DIB.FilePath": "Interface\\Countries\\SubMenu\\CountriesHardBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_COUNTRIESMENU_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 10
+    Top = 52
+  end
+end

@@ -1,0 +1,111 @@
+
+
+on enterinfield
+send mouseup to cd grc "continue"
+end enterinfield
+on returninfield
+send mouseup to cd grc "continue"
+end returninfield
+
+on returnkey
+send mouseup to cd grc "continue"
+
+end returnkey
+
+on enterkey
+send mouseup to cd grc "continue"
+
+end enterkey
+
+on opencard
+
+get the mouseclick
+get hasmemory (8000000)
+
+global tnprojpath,lang,targetlang,theprefs
+set the picturedata of cd graphic register to tnprojpath & "data:sources:" &lang & "source:general:" & "register" & ".png"
+set the picturedata of cd graphic cdfront to tnprojpath & "data:sources:" &targetlang & "source:general:" & "cdfront" & ".png"
+--  set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+if exists (file,tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png") then
+set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+else
+set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &targetlang & "source:general:" & "default" & targetlang & ".png"
+end if
+
+
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+
+set the textcolor of cd fld "names" to 256
+
+
+applyfont
+
+get the mouseclick
+set itemdel to "|"
+
+put "" into cd fld "names"
+put "" into cd fld "name"
+
+repeat with x = 1 to number of lines in studentdata
+
+put item 1 of line x of studentdata into line x of cd fld "names"
+end repeat
+set itemdel to ","
+
+delete char 1 of cd fld "name"
+select before char 1 of cd field "name"
+set the allowkeyinfield to true
+get hasmemory (800000000)
+--  if textheightsum(cd field "names") > the height of cd field "names" then hide cd grc "downdisable"
+put the number of lines of cd field "names" into nl
+put the textsize of cd field "names" * 1.35 into textheightccd
+if nl*textheightccd > the height of cd field "names" then hide cd grc "downdisable"
+end opencard 
+
+
+
+
+on closecard
+
+set the idleticks to 0
+
+get hasmemory(8000000)
+end closecard 
+
+
+
+on keystroke thekey
+global volumelevel
+
+if thekey = " " then set the vis of menubar to not the vis of menubar
+
+if thekey = "/" or thekey = "?" then
+if exists(cd grc "help") then send mouseup to cd grc "help" 
+if exists(bg grc "help") then send mouseup to bg grc "help" 
+if exists(bg grc "closehelp") then send mouseup to bg grc "closehelp" 
+end if
+
+if thekey >= "0" and thekey < "8" then 
+
+put thekey into volumelevel
+
+if exists (cd graphic "slider") then show cd graphic "slider"¬
+at left of cd btn "volume slider" +(width of cd btn "volume slider"¬
+* volumelevel div 7),item 2 of loc of cd graphic "slider"
+if exists (bg graphic "slider") then show bg graphic "slider"¬
+at left of bg btn "volume slider" +(width of bg btn "volume slider"¬
+* volumelevel div 7),item 2 of loc of bg graphic "slider"
+--get volume(volumelevel)
+set the soundvolume to volumelevel
+else
+select before char 1 of cd field "name"
+type thekey
+end if
+end keystroke
+
+
+
+

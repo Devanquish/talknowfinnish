@@ -1,0 +1,572 @@
+{
+  "className": "TForm_FoodHard",
+  "name": "Form_FoodHard",
+  "inherited": true,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 167,
+    "Top": 204,
+    "Caption": "Form_FoodHard",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": true,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBIndex": 0
+      },
+      "children": [
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Help",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_HelpClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Quit",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_QuitClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Play",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_PlayClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 11,
+          "properties": {
+            "Tag": 1,
+            "Left": 96,
+            "Top": 156,
+            "Width": 53,
+            "Height": 54,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "ButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 12,
+          "properties": {
+            "Tag": 2,
+            "Left": 163,
+            "Top": 156,
+            "Width": 53,
+            "Height": 54,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "ButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 13,
+          "properties": {
+            "Tag": 3,
+            "Left": 230,
+            "Top": 156,
+            "Width": 53,
+            "Height": 54,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "ButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 14,
+          "properties": {
+            "Tag": 4,
+            "Left": 297,
+            "Top": 156,
+            "Width": 53,
+            "Height": 54,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "ButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_5",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 15,
+          "properties": {
+            "Tag": 5,
+            "Left": 364,
+            "Top": 156,
+            "Width": 53,
+            "Height": 54,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "ButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_6",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 16,
+          "properties": {
+            "Tag": 6,
+            "Left": 430,
+            "Top": 156,
+            "Width": 53,
+            "Height": 54,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "ButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_7",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 17,
+          "properties": {
+            "Tag": 7,
+            "Left": 497,
+            "Top": 156,
+            "Width": 53,
+            "Height": 54,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "ButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_8",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 18,
+          "properties": {
+            "Tag": 8,
+            "Left": 564,
+            "Top": 156,
+            "Width": 53,
+            "Height": 54,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "ButtonClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_FemaleSpeaker",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_PlayClick"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_General",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Background",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 768,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 16777216,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1024,
+                "DIB.FilePath": "Interface\\Food\\Hard\\BG.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_FOODHARD_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Button",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 54,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 212,
+                "DIB.FilePath": "Interface\\Food\\Hard\\button.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_FOODHARD_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 8,
+        "Top": 89
+      },
+      "children": []
+    },
+    {
+      "className": "TEtStateList",
+      "name": "EtStateList1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "States": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "Name": "PauseAtStart",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 500
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "StartQuestion",
+                "OnEntry": "EtStateList1StartQuestionEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayWord",
+                "Triggers": {
+                  "set": [
+                    "ettMouseAction"
+                  ]
+                },
+                "OnEntry": "EtStateList1SayWordEntry",
+                "OnExit": "EtStateList1SayWordExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Wrong",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WrongEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "No",
+                "NextName": "SayWord",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1NoEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Right",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1RightEntry",
+                "OnExit": "EtStateList1RightExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "IncScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1IncScoreEntry",
+                "OnExit": "EtStateList1IncScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Next",
+                "OnEntry": "EtStateList1NextEntry",
+                "OnExit": "EtStateList1NextExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "ShowScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1ShowScoreEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 1000,
+                "OnEntry": "EtStateList1SayScoreEntry",
+                "OnExit": "EtStateList1SayScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WellDone",
+                "Triggers": {
+                  "set": [
+                    "ettNext",
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WellDoneEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Finished"
+              }
+            }
+          ]
+        },
+        "OnStart": "EtStateList1Start",
+        "OnStop": "EtStateList1Stop",
+        "Left": 8,
+        "Top": 129
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_FOODHARD",
+  "parsedBytes": 4492,
+  "resourceBytes": 4492
+}

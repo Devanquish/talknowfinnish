@@ -1,0 +1,189 @@
+on opencard
+global score,quesno,chosen,questionstoask,tlit
+if tlit = "true" then show cd grc "tlozenge"
+
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+put "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30" into questionstoask
+
+put shuffle(questionstoask) into questionstoask
+
+put empty into chosen
+put 0 into quesno
+put 0 into score
+
+-- temp till locked
+repeat with x = 1 to 10
+hide cd grc ("q"&x)
+end repeat
+
+
+
+showscore
+askques
+
+end opencard
+
+
+
+on askques
+watch
+repeat with x = 1 to 10
+
+set the picturedata of cd graphic ("picture" & x) to none
+show cd grc ("picture" & x)
+end repeat
+set the picturedata of cd graphic "text" to none
+
+
+global tnprojpath,sndtoplay,chosen,theonetoask,quesno,targetlang,questionstoask,tlit,folderforprefs
+add one to quesno
+if quesno = 11 then
+go cd "sub menu,useful phrases"
+exit askques
+end if
+show cd grc ("q"&quesno)
+
+put empty into chosen
+repeat with x=1 to 30
+put 0 into item x of possibles
+end repeat
+
+put item quesno of questionstoask into theonetoask
+put 1 into item theonetoask of possibles
+put theonetoask into item 1 of chosen
+
+
+repeat with temp = 2 to 10
+put 1 into zz
+repeat until zz ≠ 1
+put random(30) into x
+put item x of possibles into zz
+end repeat
+put 1 into item x of possibles
+put x into item temp of chosen
+
+end repeat
+put shuffle(chosen) into chosen
+
+-- now dispaly the ten pictures
+
+repeat with temp = 1 to 10
+put item temp of chosen into x
+put "picture" & temp into picturetoshow
+set the picturedata of cd graphic picturetoshow to tnprojpath & "data:interface:use:practice:use" & x & ".png"
+
+end repeat
+
+
+put "use" & theonetoask into sndtoplay
+set the picturedata of cd graphic "text" to tnprojpath &"data:sources:" &targetlang & "source:use:" & "use" & theonetoask & ".png"
+if tlit = "true" then set the picturedata of cd graphic "tword" to tnprojpath & "data:targets:target" &targetlang & ":tlit:use:use" & theonetoask & ".png"
+
+get hasmemory (800000000)
+
+
+changevoice
+playvideoq
+
+end askques
+
+
+on clickonitem
+
+global tnprojpath,sndtoplay,chosen,theonetoask,score,quesno
+changevoice
+if score<0 then exit clickonitem
+watch
+put last char of the short name of the target into temp
+if temp = 0 then put 10 into temp
+if item temp of chosen = theonetoask then
+show cd graphic "tick" at the loc of the target
+playvideoy
+repeat with x = 1 to 5
+put score + 1 into score
+
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat
+
+
+
+hide cd graphic "tick"
+put score * (-1) into score
+get hasmemory (800000000)
+
+else
+put "use" & item temp of chosen into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+show cd graphic "cross" at the loc of the target
+
+playvideon
+hide cd graphic "cross"
+hide the target
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+
+put "use" & theonetoask into sndtoplay
+get hasmemory (800000000)
+playvideoq
+end if
+hand
+end clickonitem
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+askques
+end if
+end idle
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+
+
+
+on closecard
+global allscores,score
+remove movies
+if (score = 0 and item 8 of allscores = "x") or (score > 0) then put score into item 8 of allscores
+movestar
+
+repeat with x = 1 to 10
+set the picturedata of cd graphic ("picture" & x) to none
+end repeat
+hide cd graphic "tick"
+hide cd graphic "cross"
+set the picturedata of cd graphic "text" to none
+
+
+--temp until proj locked
+lock screen
+repeat with x = 1 to 10
+
+set the picturedata of cd graphic ("picture" & x) to none
+show cd grc ("picture" & x)
+end repeat
+set the picturedata of cd graphic "text" to none
+set the picturedata of cd graphic "tword" to none
+hide cd grc "tlozenge"
+
+unlock screen
+
+end closecard 

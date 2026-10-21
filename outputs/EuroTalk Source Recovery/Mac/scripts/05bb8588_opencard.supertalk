@@ -1,0 +1,68 @@
+on opencard
+global vin,vout,movieidident,tnprojpath,whatdone,recordspath,userdetails,targetlang,allhelplangs
+
+watch
+
+
+hand
+
+-- this bit finds out all help lags!!
+open file tnprojpath & "sources:sources.txt"
+read from file tnprojpath & "sources:sources.txt" until eof
+put it into allhelplangs
+close file tnprojpath & "sources:sources.txt"
+
+--------
+
+
+hello
+end opencard
+
+
+on idle
+get hasmemory (8000000)
+global tnprojpath,glwhs
+
+if glwhs = 1 then
+go cd "whs first card"
+else
+go cd "first card"
+end if
+
+end idle
+
+
+on hello
+global lang,targetlang,tnprojpath
+get hasmemory (8000000)
+play stop
+
+put the long time into items
+convert items to dateitems
+
+put item 4 of items into hourofday
+
+if hourofday < 12 then
+put "gm" into temp
+else
+if hourofday < 18 then
+put "ga" into temp
+else
+put "ge" into temp
+end if
+end if
+
+put tnprojpath &"sources:" & targetlang &"source:general:aif:"  & (targetlang&temp) & ".mp3" into zzz 
+play file zzz
+wait until the sound is "done"
+--put zzz
+wait 50
+if targetlang≠lang then
+put tnprojpath &"sources:" & lang &"source:general:aif:"  & (lang&temp) & ".mp3" into zzz 
+play file zzz
+
+end if
+
+end hello
+
+

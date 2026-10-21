@@ -1,0 +1,10 @@
+on mouseup
+global voice
+
+put "m" into voice
+
+playvideoq
+
+
+end mouseup
+

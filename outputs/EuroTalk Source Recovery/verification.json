@@ -1,0 +1,36 @@
+{
+  "mac_unique_scripts": 360,
+  "mac_verified_records": 1471,
+  "mac_source_lines": 19660,
+  "windows_forms": 74,
+  "windows_objects": 1411,
+  "windows_event_bindings": 777,
+  "resolved_event_bindings": 774,
+  "unresolved_event_bindings": [
+    {
+      "form": "Form_Link",
+      "object": "Form_Link",
+      "event": "OnCreate",
+      "handler": "FormCreate"
+    },
+    {
+      "form": "Form_Link",
+      "object": "DIBBS_Exit",
+      "event": "OnClick",
+      "handler": "DIBBS_ExitClick"
+    },
+    {
+      "form": "Form_Link",
+      "object": "DIBBS_Button",
+      "event": "OnClick",
+      "handler": "DIBBS_ButtonClick"
+    }
+  ],
+  "named_methods_decompiled": 843,
+  "all_functions_decompiled": 6638,
+  "limits": [
+    "Successful export does not establish semantic correctness of decompilation.",
+    "SC45 text-record extraction does not establish completeness or active-object ownership.",
+    "No native application or DMG has been completed."
+  ]
+}

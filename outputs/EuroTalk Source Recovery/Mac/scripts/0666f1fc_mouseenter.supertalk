@@ -1,0 +1,72 @@
+on mouseenter
+global flashstate
+if flashstate ≠ "dis" then set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+global flashstate
+if flashstate ≠ "dis" then set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+global flashstate
+if flashstate ≠ "dis" then set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+global flashstate
+if flashstate = "dis" then exit mouseup
+
+set the sourcerect of me to 0,0,the width of me,the height of me
+
+play stop
+global total,studentname,tnprojpath,fonttouse,lang,targetlang,glwhs
+put the short name of this project into etname
+
+
+put studentname into tempname
+
+
+if total ≥ 900 and total < 1200 then
+put "ba" into awardtype
+else if total ≥ 1200 and total < 1500 then
+put "sa" into awardtype
+else if total ≥ 1500 then
+put "ga" into awardtype
+end if
+
+put awardtype into awardtypepict
+--  if glwhs = 1 then
+--    put awardtype&"whs" into awardtype
+--  end if
+
+
+open invisible cd awardtype of wd 4 of this project 
+set the picturedata of cd graphic "learn target" to tnprojpath & "data:sources:" &targetlang & "source:general:" & "learn" &targetlang & ".png"  
+set the picturedata of cd graphic "learn source" to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" &targetlang & ".png"
+
+set the picturedata of cd graphic "award" to tnprojpath & "data:sources:" &lang & "source:general:" & awardtypepict &"text" & ".png"
+
+put the long date into cd field "date" of cd awardtype of wd 4 of this project
+put tempname into cd field "name" of cd awardtype of wd 4 of this project
+put total into cd field "score" of cd awardtype of wd 4 of this project
+put fonttouse into tempfont
+--  if tempfont = "geneva" then put "times" into tempfont
+set the textfont of cd field "date" of wd 4 of this project to tempfont
+set the textsize of cd field "date" of wd 4 of this project to 14
+set the textfont of cd field "name" of wd 4 of this project to tempfont
+set the textsize of cd field "name" of wd 4 of this project to 36
+set the textfont of cd field "score" of wd 4 of this project to tempfont
+set the textsize of cd field "score" of wd 4 of this project to 18
+
+open printing
+print card awardtype of wd 4 of this project
+show cd grc "shortly" of wd 1 of project etname
+wait 2 seconds
+hide cd grc "shortly" of wd 1 of project etname
+close wd 4 of this project
+get hasmemory(8000000)
+go cd "menu"
+
+end mouseup

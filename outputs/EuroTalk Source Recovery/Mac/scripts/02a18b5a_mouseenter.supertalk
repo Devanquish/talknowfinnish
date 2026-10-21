@@ -1,0 +1,32 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+
+
+global vout,sndtoplay,seqstatus
+put "true" into seqstatus
+--  if sndtoplay = empty or sndtoplay = "stop" then put "t1" into sndtoplay
+
+--  hide cd grc "record"
+--  hide cd grc "play"
+show cd grc "autostop"
+put 1 into vout
+send mousedown to cd grc "right"
+repeat 23 times
+send mousestilldown to cd grc "right"
+end repeat
+send mouseleave to cd grc "right"
+send mouseup to cd btn "flagpic1"
+end mouseup

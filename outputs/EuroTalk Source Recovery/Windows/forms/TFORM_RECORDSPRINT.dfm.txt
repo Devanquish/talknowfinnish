@@ -1,0 +1,282 @@
+object Form_RecordsPrint: TForm_RecordsPrint
+  Left = 56
+  Top = 247
+  Width = 1122
+  Height = 930
+  Caption = "Form_RecordsPrint"
+  Color = "clBtnFace"
+  Font.Charset = "DEFAULT_CHARSET"
+  Font.Color = "clWindowText"
+  Font.Height = -11
+  Font.Name = "MS Sans Serif"
+  Font.Style = {"set": []}
+  OldCreateOrder = false
+  PrintScale = "poPrintToFit"
+  Scaled = false
+  OnCreate = "FormCreate"
+  PixelsPerInch = 96
+  TextHeight = 13
+  object DIBImageContainer1: TDIBImageContainer
+    Left = 0
+    Top = 1
+    Width = 1097
+    Height = 1474
+    DIBImageList = "DIBVIL_General"
+    IndexImage.DIBImageList = "DIBVIL_General"
+    IndexImage.DIBIndex = 0
+    TileMethod = "tmCenter"
+    BorderDrawPosition = "bdOverControls"
+    TabOrder = 0
+    UseDockManager = true
+    object DIBI_Source: TDIBImage
+      Left = 40
+      Top = 141
+      Width = 143
+      Height = 47
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 7
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_Target: TDIBImage
+      Left = 909
+      Top = 141
+      Width = 143
+      Height = 47
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_Header: TDIBImage
+      Left = 430
+      Top = 4
+      Width = 228
+      Height = 177
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_Title: TDIBImage
+      Left = 44
+      Top = 206
+      Width = 1030
+      Height = 50
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 8
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object Label_Name: TLabel
+      Left = 47
+      Top = 317
+      Width = 141
+      Height = 24
+      Caption = "Cassidy T Catte"
+      Color = "clWhite"
+      Font.Charset = "DEFAULT_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = 24
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsItalic"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+    end
+    object Label_LastUsed: TLabel
+      Left = 441
+      Top = 317
+      Width = 89
+      Height = 24
+      Caption = "15-Oct-02"
+      Color = "clWhite"
+      Font.Charset = "DEFAULT_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = 24
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsItalic"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+    end
+    object Label_Score: TLabel
+      Left = 667
+      Top = 317
+      Width = 11
+      Height = 24
+      Caption = "0"
+      Color = "clWhite"
+      Font.Charset = "DEFAULT_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = 24
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsItalic"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+    end
+    object DIBI_Bronze: TDIBImage
+      Left = 865
+      Top = 313
+      Width = 32
+      Height = 32
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_Silver: TDIBImage
+      Left = 900
+      Top = 313
+      Width = 32
+      Height = 32
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_Gold: TDIBImage
+      Left = 934
+      Top = 313
+      Width = 32
+      Height = 32
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object Label_Name2: TLabel
+      Left = 47
+      Top = 353
+      Width = 141
+      Height = 24
+      Caption = "Cassidy T Catte"
+      Color = "clWhite"
+      Font.Charset = "DEFAULT_CHARSET"
+      Font.Color = "clBlack"
+      Font.Height = 24
+      Font.Name = "Arial"
+      Font.Style = {"set": ["fsItalic"]}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+    end
+    object DIBI_Footer: TDIBImage
+      Left = 457
+      Top = 1412
+      Width = 169
+      Height = 28
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object Shape_Line1: TShape
+      Left = 41
+      Top = 198
+      Width = 1012
+      Height = 4
+      Brush.Color = 238
+      Pen.Color = 238
+    end
+    object Shape_Line2: TShape
+      Left = 41
+      Top = 267
+      Width = 1012
+      Height = 2
+      Brush.Color = "clBlack"
+    end
+    object Shape_Line3: TShape
+      Left = 41
+      Top = 1367
+      Width = 1012
+      Height = 4
+      Brush.Color = 238
+      Pen.Color = 238
+    end
+  end
+  object PrintDialog: TPrintDialog
+    Options = {"set": ["poPageNums"]}
+    Left = 24
+    Top = 16
+  end
+  object DIBVIL_General: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Layout", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 1474, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1097, "DIB.FilePath": "Interface\\Records\\Print\\layout.jpg", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Bronze", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 63, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 63, "DIB.FilePath": "Interface\\Records\\Print\\bronze.PNG", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Footer", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 56, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 338, "DIB.FilePath": "Interface\\Records\\Print\\footer.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Gold", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 63, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 63, "DIB.FilePath": "Interface\\Records\\Print\\gold.PNG", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Header", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 354, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 457, "DIB.FilePath": "Interface\\Records\\Print\\Header.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Silver", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 63, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 63, "DIB.FilePath": "Interface\\Records\\Print\\silver.PNG", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_006.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Target", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 143, "DIB.FilePath": "SOURCES\\3SOURCE\\GENERAL\\Learn3.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_007.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Source", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 143, "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\LEARN3.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_008.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Title", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 99, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 2059, "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\PRINTHD.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_RECORDSPRINT_009.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 24
+    Top = 64
+  end
+end

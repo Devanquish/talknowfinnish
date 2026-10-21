@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.iso
+*.dmg
+*.app/
+outputs/EuroTalk Data/
+outputs/EuroTalk Native Source/Resources/assets/
+outputs/EuroTalk Native Source/Resources/audio/
+outputs/EuroTalk Native Source/Resources/video/
+outputs/EuroTalk Native Source/Resources/*-actor.png
+work/

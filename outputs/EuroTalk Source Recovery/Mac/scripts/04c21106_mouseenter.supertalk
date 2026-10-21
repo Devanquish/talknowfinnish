@@ -1,0 +1,25 @@
+on mouseenter
+show cd grc ("h" & the short name of me)
+end mouseenter
+
+on mousedown
+show cd grc ("p" & the short name of me)
+end mousedown
+
+on mouseleave
+hide cd grc ("p" & the short name of me)
+hide cd grc ("h" & the short name of me)
+end mouseleave
+
+on mouseup
+hide cd grc ("p" & the short name of me)
+hide cd grc ("h" & the short name of me)
+--
+global sndtoplay,theonetoask
+put "sc" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+
+end mouseup 

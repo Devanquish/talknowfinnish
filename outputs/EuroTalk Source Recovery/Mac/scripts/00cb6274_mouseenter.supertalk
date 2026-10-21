@@ -1,0 +1,32 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+global block,sndtoplay
+put "stop" into sndtoplay
+
+hide cd graphic "upd"
+set the loc of cd graphic "cover" to 512,-100
+set the picturedata of cd graphic "target" to none
+set the picturedata of cd graphic "picture" to none
+set the picturedata of cd graphic "tword" to none
+
+put block + 1 into block
+if block =7 then
+show cd grc "downd"
+end if
+
+showblock
+
+end mouseup

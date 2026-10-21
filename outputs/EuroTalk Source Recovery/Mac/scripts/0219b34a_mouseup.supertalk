@@ -1,0 +1,10 @@
+--on mousedown
+--  show cd grc "autostopin"
+--end mousedown 
+--
+--on mouseleave
+--  hide cd grc "autostopin"
+--end mouseleave
+--
+on mouseup
+end mouseup 

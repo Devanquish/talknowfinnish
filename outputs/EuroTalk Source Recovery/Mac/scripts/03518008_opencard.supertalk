@@ -1,0 +1,78 @@
+
+on opencard
+
+-- *********** end game routine ***************
+
+global tnprojpath,potsoundspicked,questionstoask,sndtoplay,quesno
+--  --  --  --  temp
+--  put "1,2,3,4,5,6,7,8,9,10" into questionstoask
+--  put "1,2,3,4,5,6,7,8,9,10" into potsoundspicked
+--  put 10 into quesno
+
+put "1,1,1,2,2,4,2,2,3,6,2,5,4,5,4,"&¬
+"4,5,4,4,4,4,4,5,4,5,4,4,4,4,4,"&¬
+"5,5,4,4,1,4,4,4,4,2,3,3,1,4,4" into potsounds
+
+
+put "5,6,4,7,3,8,2,9,1,10" into droporder
+
+repeat with x = 1 to quesno
+--    set the picturedata of cd graphic ("s"&x) to tnprojpath &"data:interface:food:easy:fd" & item x of questionstoask &"shel.png"
+set the picturedata of cd graphic ("s"&x) to tnprojpath &"data:interface:food:smallimages:fd" & item x of questionstoask &".png"
+
+set the loc of cd grc ("s"&x) to item 1 of the points of cd grc ("path"&x),item 2 of the points of cd grc ("path"&x)
+end repeat
+
+
+
+
+repeat with x = 1 to 10
+put item x of droporder into p
+if p ≤ quesno then
+
+put the points of cd grc ("path"&p) into thecoords
+delete last item of thecoords
+delete last item of thecoords
+
+repeat with n = 1 to the number of items in thecoords/2
+move cd grc ("s"&p) to item n*2-1 of thecoords, item n*2 of thecoords jump 6
+wait 1
+end repeat
+
+
+--      move cd grc ("s"&p) to the loc of cd grc "cauldron" nudge 1
+
+play stop
+play sound using QuickTime file tnprojpath & "data:interface:food:easy:sounds:" & ("pot" & item (item p of potsoundspicked) of potsounds) & ".wav"  -- this is proper syntax... i think!!
+changevoice
+put "fd" & item p of questionstoask into sndtoplay
+playvideoq
+end if
+end repeat
+play stop
+get hasmemory (8000000)
+
+end opencard
+on idle
+go cd "sub menu,food"
+get hasmemory (8000000)
+end idle
+
+
+
+on closecard
+global allscores,score
+remove movies
+get hasmemory (8000000)
+if (score = 0 and item 3 of allscores = "x") or (score > 0) then put score into item 3 of allscores
+
+movestar
+
+--temp till locked
+repeat with x = 1 to 10
+set the picturedata of cd graphic ("s"&x) to none
+
+end repeat
+
+
+end closecard 

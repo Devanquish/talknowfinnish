@@ -1,0 +1,31 @@
+on mouseup
+-- chris... make this go where you want!
+--eg code below???
+
+go cd "first card"
+
+
+--  
+--  repeat with t = 1 to 130 
+--    if exists (folder,tnprojpath & "data:targets:target" & t) then
+--      put t into item 1 of thetwotargets
+--      exit repeat
+--    end if
+--  end repeat
+--  
+--  repeat with t = item 1 of thetwotargets+1 to 130 
+--    if exists (folder,tnprojpath & "data:targets:target" & t) then
+--      put t into item 2 of thetwotargets
+--      exit repeat
+--    end if
+--  end repeat
+--  
+--  if t ≠ 130 then
+--    go  cd "choose!"
+--  else 
+--    go cd "first card"
+--  end if
+
+
+
+end mouseup

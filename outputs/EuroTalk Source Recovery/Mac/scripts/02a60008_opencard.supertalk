@@ -1,0 +1,106 @@
+
+on opencard
+
+openmovies
+global movieref,moviereff,voice,sndtoplay
+put empty into sndtoplay
+put "f" into voice
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+get hasmemory (800000000)
+
+put (item 1 of the screenloc - 130) -3 into x1
+put (item 1 of the screenloc + 130) +7 into x2
+put (item 2 of the screenloc - 65) - 56 into y1
+put (item 2 of the screenloc + 65) - 56 into y2
+set the rect of wd 3 to x1,y1,x2,y2
+global list,xx
+put 0 into xx
+put empty into list
+repeat with x = 1 to 12
+put x into item x of list
+end repeat
+end opencard 
+
+
+
+on changescroll
+global tnprojpath,howhard,list
+
+hide cd graphic "test"
+hide cd graphic "play"
+hide cd graphic "record"
+repeat with x = 1 to 10
+set the loc of cd grc ("p"& x) of cd 3 of wd 3 to 131,-64
+end repeat
+
+
+put shuffle(list) into list
+
+repeat with x = howhard  down to 1
+hide cd grc ("p"& x)
+end repeat
+
+repeat with x = howhard  down to 2
+
+set the picturedata of grc ("p"&x) to tnprojpath &"data:interface:colours:smallimages:co" & item x of list & ".png"
+show cd grc ("p"& x) at the loc of cd grc "toppos"
+move cd grc ("p"& x) to the loc of cd grc "midpos" nudge 3
+move cd grc ("p"& x) to the loc of cd grc "rightpos" nudge 3
+end repeat
+
+set the picturedata of grc "p1" to tnprojpath &"data:interface:colours:smallimages:co" & item 1 of list & ".png"  
+show cd grc "p1" at the loc of cd grc "toppos"
+move cd grc "p1" to the loc of cd grc "midpos" nudge 3
+
+repeat with x = 3 to howhard
+set the loc of cd grc ("p"& x) of cd 3 of wd 3 to 130*x,64
+end repeat
+
+show cd graphic "record"
+show cd graphic "test"
+get hasmemory (8000000)
+get the mouseclick
+end changescroll
+
+
+on closecard
+
+remove movies
+global whatdone
+put 1 into item 6 of whatdone
+
+
+hide cd graphic play
+hide cd graphic record
+hide cd graphic test
+hide cd grc "mike"
+hide cd grc "redlight"
+
+end closecard 
+
+
+
+on scrollforward
+global xx,count,scrolled,howhard,zz
+if zz < howhard then 
+move cd grc ("p"& zz) to the loc of cd grc "leftpos" nudge 4
+move cd grc ("p"& zz+1) to the loc of cd grc "midpos" nudge 4
+end if
+
+
+end scrollforward
+
+on scrollback
+global xx,count,scrolled,howhard,zz
+if zz = 1 then move cd grc ("p"& zz) to the loc of cd grc "midpos" nudge 5
+else
+move cd grc ("p"& zz) to the loc of cd grc "rightpos" nudge 5
+end if
+end scrollback
+
+
+ 

@@ -1,0 +1,303 @@
+
+on opencard
+global score,quesno,questionstoask,chosen,voice
+put "m" into voice
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+put empty into chosen
+
+put 0 into score
+put 0 into quesno
+put "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20" into questionstoask
+put shuffle(questionstoask) into questionstoask
+
+showscore
+startshuffle
+
+end opencard
+
+on unjumble
+-- this unjumbles the 4 pictures
+repeat with x = 1 to 4
+put "picture" &  x into temp
+put item 1 of the loc of cd graphic temp into item x of xx
+put item 2 of the loc of cd graphic temp into item x of yy
+end repeat
+
+
+repeat with x = 1 to 4
+put "picture" &  x into temp
+set the loc of cd graphic temp to item x of xx,item x of yy
+end repeat
+
+end unjumble
+
+
+
+on jumble
+-- this jumble the 4 pictures
+put "1234" into temp
+put random (4) into temp1
+put char temp1 of temp into char 1 of temp2
+put empty into char temp1 of temp
+
+put random (3) into temp1
+put char temp1 of temp into char 2 of temp2
+put empty into char temp1 of temp
+
+put random (2) into temp1
+put char temp1 of temp into char 3 of temp2
+put empty into char temp1 of temp
+
+
+put char 1 of temp into char 4 of temp2
+
+repeat with x = 1 to 4
+put "picture" &  x into temp
+put item 1 of the loc of cd graphic temp into item x of xx
+put item 2 of the loc of cd graphic temp into item x of yy
+end repeat
+
+repeat with x = 1 to 4
+put "picture" & char x of temp2 into temp
+set the loc of cd graphic temp to item x of xx,item x of yy
+end repeat
+get hasmemory (800000000)
+
+end jumble
+
+
+
+on startshuffle
+watch
+global tnprojpath,sndtoplay,chosen,theonetoask,quesno,questionstoask,tnprojpath
+put quesno + 1 into quesno
+if quesno = 11 then
+dosafe
+go cd "sub menu,numbers"
+exit startshuffle
+end if
+show cd grc ("q"&quesno)
+unjumble
+--  lock screen
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+--setqtloc 1
+--  unlock screen
+
+
+repeat with x=1 to 20
+put 0 into item x of possibles
+end repeat
+
+put item quesno of questionstoask into theonetoask
+put 1 into item theonetoask of possibles
+put theonetoask into item 1 of chosen
+
+-- now choose three others
+
+repeat with temp = 2 to 4
+put 1 into zz
+repeat until zz ≠ 1
+put random(20) into x
+put item x of possibles into zz
+end repeat
+put 1 into item x of possibles
+put x into item temp of chosen
+end repeat
+
+put shuffle(chosen) into chosen
+
+
+
+repeat with temp = 1 to 4
+
+put "picture" & temp into picturetoshow
+put item temp of chosen into x
+--    set the picturedata of cd graphic picturetoshow to tnprojpath &"mac:roulettenum:" & x
+set the picturedata of cd graphic picturetoshow to tnprojpath &"data:interface:numbers:easy:table:" & x & ".png"
+
+
+
+--    put  x into sndtoplay
+put  "sc" & x into sndtoplay
+get hasmemory (800000000)
+changevoice
+playvideoq
+
+end repeat
+
+play sound using QuickTime file tnprojpath & "data:interface:numbers:hard:spin.WAV"
+show cd grc "spin1"
+repeat until the sound is "done"
+set the vis of cd grc "spin2" to not the vis of cd grc "spin2"
+wait 5
+end repeat
+hide cd grc "spin2"
+hide cd grc "spin1"
+
+jumble
+put "sc" & theonetoask into sndtoplay
+get hasmemory (800000000)
+playvideoq
+end startshuffle
+
+
+on clickonitem
+
+global tnprojpath,sndtoplay,chosen,theonetoask,score
+if score<0 then exit clickonitem
+watch
+put last char of the short name of the target into placeno
+
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:click.WAV"
+if item placeno of chosen = theonetoask then
+set the loc of cd grc "bet1" to item 1 of the loc of the target-5+random (10) ,item 2 of the loc of the target-20
+set the loc of cd grc "bet2" to item 1 of the loc of the target-5+random (10) ,item 2 of the loc of the target-30
+set the loc of cd grc "bet3" to item 1 of the loc of the target-5+random (10) ,item 2 of the loc of the target-40
+set the loc of cd grc "bet4" to item 1 of the loc of the target-5+random (10) ,item 2 of the loc of the target-50
+set the loc of cd grc "bet5" to item 1 of the loc of the target-5+random (10) ,item 2 of the loc of the target-60
+
+
+show cd graphic "tick" at the loc of the target
+--
+playvideoy
+hide cd graphic "tick"
+--    lock screen
+--    unlock screen
+repeat with x = 5 down to 1
+put "bet" & x into ttt
+set the loc of cd grc ttt to -50,-50
+put score + 1 into score
+showscore
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:click.WAV"
+wait until the sound is "done"
+put "c" & score into ttt
+show cd grc ttt
+end repeat
+
+put score * (-1) into score
+get hasmemory (800000000)
+else
+put "sc" & item placeno of chosen into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+show cd graphic "cross" at the loc of the target
+playvideon
+hide cd graphic "cross"
+put score -1 into score
+if score <0 then put 0 into score
+put "c" & score+1 into ttt
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:click.WAV"
+hide cd grc ttt
+
+put score -1 into score
+if score <0 then put 0 into score
+put "c" & score+1 into ttt  
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:click.WAV"
+hide cd grc ttt
+
+
+showscore
+
+put  "sc" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+end if
+hand
+end clickonitem
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+startshuffle
+end if
+end idle
+
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+on dosafe
+lock screen
+show cd grc "door0"
+show cd grc "handle"
+show cd grc "safebg"
+show cd grc "door31"
+show cd grc "door62"
+unlock screen
+repeat 10 times
+set the vis of cd grc "dial" to not the vis of cd grc "dial"
+wait 10 ticks
+end repeat
+wait 30 ticks
+hide cd grc "handle"
+wait 30 ticks
+hide cd grc "door0"
+hide cd grc "door31"
+hide cd grc "door62"
+
+wait 30 ticks
+show cd grc "money"
+wait 100 ticks
+
+show cd grc "door62"
+show cd grc "door31"
+show cd grc "door0"
+wait 30 ticks
+show cd grc "handle"
+wait 30 ticks
+repeat 10 times
+set the vis of cd grc "dial" to not the vis of cd grc "dial"
+wait 10 ticks
+end repeat
+wait 30 ticks
+lock screen
+hide cd grc "safebg"
+hide cd grc "door31"
+hide cd grc "door62"
+hide cd grc "money"
+hide cd grc "handle"
+hide cd grc "dial"
+hide cd grc "door0"
+unlock screen
+
+end dosafe
+
+
+
+
+on closecard
+global allscores,score
+remove movies
+if (score = 0 and item 11 of allscores = "x") or (score > 0) then put score into item 11 of allscores
+
+movestar
+
+get hasmemory (8000000)
+-- temp until locked
+repeat with x = 1 to 10
+hide cd grc( "q" & x)
+end repeat
+repeat with x = 1 to 4
+set the picturedata of cd graphic ("picture"&x) to none
+end repeat
+repeat with x = 1 to 50
+hide cd grc( "c" & x)
+end repeat
+
+end closecard 

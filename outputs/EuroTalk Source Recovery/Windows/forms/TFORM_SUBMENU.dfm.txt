@@ -1,0 +1,308 @@
+object Form_SubMenu: TForm_SubMenu
+  Left = 157
+  Top = 192
+  BorderStyle = "bsNone"
+  Caption = "Form_SubMenu"
+  ClientHeight = 768
+  ClientWidth = 1024
+  Color = "clBtnFace"
+  Font.Charset = "DEFAULT_CHARSET"
+  Font.Color = "clWindowText"
+  Font.Height = -11
+  Font.Name = "MS Sans Serif"
+  Font.Style = {"set": []}
+  OldCreateOrder = false
+  Scaled = false
+  ShowHint = true
+  OnCreate = "FormCreate"
+  PixelsPerInch = 96
+  TextHeight = 13
+  object DIBImageContainer1: TDIBImageContainer
+    Left = 0
+    Top = 0
+    Width = 1024
+    Height = 768
+    IndexImage.DIBIndex = -1
+    TileMethod = "tmCenter"
+    Align = "alClient"
+    BorderDrawPosition = "bdOverControls"
+    TabOrder = 0
+    UseDockManager = true
+    object DIBImage_Captions: TDIBImage
+      Left = 361
+      Top = 308
+      Width = 302
+      Height = 240
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      IndexMain.DIBIndex = -1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBButton_Help: TDIBButtonStrip
+      Left = 22
+      Top = 705
+      Width = 47
+      Height = 46
+      Accelerator = "\u0000"
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBButton_HelpClick"
+    end
+    object DIBButton_Quit: TDIBButtonStrip
+      Left = 959
+      Top = 705
+      Width = 47
+      Height = 46
+      Accelerator = "\u0000"
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 0
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      OnClick = "DIBButton_QuitClick"
+    end
+    object DIBBS_Practice: TDIBButtonStrip
+      Left = 399
+      Top = 232
+      Width = 85
+      Height = 80
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      IndexMain.DIBIndex = -1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBBS_Speak: TDIBButtonStrip
+      Left = 538
+      Top = 248
+      Width = 105
+      Height = 67
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 7
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBBS_Easy: TDIBButtonStrip
+      Left = 366
+      Top = 342
+      Width = 149
+      Height = 83
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      IndexMain.DIBIndex = -1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBBS_Hard: TDIBButtonStrip
+      Left = 541
+      Top = 346
+      Width = 97
+      Height = 74
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      IndexMain.DIBIndex = -1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBBS_Print: TDIBButtonStrip
+      Left = 465
+      Top = 454
+      Width = 104
+      Height = 73
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBI_PracticeTick: TDIBImage
+      Left = 390
+      Top = 277
+      Width = 51
+      Height = 47
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBI_SpeakTick: TDIBImage
+      Left = 609
+      Top = 274
+      Width = 51
+      Height = 47
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBI_EasyScore: TDIBImage
+      Left = 361
+      Top = 344
+      Width = 48
+      Height = 48
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBI_HardScore: TDIBImage
+      Left = 623
+      Top = 384
+      Width = 48
+      Height = 48
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBI_PrintTick: TDIBImage
+      Left = 526
+      Top = 498
+      Width = 51
+      Height = 47
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBImageList = "DIBVIL_Buttons"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object Label_EasyScore: TLabel
+      Left = 370
+      Top = 356
+      Width = 30
+      Height = 24
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clWhite"
+      Font.Height = -21
+      Font.Name = "Arial"
+      Font.Style = {"set": []}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+    object Label_HardScore: TLabel
+      Left = 632
+      Top = 396
+      Width = 30
+      Height = 24
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "0"
+      Color = "clBtnFace"
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clWhite"
+      Font.Height = -21
+      Font.Name = "Arial"
+      Font.Style = {"set": []}
+      ParentColor = false
+      ParentFont = false
+      Transparent = true
+      Visible = false
+    end
+  end
+  object DIBVIL_Buttons: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Exit", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 176, "DIB.FilePath": "Interface\\Common\\SubMenus\\exit.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SUBMENU_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "GreenTick", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 51, "DIB.FilePath": "Interface\\Common\\SubMenus\\greentick.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SUBMENU_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Help", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 176, "DIB.FilePath": "Interface\\Common\\SubMenus\\help.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SUBMENU_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "PrintBtn", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 73, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 416, "DIB.FilePath": "Interface\\Common\\SubMenus\\PrintBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SUBMENU_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "PurpleTick", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 51, "DIB.FilePath": "Interface\\Common\\SubMenus\\purpletick.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SUBMENU_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "RedTick", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 51, "DIB.FilePath": "Interface\\Common\\SubMenus\\redtick.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SUBMENU_006.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "ScoreCircle", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 48, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 26824944, "DIB.TransparentMode": "tmAuto", "DIB.Width": 48, "DIB.FilePath": "Interface\\Common\\SubMenus\\scorecircle.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SUBMENU_007.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "SpeakPracBtn", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 67, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 420, "DIB.FilePath": "Interface\\Common\\SubMenus\\SpeakPracBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SUBMENU_008.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 9
+    Top = 8
+  end
+end

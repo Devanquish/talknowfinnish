@@ -1,0 +1,971 @@
+inherited Form_QuizEasy: TForm_QuizEasy
+  Left = 83
+  Top = 223
+  Caption = "Form_QuizEasy"
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    DIBImageList = "DIBVIL_General"
+    IndexImage.DIBImageList = "DIBVIL_General"
+    IndexImage.DIBIndex = 0
+    object DIBI_Cover: TDIBImage
+      Left = 819
+      Top = 157
+      Width = 84
+      Height = 108
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 22
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBIS_LArm: TDIBImageStrip
+      Left = 541
+      Top = 323
+      Width = 144
+      Height = 301
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      NumImagesX = 1
+      NumImagesY = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBIS_RArm: TDIBImageStrip
+      Left = 301
+      Top = 323
+      Width = 182
+      Height = 301
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 5
+      NumImagesX = 1
+      NumImagesY = 7
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    inherited DIBButton_Help: TDIBButtonStrip
+      OnClick = "DIBButton_HelpClick"
+    end
+    inherited DIBButton_Quit: TDIBButtonStrip
+      OnClick = "DIBButton_QuitClick"
+    end
+    inherited DIBButton_Record: TDIBButtonStrip
+      Left = 346
+      Top = 753
+    end
+    inherited DIBButton_Play: TDIBButtonStrip
+      Left = 477
+      Top = 752
+      Visible = false
+    end
+    inherited DIBButton_Seq: TDIBButtonStrip
+      Left = 616
+      Top = 749
+    end
+    inherited DIBI_Questions: TDIBImage
+      Left = 42
+      Top = -16
+      Visible = false
+    end
+    object DIBI_Icon: TDIBImage
+      Left = 145
+      Top = 117
+      Width = 72
+      Height = 75
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 7
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBIS_Card1: TDIBImageStrip
+      Tag = 1
+      Left = 348
+      Top = 429
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card2: TDIBImageStrip
+      Tag = 2
+      Left = 549
+      Top = 426
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 1
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card3: TDIBImageStrip
+      Tag = 3
+      Left = 449
+      Top = 404
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 2
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card4: TDIBImageStrip
+      Tag = 4
+      Left = 430
+      Top = 508
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 3
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card5: TDIBImageStrip
+      Tag = 5
+      Left = 545
+      Top = 510
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 4
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card6: TDIBImageStrip
+      Tag = 6
+      Left = 248
+      Top = 483
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 5
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card7: TDIBImageStrip
+      Tag = 7
+      Left = 649
+      Top = 462
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 6
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card8: TDIBImageStrip
+      Tag = 8
+      Left = 319
+      Top = 564
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 7
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card9: TDIBImageStrip
+      Tag = 9
+      Left = 647
+      Top = 549
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 8
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card10: TDIBImageStrip
+      Tag = 10
+      Left = 435
+      Top = 600
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 9
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Card11: TDIBImageStrip
+      Tag = 11
+      Left = 544
+      Top = 597
+      Width = 99
+      Height = 98
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexY = 10
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      NumImagesX = 3
+      NumImagesY = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBIS_Head: TDIBImageStrip
+      Left = 444
+      Top = 214
+      Width = 106
+      Height = 113
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 3
+      NumImagesX = 13
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+    end
+    object DIBI_Pic1: TDIBImage
+      Tag = 1
+      Left = 362
+      Top = 438
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 8
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic2: TDIBImage
+      Tag = 2
+      Left = 563
+      Top = 436
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 9
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic3: TDIBImage
+      Tag = 3
+      Left = 463
+      Top = 414
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 10
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic4: TDIBImage
+      Tag = 4
+      Left = 444
+      Top = 518
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic5: TDIBImage
+      Tag = 5
+      Left = 559
+      Top = 520
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 12
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic6: TDIBImage
+      Tag = 6
+      Left = 262
+      Top = 493
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 13
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic7: TDIBImage
+      Tag = 7
+      Left = 663
+      Top = 472
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 14
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic8: TDIBImage
+      Tag = 8
+      Left = 333
+      Top = 574
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 15
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic9: TDIBImage
+      Tag = 9
+      Left = 661
+      Top = 559
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 16
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic10: TDIBImage
+      Tag = 10
+      Left = 449
+      Top = 610
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 17
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    object DIBI_Pic11: TDIBImage
+      Tag = 11
+      Left = 558
+      Top = 607
+      Width = 66
+      Height = 64
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 18
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBI_CardClick"
+    end
+    inherited DIBI_Score: TDIBImage
+      Left = 916
+      Top = 334
+    end
+    inherited Label_Score: TLabel
+      Left = 943
+      Top = 15
+      Visible = false
+    end
+    inherited Label_EndScore: TLabel
+      Left = 993
+      Top = 411
+    end
+    inherited DIBI_Cross: TDIBImage
+    end
+    inherited DIBI_Tick: TDIBImage
+    end
+    object DIBIS_Num1: TDIBImageStrip
+      Left = 811
+      Top = 140
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num2: TDIBImageStrip
+      Left = 792
+      Top = 171
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 1
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num3: TDIBImageStrip
+      Left = 790
+      Top = 207
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 2
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num4: TDIBImageStrip
+      Left = 800
+      Top = 241
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 3
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num5: TDIBImageStrip
+      Left = 829
+      Top = 265
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 4
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num6: TDIBImageStrip
+      Left = 867
+      Top = 266
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 5
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num7: TDIBImageStrip
+      Left = 896
+      Top = 241
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 6
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num8: TDIBImageStrip
+      Left = 906
+      Top = 205
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 7
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num9: TDIBImageStrip
+      Left = 902
+      Top = 170
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 8
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num10: TDIBImageStrip
+      Left = 883
+      Top = 141
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 9
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Num11: TDIBImageStrip
+      Left = 847
+      Top = 124
+      Width = 28
+      Height = 28
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      ImageIndexX = 10
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 19
+      NumImagesX = 11
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBIS_Drum: TDIBImageStrip
+      Left = 391
+      Top = 407
+      Width = 35
+      Height = 22
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 20
+      NumImagesX = 1
+      NumImagesY = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBI_ScoreH: TDIBImage
+      Left = 128
+      Top = 201
+      Width = 28
+      Height = 56
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_ScoreT: TDIBImage
+      Left = 165
+      Top = 200
+      Width = 28
+      Height = 56
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_ScoreU: TDIBImage
+      Left = 201
+      Top = 199
+      Width = 28
+      Height = 56
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object PaintBox1: TPaintBox
+      Left = 390
+      Top = 213
+      Width = 218
+      Height = 215
+      OnClick = "PaintBox1Click"
+    end
+    inherited EtCM_MaleSpeaker: TEtCuedMedia
+      Left = -228
+      Top = 410
+    end
+    inherited EtCM_FemaleSpeaker: TEtCuedMedia
+      Left = 1014
+      Top = 419
+    end
+  end
+  object DIBVIL_General: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Background", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 768, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 16777216, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1024, "DIB.FilePath": "Interface\\Memory\\Easy\\Background.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Card", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 1078, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33488896, "DIB.TransparentMode": "tmAuto", "DIB.Width": 297, "DIB.FilePath": "Interface\\Memory\\Easy\\Card.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Drum", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 110, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 19764289, "DIB.TransparentMode": "tmAuto", "DIB.Width": 35, "DIB.FilePath": "Interface\\Memory\\Easy\\Drum.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Head", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 113, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 31514338, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1378, "DIB.FilePath": "Interface\\Memory\\Easy\\Head.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "LArm", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 1806, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 144, "DIB.FilePath": "Interface\\Memory\\Easy\\Larm.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "RArm", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 2107, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 182, "DIB.FilePath": "Interface\\Memory\\Easy\\Rarm.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_006.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Score", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 560, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 27975419, "DIB.TransparentMode": "tmAuto", "DIB.Width": 28, "DIB.FilePath": "Interface\\Memory\\Easy\\scorestrip.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_007.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Icon", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 75, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 17772398, "DIB.TransparentMode": "tmAuto", "DIB.Width": 72, "DIB.FilePath": "Interface\\Memory\\Icons\\ALLICON.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_008.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic1", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW1.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_009.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic2", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW2.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_010.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic3", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW3.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_011.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic4", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW4.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_012.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic5", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW5.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_013.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic6", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW6.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_014.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic7", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW7.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_015.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic8", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW8.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_016.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic9", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW9.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_017.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic10", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW10.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_018.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Pic11", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 64, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 66, "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW11.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_019.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Numbers", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 28, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 21396138, "DIB.TransparentMode": "tmAuto", "DIB.Width": 308, "DIB.FilePath": "Interface\\Memory\\Easy\\Numbers.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_020.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Drum", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 110, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 19764289, "DIB.TransparentMode": "tmAuto", "DIB.Width": 35, "DIB.FilePath": "Interface\\Memory\\Easy\\Drum.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_021.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Cover", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 108, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 84, "DIB.FilePath": "Interface\\Memory\\Easy\\Cover.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_022.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "PartCover", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 108, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 84, "DIB.FilePath": "Interface\\Memory\\Easy\\PartCover.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_QUIZEASY_023.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 7
+    Top = 93
+  end
+  object EtStateList1: TEtStateList
+    States = {"collection": [{"position": null, "properties": {"Name": "StartGame", "Triggers": {"set": ["ettTimer"]}, "OnEntry": "EtStateList1StartGameEntry"}}, {"position": null, "properties": {"Name": "StartRound", "Triggers": {"set": ["ettTimer"]}, "Duration": 500, "OnExit": "EtStateList1StartRoundExit"}}, {"position": null, "properties": {"Name": "DealCard", "Triggers": {"set": ["ettEndAnim"]}, "OnEntry": "EtStateList1DealCardEntry", "OnExit": "EtStateList1DealCardExit"}}, {"position": null, "properties": {"Name": "SayWord", "Triggers": {"set": ["ettEndPlay"]}, "OnEntry": "EtStateList1SayWordEntry", "OnExit": "EtStateList1SayWordExit"}}, {"position": null, "properties": {"Name": "StartSpread", "Triggers": {"set": ["ettTimer"]}, "OnEntry": "EtStateList1StartSpreadEntry"}}, {"position": null, "properties": {"Name": "SelectWord", "OnEntry": "EtStateList1SelectWordEntry"}}, {"position": null, "properties": {"Name": "SaySelected", "Triggers": {"set": ["ettEndPlay"]}, "OnEntry": "EtStateList1SaySelectedEntry", "OnExit": "EtStateList1SaySelectedExit"}}, {"position": null, "properties": {"Name": "WaitUser", "Triggers": {"set": ["ettMouseAction"]}, "OnEntry": "EtStateList1WaitUserEntry", "OnExit": "EtStateList1WaitUserExit"}}, {"position": null, "properties": {"Name": "WrongSpeak", "Triggers": {"set": ["ettEndPlay"]}, "OnEntry": "EtStateList1WrongSpeakEntry", "OnExit": "EtStateList1WrongSpeakExit"}}, {"position": null, "properties": {"Name": "WrongShake", "Triggers": {"set": ["ettEndAnim"]}, "OnEntry": "EtStateList1WrongShakeEntry", "OnExit": "EtStateList1WrongShakeExit"}}, {"position": null, "properties": {"Name": "WrongScore", "NextName": "SaySelected", "OnEntry": "EtStateList1WrongScoreEntry"}}, {"position": null, "properties": {"Name": "RightNod", "Triggers": {"set": ["ettEndAnim"]}, "OnEntry": "EtStateList1RightNodEntry", "OnExit": "EtStateList1RightNodExit"}}, {"position": null, "properties": {"Name": "RightScore", "Triggers": {"set": ["ettEndPlay"]}, "OnEntry": "EtStateList1RightScoreEntry"}}, {"position": null, "properties": {"Name": "NextCard", "Triggers": {"set": ["ettEndAnim"]}, "OnEntry": "EtStateList1NextCardEntry", "OnExit": "EtStateList1NextCardExit"}}, {"position": null, "properties": {"Name": "Undeal", "OnEntry": "EtStateList1UndealEntry"}}, {"position": null, "properties": {"Name": "UndealCard", "Triggers": {"set": ["ettTimer"]}, "Duration": 100, "ExtraTime": 100, "OnEntry": "EtStateList1UndealCardEntry", "OnExit": "EtStateList1UndealCardExit"}}, {"position": null, "properties": {"Name": "ShowScore", "Triggers": {"set": ["ettEndAnim"]}, "OnEntry": "EtStateList1ShowScoreEntry"}}, {"position": null, "properties": {"Name": "SayScore", "Triggers": {"set": ["ettEndPlay"]}, "OnEntry": "EtStateList1SayScoreEntry", "OnExit": "EtStateList1SayScoreExit"}}, {"position": null, "properties": {"Name": "WellDone", "Triggers": {"set": ["ettNext", "ettEndPlay"]}, "OnEntry": "EtStateList1WellDoneEntry"}}, {"position": null, "properties": {"Name": "Finished"}}]}
+    OnStart = "EtStateList1Start"
+    OnStop = "EtStateList1Stop"
+    Left = 7
+    Top = 136
+  end
+  object Timer_Idle: TTimer
+    Enabled = false
+    OnTimer = "Timer_IdleTimer"
+    Left = 5
+    Top = 178
+  end
+end

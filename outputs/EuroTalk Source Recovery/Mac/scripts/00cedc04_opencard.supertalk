@@ -1,0 +1,12 @@
+on opencard
+global tnprojpath,lang
+set the picturedata of bg grc "helpbox" to (tnprojpath & "data:sources:" &lang & "source:help:help" & the number of this cd & ".png")
+end opencard
+
+on closecard
+get hasmemory (8000000)
+set the picturedata of bg grc "helpbox" to none
+get the mouseclick
+end closecard 
+
+

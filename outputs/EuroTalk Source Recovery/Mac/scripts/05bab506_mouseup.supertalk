@@ -1,0 +1,419 @@
+on mouseup
+
+if the optionkey is not down then exit mouseup
+show cd fld "report"
+global thetextfile,thedata
+global tnprojpath,thelanguage,thelanguagenumber,maleorfemale,recordingdata,thedata
+
+set itemdel to "|"
+
+
+get dir (tnprojpath&"data:sources")
+put it into temp
+put "" into thesources
+
+repeat with x = 1 to number of lines in temp
+put line x of temp into thevar
+put the number of chars in thevar into thelength
+
+
+if char (thelength-5) to thelength of thevar = "source" then
+put thevar & return after thesources
+end if
+end repeat
+
+put empty into last char of thesources
+
+delete line lineoffset ("60source",thesources) of thesources
+
+put "" into cd fld "report"
+repeat with x = 1 to number of lines in thesources
+
+put "" into theerrors
+put tnprojpath &  "data:sources:" & line x of thesources & ":" into tfolder
+
+
+put  offset ("source:",tfolder) - 1 into endchar
+put offset (":",tfolder,endchar-5) into beforechar
+put   (endchar-5)+beforechar+1 into startchar
+put char (startchar) to (endchar) of tfolder into sourcenum
+
+--    put "source number: "&sourcenum into cd fld "source"
+
+put return & "directory " & tfolder & return  after theerrors
+
+watch
+
+get dir (tfolder)
+put it into dirlist
+
+repeat with x = 1 to number of lines in cd fld "directory"-1
+if dirlist contains (line x of cd fld "directory" & return) = false then
+
+put "there is a missing directories: " & line x of cd fld "directory" & return after theerrors
+
+end if
+
+end repeat
+
+--    put return after theerrors
+
+put "co" into thedir
+put dir (tfolder&thedir&":")into dirlist
+
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "cy" into thedir
+put dir (tfolder&thedir&":")into dirlist
+
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "fd" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "fg" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "fw" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "general" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "help" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "nu" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "sh" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "t" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "use" into thedir
+put dir (tfolder&thedir&":")into dirlist
+repeat with x = 1 to number of lines in cd fld thedir-1
+if dirlist contains (line x of cd fld thedir & return) = false then
+put "there is a missing file in directory " & thedir & ":" & line x of cd fld thedir & return after theerrors
+end if
+end repeat
+
+put "general" into thedir
+put dir (tfolder&thedir&":")into dirlist
+if (dirlist contains ("aif" & return)) = false then
+put "there is a missing aif folder in the general folder" & return after theerrors
+end if
+
+
+--  repeat with x = 1 to 106
+--    if (dirlist contains ("learn"&x&".png" & return)) = false then
+--      put "there is a missing learn graphic in: " & thedir & ":" & "learn"&x&".png" & return after theerrors
+--    end if
+--  end repeat
+
+if (dirlist contains ("default"&sourcenum&".png" & return)) = false then
+put "there is a missing default graphic: " & "default"&sourcenum&".png" & return after theerrors
+end if
+
+
+put "general:aif" into thedir
+put dir (tfolder&thedir&":")& return into dirlist
+repeat with x = 1 to 9
+if (dirlist contains (sourcenum&line x of cd fld "aif"&return)) = false then
+put "there is a missing aif file: " & sourcenum&line x of cd fld "aif" & return after theerrors
+end if
+end repeat
+hand
+if the number of lines in theerrors > 2 then put theerrors after cd fld "report"
+
+end repeat
+
+global thetextfile,thedata
+global tnprojpath,thelanguage,thelanguagenumber,maleorfemale,recordingdata,thedata
+
+set itemdel to "|"
+
+
+get dir (tnprojpath&"data:targets")
+put it into temp
+put "" into thetargets
+
+repeat with x = 1 to number of lines in temp
+put line x of temp into thevar
+put the number of chars in thevar into thelength
+
+
+if char 1 to 6 of thevar = "target" then
+put thevar & return after thetargets
+end if
+end repeat
+
+put empty into last char of thetargets
+
+
+
+--  put thetargets into theerrors
+put return &"________________________________________________________" & return after cd fld "report"
+repeat with x = 1 to number of lines in thetargets
+
+put "" into theerrors
+put tnprojpath &  "data:targets:" & line x of thetargets & ":" into tfolder
+
+
+put number of chars in tfolder into endchar
+put  offset ("targets:target",tfolder) into startchar
+put char (startchar+14) to (endchar-1) of tfolder into targetnum
+
+
+
+--    
+
+put "report on target directory " & tfolder & return  into theerrors
+
+watch
+
+get dir (tfolder)
+put it & return into dirlist
+
+put dirlist into cd fld "temp"
+
+repeat with x = 1 to number of lines in cd fld "directoryt"
+if dirlist contains (line x of cd fld "directoryt"&return) = false then
+put "there is a missing directories: " & line x of cd fld "directoryt" & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+
+
+put 16 into filenum
+put "common" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+
+put 24 into filenum
+put "co" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+put 48 into filenum
+put "cy" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+put 82 into filenum
+put "fd" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+
+put 36 into filenum
+put "fg" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+put 88 into filenum
+put "fw" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+
+put 42 into filenum
+put "nu" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+
+put 102 into filenum
+put "sc" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+--    if realfilenum ≠ filenum then
+--      put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+--    end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+
+put 98 into filenum
+put "sh" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+
+put 72 into filenum
+put "t" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+
+put 60 into filenum
+put "use" into foldername
+put (tfolder& foldername&":") into foldertocheck
+put number of lines in dir (foldertocheck) into realfilenum
+if realfilenum ≠ filenum then
+put foldertocheck & " warning   number of files mismatch = " &  realfilenum - filenum  & return after theerrors
+end if
+put dir (foldertocheck)& return into dirlist
+repeat with x = 1 to number of lines in cd fld (foldername&"t")
+if dirlist contains (line x of cd fld (foldername&"t")&return) = false then
+put "there is a missing file: " & line x of cd fld ( foldername&"t") & return after theerrors
+end if
+end repeat
+--    put return after theerrors
+
+if the number of lines in theerrors > 2 then put theerrors after cd fld "report"
+
+end repeat
+
+end mouseup
+
+
+
+ 

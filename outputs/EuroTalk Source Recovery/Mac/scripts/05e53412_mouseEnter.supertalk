@@ -1,0 +1,82 @@
+on mouseEnter
+set the sourceRect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseEnter
+
+on mouseLeave
+set the sourceRect of me to 0,0,the width of me,the height of me
+end mouseLeave
+
+
+on mouseDown
+set the sourceRect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mouseDown
+
+on mouseUp
+set the sourceRect of me to 0,0,the width of me,the height of me
+
+put "http://www.eurotalk.com/topicslink.html" into st
+
+
+
+if the systemVersion ≥ 10 then
+launchURLX st
+else
+gurl st
+end if
+
+
+--get hasmemory (8000000)
+
+end mouseUp
+
+on gurl x
+-- ADD FORMATTING TO THE LINK
+if "@" is in x then 
+if "mailto:" is not in x then
+put "mailto:" before x
+end if
+else if "http:" is not in x then 
+put "http://" before x
+end if
+-- LET THE SYSTEM TRY TO LAUNCH IT
+send x to program "finder" with "GURLGURL" 
+if word 1 to 2 of the result is not "got error" then 
+-- SYSTEM CAN OPEN URL
+else
+-- SYSTEM UNABLE TO OPEN URL
+put false into already
+-- CHECK TO SEE IF A BROWSER IS OPEN ALREADY
+repeat with i=1 to num of lines in the programs
+put line i of the programs into p
+if "netscape" is in p or "explorer" is in p then
+launch p
+put p into b
+put true into already
+exit repeat
+end if
+end repeat
+-- IF NOT, USE BROWSER PROPERTY
+if not already then 
+if not exists(file,the browser of this proj) then 
+-- IF FIRST TIME, LET USER FIND THE BROWSER
+answer file "Locate the internet browser of your choice:" of type "APPL"
+if it is "" then exit gurl
+set the browser of this proj to it
+end if
+-- GET SHORT NAME OF THE BROWSER TO USE FOR BRINGING TO FRONT WHEN ALREADY OPEN
+set itemdel to colon
+put last item of the browser of this proj into b 
+set itemdel to comma
+if b is in the programs then
+-- LAUNCH THE SHORT NAME TO SEND BROWSER TO FRONT WHEN IT'S ALREADY OPEN
+launch b 
+else
+-- LAUNCH THE FILE PATH TO OPEN THE BROWSER INITIALLY
+launch the browser of this proj
+end if
+end if
+-- SEND THE URL DIRECTLY TO THE PROGRAM
+send x to program b with "GURLGURL" without reply 
+end if
+end gurl
+

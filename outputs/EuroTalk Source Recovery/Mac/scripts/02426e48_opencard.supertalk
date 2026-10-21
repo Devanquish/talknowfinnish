@@ -1,0 +1,191 @@
+on opencard
+global sndtoplay,tlit,seqstatus
+put "false" into seqstatus
+if tlit = "true" then show cd grc "tlozenge"
+put "" into sndtoplay  
+wait 30
+
+
+
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+get the mouseclick
+end opencard 
+
+
+on closecard
+remove movies
+global whatdone
+put 1 into item 9 of whatdone
+
+get hasmemory(8000000)
+
+
+-- temp till locked
+hide cd grc "tlozenge"
+set the picturedata of cd graphic "wordownlang" to none
+set the picturedata of cd graphic "word" to none
+set the picturedata of cd graphic "tword" to none
+show cd grc "recd"
+show cd grc "seqd"
+show cd grc "playd"
+hide cd grc "autostop"
+end closecard 
+
+on clickonitem
+watch
+hide cd grc "recd"
+hide cd grc "seqd"
+
+-- lock screen
+
+global sndtoplay,tnprojpath,targetlang,lang,tlit,folderforprefs,seqstatus
+--if "fg" & word 2 of the short name of the target ≠ sndtoplay then-- hide bg grc "play"
+changevoice
+put "fg" & word 2 of the short name of the target into sndtoplay
+
+set the picturedata of cd graphic "word" to tnprojpath & "data:sources:" &targetlang & "source:fg:fg" & word 2 of the short name of the target & ".png"
+set the picturedata of cd graphic "wordownlang" to tnprojpath & "data:sources:" &lang & "source:fg:fg" & word 2 of the short name of the target & ".png"
+if tlit = "true" then set the picturedata of cd graphic "tword" to tnprojpath & "data:targets:target" &targetlang & ":tlit:fg:fg" & word 2 of the short name of the target & ".png"
+
+playvideoq
+
+hand
+if seqstatus ≠ "true" then get the mouseclick
+if seqstatus ≠ "true" then hide cd grc "recd"
+end clickonitem
+
+on idle -- snd = "fgx" buttons (grc) = "but xx"
+global seqstatus, sndtoplay
+
+if seqstatus = true then 
+if the mouseclick or the mouse is down then
+put "false" into seqstatus
+hide cd grc "autostop"
+exit idle
+end if
+
+
+put sndtoplay into sndnum
+put empty into char 1 to 2 of sndnum
+add 1 to sndnum
+put "fg"&sndnum into sndtoplay
+if sndnum = 19 then put "fg1" into sndtoplay
+
+put sndtoplay into buttopress
+put empty into char 1 to 2 of buttopress
+put "but " & buttopress into buttopress
+
+
+send mouseenter to cd grc buttopress
+wait 8
+send mouseleave to cd grc buttopress
+wait 5
+send mouseenter to cd grc buttopress
+wait 8
+send mouseleave to cd grc buttopress
+wait 5
+send mouseenter to cd grc buttopress
+wait 3
+send mousedown to cd grc buttopress
+send mouseup to cd grc buttopress
+--    put sndtoplay into sndnum
+--    put empty into char 1 to 2 of sndnum
+--    add 1 to sndnum
+--    put "fg"&sndnum into sndtoplay
+--    if sndnum = 19 then put "fg1" into sndtoplay
+send mouseleave to cd grc buttopress
+end if
+end idle
+
+
+--on idle
+--  global sndtoplay,vout
+--  if the vis of cd grc "autostop" is true then -- autoplay is active
+--    put 1 into vout
+--    hide cd grc "with lines"
+--    
+--    if the mouse is down or the mouseclick or vout = 999 then 
+--      hide cd grc "autostop"
+--      show bg grc "record"
+--      show cd grc "with lines"
+--      hand
+--      get hasmemory(8000000)
+--      
+--      
+--      exit idle
+--    end if
+--    
+--    
+--    
+--    put sndtoplay into startnum
+--    put empty into char 1 to 2 of startnum
+--    watch
+--    hide bg grc "record"
+--    hide bg grc "play"
+--    
+--    put startnum into n
+--    if the mouse is down or the mouseclick or vout = 999 then 
+--      hide cd grc "autostop"
+--      show bg grc "record"
+--      show cd grc "with lines"
+--      hand
+--      get hasmemory(8000000)
+--      
+--      
+--      exit idle
+--    end if
+--    
+--    global tnprojpath,sndtoplay,targetlang,lang
+--    changevoice
+--    
+--    
+--    lock screen
+--    show cd grc ("red"&n)
+--    set the picturedata of cd graphic "word" to tnprojpath & "data:sources:" &targetlang & "source:fg:fg" & n & ".pct"
+--    set the picturedata of cd graphic "wordownlang" to tnprojpath & "data:sources:" &lang & "source:fg:fg" & n & ".pct"
+--    
+--    
+--    unlock screen
+--    put  ("fg"&n) into sndtoplay
+--    playvideo
+--    put the ticks into x
+--    repeat until the ticks ≥ x+40
+--      if the mouse is down or the mouseclick or vout = 999 then 
+--        hide cd grc "autostop"
+--        show bg grc "record"
+--        show cd grc "with lines"
+--        hand
+--        exit idle
+--      end if
+--    end repeat
+--    hide cd grc ("red"&n)
+--    if n < 18 then 
+--      add 1 to n
+--    else
+--      put 1 into n
+--    end if
+--    
+--    put "fg"&n into sndtoplay
+--  end if
+--  
+--  get hasmemory(8000000)
+--  
+--  
+--end idle
+
+
+on buttondown
+global sndtoplay
+if sndtoplay is not empty and sndtoplay ≠ "stop" then
+put sndtoplay into temp
+put empty into char 1 to 2 of temp
+--hide cd grc ("red" & temp)
+end if
+--show cd grc ("red" & the short name of the target)
+end buttondown
+ 

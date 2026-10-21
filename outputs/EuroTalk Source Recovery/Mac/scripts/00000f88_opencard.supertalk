@@ -1,0 +1,10 @@
+on opencard
+global thetargets,tnprojpath,allhelplangs,tlit,allscores,whatdone,targetlang
+put empty into thetwotargets
+put "x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x" into allscores
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into whatdone
+set the picturedata of cd graphic "cdfront" of cd "First Card" to tnprojpath & "data:sources:" &targetlang & "source:general:" & "cdfront" & ".png"
+go cd "first card"
+end opencard
+
+ 

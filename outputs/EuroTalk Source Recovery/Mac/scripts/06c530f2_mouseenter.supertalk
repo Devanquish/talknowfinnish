@@ -1,0 +1,34 @@
+on mouseenter
+global flashstate
+put "dis" into flashstate
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+global flashstate
+put "on" into flashstate
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+global recordspath,returncard,theprefs
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+put number of lines in studentdata into noofstudents
+if noofstudents = 0 then
+put "firsttimeuser" into returncard
+go cd "new student"
+else
+go cd "registration"
+end if
+
+
+end mouseup

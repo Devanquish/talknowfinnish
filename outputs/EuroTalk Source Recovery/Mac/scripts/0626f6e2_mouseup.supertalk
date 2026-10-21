@@ -1,0 +1,44 @@
+on mouseup
+--   set the points of cd grc (item temp of list & "arm") to line temp of cd fld (item temp of list & "armpositions")
+--    set the loc of cd grc (item temp of list & "hand")  to line temp of cd fld (item temp of list & "handpositions")
+
+
+--  repeat with x = 1 to number of lines in cd fld "rarmpositions" 
+--    put line x of cd fld "rarmpositions" into temp
+--    
+--    repeat with zz = 1 to number of items in temp
+--      if (zz mod 2) = 1 then put item zz  of temp + 172 into item zz of line x of cd fld "rarmpositions" 
+--      if (zz mod 2) = 0 then put item zz  of temp + 202 into item zz of line x of cd fld "rarmpositions" 
+--    end repeat
+--  end repeat
+
+--  repeat with x = 1 to number of lines in cd fld "larmpositions" 
+--    put line x of cd fld "larmpositions" into temp
+--    
+--    repeat with zz = 1 to number of items in temp
+--      if (zz mod 2) = 1 then put item zz  of temp + 172 into item zz of line x of cd fld "larmpositions" 
+--      if (zz mod 2) = 0 then put item zz  of temp + 202 into item zz of line x of cd fld "larmpositions" 
+--    end repeat
+--  end repeat
+
+repeat with x = 1 to number of lines in cd fld "lhandpositions" 
+put line x of cd fld "lhandpositions" into temp
+
+repeat with zz = 1 to number of items in temp
+if (zz mod 2) = 1 then put item zz  of temp + 172 into item zz of line x of cd fld "lhandpositions" 
+if (zz mod 2) = 0 then put item zz  of temp + 202 into item zz of line x of cd fld "lhandpositions" 
+end repeat
+end repeat
+
+
+repeat with x = 1 to number of lines in cd fld "rhandpositions" 
+put line x of cd fld "rhandpositions" into temp
+
+repeat with zz = 1 to number of items in temp
+if (zz mod 2) = 1 then put item zz  of temp + 172 into item zz of line x of cd fld "rhandpositions" 
+if (zz mod 2) = 0 then put item zz  of temp + 202 into item zz of line x of cd fld "rhandpositions" 
+end repeat
+end repeat
+end mouseup
+
+

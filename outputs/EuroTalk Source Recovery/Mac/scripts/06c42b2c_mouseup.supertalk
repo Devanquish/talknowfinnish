@@ -1,0 +1,13 @@
+on mouseup
+global tnprojpath
+setcolcrsr 130
+show cd grc "panel"
+show cd field "text"
+show cd grc "arrow"
+put tnprojpath & "read me!" into readme
+open file readme
+read from file readme until eof
+put it into cd field "text"
+close file readme
+setcolcrsr 128
+end mouseup

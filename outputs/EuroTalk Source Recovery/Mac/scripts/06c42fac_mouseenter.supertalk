@@ -1,0 +1,15 @@
+on mouseenter
+send mouseenter to cd grc the short name of me
+end mouseenter
+
+on mouseleave
+send mouseleave to cd grc the short name of me
+end mouseleave
+
+on mousedown
+send mousedown to cd grc the short name of me
+end mousedown
+
+on mouseup
+send mouseup to cd grc the short name of me
+end mouseup

@@ -1,0 +1,38 @@
+
+
+
+on opencard
+global studentname,lang, tnprojpath,glwhs
+
+
+applyfont
+put studentname into cd field "name"
+
+set the picturedata of cd graphic "welcome" to tnprojpath & "data:sources:" &lang & "source:general:" & "welcome" & ".png"
+--set the picturedata of cd grc "welcome" to tnprojpath & lang & "source:welcome"
+get hasmemory (800000000)
+
+if glwhs = 0 then
+--    put tnprojpath &"data:sources:" & lang &"source:general:aif:"  & lang& "help1" & ".aif" into zzz
+put tnprojpath &"data:sources:" & lang &"source:general:aif:"  & lang& "help1" & ".mp3" into zzz
+
+play file zzz
+end if
+
+--  
+--  put "play " & quote & lang &"help1" & quote into xxx
+--  send xxx to project "talk now!:sourcesound"
+set the idleticks to 30
+
+end opencard 
+
+
+on idle
+set the vis of cd grc "helphi" to not the vis of cd grc "helphi"
+end idle
+
+on closecard
+set the idleticks to 0
+end closecard 
+
+

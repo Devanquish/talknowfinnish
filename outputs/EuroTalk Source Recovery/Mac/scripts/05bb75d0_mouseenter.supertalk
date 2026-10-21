@@ -1,0 +1,20 @@
+on mouseenter
+show cd grc "menuhi"
+end mouseenter
+
+on mousedown
+hide cd grc "menuhi"
+show cd grc "menuin"
+end mousedown 
+
+on mouseleave
+hide cd grc "menuhi"
+hide cd grc "menuin"
+end mouseleave 
+
+on mouseup
+hide cd grc "menuin"
+get hasmemory (80000000)
+close all windows
+
+end mouseup

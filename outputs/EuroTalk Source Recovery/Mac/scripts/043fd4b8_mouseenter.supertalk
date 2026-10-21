@@ -1,0 +1,23 @@
+on mouseenter
+show bg grc ("h" & the short name of me)
+end mouseenter
+
+on mousedown
+show bg grc ("p" & the short name of me)
+end mousedown
+
+on mouseleave
+hide bg grc ("p" & the short name of me)
+hide bg grc ("h" & the short name of me)
+end mouseleave
+
+on mouseup
+hide bg grc ("p" & the short name of me)
+hide bg grc ("h" & the short name of me)
+--
+
+playvideoq
+--
+
+
+end mouseup 

@@ -1,0 +1,124 @@
+{
+  "className": "TForm_MultiStart",
+  "name": "Form_MultiStart",
+  "inherited": true,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 253,
+    "Top": 199,
+    "Caption": "Form_MultiStart",
+    "OldCreateOrder": true,
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": true,
+      "inline": false,
+      "childPosition": null,
+      "properties": {},
+      "children": [
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Disk",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 172,
+            "Top": 228
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Mask",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 142,
+            "Top": 209
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Label",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 204,
+            "Top": 297
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Records",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Licence",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Information",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_ReadMe",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TListBox",
+          "name": "ListBox_Lang",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 588,
+            "Top": 191,
+            "Width": 288,
+            "Height": 374
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "resource": "TFORM_MULTISTART",
+  "parsedBytes": 511,
+  "resourceBytes": 511
+}

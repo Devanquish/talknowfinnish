@@ -1,0 +1,255 @@
+{
+  "className": "TForm_WordsMenu",
+  "name": "Form_WordsMenu",
+  "inherited": true,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Caption": "Form_WordsMenu",
+    "OldCreateOrder": true,
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": true,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBIndex": 0
+      },
+      "children": [
+        {
+          "className": "TDIBImage",
+          "name": "DIBImage_Captions",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 365,
+            "Top": 310,
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Practice",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 405,
+            "Top": 238,
+            "Width": 81,
+            "Height": 79,
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "OnClick": "DIBBS_PracticeClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Speak",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBBS_SpeakClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Easy",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 392,
+            "Top": 348,
+            "Width": 101,
+            "Height": 70,
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 3,
+            "OnClick": "DIBBS_EasyClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Hard",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 550,
+            "Top": 344,
+            "Width": 81,
+            "Height": 80,
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 4,
+            "OnClick": "DIBBS_HardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBBS_Print",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBBS_PrintClick"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_General",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Background",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 768,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": 100,
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 16777216,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1024,
+                "DIB.FilePath": "Interface\\FirstWords\\SubMenu\\FWSubMenu.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_WORDSMENU_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Captions",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 240,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": 100,
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 302,
+                "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\SUBMENU.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_WORDSMENU_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Practice",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 79,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": 100,
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 324,
+                "DIB.FilePath": "Interface\\FirstWords\\SubMenu\\PracBtn.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_WORDSMENU_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Easy",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 70,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": 100,
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 404,
+                "DIB.FilePath": "Interface\\FirstWords\\SubMenu\\EasyBtn.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_WORDSMENU_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Hard",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 80,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": 100,
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 324,
+                "DIB.FilePath": "Interface\\FirstWords\\SubMenu\\HardBtn.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_WORDSMENU_005.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 9,
+        "Top": 52
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_WORDSMENU",
+  "parsedBytes": 2473,
+  "resourceBytes": 2473
+}

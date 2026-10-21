@@ -1,0 +1,91 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+set the rect of cd grc "therm" to "382,400,641,410"
+
+set the sourcerect of me to 0,0,the width of me,the height of me
+global howhard,list,sndtoplay,topic,folderforprefs,zz
+
+put the rect of cd grc therm into dialr
+hide cd graphic "test"
+hide cd graphic "play"
+hide cd graphic "record"
+show cd grc "mike"
+set cursor to watch
+put the rect of cd grc "therm" into thermrect
+
+
+repeat with zz = 1 to howhard
+
+put folderforprefs & zz & "audio" into audiofile
+play stop quicktime
+
+delete file audiofile                             -- delete old audio file
+
+
+hide cd grc therm
+
+
+
+set itemdel to ","
+wait until the sound is "done"
+get hasmemory (8000000)
+put 100 into rectime
+show cd grc "redlight"
+global tnprojpath
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:click.WAV"
+set the rect of cd grc therm to (item 1 of thermrect&"," &item 2 of thermrect&"," &item 1 of thermrect + 1&"," &item 4 of thermrect)
+show cd grc "therm"
+
+
+get qtrecordsound (start,audiofile,0,"44khz","16")
+
+put the ticks into starttime
+put the ticks - starttime into tickspassed
+
+
+repeat until tickspassed≥rectime or the mouseclick
+put the ticks - starttime into tickspassed
+get qtrecordsound (idle)
+put round(((item 3 of thermrect - item 1 of thermrect)*tickspassed)/rectime)+1 into thelength
+set the rect of cd grc therm to (item 1 of thermrect&"," &item 2 of thermrect&"," &item 1 of thermrect + thelength&"," &item 4 of thermrect)
+end repeat
+get qtrecordsound (stop)
+
+
+
+get the mouseclick
+get hasmemory (8000000)
+
+hide cd grc "redlight"
+hide cd grc "therm"
+
+scrollforward
+set the rect of cd grc "therm" to "382,400,641,410"
+
+end repeat
+
+repeat with zz=howhard down to 1
+scrollback
+end repeat
+show cd graphic "play"
+show cd grc "record"
+show cd graphic "test"
+
+set cursor to hand
+
+hide cd grc "therm"
+
+
+end mouseup

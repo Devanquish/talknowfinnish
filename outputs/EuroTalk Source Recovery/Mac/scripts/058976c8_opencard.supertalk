@@ -1,0 +1,221 @@
+
+on opencard
+global score,beenasked,quesno,chosen,picpos,voice
+
+put "m" into voice
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+--  repeat with n = 1 to 10
+--    put the loc of cd grc ("pin"&n) & return after last char of cd fld "pinstartlocs"
+--  end repeat
+
+put empty into chosen
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into beenasked
+put 0 into score
+put 0 into quesno
+showscore
+askques
+end opencard
+
+on replacepins
+lock screen
+repeat with n = 1 to 10
+show cd grc ("pin"&n) at line n of cd fld "pinstartlocs"
+end repeat
+unlock screen
+end replacepins
+
+
+on askques
+watch
+global tnprojpath,sndtoplay,chosen,theonetoask,beenasked,quesno,targetlang
+put empty into chosen
+put quesno + 1 into quesno
+if quesno = 11 then
+go cd "sub menu,countries"
+exit askques
+end if
+show cd grc ("q"&quesno)
+
+--  set the picturedata of cd graphic text to none
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+--  setqtloc random(2)
+
+
+-- first choose theonetoask
+put 1 into zz
+repeat until zz ≠ 1
+put random(24) into x
+put item x of beenasked into zz
+end repeat
+put x into item 1 of chosen
+put x into theonetoask
+--now make sure that beenasked is updated
+put 1 into item theonetoask of beenasked
+
+--now choose three more from any of the others (except the chosen one
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into allofthem
+put 1 into item theonetoask of allofthem
+
+repeat with temp = 2 to 4
+put 1 into zz
+repeat until zz ≠ 1
+put random(24) into x
+put item x of allofthem into zz
+end repeat
+put 1 into item x of allofthem
+put x into item temp of chosen
+
+end repeat
+put shuffle(chosen) into chosen
+repeat with temp = 1 to 4
+
+put "picture" & temp into picturetoshow
+put item temp of chosen into x
+set the picturedata of cd graphic picturetoshow to tnprojpath &"data:interface:countries:images:cy" & x & ".png"
+end repeat
+
+--  set the picturedata of cd graphic text to tnprojpath & targetlang & "source:cy" & theonetoask
+put  "cy" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+--  setqtloc 2
+playvideoq
+end askques
+
+
+
+on clickonitem
+global tnprojpath,sndtoplay,chosen,theonetoask,score,quesno
+if score<0 then exit clickonitem
+watch
+put last char of the short name of the target into placeno
+
+changevoice
+
+if item placeno of chosen = theonetoask then
+show cd graphic "tick" at the loc of the target
+--
+playvideoy
+hide cd graphic "tick"
+
+show cd grc "armnopin"
+move cd grc "armnopin" to item 1 of the loc of cd grc ("pin"&quesno)-58-10,item 2 of the loc of cd grc ("pin"&quesno)+132-10 nudge 4
+wait 5
+move cd grc "armnopin" to item 1 of the loc of cd grc ("pin"&quesno)-58,item 2 of the loc of cd grc ("pin"&quesno)+132 nudge 4
+wait 5
+show cd grc "arm+pin" at item 1 of the loc of cd grc ("pin"&quesno)-58,item 2 of the loc of cd grc ("pin"&quesno)+125
+hide cd grc "armnopin"
+hide cd grc ("pin"&quesno)
+
+--    --    -- wander here
+--    --    move cd grc "arm+pin" to item 1 of line theonetoask of cd fld countrylocs-58-10,item 2 of line theonetoask of cd fld countrylocs+125-10 nudge 6
+--    --    repeat with n = 1 to random (3)+1
+--    --      move cd grc "arm+pin" to item 1 of line theonetoask of cd fld countrylocs-58+(random(50)-25),item 2 of line theonetoask of cd fld countrylocs+125+(random(50)-25) nudge 2
+--    --    end repeat
+--    --    
+--    --    -- to here, then
+
+move cd grc "arm+pin" to item 1 of line theonetoask of cd fld countrylocs-58-10,item 2 of line theonetoask of cd fld countrylocs+125-10 nudge 6
+wait 5
+move cd grc "arm+pin" to item 1 of line theonetoask of cd fld countrylocs-58,item 2 of line theonetoask of cd fld countrylocs+125 nudge 6
+
+-- ••• show pin in map here
+show cd grc ("pin"&quesno) at item 1 of line theonetoask of cd fld countrylocs,item 2 of line theonetoask of cd fld countrylocs
+wait 5
+show cd grc "armnopin" at item 1 of line theonetoask of cd fld countrylocs-58,item 2 of line theonetoask of cd fld countrylocs+132
+hide cd grc "arm+pin"
+wait 5
+move cd grc "armnopin" to 380,835 nudge 10
+show cd grc "arm+pin" at 616,839
+
+
+
+
+--    move cd grc "arm" to item 1 of line theonetoask of cd fld countrylocs-32,item 2 of line theonetoask of cd fld countrylocs+110 jump 5
+
+
+--    set the botleft of cd grc ("mappin"&quesno) to line theonetoask of cd fld countrylocs
+--    show cd grc ("mappin"&quesno)
+--    move cd grc "arm" to 300,620
+
+
+repeat with x = 1 to 5
+put score + 1 into score
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat
+put score * (-1) into score
+get hasmemory (800000000)
+--exit clickonitem
+else
+put "cy" & item placeno of chosen into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+show cd graphic "cross" at the loc of the target
+playvideon
+hide cd graphic "cross"
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+changevoice
+put  "cy" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+end if
+hand
+end clickonitem
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+askques
+end if
+end idle
+
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+on closecard
+global allscores,score
+remove movies
+replacepins
+if (score = 0 and item 18 of allscores = "x") or (score > 0) then put abs(score) into item 18 of allscores
+
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+hide cd graphic "tick"
+hide cd graphic "cross"
+repeat with n = 1 to 10
+show cd grc ("pin"&n)
+--    hide cd grc ("mappin"&n)
+end repeat
+movestar
+repeat with x = 1 to 10
+hide cd grc( "q" & x)
+end repeat
+
+end closecard 

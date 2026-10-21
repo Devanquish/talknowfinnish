@@ -1,0 +1,35 @@
+on mouseenter
+set the sourcerect of me to (the width of me*9),0,(the width of me*10),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,(the width of me),the height of me
+end mouseleave
+
+on mousedown
+set the sourcerect of me to 0,0,(the width of me),the height of me
+end mousedown
+
+on mouseup
+watch
+flipme
+go cd ("sub menu,numbers")
+get hasmemory (8000000)
+
+end mouseup
+
+on flipme
+--  repeat until the mouseclick is true
+repeat with n = 0 to 8
+set the sourcerect of me to (the width of me*n),0,(the width of me*(n+1)),the height of me
+wait 2 ticks 
+end repeat
+wait 2 ticks
+repeat with n = 8 down to 0
+set the sourcerect of me to (the width of me*n),0,(the width of me*(n+1)),the height of me
+wait 2 ticks 
+end repeat
+wait 2 ticks
+--  end repeat
+end flipme
+

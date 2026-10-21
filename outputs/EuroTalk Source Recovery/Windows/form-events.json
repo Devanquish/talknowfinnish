@@ -1,0 +1,4467 @@
+[
+  {
+    "name": "DeleteDlg",
+    "className": "TDeleteDlg",
+    "inherited": false,
+    "objects": 6,
+    "events": [
+      {
+        "object": "DeleteDlg",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "DeleteDlg",
+        "event": "OnShow",
+        "handler": "FormShow"
+      },
+      {
+        "object": "DIBBS_Tick",
+        "event": "OnClick",
+        "handler": "DIBBS_TickClick"
+      },
+      {
+        "object": "DIBBS_Cross",
+        "event": "OnClick",
+        "handler": "DIBBS_CrossClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_Actor",
+    "className": "TForm_Actor",
+    "inherited": false,
+    "objects": 33,
+    "events": [
+      {
+        "object": "Form_Actor",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseDown",
+        "handler": "DIBI_SliderMouseDown"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseMove",
+        "handler": "DIBI_SliderMouseMove"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseUp",
+        "handler": "DIBI_SliderMouseUp"
+      },
+      {
+        "object": "DIBI_LThumb1",
+        "event": "OnClick",
+        "handler": "DIBI_LThumbClick"
+      },
+      {
+        "object": "DIBI_LThumb2",
+        "event": "OnClick",
+        "handler": "DIBI_LThumbClick"
+      },
+      {
+        "object": "DIBI_LThumb3",
+        "event": "OnClick",
+        "handler": "DIBI_LThumbClick"
+      },
+      {
+        "object": "DIBI_LThumb4",
+        "event": "OnClick",
+        "handler": "DIBI_LThumbClick"
+      },
+      {
+        "object": "DIBI_LThumb5",
+        "event": "OnClick",
+        "handler": "DIBI_LThumbClick"
+      },
+      {
+        "object": "DIBI_LThumb6",
+        "event": "OnClick",
+        "handler": "DIBI_LThumbClick"
+      },
+      {
+        "object": "DIBI_LThumb7",
+        "event": "OnClick",
+        "handler": "DIBI_LThumbClick"
+      },
+      {
+        "object": "DIBI_LThumb8",
+        "event": "OnClick",
+        "handler": "DIBI_LThumbClick"
+      },
+      {
+        "object": "DIBI_RThumb1",
+        "event": "OnClick",
+        "handler": "DIBI_RThumbClick"
+      },
+      {
+        "object": "DIBI_RThumb2",
+        "event": "OnClick",
+        "handler": "DIBI_RThumbClick"
+      },
+      {
+        "object": "DIBI_RThumb3",
+        "event": "OnClick",
+        "handler": "DIBI_RThumbClick"
+      },
+      {
+        "object": "DIBI_RThumb4",
+        "event": "OnClick",
+        "handler": "DIBI_RThumbClick"
+      },
+      {
+        "object": "DIBI_RThumb5",
+        "event": "OnClick",
+        "handler": "DIBI_RThumbClick"
+      },
+      {
+        "object": "DIBI_RThumb6",
+        "event": "OnClick",
+        "handler": "DIBI_RThumbClick"
+      },
+      {
+        "object": "DIBI_RThumb7",
+        "event": "OnClick",
+        "handler": "DIBI_RThumbClick"
+      },
+      {
+        "object": "DIBI_RThumb8",
+        "event": "OnClick",
+        "handler": "DIBI_RThumbClick"
+      },
+      {
+        "object": "EtMixerPanel1",
+        "event": "OnControlChange",
+        "handler": "EtMixerPanel1ControlChange"
+      }
+    ]
+  },
+  {
+    "name": "Form_Award",
+    "className": "TForm_Award",
+    "inherited": false,
+    "objects": 21,
+    "events": [
+      {
+        "object": "Form_Award",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_Award",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_BodyEasy",
+    "className": "TForm_BodyEasy",
+    "inherited": true,
+    "objects": 35,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBI_Item1",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item2",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item3",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item4",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "PaintBox_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "PaintBox_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "Button1",
+        "event": "OnClick",
+        "handler": "Button1Click"
+      },
+      {
+        "object": "EtCM_Frank",
+        "event": "OnMediaComplete",
+        "handler": "EtCM_FrankMediaComplete"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_BodyMenu",
+    "className": "TForm_BodyMenu",
+    "inherited": true,
+    "objects": 9,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_BodyPractice",
+    "className": "TForm_BodyPractice",
+    "inherited": true,
+    "objects": 46,
+    "events": [
+      {
+        "object": "DIBImage15",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage1",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage7",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage5",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBI_Source",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBButtonStrip1",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip1",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip1",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip2",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip2",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip2",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip3",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip3",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip3",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip4",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip4",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip4",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip5",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip5",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip5",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip6",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip6",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip6",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip7",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip7",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip7",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip8",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip8",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip8",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip9",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip9",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip9",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip10",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip10",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip10",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip11",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip11",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip11",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip12",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip12",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip12",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip13",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip13",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip13",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip14",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip14",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip14",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip15",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip15",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip15",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip16",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip16",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip16",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBButtonStrip17",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip17",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip17",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBImage2",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage3",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage6",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage10",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage11",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage13",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage14",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBButtonStrip18",
+        "event": "OnClick",
+        "handler": "DIBButtonStripClick"
+      },
+      {
+        "object": "DIBButtonStrip18",
+        "event": "OnMouseEnter",
+        "handler": "DIBButtonStripMouseEnter"
+      },
+      {
+        "object": "DIBButtonStrip18",
+        "event": "OnMouseLeave",
+        "handler": "DIBButtonStripMouseLeave"
+      },
+      {
+        "object": "DIBImage12",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage9",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage8",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage4",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage16",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage17",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBImage18",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBImageClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_BodyPrint",
+    "className": "TForm_BodyPrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "Form_Certificate",
+    "className": "TForm_Certificate",
+    "inherited": false,
+    "objects": 16,
+    "events": [
+      {
+        "object": "Form_Certificate",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      }
+    ]
+  },
+  {
+    "name": "Form_ChooseName",
+    "className": "TForm_ChooseName",
+    "inherited": false,
+    "objects": 16,
+    "events": [
+      {
+        "object": "Form_ChooseName",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_ChooseName",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      },
+      {
+        "object": "DIBBS_Help",
+        "event": "OnClick",
+        "handler": "DIBBS_HelpClick"
+      },
+      {
+        "object": "DIBBS_Up",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_UpMouseDown"
+      },
+      {
+        "object": "DIBBS_Up",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_UpMouseUp"
+      },
+      {
+        "object": "DIBBS_Down",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_DownMouseDown"
+      },
+      {
+        "object": "DIBBS_Down",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_DownMouseUp"
+      },
+      {
+        "object": "DIBI_List",
+        "event": "OnClick",
+        "handler": "DIBI_ListClick"
+      },
+      {
+        "object": "DIBI_List",
+        "event": "OnDblClick",
+        "handler": "DIBI_ListDblClick"
+      },
+      {
+        "object": "DIBI_List",
+        "event": "OnMouseMove",
+        "handler": "DIBI_ListMouseMove"
+      },
+      {
+        "object": "DIBBS_Button",
+        "event": "OnClick",
+        "handler": "DIBBS_ButtonClick"
+      },
+      {
+        "object": "Edit_Name",
+        "event": "OnChange",
+        "handler": "Edit_NameChange"
+      },
+      {
+        "object": "Edit_Name",
+        "event": "OnKeyPress",
+        "handler": "Edit_NameKeyPress"
+      }
+    ]
+  },
+  {
+    "name": "Form_ColoursEasy",
+    "className": "TForm_ColoursEasy",
+    "inherited": true,
+    "objects": 19,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBI_Colour1",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Colour2",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Colour3",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Colour4",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_ColoursHard",
+    "className": "TForm_ColoursHard",
+    "inherited": true,
+    "objects": 38,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBButton1",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton3",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton6",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton11",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton5",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton7",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton4",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton8",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton2",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton9",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton12",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton10",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_ColoursMenu",
+    "className": "TForm_ColoursMenu",
+    "inherited": true,
+    "objects": 16,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_ColoursPractice",
+    "className": "TForm_ColoursPractice",
+    "inherited": true,
+    "objects": 22,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton1",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton2",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton3",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton4",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton5",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton6",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton7",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton8",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton9",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton10",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton11",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton12",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBI_Source",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_Picture",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_ColoursPrint",
+    "className": "TForm_ColoursPrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "Form_CountriesEasy",
+    "className": "TForm_CountriesEasy",
+    "inherited": true,
+    "objects": 23,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBI_Flag1",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBI_Flag2",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBI_Flag3",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBI_Flag4",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBBS_Button1",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBBS_Button2",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBBS_Button3",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBBS_Button4",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_CountriesHard",
+    "className": "TForm_CountriesHard",
+    "inherited": true,
+    "objects": 36,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBI_Flag1",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBI_Flag2",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBI_Flag3",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBI_Flag4",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBBS_Button1",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBBS_Button2",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBBS_Button3",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBBS_Button4",
+        "event": "OnClick",
+        "handler": "FlagClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_CountriesMenu",
+    "className": "TForm_CountriesMenu",
+    "inherited": true,
+    "objects": 16,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_CountriesPractice",
+    "className": "TForm_CountriesPractice",
+    "inherited": true,
+    "objects": 15,
+    "events": [
+      {
+        "object": "DIBI_Glass",
+        "event": "OnClick",
+        "handler": "DIBI_GlassClick"
+      },
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBI_GlassClick"
+      },
+      {
+        "object": "DIBI_Source",
+        "event": "OnClick",
+        "handler": "DIBI_GlassClick"
+      },
+      {
+        "object": "DIBBS_Back",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_BackMouseDown"
+      },
+      {
+        "object": "DIBBS_Back",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_BackMouseUp"
+      },
+      {
+        "object": "DIBBS_Forward",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_ForwardMouseDown"
+      },
+      {
+        "object": "DIBBS_Forward",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_ForwardMouseUp"
+      },
+      {
+        "object": "DIBI_Flags",
+        "event": "OnClick",
+        "handler": "DIBI_FlagsClick"
+      },
+      {
+        "object": "DIBI_Flags",
+        "event": "OnMouseMove",
+        "handler": "DIBI_FlagsMouseMove"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBI_GlassClick"
+      },
+      {
+        "object": "EtCM_Globe",
+        "event": "OnMediaComplete",
+        "handler": "EtCM_GlobeMediaComplete"
+      }
+    ]
+  },
+  {
+    "name": "Form_CountriesPrint",
+    "className": "TForm_CountriesPrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "Form_CustomEnd",
+    "className": "TForm_CustomEnd",
+    "inherited": false,
+    "objects": 3,
+    "events": [
+      {
+        "object": "Form_CustomEnd",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "DIBImageContainer1",
+        "event": "OnClick",
+        "handler": "DIBImageContainer1Click"
+      },
+      {
+        "object": "DIBImageContainer1",
+        "event": "OnMouseMove",
+        "handler": "DIBImageContainer1MouseMove"
+      }
+    ]
+  },
+  {
+    "name": "Form_CustomStart",
+    "className": "TForm_CustomStart",
+    "inherited": false,
+    "objects": 3,
+    "events": [
+      {
+        "object": "Form_CustomStart",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "DIBImageContainer1",
+        "event": "OnClick",
+        "handler": "DIBImageContainer1Click"
+      },
+      {
+        "object": "DIBImageContainer1",
+        "event": "OnMouseMove",
+        "handler": "DIBImageContainer1MouseMove"
+      }
+    ]
+  },
+  {
+    "name": "Form_Debug",
+    "className": "TForm_Debug",
+    "inherited": false,
+    "objects": 6,
+    "events": [
+      {
+        "object": "Form_Debug",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Button_Clear",
+        "event": "OnClick",
+        "handler": "Button_ClearClick"
+      },
+      {
+        "object": "Button_Save",
+        "event": "OnClick",
+        "handler": "Button_SaveClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_FoodEasy",
+    "className": "TForm_FoodEasy",
+    "inherited": true,
+    "objects": 44,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBBS_Button1",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBBS_Button2",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBBS_Button3",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBBS_Button4",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item1",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item2",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item3",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item4",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "Button1",
+        "event": "OnClick",
+        "handler": "Button1Click"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_FoodHard",
+    "className": "TForm_FoodHard",
+    "inherited": true,
+    "objects": 16,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBBS_1",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_2",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_3",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_4",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_5",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_6",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_7",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_8",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_FoodMenu",
+    "className": "TForm_FoodMenu",
+    "inherited": true,
+    "objects": 9,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_FoodPractice",
+    "className": "TForm_FoodPractice",
+    "inherited": true,
+    "objects": 32,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Left",
+        "event": "OnClick",
+        "handler": "DIBButton_LeftClick"
+      },
+      {
+        "object": "DIBButton1",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton2",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton3",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton4",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton5",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton6",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton7",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton8",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton9",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton10",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton11",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton12",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton13",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton14",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton15",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton16",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton17",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton18",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton_Right",
+        "event": "OnClick",
+        "handler": "DIBButton_RightClick"
+      },
+      {
+        "object": "DIBI_Source",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_Picture",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_FoodPrint",
+    "className": "TForm_FoodPrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "Form_Game",
+    "className": "TForm_Game",
+    "inherited": true,
+    "objects": 11,
+    "events": []
+  },
+  {
+    "name": "Form_InsertCD",
+    "className": "TForm_InsertCD",
+    "inherited": false,
+    "objects": 9,
+    "events": [
+      {
+        "object": "Form_InsertCD",
+        "event": "OnClose",
+        "handler": "FormClose"
+      },
+      {
+        "object": "Form_InsertCD",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_InsertCD",
+        "event": "OnShow",
+        "handler": "FormShow"
+      },
+      {
+        "object": "BitBtn_OK",
+        "event": "OnClick",
+        "handler": "BitBtn_OKClick"
+      },
+      {
+        "object": "BitBtn_Cancel",
+        "event": "OnClick",
+        "handler": "BitBtn_CancelClick"
+      },
+      {
+        "object": "BitBtn_Browse",
+        "event": "OnClick",
+        "handler": "BitBtn_BrowseClick"
+      },
+      {
+        "object": "Timer1",
+        "event": "OnTimer",
+        "handler": "Timer1Timer"
+      }
+    ]
+  },
+  {
+    "name": "Form_iPod",
+    "className": "TForm_iPod",
+    "inherited": false,
+    "objects": 12,
+    "events": [
+      {
+        "object": "Form_iPod",
+        "event": "OnClose",
+        "handler": "FormClose"
+      },
+      {
+        "object": "Form_iPod",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_iPod",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "Form_iPod",
+        "event": "OnShow",
+        "handler": "FormShow"
+      },
+      {
+        "object": "DIBBS_Cancel",
+        "event": "OnClick",
+        "handler": "DIBBS_CancelClick"
+      },
+      {
+        "object": "DIBBS_MP3",
+        "event": "OnClick",
+        "handler": "DIBBS_MP3Click"
+      },
+      {
+        "object": "DIBBS_iTunes",
+        "event": "OnClick",
+        "handler": "DIBBS_iTunesClick"
+      },
+      {
+        "object": "deAudioConvertor",
+        "event": "OnAudioConverted",
+        "handler": "deAudioConvertorAudioConverted"
+      }
+    ]
+  },
+  {
+    "name": "Form_Language",
+    "className": "TForm_Language",
+    "inherited": false,
+    "objects": 16,
+    "events": [
+      {
+        "object": "Form_Language",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_Language",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      },
+      {
+        "object": "DIBBS_Help",
+        "event": "OnClick",
+        "handler": "DIBBS_HelpClick"
+      },
+      {
+        "object": "DIBI_List",
+        "event": "OnClick",
+        "handler": "DIBI_ListClick"
+      },
+      {
+        "object": "DIBI_List",
+        "event": "OnMouseMove",
+        "handler": "DIBI_ListMouseMove"
+      },
+      {
+        "object": "DIBBS_Up",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_UpMouseDown"
+      },
+      {
+        "object": "DIBBS_Up",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_UpMouseUp"
+      },
+      {
+        "object": "DIBBS_Down",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_DownMouseDown"
+      },
+      {
+        "object": "DIBBS_Down",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_DownMouseUp"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseDown",
+        "handler": "DIBI_SliderMouseDown"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseMove",
+        "handler": "DIBI_SliderMouseMove"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseUp",
+        "handler": "DIBI_SliderMouseUp"
+      },
+      {
+        "object": "EtMixerPanel1",
+        "event": "OnControlChange",
+        "handler": "EtMixerPanel1ControlChange"
+      }
+    ]
+  },
+  {
+    "name": "Form_Link",
+    "className": "TForm_Link",
+    "inherited": false,
+    "objects": 5,
+    "events": [
+      {
+        "object": "Form_Link",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      },
+      {
+        "object": "DIBBS_Button",
+        "event": "OnClick",
+        "handler": "DIBBS_ButtonClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_Main",
+    "className": "TForm_Main",
+    "inherited": false,
+    "objects": 3,
+    "events": [
+      {
+        "object": "Form_Main",
+        "event": "OnCloseQuery",
+        "handler": "FormCloseQuery"
+      },
+      {
+        "object": "Form_Main",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_Main",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "Form_Main",
+        "event": "OnKeyPress",
+        "handler": "FormKeyPress"
+      },
+      {
+        "object": "Form_Main",
+        "event": "OnShow",
+        "handler": "FormShow"
+      },
+      {
+        "object": "Timer_Inactivity",
+        "event": "OnTimer",
+        "handler": "Timer_InactivityTimer"
+      }
+    ]
+  },
+  {
+    "name": "Form_Menu",
+    "className": "TForm_Menu",
+    "inherited": false,
+    "objects": 74,
+    "events": [
+      {
+        "object": "Form_Menu",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_Menu",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "DIBImageContainer1",
+        "event": "OnMouseMove",
+        "handler": "DIBImageContainer1MouseMove"
+      },
+      {
+        "object": "DIBI_Menu1",
+        "event": "OnMouseMove",
+        "handler": "DIBImageContainer1MouseMove"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      },
+      {
+        "object": "DIBBS_Help",
+        "event": "OnClick",
+        "handler": "DIBBS_HelpClick"
+      },
+      {
+        "object": "DIBIS_Sect1",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect1",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect1",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect2",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect2",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect2",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect3",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect3",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect3",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect4",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect4",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect4",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect5",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect5",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect5",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect6",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect6",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect6",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect7",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect7",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect7",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect8",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect8",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect8",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect9",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect9",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect9",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBIS_Sect10",
+        "event": "OnClick",
+        "handler": "SectClick"
+      },
+      {
+        "object": "DIBIS_Sect10",
+        "event": "OnMouseEnter",
+        "handler": "SectMouseEnter"
+      },
+      {
+        "object": "DIBIS_Sect10",
+        "event": "OnMouseLeave",
+        "handler": "SectMouseLeave"
+      },
+      {
+        "object": "DIBBS_Actor",
+        "event": "OnClick",
+        "handler": "DIBBS_ActorClick"
+      },
+      {
+        "object": "DIBBS_Award",
+        "event": "OnClick",
+        "handler": "DIBBS_AwardClick"
+      },
+      {
+        "object": "DIBBS_Language",
+        "event": "OnClick",
+        "handler": "DIBBS_LanguageClick"
+      },
+      {
+        "object": "DIBBS_WWW",
+        "event": "OnClick",
+        "handler": "DIBBS_WWWClick"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseDown",
+        "handler": "DIBI_SliderMouseDown"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseMove",
+        "handler": "DIBI_SliderMouseMove"
+      },
+      {
+        "object": "DIBI_Slider",
+        "event": "OnMouseUp",
+        "handler": "DIBI_SliderMouseUp"
+      },
+      {
+        "object": "EtMixerPanel1",
+        "event": "OnControlChange",
+        "handler": "EtMixerPanel1ControlChange"
+      },
+      {
+        "object": "Timer_Idle",
+        "event": "OnTimer",
+        "handler": "Timer_IdleTimer"
+      }
+    ]
+  },
+  {
+    "name": "Form_MultiStart",
+    "className": "TForm_MultiStart",
+    "inherited": true,
+    "objects": 10,
+    "events": []
+  },
+  {
+    "name": "Form_NewUser",
+    "className": "TForm_NewUser",
+    "inherited": false,
+    "objects": 10,
+    "events": [
+      {
+        "object": "Form_NewUser",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_NewUser",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "DIBBS_Help",
+        "event": "OnClick",
+        "handler": "DIBBS_HelpClick"
+      },
+      {
+        "object": "Timer1",
+        "event": "OnTimer",
+        "handler": "Timer1Timer"
+      }
+    ]
+  },
+  {
+    "name": "Form_NumbersEasy",
+    "className": "TForm_NumbersEasy",
+    "inherited": true,
+    "objects": 26,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBI_Item1",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item2",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item3",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item4",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "Button1",
+        "event": "OnClick",
+        "handler": "Button1Click"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_NumbersHard",
+    "className": "TForm_NumbersHard",
+    "inherited": true,
+    "objects": 42,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "PaintBox1",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox2",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox3",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox4",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox5",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox6",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox7",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox8",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox9",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox10",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox11",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox12",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox13",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox14",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox15",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox16",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox17",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox18",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox19",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "PaintBox20",
+        "event": "OnClick",
+        "handler": "NumberClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_NumbersMenu",
+    "className": "TForm_NumbersMenu",
+    "inherited": true,
+    "objects": 9,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_NumbersPractice",
+    "className": "TForm_NumbersPractice",
+    "inherited": true,
+    "objects": 31,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton1",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton2",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton3",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton4",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton5",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton6",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton7",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton8",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton9",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton10",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton11",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton12",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBI_Source",
+        "event": "OnClick",
+        "handler": "DIBI_TargetClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBI_TargetClick"
+      },
+      {
+        "object": "DIBI_Picture",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBI_TargetClick"
+      },
+      {
+        "object": "DIBButton13",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton14",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton15",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton16",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton17",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton18",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton19",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton20",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton21",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_NumbersPrint",
+    "className": "TForm_NumbersPrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "Form_PhrasesMenu",
+    "className": "TForm_PhrasesMenu",
+    "inherited": true,
+    "objects": 9,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_PhrasesPrint",
+    "className": "TForm_PhrasesPrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "Form_Practice",
+    "className": "TForm_Practice",
+    "inherited": true,
+    "objects": 11,
+    "events": [
+      {
+        "object": "DIBButton_Record",
+        "event": "OnClick",
+        "handler": "DIBButton_RecordClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBButton_Seq",
+        "event": "OnClick",
+        "handler": "DIBButton_SeqClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_Print",
+    "className": "TForm_Print",
+    "inherited": false,
+    "objects": 17,
+    "events": [
+      {
+        "object": "Form_Print",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      }
+    ]
+  },
+  {
+    "name": "Form_QuizEasy",
+    "className": "TForm_QuizEasy",
+    "inherited": true,
+    "objects": 61,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBIS_Card1",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card2",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card3",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card4",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card5",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card6",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card7",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card8",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card9",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card10",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card11",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic1",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic2",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic3",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic4",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic5",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic6",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic7",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic8",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic9",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic10",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic11",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "PaintBox1",
+        "event": "OnClick",
+        "handler": "PaintBox1Click"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      },
+      {
+        "object": "Timer_Idle",
+        "event": "OnTimer",
+        "handler": "Timer_IdleTimer"
+      }
+    ]
+  },
+  {
+    "name": "Form_QuizHard",
+    "className": "TForm_QuizHard",
+    "inherited": true,
+    "objects": 61,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBIS_Card1",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card2",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card3",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card4",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card5",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card6",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card7",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card8",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card9",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card10",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBIS_Card11",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic1",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic2",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic3",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic4",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic5",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic6",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic7",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic8",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic9",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic10",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "DIBI_Pic11",
+        "event": "OnClick",
+        "handler": "DIBI_CardClick"
+      },
+      {
+        "object": "PaintBox1",
+        "event": "OnClick",
+        "handler": "PaintBox1Click"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      },
+      {
+        "object": "Timer_Idle",
+        "event": "OnTimer",
+        "handler": "Timer_IdleTimer"
+      }
+    ]
+  },
+  {
+    "name": "Form_QuizMenu",
+    "className": "TForm_QuizMenu",
+    "inherited": false,
+    "objects": 50,
+    "events": [
+      {
+        "object": "Form_QuizMenu",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_QuizMenu",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "DIBImageContainer1",
+        "event": "OnMouseMove",
+        "handler": "DIBImageContainer1MouseMove"
+      },
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBBS_Easy1",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Easy2",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Easy3",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Easy4",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Easy5",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Easy6",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Easy7",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Easy8",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Easy9",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard1",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Hard2",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Hard3",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Hard4",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Hard5",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Hard6",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Hard7",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Hard8",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Hard9",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "Timer1",
+        "event": "OnTimer",
+        "handler": "Timer1Timer"
+      }
+    ]
+  },
+  {
+    "name": "Form_Records",
+    "className": "TForm_Records",
+    "inherited": false,
+    "objects": 26,
+    "events": [
+      {
+        "object": "Form_Records",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_Records",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      },
+      {
+        "object": "DIBBS_Help",
+        "event": "OnClick",
+        "handler": "DIBBS_HelpClick"
+      },
+      {
+        "object": "DIBBS_Up",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_UpMouseDown"
+      },
+      {
+        "object": "DIBBS_Up",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_UpMouseUp"
+      },
+      {
+        "object": "DIBBS_Down",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_DownMouseDown"
+      },
+      {
+        "object": "DIBBS_Down",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_DownMouseUp"
+      },
+      {
+        "object": "DIBI_List",
+        "event": "OnClick",
+        "handler": "DIBI_ListClick"
+      },
+      {
+        "object": "DIBI_List",
+        "event": "OnMouseMove",
+        "handler": "DIBI_ListMouseMove"
+      },
+      {
+        "object": "DIBBS_Create",
+        "event": "OnClick",
+        "handler": "DIBBS_CreateClick"
+      },
+      {
+        "object": "DIBBS_Flag",
+        "event": "OnClick",
+        "handler": "DIBBS_FlagClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      },
+      {
+        "object": "DIBBS_Delete",
+        "event": "OnClick",
+        "handler": "DIBBS_DeleteClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_RecordsPrint",
+    "className": "TForm_RecordsPrint",
+    "inherited": false,
+    "objects": 19,
+    "events": [
+      {
+        "object": "Form_RecordsPrint",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      }
+    ]
+  },
+  {
+    "name": "Form_Screen",
+    "className": "TForm_Screen",
+    "inherited": false,
+    "objects": 19,
+    "events": [
+      {
+        "object": "Form_Screen",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_Screen",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "EtRecordWav",
+        "event": "OnPlayDone",
+        "handler": "EtRecordWavPlayDone"
+      },
+      {
+        "object": "EtRecordWav",
+        "event": "OnRecordDone",
+        "handler": "EtRecordWavRecordDone"
+      },
+      {
+        "object": "EtRecordWav",
+        "event": "OnRecordProgress",
+        "handler": "EtRecordWavRecordProgress"
+      },
+      {
+        "object": "EtMedia1",
+        "event": "OnMediaComplete",
+        "handler": "EtMedia1MediaComplete"
+      },
+      {
+        "object": "Recordmixer1",
+        "event": "OnClick",
+        "handler": "Recordmixer1Click"
+      },
+      {
+        "object": "PlayMixer1",
+        "event": "OnClick",
+        "handler": "PlayMixer1Click"
+      },
+      {
+        "object": "PlayMixer2",
+        "event": "OnClick",
+        "handler": "PlayMixer1Click"
+      },
+      {
+        "object": "RecordMixer2",
+        "event": "OnClick",
+        "handler": "Recordmixer1Click"
+      }
+    ]
+  },
+  {
+    "name": "Form_ShoppingEasy",
+    "className": "TForm_ShoppingEasy",
+    "inherited": true,
+    "objects": 32,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBI_Item1",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item2",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item3",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBI_Item4",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "Button1",
+        "event": "OnClick",
+        "handler": "Button1Click"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_ShoppingMenu",
+    "className": "TForm_ShoppingMenu",
+    "inherited": true,
+    "objects": 9,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_ShoppingPractice",
+    "className": "TForm_ShoppingPractice",
+    "inherited": true,
+    "objects": 32,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Left",
+        "event": "OnClick",
+        "handler": "DIBButton_LeftClick"
+      },
+      {
+        "object": "DIBButton1",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton2",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton3",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton4",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton5",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton6",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton7",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton8",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton9",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton10",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton11",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton12",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton13",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton14",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton15",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton16",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton17",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton18",
+        "event": "OnClick",
+        "handler": "DIBButtonClick"
+      },
+      {
+        "object": "DIBButton_Right",
+        "event": "OnClick",
+        "handler": "DIBButton_RightClick"
+      },
+      {
+        "object": "DIBI_Source",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_Picture",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBI_PictureClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_ShoppingPrint",
+    "className": "TForm_ShoppingPrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "Form_Speak",
+    "className": "TForm_Speak",
+    "inherited": true,
+    "objects": 22,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBBS_4",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_8",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_10",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_Listen",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_Record",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBBS_Play",
+        "event": "OnClick",
+        "handler": "ButtonClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      }
+    ]
+  },
+  {
+    "name": "Form_Start",
+    "className": "TForm_Start",
+    "inherited": false,
+    "objects": 29,
+    "events": [
+      {
+        "object": "Form_Start",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "Form_Start",
+        "event": "OnDestroy",
+        "handler": "FormDestroy"
+      },
+      {
+        "object": "DIBBS_Quit",
+        "event": "OnClick",
+        "handler": "DIBBS_QuitClick"
+      },
+      {
+        "object": "DIBBS_Help",
+        "event": "OnClick",
+        "handler": "DIBBS_HelpClick"
+      },
+      {
+        "object": "DIBBS_Start",
+        "event": "OnClick",
+        "handler": "DIBBS_StartClick"
+      },
+      {
+        "object": "DIBBS_Records",
+        "event": "OnClick",
+        "handler": "DIBBS_RecordsClick"
+      },
+      {
+        "object": "DIBBS_Licence",
+        "event": "OnClick",
+        "handler": "DIBBS_LicenceClick"
+      },
+      {
+        "object": "DIBBS_Information",
+        "event": "OnClick",
+        "handler": "DIBBS_InformationClick"
+      },
+      {
+        "object": "DIBBS_ReadMe",
+        "event": "OnClick",
+        "handler": "DIBBS_ReadMeClick"
+      },
+      {
+        "object": "DIBBS_ChangeLang",
+        "event": "OnClick",
+        "handler": "DIBBS_ChangeLangClick"
+      },
+      {
+        "object": "DIBBS_BoxExit",
+        "event": "OnClick",
+        "handler": "DIBBS_BoxExitClick"
+      },
+      {
+        "object": "EtMedia_Intro",
+        "event": "OnMediaComplete",
+        "handler": "EtMedia_IntroMediaComplete"
+      },
+      {
+        "object": "ListBox_Lang",
+        "event": "OnClick",
+        "handler": "ListBox_LangClick"
+      },
+      {
+        "object": "ListBox_Lang",
+        "event": "OnDrawItem",
+        "handler": "ListBox_LangDrawItem"
+      },
+      {
+        "object": "Button_GoWrong",
+        "event": "OnClick",
+        "handler": "Button_GoWrongClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_StartNew",
+    "className": "TForm_StartNew",
+    "inherited": true,
+    "objects": 12,
+    "events": [
+      {
+        "object": "DIBBS_iPodUpper",
+        "event": "OnClick",
+        "handler": "DIBBS_iPodClick"
+      },
+      {
+        "object": "DIBBS_iPodLower",
+        "event": "OnClick",
+        "handler": "DIBBS_iPodClick"
+      },
+      {
+        "object": "DIBBS_iPodMulti",
+        "event": "OnClick",
+        "handler": "DIBBS_iPodClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_SubMenu",
+    "className": "TForm_SubMenu",
+    "inherited": false,
+    "objects": 18,
+    "events": [
+      {
+        "object": "Form_SubMenu",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_TimeEasy",
+    "className": "TForm_TimeEasy",
+    "inherited": true,
+    "objects": 19,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBIS_Hands1",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBIS_Hands2",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBIS_Hands3",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBIS_Hands4",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_TimeHard",
+    "className": "TForm_TimeHard",
+    "inherited": true,
+    "objects": 27,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBIS_Hands1",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBIS_Hands2",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBIS_Hands3",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "DIBIS_Hands4",
+        "event": "OnClick",
+        "handler": "ItemClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_TimeMenu",
+    "className": "TForm_TimeMenu",
+    "inherited": true,
+    "objects": 9,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_TimePractice",
+    "className": "TForm_TimePractice",
+    "inherited": true,
+    "objects": 41,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBI_Source",
+        "event": "OnClick",
+        "handler": "DIBI_TargetClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBI_TargetClick"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBI_TargetClick"
+      },
+      {
+        "object": "DIBBS_Hour1",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour2",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour3",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour4",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour5",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour6",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour7",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour8",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour9",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour10",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour11",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Hour12",
+        "event": "OnClick",
+        "handler": "DIBBS_HourClick"
+      },
+      {
+        "object": "DIBBS_Min0",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min5",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min10",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min15",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min20",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min25",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min30",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min35",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min40",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min45",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min50",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "DIBBS_Min55",
+        "event": "OnClick",
+        "handler": "DIBBS_MinClick"
+      },
+      {
+        "object": "Timer_Flash",
+        "event": "OnTimer",
+        "handler": "Timer_FlashTimer"
+      }
+    ]
+  },
+  {
+    "name": "Form_TimePrint",
+    "className": "TForm_TimePrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "Form_TypeName",
+    "className": "TForm_TypeName",
+    "inherited": false,
+    "objects": 11,
+    "events": [
+      {
+        "object": "Form_TypeName",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      },
+      {
+        "object": "DIBBS_Help",
+        "event": "OnClick",
+        "handler": "DIBBS_HelpClick"
+      },
+      {
+        "object": "DIBBS_Button",
+        "event": "OnClick",
+        "handler": "DIBBS_ButtonClick"
+      },
+      {
+        "object": "Edit_Name",
+        "event": "OnChange",
+        "handler": "Edit_NameChange"
+      },
+      {
+        "object": "Edit_Name",
+        "event": "OnKeyPress",
+        "handler": "Edit_NameKeyPress"
+      }
+    ]
+  },
+  {
+    "name": "Form_WordsEasy",
+    "className": "TForm_WordsEasy",
+    "inherited": true,
+    "objects": 22,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBI_Word5",
+        "event": "OnClick",
+        "handler": "WordClick"
+      },
+      {
+        "object": "DIBI_Word6",
+        "event": "OnClick",
+        "handler": "WordClick"
+      },
+      {
+        "object": "DIBI_Word7",
+        "event": "OnClick",
+        "handler": "WordClick"
+      },
+      {
+        "object": "DIBI_Word8",
+        "event": "OnClick",
+        "handler": "WordClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      }
+    ]
+  },
+  {
+    "name": "Form_WordsHard",
+    "className": "TForm_WordsHard",
+    "inherited": true,
+    "objects": 23,
+    "events": [
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBButton_Play",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBButton_PlayClick"
+      },
+      {
+        "object": "DIBImage1",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage2",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage3",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage4",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage5",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage6",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage7",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage8",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage9",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "DIBImage10",
+        "event": "OnClick",
+        "handler": "ImageClick"
+      },
+      {
+        "object": "EtCM_MaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_MaleSpeakerClick"
+      },
+      {
+        "object": "EtCM_FemaleSpeaker",
+        "event": "OnClick",
+        "handler": "EtCM_FemaleSpeakerClick"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStart",
+        "handler": "EtStateList1Start"
+      },
+      {
+        "object": "EtStateList1",
+        "event": "OnStop",
+        "handler": "EtStateList1Stop"
+      },
+      {
+        "object": "Timer_Test",
+        "event": "OnTimer",
+        "handler": "Timer_TestTimer"
+      }
+    ]
+  },
+  {
+    "name": "Form_WordsMenu",
+    "className": "TForm_WordsMenu",
+    "inherited": true,
+    "objects": 9,
+    "events": [
+      {
+        "object": "DIBBS_Practice",
+        "event": "OnClick",
+        "handler": "DIBBS_PracticeClick"
+      },
+      {
+        "object": "DIBBS_Speak",
+        "event": "OnClick",
+        "handler": "DIBBS_SpeakClick"
+      },
+      {
+        "object": "DIBBS_Easy",
+        "event": "OnClick",
+        "handler": "DIBBS_EasyClick"
+      },
+      {
+        "object": "DIBBS_Hard",
+        "event": "OnClick",
+        "handler": "DIBBS_HardClick"
+      },
+      {
+        "object": "DIBBS_Print",
+        "event": "OnClick",
+        "handler": "DIBBS_PrintClick"
+      }
+    ]
+  },
+  {
+    "name": "Form_WordsPractice",
+    "className": "TForm_WordsPractice",
+    "inherited": true,
+    "objects": 13,
+    "events": [
+      {
+        "object": "DIBI_List",
+        "event": "OnClick",
+        "handler": "DIBI_ListClick"
+      },
+      {
+        "object": "DIBI_List",
+        "event": "OnMouseMove",
+        "handler": "DIBI_ListMouseMove"
+      },
+      {
+        "object": "DIBButton_Help",
+        "event": "OnClick",
+        "handler": "DIBButton_HelpClick"
+      },
+      {
+        "object": "DIBButton_Quit",
+        "event": "OnClick",
+        "handler": "DIBButton_QuitClick"
+      },
+      {
+        "object": "DIBI_Target",
+        "event": "OnClick",
+        "handler": "DIBI_ImageClick"
+      },
+      {
+        "object": "DIBI_Image",
+        "event": "OnClick",
+        "handler": "DIBI_ImageClick"
+      },
+      {
+        "object": "DIBI_TLIT",
+        "event": "OnClick",
+        "handler": "DIBI_ImageClick"
+      },
+      {
+        "object": "DIBBS_Up",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_UpMouseDown"
+      },
+      {
+        "object": "DIBBS_Up",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_UpMouseUp"
+      },
+      {
+        "object": "DIBBS_Down",
+        "event": "OnMouseDown",
+        "handler": "DIBBS_DownMouseDown"
+      },
+      {
+        "object": "DIBBS_Down",
+        "event": "OnMouseUp",
+        "handler": "DIBBS_DownMouseUp"
+      }
+    ]
+  },
+  {
+    "name": "Form_WordsPrint",
+    "className": "TForm_WordsPrint",
+    "inherited": true,
+    "objects": 5,
+    "events": []
+  },
+  {
+    "name": "HelpDlg",
+    "className": "THelpDlg",
+    "inherited": false,
+    "objects": 6,
+    "events": [
+      {
+        "object": "HelpDlg",
+        "event": "OnCreate",
+        "handler": "FormCreate"
+      },
+      {
+        "object": "DIBBS_Exit",
+        "event": "OnClick",
+        "handler": "DIBBS_ExitClick"
+      }
+    ]
+  },
+  {
+    "name": "LoginDialog",
+    "className": "TLoginDialog",
+    "inherited": false,
+    "objects": 12,
+    "events": [
+      {
+        "object": "LoginDialog",
+        "event": "OnShow",
+        "handler": "FormShow"
+      }
+    ]
+  },
+  {
+    "name": "NetManControlWindow",
+    "className": "TNetManControlWindow",
+    "inherited": false,
+    "objects": 1,
+    "events": []
+  },
+  {
+    "name": "PasswordDialog",
+    "className": "TPasswordDialog",
+    "inherited": false,
+    "objects": 8,
+    "events": [
+      {
+        "object": "OKButton",
+        "event": "OnClick",
+        "handler": "OKButtonClick"
+      },
+      {
+        "object": "Edit",
+        "event": "OnChange",
+        "handler": "EditChange"
+      },
+      {
+        "object": "AddButton",
+        "event": "OnClick",
+        "handler": "AddButtonClick"
+      },
+      {
+        "object": "RemoveButton",
+        "event": "OnClick",
+        "handler": "RemoveButtonClick"
+      },
+      {
+        "object": "RemoveAllButton",
+        "event": "OnClick",
+        "handler": "RemoveAllButtonClick"
+      }
+    ]
+  }
+]

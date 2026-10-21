@@ -1,0 +1,9 @@
+on mouseup
+set the cantmodify of this proj to "false"
+repeat with x =1 to 10
+put x
+set the locked of cd grc ("p"&x) of cd 3 of wd 3 to true
+set the picturedata of cd grc ("p"&x) of cd 3 of wd 3 to none
+end repeat
+
+end mouseup

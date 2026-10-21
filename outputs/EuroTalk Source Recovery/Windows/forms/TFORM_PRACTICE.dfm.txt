@@ -1,0 +1,96 @@
+inherited Form_Practice: TForm_Practice
+  Left = 191
+  Top = 248
+  Caption = "Form_Practice"
+  OldCreateOrder = true
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    inherited DIBButton_Record: TDIBButtonStrip
+      Enabled = false
+      Visible = true
+      OnClick = "DIBButton_RecordClick"
+    end
+    inherited DIBButton_Play: TDIBButtonStrip
+      Enabled = false
+      Visible = true
+      OnClick = "DIBButton_PlayClick"
+    end
+    inherited DIBButton_Seq: TDIBButtonStrip
+      Visible = true
+      OnClick = "DIBButton_SeqClick"
+    end
+    object DIBI_Record: TDIBImage
+      Left = 255
+      Top = 682
+      Width = 457
+      Height = 86
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Record"
+      IndexMain.DIBImageList = "DIBVIL_Record"
+      IndexMain.DIBIndex = 0
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBI_Bar: TDIBImage
+      Left = 464
+      Top = 714
+      Width = 206
+      Height = 22
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Record"
+      IndexMain.DIBImageList = "DIBVIL_Record"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBI_Playback: TDIBImage
+      Left = 311
+      Top = 677
+      Width = 398
+      Height = 91
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_Record"
+      IndexMain.DIBImageList = "DIBVIL_Record"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    inherited EtCM_MaleSpeaker: TEtCuedMedia
+      OnClick = "EtCM_MaleSpeakerClick"
+    end
+    inherited EtCM_FemaleSpeaker: TEtCuedMedia
+      OnClick = "EtCM_FemaleSpeakerClick"
+    end
+  end
+  object DIBVIL_Record: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Record", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 86, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": 16842751, "DIB.TransparentMode": "tmAuto", "DIB.Width": 457, "DIB.FilePath": "Interface\\Common\\Record\\Record.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_PRACTICE_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Bar", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 22, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": "clWhite", "DIB.TransparentMode": "tmFixed", "DIB.Width": 206, "DIB.FilePath": "Interface\\Common\\Record\\recordBar.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_PRACTICE_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Playback", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 91, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": true, "DIB.TransparentColor": "clWhite", "DIB.TransparentMode": "tmFixed", "DIB.Width": 398, "DIB.FilePath": "Interface\\Common\\Record\\Playback.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_PRACTICE_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 9
+    Top = 137
+  end
+end

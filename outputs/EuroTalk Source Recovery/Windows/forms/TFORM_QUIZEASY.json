@@ -1,0 +1,2529 @@
+{
+  "className": "TForm_QuizEasy",
+  "name": "Form_QuizEasy",
+  "inherited": true,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 83,
+    "Top": 223,
+    "Caption": "Form_QuizEasy",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": true,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBIndex": 0
+      },
+      "children": [
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Cover",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 0,
+          "properties": {
+            "Left": 819,
+            "Top": 157,
+            "Width": 84,
+            "Height": 108,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 22,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_LArm",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 1,
+          "properties": {
+            "Left": 541,
+            "Top": 323,
+            "Width": 144,
+            "Height": 301,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 4,
+            "NumImagesX": 1,
+            "NumImagesY": 6,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_RArm",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 2,
+          "properties": {
+            "Left": 301,
+            "Top": 323,
+            "Width": 182,
+            "Height": 301,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 5,
+            "NumImagesX": 1,
+            "NumImagesY": 7,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Help",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_HelpClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Quit",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_QuitClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Record",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 346,
+            "Top": 753
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Play",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 477,
+            "Top": 752,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Seq",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 616,
+            "Top": 749
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Questions",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 42,
+            "Top": -16,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Icon",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 9,
+          "properties": {
+            "Left": 145,
+            "Top": 117,
+            "Width": 72,
+            "Height": 75,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 7,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 10,
+          "properties": {
+            "Tag": 1,
+            "Left": 348,
+            "Top": 429,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 11,
+          "properties": {
+            "Tag": 2,
+            "Left": 549,
+            "Top": 426,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 1,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 12,
+          "properties": {
+            "Tag": 3,
+            "Left": 449,
+            "Top": 404,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 2,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 13,
+          "properties": {
+            "Tag": 4,
+            "Left": 430,
+            "Top": 508,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 3,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card5",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 14,
+          "properties": {
+            "Tag": 5,
+            "Left": 545,
+            "Top": 510,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 4,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card6",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 15,
+          "properties": {
+            "Tag": 6,
+            "Left": 248,
+            "Top": 483,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 5,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card7",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 16,
+          "properties": {
+            "Tag": 7,
+            "Left": 649,
+            "Top": 462,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 6,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card8",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 17,
+          "properties": {
+            "Tag": 8,
+            "Left": 319,
+            "Top": 564,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 7,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card9",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 18,
+          "properties": {
+            "Tag": 9,
+            "Left": 647,
+            "Top": 549,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 8,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card10",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 19,
+          "properties": {
+            "Tag": 10,
+            "Left": 435,
+            "Top": 600,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 9,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Card11",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 20,
+          "properties": {
+            "Tag": 11,
+            "Left": 544,
+            "Top": 597,
+            "Width": 99,
+            "Height": 98,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexY": 10,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "NumImagesX": 3,
+            "NumImagesY": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Head",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 21,
+          "properties": {
+            "Left": 444,
+            "Top": 214,
+            "Width": 106,
+            "Height": 113,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 3,
+            "NumImagesX": 13,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 22,
+          "properties": {
+            "Tag": 1,
+            "Left": 362,
+            "Top": 438,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 8,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 23,
+          "properties": {
+            "Tag": 2,
+            "Left": 563,
+            "Top": 436,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 9,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 24,
+          "properties": {
+            "Tag": 3,
+            "Left": 463,
+            "Top": 414,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 10,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 25,
+          "properties": {
+            "Tag": 4,
+            "Left": 444,
+            "Top": 518,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic5",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 26,
+          "properties": {
+            "Tag": 5,
+            "Left": 559,
+            "Top": 520,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 12,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic6",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 27,
+          "properties": {
+            "Tag": 6,
+            "Left": 262,
+            "Top": 493,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 13,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic7",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 28,
+          "properties": {
+            "Tag": 7,
+            "Left": 663,
+            "Top": 472,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 14,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic8",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 29,
+          "properties": {
+            "Tag": 8,
+            "Left": 333,
+            "Top": 574,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 15,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic9",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 30,
+          "properties": {
+            "Tag": 9,
+            "Left": 661,
+            "Top": 559,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 16,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic10",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 31,
+          "properties": {
+            "Tag": 10,
+            "Left": 449,
+            "Top": 610,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 17,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Pic11",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 32,
+          "properties": {
+            "Tag": 11,
+            "Left": 558,
+            "Top": 607,
+            "Width": 66,
+            "Height": 64,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 18,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false,
+            "OnClick": "DIBI_CardClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Score",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 33,
+          "properties": {
+            "Left": 916,
+            "Top": 334
+          },
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_Score",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 34,
+          "properties": {
+            "Left": 943,
+            "Top": 15,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_EndScore",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 35,
+          "properties": {
+            "Left": 993,
+            "Top": 411
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Cross",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 36,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Tick",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 37,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 38,
+          "properties": {
+            "Left": 811,
+            "Top": 140,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 39,
+          "properties": {
+            "Left": 792,
+            "Top": 171,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 1,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 40,
+          "properties": {
+            "Left": 790,
+            "Top": 207,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 2,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 41,
+          "properties": {
+            "Left": 800,
+            "Top": 241,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 3,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num5",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 42,
+          "properties": {
+            "Left": 829,
+            "Top": 265,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 4,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num6",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 43,
+          "properties": {
+            "Left": 867,
+            "Top": 266,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 5,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num7",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 44,
+          "properties": {
+            "Left": 896,
+            "Top": 241,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 6,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num8",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 45,
+          "properties": {
+            "Left": 906,
+            "Top": 205,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 7,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num9",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 46,
+          "properties": {
+            "Left": 902,
+            "Top": 170,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 8,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num10",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 47,
+          "properties": {
+            "Left": 883,
+            "Top": 141,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 9,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Num11",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 48,
+          "properties": {
+            "Left": 847,
+            "Top": 124,
+            "Width": 28,
+            "Height": 28,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "ImageIndexX": 10,
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 19,
+            "NumImagesX": 11,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Drum",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 49,
+          "properties": {
+            "Left": 391,
+            "Top": 407,
+            "Width": 35,
+            "Height": 22,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 20,
+            "NumImagesX": 1,
+            "NumImagesY": 5,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_ScoreH",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 50,
+          "properties": {
+            "Left": 128,
+            "Top": 201,
+            "Width": 28,
+            "Height": 56,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 6,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_ScoreT",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 51,
+          "properties": {
+            "Left": 165,
+            "Top": 200,
+            "Width": 28,
+            "Height": 56,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 6,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_ScoreU",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 52,
+          "properties": {
+            "Left": 201,
+            "Top": 199,
+            "Width": 28,
+            "Height": 56,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 6,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TPaintBox",
+          "name": "PaintBox1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 53,
+          "properties": {
+            "Left": 390,
+            "Top": 213,
+            "Width": 218,
+            "Height": 215,
+            "OnClick": "PaintBox1Click"
+          },
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_MaleSpeaker",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": -228,
+            "Top": 410
+          },
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_FemaleSpeaker",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 1014,
+            "Top": 419
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_General",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Background",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 768,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 16777216,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1024,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Background.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Card",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 1078,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33488896,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 297,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Card.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Drum",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 110,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 19764289,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 35,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Drum.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Head",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 113,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 31514338,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1378,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Head.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "LArm",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 1806,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 144,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Larm.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_005.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "RArm",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 2107,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 182,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Rarm.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_006.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Score",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 560,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 27975419,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 28,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\scorestrip.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_007.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Icon",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 75,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 17772398,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 72,
+                "DIB.FilePath": "Interface\\Memory\\Icons\\ALLICON.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_008.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic1",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW1.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_009.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic2",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW2.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_010.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic3",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW3.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_011.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic4",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW4.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_012.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic5",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW5.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_013.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic6",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW6.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_014.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic7",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW7.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_015.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic8",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW8.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_016.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic9",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW9.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_017.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic10",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW10.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_018.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Pic11",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 64,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 66,
+                "DIB.FilePath": "Interface\\Memory\\Pics\\FW\\FW11.png",
+                "DIB.AutoLoad": false,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_019.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Numbers",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 28,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 21396138,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 308,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Numbers.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_020.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Drum",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 110,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 19764289,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 35,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Drum.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_021.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Cover",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 108,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 84,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\Cover.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_022.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "PartCover",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 108,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 84,
+                "DIB.FilePath": "Interface\\Memory\\Easy\\PartCover.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_QUIZEASY_023.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 7,
+        "Top": 93
+      },
+      "children": []
+    },
+    {
+      "className": "TEtStateList",
+      "name": "EtStateList1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "States": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "Name": "StartGame",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "OnEntry": "EtStateList1StartGameEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "StartRound",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 500,
+                "OnExit": "EtStateList1StartRoundExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "DealCard",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1DealCardEntry",
+                "OnExit": "EtStateList1DealCardExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayWord",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1SayWordEntry",
+                "OnExit": "EtStateList1SayWordExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "StartSpread",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "OnEntry": "EtStateList1StartSpreadEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SelectWord",
+                "OnEntry": "EtStateList1SelectWordEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SaySelected",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1SaySelectedEntry",
+                "OnExit": "EtStateList1SaySelectedExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WaitUser",
+                "Triggers": {
+                  "set": [
+                    "ettMouseAction"
+                  ]
+                },
+                "OnEntry": "EtStateList1WaitUserEntry",
+                "OnExit": "EtStateList1WaitUserExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WrongSpeak",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WrongSpeakEntry",
+                "OnExit": "EtStateList1WrongSpeakExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WrongShake",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1WrongShakeEntry",
+                "OnExit": "EtStateList1WrongShakeExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WrongScore",
+                "NextName": "SaySelected",
+                "OnEntry": "EtStateList1WrongScoreEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "RightNod",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1RightNodEntry",
+                "OnExit": "EtStateList1RightNodExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "RightScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1RightScoreEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "NextCard",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1NextCardEntry",
+                "OnExit": "EtStateList1NextCardExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Undeal",
+                "OnEntry": "EtStateList1UndealEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "UndealCard",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 100,
+                "ExtraTime": 100,
+                "OnEntry": "EtStateList1UndealCardEntry",
+                "OnExit": "EtStateList1UndealCardExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "ShowScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1ShowScoreEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1SayScoreEntry",
+                "OnExit": "EtStateList1SayScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WellDone",
+                "Triggers": {
+                  "set": [
+                    "ettNext",
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WellDoneEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Finished"
+              }
+            }
+          ]
+        },
+        "OnStart": "EtStateList1Start",
+        "OnStop": "EtStateList1Stop",
+        "Left": 7,
+        "Top": 136
+      },
+      "children": []
+    },
+    {
+      "className": "TTimer",
+      "name": "Timer_Idle",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Enabled": false,
+        "OnTimer": "Timer_IdleTimer",
+        "Left": 5,
+        "Top": 178
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_QUIZEASY",
+  "parsedBytes": 21682,
+  "resourceBytes": 21682
+}

@@ -1,0 +1,13 @@
+on mouseenter
+show cd grc "jawl"
+end mouseenter
+
+on mouseleave
+hide cd grc "jawl"
+end mouseleave
+
+on mouseup
+playaudioq "man"
+hide cd grc "jawl"
+end mouseup
+

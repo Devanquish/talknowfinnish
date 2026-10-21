@@ -1,0 +1,74 @@
+on opencard
+global sndtoplay,tlit,seqstatus
+if seqstatus is empty then put "false" into seqstatus
+if seqstatus = "true" then show bg grc "autostop"
+if tlit = "true" then show cd grc "tlozenge"
+if seqstatus ≠ "true" then put "" into sndtoplay
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+get the mouseclick
+end opencard 
+
+
+on clickonitem
+hide bg grc "recd"
+hide bg grc "seqd"
+watch
+global tnprojpath,sndtoplay,targetlang,lang,tlit,folderforprefs,seqstatus
+set the picturedata of cd grc "bigpic" to tnprojpath & "data:interface:food:images:" & the short name of the target& ".png"
+set the picturedata of cd graphic "word" to tnprojpath & "data:sources:" &targetlang & "source:fd:" & the short name of the target & ".png"
+set the picturedata of cd graphic "wordownlang" to tnprojpath & "data:sources:" &lang & "source:fd:" & the short name of the target & ".png"
+if tlit = "true" then set the picturedata of cd graphic "tword" to tnprojpath & "data:targets:target" &targetlang & ":tlit:fd:" & the short name of the target & ".png"
+show cd grc ("h"&the short name of the target)
+put the short name of the target into sndtoplay
+changevoice
+playvideoq
+get hasmemory(8000000)
+end clickonitem
+
+on closecard
+global whatdone,movieref,moviereff
+get hasmemory(8000000)
+put 1 into item 3 of whatdone
+set the picturedata of cd grc "bigpic" to none
+set the picturedata of cd graphic "word" to none
+set the picturedata of cd graphic "wordownlang" to none
+set the picturedata of cd graphic "tword" to none
+hide cd grc "tlozenge"
+hide bg grc "autostop"
+show bg grc "playd"
+show bg grc "recd"
+show bg grc "seqd"
+end closecard 
+
+on buttondown
+
+end buttondown
+
+on idle 
+global seqstatus, sndtoplay
+if seqstatus = true then 
+put sndtoplay into sndnum
+put empty into char 1 to 2 of sndnum
+add 1 to sndnum
+put "fd"&sndnum into sndtoplay
+if sndnum = 19 then go cd "practice,food,2"
+if sndnum = 36 then go cd "practice,food,3"
+if sndnum = 42 then 
+put "fd1" into sndtoplay
+go cd "practice,food,1"
+end if
+if the mouseclick or the mouse is down then
+put "false" into seqstatus
+hide bg grc "autostop"
+exit idle
+end if
+send mouseup to cd btn sndtoplay
+end if
+end idle
+
+
+

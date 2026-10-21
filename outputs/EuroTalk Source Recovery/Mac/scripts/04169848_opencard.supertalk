@@ -1,0 +1,339 @@
+
+on opencard
+global score,beenasked,quesno,chosen,movieidfrank,tnprojpath
+put empty into chosen
+-- temp till locked
+
+repeat with x = 1 to 10
+hide cd grc ("q"&x)
+end repeat
+
+
+play movie  tnprojpath & "data:macmovies:frank.mov" at 1200,0 with inv controller
+put it into movieidfrank 
+
+set the movieidle to true
+
+
+put "0,0,0,0,0,0,0,0,0,0" into beenasked
+put 0 into score
+put 0 into quesno
+showscore
+startshuffle
+
+end opencard
+
+on unjumble
+-- this unjumbles the 4 pictures
+
+put 361 into xpos
+put 188 into ypos
+put xpos into item 1 of xx
+put xpos+100 into item 2 of xx
+put xpos+200 into item 3 of xx
+put xpos+300 into item 4 of xx
+put ypos into item 1 of yy
+put ypos into item 2 of yy
+put ypos into item 3 of yy
+put ypos into item 4 of yy
+
+
+
+repeat with x = 1 to 4
+put "picture" &  x into temp
+set the loc of cd graphic temp to item x of xx,item x of yy
+end repeat
+
+end unjumble
+
+
+
+on jumble
+-- this jumble the 4 pictures
+put "1234" into temp
+put random (4) into temp1
+put char temp1 of temp into char 1 of temp2
+put empty into char temp1 of temp
+
+put random (3) into temp1
+put char temp1 of temp into char 2 of temp2
+put empty into char temp1 of temp
+
+put random (2) into temp1
+put char temp1 of temp into char 3 of temp2
+put empty into char temp1 of temp
+
+
+put char 1 of temp into char 4 of temp2
+put 361 into xpos
+put 188 into ypos
+put xpos into item 1 of xx
+put xpos+100 into item 2 of xx
+put xpos+200 into item 3 of xx
+put xpos+300 into item 4 of xx
+put ypos into item 1 of yy
+put ypos into item 2 of yy
+put ypos into item 3 of yy
+put ypos into item 4 of yy
+
+repeat with x = 1 to 4
+put "picture" & char x of temp2 into temp
+set the loc of cd graphic temp to item x of xx,item x of yy
+end repeat
+get hasmemory (800000000)
+
+end jumble
+
+
+
+on startshuffle
+watch
+global tnprojpath,sndtoplay,chosen,theonetoask,beenasked,quesno
+put quesno + 1 into quesno
+if quesno = 11 then
+play sound using QuickTime file tnprojpath & "data:interface:body:easy:sparkfx.wav"
+show cd grc "spark1"
+repeat until the sound is "done"
+wait 5 ticks
+set the vis of cd grc "spark2" to not the vis of cd grc "spark2"
+end repeat
+hide cd grc "spark2"
+hide cd grc "spark1"
+
+send "mouseup" to cd btn "frank"
+send "mouseup" to cd grc "exit"
+exit startshuffle
+end if
+show cd grc ("q"&quesno)
+lock screen
+unjumble
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+
+unlock screen
+
+
+-- first choose theonetoask
+put 1 into zz
+repeat until zz ≠ 1
+put random(10) into x
+put item x of beenasked into zz
+end repeat
+put x into item 1 of chosen
+put x into theonetoask
+--now make sure that beenasked is updated
+put 1 into item theonetoask of beenasked
+
+--now choose three more from any of the others (except the chosen one
+put "0,0,0,0,0,0,0,0,0" into allofthem
+put 1 into item theonetoask of allofthem
+
+-- next bit is for irish problem
+if theonetoask=2 then put 1 into item 3 of allofthem
+if theonetoask=3 then put 1 into item 2 of allofthem
+if theonetoask=5 then put 1 into item 6 of allofthem
+if theonetoask=6 then put 1 into item 5 of allofthem
+
+repeat with temp = 2 to 4
+put 1 into zz
+repeat until zz ≠ 1
+put random(10) into x
+put item x of allofthem into zz
+end repeat
+put 1 into item x of allofthem
+put x into item temp of chosen
+
+end repeat
+
+put shuffle(chosen) into chosen
+
+repeat with temp = 1 to 4
+
+put "picture" & temp into picturetoshow
+put item temp of chosen into x
+set the picturedata of cd graphic picturetoshow to tnprojpath &"data:interface:body:easy:jars:fg" & x & ".png"
+
+put "fg" & x into sndtoplay
+
+get hasmemory (800000000)
+
+if the mouse is not "down" then playaudio woman
+
+
+end repeat
+
+
+
+jumble
+put "fg" & theonetoask into sndtoplay
+get hasmemory (800000000)
+playaudioq man
+end startshuffle
+
+on playaudioyn who
+global  sndtoplay,tnprojpath,targetlang,folderforprefs
+if who = "man" then
+put "m" & sndtoplay into xxx
+
+put "jawl" into jaw
+else
+put "f" & sndtoplay into xxx
+put "jawr" into jaw
+end if
+put tnprojpath & "data:targets:target" & targetlang &":common:" &xxx&".aif" into zzz
+play file zzz
+
+repeat until the sound is "done"
+set the vis of cd grc jaw to not the vis of cd grc jaw
+wait 10
+end repeat 
+hide cd grc jaw
+get the mouseclick
+end playaudioyn
+
+
+on playaudio who
+global  sndtoplay,tnprojpath,targetlang,folderforprefs
+if who = "man" then
+put "m" & sndtoplay into xxx
+
+put "jawl" into jaw
+else
+put "f" & sndtoplay into xxx
+put "jawr" into jaw
+end if
+put tnprojpath & "data:targets:target" & targetlang &":fg:" &xxx&".aif" into zzz
+play file zzz
+
+repeat until the sound is "done"
+set the vis of cd grc jaw to not the vis of cd grc jaw
+wait 10
+end repeat 
+hide cd grc jaw
+get the mouseclick
+end playaudio
+
+on playaudioq who
+global  sndtoplay,tnprojpath,targetlang,folderforprefs
+set the cursor to "hand"
+if who = "man" then
+put "m" & sndtoplay into xxx
+put "jawl" into jaw
+else
+put "f" & sndtoplay into xxx
+
+put "jawr" into jaw
+end if
+put tnprojpath & "data:targets:target" & targetlang &":fg:" &xxx&".aif" into zzz
+play file zzz
+repeat until the sound is "done"
+set the vis of cd grc jaw to not the vis of cd grc jaw
+wait 10
+if the mouse is down or the mouseclick then
+hide cd grc jaw
+play stop
+click at the mouseloc
+exit playaudioq
+end if
+end repeat 
+hide cd grc jaw
+end playaudioq
+
+
+on clickonitem
+global tnprojpath,sndtoplay,chosen,theonetoask,score
+if score<0 then exit clickonitem
+watch
+get hasmemory (8000000)
+put last char of the short name of the target into temp
+if item temp of chosen = theonetoask then
+show cd graphic "tick" at the loc of the target
+--
+put "yes"&random(4) into sndtoplay
+playaudioyn man
+hide cd graphic "tick"
+
+put "fg" & theonetoask into tempx
+show cd grc tempx
+if theonetoask = 2 or theonetoask = 5  then show cd grc "torso"
+--
+
+
+repeat with x = 1 to 5
+put score + 1 into score
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat
+
+put score * (-1) into score
+get hasmemory (800000000)
+else
+put "fg" & item temp of chosen into sndtoplay
+get hasmemory (800000000)
+playaudio woman
+
+show cd graphic "cross" at the loc of the target
+put "no"&random(4) into sndtoplay
+playaudioyn man
+hide cd graphic "cross"
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+
+put "fg" & theonetoask into sndtoplay
+get hasmemory (800000000)
+playaudioq woman
+
+end if
+hand
+
+end clickonitem
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+startshuffle
+end if
+end idle
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+
+on closecard
+global allscores,score,movieidfrank
+if (score = 0 and item 9 of allscores = "x") or (score > 0) then put score into item 9 of allscores
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+hide cd graphic "tick"
+hide cd graphic "cross"
+repeat with x = 1 to 10
+
+put "fg" & x into temp
+hide cd graphic temp
+end repeat
+hide cd grc "torso"
+movestar
+
+remove movies
+
+-- temp until locked
+repeat with x = 1 to 10
+hide cd grc( "q" & x)
+end repeat
+
+
+end closecard 

@@ -1,0 +1,15 @@
+on mouseenter
+set the loc of cd grc "hilite" to the loc of me
+end mouseenter
+
+on mousedown
+set the loc of cd grc "hilite" to the loc of me
+end mousedown
+on mouseleave
+set the loc of cd grc "hilite" to 0,800
+end mouseleave
+
+on mouseup
+set the loc of cd grc "hilite" to 0,800
+clickonitem
+end mouseup

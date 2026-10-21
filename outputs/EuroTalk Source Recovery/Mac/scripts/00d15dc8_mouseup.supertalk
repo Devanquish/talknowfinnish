@@ -1,0 +1,6 @@
+on mouseup
+get hasmemory (8000000)
+send playaudio to cd "player" of wd "main"
+end mouseup
+
+

@@ -1,0 +1,258 @@
+object Form_Certificate: TForm_Certificate
+  Left = -17
+  Top = 211
+  Width = 1202
+  Height = 880
+  VertScrollBar.Position = 673
+  Caption = "Form_Certificate"
+  Color = "clBtnFace"
+  Font.Charset = "DEFAULT_CHARSET"
+  Font.Color = "clWindowText"
+  Font.Height = -11
+  Font.Name = "MS Sans Serif"
+  Font.Style = {"set": []}
+  OldCreateOrder = false
+  PrintScale = "poPrintToFit"
+  Scaled = false
+  OnCreate = "FormCreate"
+  PixelsPerInch = 96
+  TextHeight = 13
+  object DIBImageContainer1: TDIBImageContainer
+    Left = 0
+    Top = -673
+    Width = 1177
+    Height = 1519
+    DIBImageList = "DIBVIL_General"
+    IndexImage.DIBImageList = "DIBVIL_General"
+    IndexImage.DIBIndex = 0
+    TileMethod = "tmCenter"
+    BorderDrawPosition = "bdOverControls"
+    Color = "clWhite"
+    TabOrder = 0
+    UseDockManager = true
+    object DIBI_Medal: TDIBImage
+      Left = 393
+      Top = 149
+      Width = 633
+      Height = 603
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object Shape_Border: TShape
+      Left = 120
+      Top = 148
+      Width = 936
+      Height = 1224
+      Brush.Style = "bsClear"
+      Pen.Color = 7237230
+      Pen.Width = 5
+    end
+    object DIBI_Score: TDIBImage
+      Left = 498
+      Top = 752
+      Width = 192
+      Height = 190
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 8
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_Target: TDIBImage
+      Left = 199
+      Top = 805
+      Width = 214
+      Height = 70
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 6
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000960640"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_Source: TDIBImage
+      Left = 764
+      Top = 805
+      Width = 214
+      Height = 70
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 5
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000960640"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object Label_Score: TLabel
+      Left = 531
+      Top = 812
+      Width = 108
+      Height = 56
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "100"
+      Color = 13382502
+      Font.Charset = "ANSI_CHARSET"
+      Font.Color = "clWhite"
+      Font.Height = 56
+      Font.Name = "Arial"
+      Font.Style = {"set": []}
+      ParentColor = false
+      ParentFont = false
+    end
+    object DIBI_Text: TDIBImage
+      Left = 130
+      Top = 934
+      Width = 916
+      Height = 281
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 7
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object Label_Name: TLabel
+      Left = 130
+      Top = 984
+      Width = 916
+      Height = 54
+      Alignment = "taCenter"
+      AutoSize = false
+      Caption = "Albert Einstein"
+      Color = "clWhite"
+      Font.Charset = "DEFAULT_CHARSET"
+      Font.Color = "clWindowText"
+      Font.Height = 56
+      Font.Name = "Times New Roman"
+      Font.Style = {"set": ["fsBold", "fsItalic"]}
+      ParentColor = false
+      ParentFont = false
+    end
+    object DIBI_SigLeft: TDIBImage
+      Left = 155
+      Top = 1200
+      Width = 209
+      Height = 155
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000980440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_SigRight: TDIBImage
+      Left = 812
+      Top = 1200
+      Width = 209
+      Height = 155
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000980440"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_BotLogo: TDIBImage
+      Left = 417
+      Top = 1285
+      Width = 339
+      Height = 57
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+    object DIBI_TopLogo: TDIBImage
+      Left = 243
+      Top = 135
+      Width = 182
+      Height = 157
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_General"
+      IndexMain.DIBImageList = "DIBVIL_General"
+      IndexMain.DIBIndex = 9
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+    end
+  end
+  object PrintDialog: TPrintDialog
+    Left = 33
+    Top = 37
+  end
+  object DIBVIL_General: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Layout", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 1266, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 981, "DIB.FilePath": "Interface\\Award\\Certificate\\Layout.jpg", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Medal", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 603, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 633, "DIB.FilePath": "Interface\\Award\\Certificate\\Bronze.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "BotLogo", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 57, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 339, "DIB.FilePath": "Interface\\Award\\Certificate\\BotLogo.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "LeftSig", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 409, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 549, "DIB.FilePath": "Interface\\Award\\Certificate\\LeftSig.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "RightSig", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 409, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 549, "DIB.FilePath": "Interface\\Award\\Certificate\\RightSig.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Source", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 143, "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\LEARN6.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_006.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Target", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 47, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 143, "DIB.FilePath": "SOURCES\\6SOURCE\\GENERAL\\Learn6.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_007.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Text", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 562, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1833, "DIB.FilePath": "SOURCES\\2SOURCE\\GENERAL\\BATEXT.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_008.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Score", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 190, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 192, "DIB.FilePath": "Interface\\Award\\Certificate\\Score.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_009.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "TopLogo", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 157, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 182, "DIB.FilePath": "Interface\\Award\\Certificate\\TopLogo.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_CERTIFICATE_010.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 33
+    Top = 76
+  end
+end

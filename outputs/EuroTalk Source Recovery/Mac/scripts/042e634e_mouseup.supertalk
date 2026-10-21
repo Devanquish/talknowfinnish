@@ -1,0 +1,50 @@
+on mouseup
+if the optionkey is down then
+global tnprojpath
+--  show cd grc "torso"
+--  wait 15 ticks
+--  show cd grc "fhead"
+--  wait 15 ticks
+--  show cd grc "farmr"
+--  wait 15 ticks
+--  show cd grc "farml"
+--  wait 15 ticks
+--  show cd grc "flegl"
+--  wait 15 ticks
+--  show cd grc "flegr"
+--  wait 15 ticks
+
+play "sfx"
+
+show cd grc "spark1"
+repeat until the sound is "done"
+wait 5 ticks
+set the vis of cd grc "spark2" to not the vis of cd grc "spark2"
+end repeat
+hide cd grc "spark2"
+hide cd grc "spark1"
+
+repeat with n = 1 to 16
+set the picturedata of cd grc "fpics" to tnprojpath & "mac:frank:ft."&n
+end repeat
+wait 1 second
+play stop
+play "frankhaha"
+repeat until the sound is "done"
+show cd grc "mouth"
+wait 10
+hide cd grc "mouth"
+wait 10
+end repeat
+
+
+repeat with n = 16 down to 1
+set the picturedata of cd grc "fpics" to tnprojpath & "mac:frank:ft."&n
+end repeat
+wait 1 second
+set the picturedata of cd grc "fpics" to none
+--revert
+
+end if
+
+end mouseup

@@ -1,0 +1,77 @@
+
+
+on mouseDown
+global lineNum,StudentData
+put word 2 of the clickline into lineNum
+--  put lineNum
+put line lineNum of me into TheName
+
+if TheName≠"" then
+
+show cd grc "Delete this Record"
+show cd grc "studrec4"
+Hide cd grc "BoxCover"
+
+put TheName into cd field "Name"
+
+
+set itemdel to "|"
+
+
+put item 5 of line lineNum of StudentData into total
+put total into cd field "Score"
+put item 6 of line lineNum of StudentData into cd field "Uses"
+put item 7 of line lineNum of StudentData into cd field "Date"
+
+
+
+
+set itemdel to ","
+
+
+
+
+if total < 900 then
+
+hide cd grc "Gold"
+hide cd grc "Silver"
+hide cd grc "Bronze"
+hide cd grc "GoldBig"
+hide cd grc "SilverBig"
+hide cd grc "BronzeBig"
+end if
+if total ≥ 1500 then
+show cd grc "Gold"
+show cd grc "Silver"
+show cd grc "Bronze"
+show cd grc "GoldBig"
+hide cd grc "SilverBig"
+hide cd grc "BronzeBig"
+
+end if
+
+if total ≥ 1200 and total < 1500 then
+hide cd grc "Gold"
+show cd grc "Silver"
+show cd grc "Bronze"
+hide cd grc "GoldBig"
+show cd grc "SilverBig"
+hide cd grc "BronzeBig"
+
+end if
+
+If total ≥ 900 and total < 1200 then
+hide cd grc "Gold"
+hide cd grc "Silver"
+show cd grc "Bronze"
+hide cd grc "GoldBig"
+hide cd grc "SilverBig"
+show cd grc "BronzeBig"
+
+end if
+
+end if
+
+end mouseDown 
+
+ 

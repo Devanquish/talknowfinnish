@@ -1,0 +1,23 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+global seqstatus
+set the sourcerect of me to 0,0,the width of me,the height of me
+lock screen
+put "false" into seqstatus
+idle
+hide bg grc "autostop"
+go prev cd
+unlock screen
+end mouseup

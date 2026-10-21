@@ -1,0 +1,192 @@
+
+on opencard
+global pic,sndtoplay,tlit,seqstatus
+put "false" into seqstatus
+if tlit = "true" then show cd grc "tlozenge"
+
+put "stop" into sndtoplay
+put "" into pic
+global movieref,moviereff
+openmovies
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+get the mouseclick
+end opencard
+
+
+on clickonitem
+watch
+changevoice
+show cd grc "playd"
+global tnprojpath,sndtoplay,pic,targetlang,lang,tlit,folderforprefs,seqstatus
+
+
+--  if sndtoplay ≠ the short name of the target then hide bg grc "play"
+
+--changevoice
+put the short name of the target into temp
+put empty into char 1 to 2 of temp
+set the picturedata of cd graphic "picture" to tnprojpath & "data:interface:numbers:images:" & temp & ".png"
+
+set the picturedata of cd graphic "word" to tnprojpath & "data:sources:" &targetlang & "source:nu:nu" & temp & ".png"
+set the picturedata of cd graphic "wordownlang" to tnprojpath & "data:sources:" &lang & "source:nu:nu" & temp & ".png"
+if tlit = "true" then set the picturedata of cd graphic "tword" to tnprojpath & "data:targets:target" &targetlang & ":tlit:nu:nu"  & temp & ".png"
+
+
+put the short name of the target into sndtoplay
+put the short name of the target into pic
+
+
+get hasmemory (800000000)
+
+playvideoq
+--show bg grc "record"
+if seqstatus ≠ "true" then get the mouseclick
+if seqstatus ≠ "true" then hide cd grc "recd"
+hide cd grc "seqd"
+end clickonitem
+
+
+--on idle
+--  global sndtoplay,vout
+--  put 1 into vout
+--  if the vis of cd grc "autostop" is true then -- autoplay is active
+--    
+--    if the mouse is down or the mouseclick or vout = 999 then 
+--      hide cd grc "autostop"
+--      show bg grc "record"
+--      hand
+--      get hasmemory(8000000)
+--      
+--      
+--      exit idle
+--    end if
+--    
+--    
+--    
+--    put sndtoplay into startnum
+--    -- two new lines
+--    put empty into char 1 of startnum
+--    put empty into char 1 of startnum
+--    
+--    watch
+--    hide bg grc "record"
+--    hide bg grc "play"
+--    
+--    put startnum into n
+--    if the mouse is down or the mouseclick or vout = 999 then 
+--      hide cd grc "autostop"
+--      show bg grc "record"
+--      hand
+--      get hasmemory(8000000)
+--      
+--      
+--      exit idle
+--    end if
+--    
+--    global tnprojpath,sndtoplay,targetlang,lang
+--    changevoice
+--    
+--    
+--    lock screen
+--    hide cd grc ("sc"&n&"c")
+--    set the picturedata of cd graphic "picture" to tnprojpath &"mac:numbers:" & n
+--    
+--    set the picturedata of cd graphic "word" to tnprojpath & "data:sources:" &targetlang & "source:nu:nu" & n & ".pct"
+--    set the picturedata of cd graphic "wordownlang" to tnprojpath & "data:sources:" &lang & "source:nu:nu" & n & ".pct"
+--    
+--    unlock screen
+--    put "sc" & n into sndtoplay
+--    playvideo
+--    put the ticks into x
+--    repeat until the ticks ≥ x+40
+--      if the mouse is down or the mouseclick or vout = 999 then 
+--        hide cd grc "autostop"
+--        show bg grc "record"
+--        hand
+--        show cd grc ("sc"&n&"c")
+--        exit idle
+--      end if
+--    end repeat
+--    
+--    show cd grc ("sc"&n&"c")
+--    
+--    if n < 20 then 
+--      add 1 to n
+--    else
+--      put 0 into n
+--    end if
+--    
+--    put "sc" & n into sndtoplay
+--    
+--    get hasmemory(8000000)
+--    
+--  end if
+--  
+--end idle
+
+on idle -- snd = "cox" buttons (grc) = "scx"
+global seqstatus, sndtoplay
+
+if seqstatus = true then 
+if the mouseclick or the mouse is down then
+put "false" into seqstatus
+hide cd grc "autostop"
+exit idle
+end if
+
+
+put sndtoplay into sndnum
+put empty into char 1 to 2 of sndnum
+add 1 to sndnum
+put "co"&sndnum into sndtoplay
+if sndnum = 21 then put "co0" into sndtoplay
+
+put sndtoplay into buttopress
+put empty into char 1 to 2 of buttopress
+put "sc" & buttopress into buttopress
+
+
+send mouseenter to cd btn buttopress
+wait 10
+send mousedown to cd btn buttopress
+send mouseup to cd btn buttopress
+send mouseleave to cd btn buttopress
+end if
+end idle
+
+
+on buttondown
+global sndtoplay
+put sndtoplay into temp
+--put empty into char 1 to 2 of temp
+if sndtoplay is not empty and sndtoplay ≠ "stop" then
+show cd grc (temp&"c")
+end if
+hide cd grc (the short name of the target & "c")
+end buttondown
+
+on closecard
+global whatdone
+put 1 into item 11 of whatdone
+remove movies
+--  
+--temp till locked
+set the picturedata of cd graphic "tword" to none
+hide cd grc "tlozenge"
+
+set the picturedata of cd graphic "word" to none
+set the picturedata of cd graphic "picture" to none
+set the picturedata of cd graphic "tword" to none
+set the picturedata of cd graphic "wordownlang" to none
+
+show cd grc "playd"
+show cd grc "recd"
+show cd grc "seqd"
+hide cd grc "autostop"
+end closecard 
+
+
+ 

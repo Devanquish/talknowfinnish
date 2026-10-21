@@ -1,0 +1,14 @@
+on mouseup
+--chris code for web link!
+global weblink
+
+put weblink into st
+
+
+if the systemversion ≥ 10 then
+launchurlx st
+else
+gurl st
+end if
+
+end mouseup

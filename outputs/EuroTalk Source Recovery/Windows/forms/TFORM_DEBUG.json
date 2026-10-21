@@ -1,0 +1,122 @@
+{
+  "className": "TForm_Debug",
+  "name": "Form_Debug",
+  "inherited": false,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 974,
+    "Top": 908,
+    "Width": 220,
+    "Height": 260,
+    "BorderStyle": "bsSizeToolWin",
+    "Caption": "TalkNow Debug",
+    "Color": "clBtnFace",
+    "Font.Charset": "DEFAULT_CHARSET",
+    "Font.Color": "clWindowText",
+    "Font.Height": -11,
+    "Font.Name": "MS Sans Serif",
+    "Font.Style": {
+      "set": []
+    },
+    "FormStyle": "fsStayOnTop",
+    "OldCreateOrder": false,
+    "OnCreate": "FormCreate",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TListBox",
+      "name": "ListBox1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 0,
+        "Top": 0,
+        "Width": 212,
+        "Height": 185,
+        "Align": "alClient",
+        "ItemHeight": 13,
+        "TabOrder": 0
+      },
+      "children": []
+    },
+    {
+      "className": "TPanel",
+      "name": "Panel1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 0,
+        "Top": 185,
+        "Width": 212,
+        "Height": 41,
+        "Align": "alBottom",
+        "TabOrder": 1
+      },
+      "children": [
+        {
+          "className": "TButton",
+          "name": "Button_Clear",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 8,
+            "Top": 8,
+            "Width": 75,
+            "Height": 25,
+            "Caption": "Clear",
+            "TabOrder": 0,
+            "OnClick": "Button_ClearClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TButton",
+          "name": "Button_Save",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 90,
+            "Top": 8,
+            "Width": 75,
+            "Height": 25,
+            "Caption": "Save",
+            "TabOrder": 1,
+            "OnClick": "Button_SaveClick"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TSaveDialog",
+      "name": "SaveDialog1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DefaultExt": "txt",
+        "Filter": "text files|*.txt",
+        "Options": {
+          "set": [
+            "ofHideReadOnly",
+            "ofNoChangeDir",
+            "ofEnableSizing"
+          ]
+        },
+        "Left": 30,
+        "Top": 42
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_DEBUG",
+  "parsedBytes": 836,
+  "resourceBytes": 836
+}

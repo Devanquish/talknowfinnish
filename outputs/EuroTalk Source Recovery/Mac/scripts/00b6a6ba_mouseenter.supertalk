@@ -1,0 +1,23 @@
+on mouseenter
+set the sourcerect of me to "132,0,176,44"
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to "0,0,44,44"
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to "88,0,132,44"
+end mousedown
+
+on mouseup
+set the sourcerect of me to "0,0,44,44"
+global level,category,poolsize,weight,weighting
+put "easy" into level
+put 11 into weighting
+put "fw" into category
+put 44 into poolsize
+go cd ("memorygame," & level)
+
+end mouseup

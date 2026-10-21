@@ -1,0 +1,13 @@
+on mouseup
+setcolcrsr 130
+global lictextpath
+show cd grc "panel"
+show cd field "text"
+show cd grc "arrow"
+open file lictextpath
+read from file lictextpath until eof
+put it into cd field "text"
+close file lictextpath
+setcolcrsr 128
+end mouseup
+

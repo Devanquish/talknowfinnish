@@ -1,0 +1,4 @@
+on mouseup
+set the loc of cd grc "blob" to 2+item 1 of the points of cd grc "blobguide",3+item 2 of the points of cd grc "blobguide"
+end mouseup
+

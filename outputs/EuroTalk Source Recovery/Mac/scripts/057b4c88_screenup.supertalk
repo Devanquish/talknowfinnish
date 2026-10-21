@@ -1,0 +1,278 @@
+
+on screenup
+
+global screenuppos
+hide cd grc "country"
+wait 20 ticks
+move cd grc "screen" to screenuppos nudge 12
+
+end screenup
+
+
+
+on screendown
+
+move cd grc "screen" to item 1 of the loc of cd grc "country",item 2 of the loc of cd grc "country" + 3 nudge 12
+end screendown
+
+
+
+on opencard
+
+global score,beenasked,quesno,screenuppos,chosen,voice,picpos
+
+
+put "z" & return & "z" & return & "z" & return & "z" & return & "z" & return & "z" & return & "z" & return & "z" into picpos 
+
+
+repeat with x = 1 to 4
+put "picture" &  x into temp
+put the loc of cd graphic temp into line x of picpos
+end repeat
+repeat with x = 5 to 8
+put ("fb " & x-4) into temp
+put the loc of cd graphic temp into line x of picpos
+end repeat
+
+
+put "m" into voice
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+
+put empty into chosen
+put the loc of cd grc "screen" into screenuppos
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into beenasked
+put 0 into score
+put 0 into quesno
+showscore
+askques
+end opencard
+
+
+
+on unjumble
+-- this unjumbles the 4 pictures
+
+global picpos
+
+repeat with x = 1 to 4
+put "picture" &  x into temp
+set the loc of cd graphic temp to line x of picpos
+end repeat
+repeat with x = 5 to 8
+put "fb " &  x-4 into temp
+set the loc of cd graphic temp to line x of picpos
+end repeat
+end unjumble
+
+
+
+
+on jumble
+-- this jumble the 4 pictures
+put "1234" into temp
+put random (4) into temp1
+put char temp1 of temp into char 1 of temp2
+put empty into char temp1 of temp
+
+put random (3) into temp1
+put char temp1 of temp into char 2 of temp2
+put empty into char temp1 of temp
+
+put random (2) into temp1
+put char temp1 of temp into char 3 of temp2
+put empty into char temp1 of temp
+
+
+put char 1 of temp into char 4 of temp2
+
+repeat with x = 1 to 4
+put "picture" &  x into temp
+put item 1 of the loc of cd graphic temp into item x of xx
+put item 2 of the loc of cd graphic temp into item x of yy
+end repeat
+repeat with x = 1 to 4
+put "picture" & char x of temp2 into temp
+set the loc of cd graphic temp to item x of xx,item x of yy
+end repeat
+-- ••• and shuffle the buttons!!!!
+repeat with x = 1 to 4
+put "fb " &  x into temp
+put item 1 of the loc of cd graphic temp into item x of xx
+put item 2 of the loc of cd graphic temp into item x of yy
+end repeat
+repeat with x = 1 to 4
+put "fb " & char x of temp2 into temp
+set the loc of cd graphic temp to item x of xx,item x of yy
+end repeat
+
+get hasmemory (800000000)
+
+end jumble
+
+
+
+on askques
+watch
+global tnprojpath,sndtoplay,chosen,theonetoask,beenasked,quesno
+watch
+screenup
+put empty into chosen
+put quesno + 1 into quesno
+if quesno = 11 then
+go cd "sub menu,countries"
+exit askques
+end if
+show cd grc ("q"&quesno)
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+unjumble
+
+
+-- first choose theonetoask
+put 1 into zz
+repeat until zz ≠ 1
+put random(24) into x
+put item x of beenasked into zz
+end repeat
+put x into item 1 of chosen
+put x into theonetoask
+--now make sure that beenasked is updated
+put 1 into item theonetoask of beenasked
+
+--now choose three more from any of the others (except the chosen one
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into allofthem
+put 1 into item theonetoask of allofthem
+
+repeat with temp = 2 to 4
+put 1 into zz
+repeat until zz ≠ 1
+put random(24) into x
+put item x of allofthem into zz
+end repeat
+put 1 into item x of allofthem
+put x into item temp of chosen
+
+end repeat
+
+put shuffle(chosen) into chosen
+repeat with temp = 1 to 4
+
+put "picture" & temp into picturetoshow
+put item temp of chosen into x
+
+set the picturedata of cd graphic picturetoshow to tnprojpath &"data:interface:countries:images:cy" & x & ".png"
+
+put  "cy" & x into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+end repeat
+
+
+jumble
+screendown
+
+set the picturedata of cd graphic "country" to  tnprojpath &"data:interface:countries:easy:maps:map"& theonetoask& ".png"
+
+show cd grc "country"
+
+put  "cy" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+end askques
+
+
+on clickonitem
+global tnprojpath,sndtoplay,chosen,theonetoask,score
+if score<0 then exit clickonitem
+watch
+put last char of the short name of the target into placeno
+
+
+
+if item placeno of chosen = theonetoask then
+show cd graphic "tick" at item 1 of the loc of the target + 39, item 2 of the loc of the target + 35
+--
+playvideoy
+hide cd graphic "tick"
+
+repeat with x = 1 to 5
+put score + 1 into score
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat
+put score * (-1) into score
+get hasmemory (800000000)
+else
+put "cy" & item placeno of chosen into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+show cd graphic "cross" at item 1 of the loc of the target + 39, item 2 of the loc of the target + 35
+playvideon
+hide cd graphic "cross"
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+
+put  "cy" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+end if
+hand
+end clickonitem
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+askques
+end if
+end idle
+
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+on closecard
+global allscores,score
+
+remove movies
+if (score = 0 and item 17 of allscores = "x") or (score > 0) then put score into item 17 of allscores
+
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+hide cd graphic "tick"
+hide cd graphic "cross"
+
+screenup
+movestar
+
+-- temp until locked
+repeat with x = 1 to 10
+hide cd grc( "q" & x)
+end repeat
+
+
+end closecard 

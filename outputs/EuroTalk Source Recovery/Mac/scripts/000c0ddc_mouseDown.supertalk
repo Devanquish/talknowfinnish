@@ -1,0 +1,24 @@
+on mouseDown
+set itemdel to "|"
+put "" into cd fld "Name"
+set the textcolor of me to 256
+set the textstyle of me to plain
+set the textcolor of line word 2 of the clickline of me to 29
+--  set the textsize of line word 2 of the clickline of me to 24
+set the textstyle of line word 2 of the clickline of me to bold
+put the clickline into zz
+put word 2 of the clickLine into theLineClicked
+
+put line theLineClicked of cd fld "Names" into cd fld "OldName"
+--  open file projpathET & FileToOpen
+--  
+--  read from file projpathET & FileToOpen until eof
+--  put it into TheData
+--  close file file projpathET & FileToOpen
+--  
+--  unlock screen
+--  
+
+
+
+end mouseDown 

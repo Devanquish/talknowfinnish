@@ -1,0 +1,6 @@
+on mouseup
+global seqstatus
+put "false" into seqstatus
+hide me
+end mouseup
+

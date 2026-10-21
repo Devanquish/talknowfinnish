@@ -1,0 +1,646 @@
+{
+  "className": "TForm_TimeEasy",
+  "name": "Form_TimeEasy",
+  "inherited": true,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 153,
+    "Top": 288,
+    "Caption": "Form_TimeEasy",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": true,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBImageList": "DIBVIL_General",
+        "IndexImage.DIBIndex": 0
+      },
+      "children": [
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_BigArm",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 0,
+          "properties": {
+            "Left": 19,
+            "Top": 128,
+            "Width": 990,
+            "Height": 283,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Help",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_HelpClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Quit",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_QuitClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Play",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_PlayClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Score",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 8,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_EndScore",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 9,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Hands1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 10,
+          "properties": {
+            "Tag": 1,
+            "Left": 78,
+            "Top": 513,
+            "Width": 106,
+            "Height": 111,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "NumImagesX": 36,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "ItemClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Hands2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 11,
+          "properties": {
+            "Tag": 2,
+            "Left": 243,
+            "Top": 512,
+            "Width": 106,
+            "Height": 111,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "NumImagesX": 36,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "ItemClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Hands3",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 12,
+          "properties": {
+            "Tag": 3,
+            "Left": 411,
+            "Top": 514,
+            "Width": 106,
+            "Height": 111,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "NumImagesX": 36,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "ItemClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImageStrip",
+          "name": "DIBIS_Hands4",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 13,
+          "properties": {
+            "Tag": 4,
+            "Left": 586,
+            "Top": 510,
+            "Width": 106,
+            "Height": 111,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 2,
+            "NumImagesX": 36,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "OnClick": "ItemClick"
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Cross",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 14,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Tick",
+          "inherited": true,
+          "inline": false,
+          "childPosition": 15,
+          "properties": {},
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_ThumbUp",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 16,
+          "properties": {
+            "Left": 19,
+            "Top": 86,
+            "Width": 438,
+            "Height": 325,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBImageList": "DIBVIL_General",
+            "IndexMain.DIBIndex": 3,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_MaleSpeaker",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": -231
+          },
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_FemaleSpeaker",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "OnClick": "DIBButton_PlayClick"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_General",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Background",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 768,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 16777216,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1024,
+                "DIB.FilePath": "Interface\\Time\\Easy\\TimeEasyBG.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEEASY_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "BigArm",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 283,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33553659,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 1005,
+                "DIB.FilePath": "Interface\\Time\\Easy\\BigArm.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEEASY_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "ClockHands",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 111,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 3816,
+                "DIB.FilePath": "Interface\\Time\\Easy\\ClockHandStrip.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEEASY_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "ThumbUp",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 325,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 33553659,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 438,
+                "DIB.FilePath": "Interface\\Time\\Easy\\ThumbUp.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_TIMEEASY_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 9,
+        "Top": 89
+      },
+      "children": []
+    },
+    {
+      "className": "TEtStateList",
+      "name": "EtStateList1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "States": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "Name": "PauseAtStart",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 500
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "StartQuestion",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1StartQuestionEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayWord",
+                "Triggers": {
+                  "set": [
+                    "ettMouseAction"
+                  ]
+                },
+                "OnEntry": "EtStateList1SayWordEntry",
+                "OnExit": "EtStateList1SayWordExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Wrong",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WrongEntry",
+                "OnExit": "EtStateList1WrongExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "No",
+                "NextName": "SayWord",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1NoEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Right",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 500,
+                "OnEntry": "EtStateList1RightEntry",
+                "OnExit": "EtStateList1RightExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "MoveArm",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1MoveArmEntry",
+                "OnExit": "EtStateList1MoveArmExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "IncScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1IncScoreEntry",
+                "OnExit": "EtStateList1IncScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Next",
+                "OnExit": "EtStateList1NextExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "ThumbsUp",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 400,
+                "OnEntry": "EtStateList1ThumbsUpEntry",
+                "OnExit": "EtStateList1ThumbsUpExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "ThumbsDown",
+                "NextName": "ThumbsUp",
+                "Triggers": {
+                  "set": [
+                    "ettTimer"
+                  ]
+                },
+                "Duration": 400,
+                "OnEntry": "EtStateList1ThumbsDownEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "ShowScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndAnim"
+                  ]
+                },
+                "OnEntry": "EtStateList1ShowScoreEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "SayScore",
+                "Triggers": {
+                  "set": [
+                    "ettEndPlay"
+                  ]
+                },
+                "ExtraTime": 1000,
+                "OnEntry": "EtStateList1SayScoreEntry",
+                "OnExit": "EtStateList1SayScoreExit"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "WellDone",
+                "Triggers": {
+                  "set": [
+                    "ettNext",
+                    "ettEndPlay"
+                  ]
+                },
+                "OnEntry": "EtStateList1WellDoneEntry"
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "Name": "Finished"
+              }
+            }
+          ]
+        },
+        "OnStart": "EtStateList1Start",
+        "OnStop": "EtStateList1Stop",
+        "Left": 8,
+        "Top": 129
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_TIMEEASY",
+  "parsedBytes": 4963,
+  "resourceBytes": 4963
+}

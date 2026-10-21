@@ -1,0 +1,26 @@
+on opencard
+global allscores,whatdone,tnprojpath,lang,topic
+put "use" into topic
+get hasmemory(8000000)
+set the picturedata of cd graphic submenu to tnprojpath & "data:sources:" &lang & "source:general:" & "submenu.png"
+
+if item 7 of whatdone = 1 then show cd grc "done1"
+if item 8 of whatdone = 1 then show cd grc "done2"
+if item 22 of whatdone = 1 then show cd grc "done3"
+put item 7 of allscores  into score1
+put item 8 of allscores  into score2
+if score1 ≠ "x" then
+show cd grc "star1"
+put score1 into cd fld "thescore1"
+show cd fld "thescore1"
+end if
+if score2 ≠ "x" then
+show cd grc "star2"
+put score2  into cd fld "thescore2"
+show cd fld "thescore2"
+end if
+hand
+unlock screen
+end opencard 
+
+

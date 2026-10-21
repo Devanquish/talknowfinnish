@@ -1,0 +1,162 @@
+on opencard
+openmovies
+
+global block,sndtoplay,tlit
+if tlit = "true" then show cd grc "tlozenge"
+
+put "stop" into sndtoplay
+put 1 into block
+showblock
+get the mouseclick
+get hasmemory (8000000)
+
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+
+--temp till locked
+set the loc of cd graphic "cover" to 512,-100
+
+
+get the mouseclick
+end opencard 
+
+on closecard
+global tnprojpath,whatdone
+remove movies
+put 1 into item 7 of whatdone
+
+
+-- temp while proj unlocked
+repeat with x = 1 to 7
+put "word" & x into temp
+set the picturedata of cd graphic temp to none
+end repeat
+set the picturedata of cd graphic "target" to none
+set the picturedata of cd graphic "picture" to none
+set the picturedata of cd graphic "tword" to none
+hide cd grc "tlozenge"
+hiderecpanel
+hideplaybackpanel
+show cd grc "upd"
+show cd grc "playd"
+show cd grc "recd"
+show cd grc "seqd"
+hide cd grc "cover"
+hide cd grc "autostop"
+end closecard 
+
+
+on showblock
+show cd grc "seqd"
+show cd grc "recd"
+show cd grc "playd"
+show cd grc "play"
+global block,tnprojpath,lang
+repeat with x = 1 to 7
+put "word" & x into temp
+set the picturedata of cd graphic temp to tnprojpath & "data:sources:" &lang & "source:use:use" & (block-1)*7+x & ".png"
+
+end repeat
+end showblock
+
+
+on clickonitem
+hide cd grc "recd"
+hide cd grc "seqd"
+global sndtoplay,movieid,vin,block,tnprojpath,targetlang,tlit,folderforprefs
+
+put the short name of the target into tempname
+repeat with x = 1 to 4
+put empty into char 1  of tempname
+end repeat
+
+if (block-1)*7+tempname > 30 then exit clickonitem
+
+watch
+
+--if the vis of cd grc "autostop" is false then show cd grc "record"
+
+show cd graphic "cover" at the loc of the target
+set the picturedata of cd graphic "target" to tnprojpath & "data:sources:" &targetlang & "source:use:use" & (block-1)*7+tempname & ".png"
+set the picturedata of cd graphic "picture" to tnprojpath & "data:interface:use:practice:use" & (block-1)*7+tempname & ".png"
+
+if tlit = "true" then set the picturedata of cd graphic "tword" to tnprojpath & "data:targets:target" &targetlang & ":tlit:use:use"  & (block-1)*7+tempname & ".png"
+
+
+
+get hasmemory (800000000)
+
+changevoice
+put "use" & (block-1)*7+tempname into sndtoplaytemp
+
+if sndtoplaytemp ≠ sndtoplay then show cd grc "playd"
+put sndtoplaytemp into sndtoplay
+
+playvideoq
+hand
+get hasmemory (800000000)
+
+end clickonitem 
+
+
+
+on idle
+global sndtoplay,vout,block
+if the vis of cd grc "autostop" is true then -- ************* autoplay is active
+if the mouse is down or the mouseclick or vout = 999 then 
+hide cd grc "autostop"
+hand
+exit idle
+end if
+put sndtoplay into sndtemp1
+put empty into char 1 to 3 of sndtemp1
+put sndtemp1 into p
+if the mouse is down or the mouseclick or vout = 999 then 
+hide cd grc "autostop"
+hand
+exit idle
+end if
+--put p -- !!?!?!?!?
+put p mod 7 into temp
+if temp = 0 then put 7 into temp
+send mouseup to cd grc ("word"&temp)  -- press the button here
+put the ticks into x
+repeat until the ticks ≥ x+40
+if the mouse is down or the mouseclick or vout = 999 then 
+hide cd grc "autostop"
+hand
+exit idle
+end if
+end repeat
+
+if p mod 7 = 0 then
+send mousedown to cd grc "down"
+wait 5 ticks
+send mouseup to cd grc "down"
+end if
+add 1 to p
+put "use"&p into sndtoplay
+--put sndtoplay
+if sndtoplay = "use31" then 
+put "use1" into sndtoplay
+--    end repeat
+put 1 into block
+set the loc of cd graphic "cover" to -100,-100
+showblock
+put "use1" into sndtoplay
+show cd grc "upd"
+show cd grc "down"
+hide cd grc "downd"
+end if
+
+
+end if
+end idle
+
+
+
+ 

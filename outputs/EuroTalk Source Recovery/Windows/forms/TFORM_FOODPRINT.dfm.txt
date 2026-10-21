@@ -1,0 +1,30 @@
+inherited Form_FoodPrint: TForm_FoodPrint
+  Left = 37
+  Top = 208
+  VertScrollBar.Position = 724
+  Caption = "Form_FoodPrint"
+  OldCreateOrder = true
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    Top = -724
+    inherited DIBI_Image: TDIBImage
+      Left = 226
+      Width = 173
+      Height = 148
+      DIBImageList = "DIBVIL_Specific"
+      IndexMain.DIBImageList = "DIBVIL_Specific"
+      Scale = {"extended80_hex": "00000000000000dc0440"}
+    end
+    inherited DIBI_Section: TDIBImage
+      DIBImageList = "DIBVIL_Specific"
+      IndexMain.DIBImageList = "DIBVIL_Specific"
+    end
+  end
+  object DIBVIL_Specific: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Section", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 57, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 57, "DIB.FilePath": "Interface\\Common\\Print\\sections\\s2.PNG", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_FOODPRINT_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Image", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 270, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 315, "DIB.FilePath": "Interface\\Food\\Images\\FD1.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_FOODPRINT_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 19
+    Top = 277
+  end
+end

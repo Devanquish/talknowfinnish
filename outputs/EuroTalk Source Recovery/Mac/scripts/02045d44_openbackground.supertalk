@@ -1,0 +1,8 @@
+on openbackground
+
+openmovies
+end openbackground 
+
+on closebackground
+remove movies
+end closebackground 

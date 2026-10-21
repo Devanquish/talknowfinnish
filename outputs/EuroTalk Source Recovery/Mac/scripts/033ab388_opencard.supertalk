@@ -1,0 +1,289 @@
+on opencard
+global score,quesno,questionstoask,weight,chosen,voice
+put "m" into voice
+openmovies
+
+
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+set the movieidle to true
+
+
+
+put empty into chosen
+put empty into questionstoask
+put 0 into quesno
+put 0 into score
+--this next bit sets the weight
+put line 3 of weight into thestring
+repeat with z=1 to 10
+put 10 into x
+put 0 into temp
+repeat until x = 0 or temp≠0
+subtract 1 from x
+put offset (x, thestring) into temp
+end repeat
+
+put "," & temp after questionstoask
+put "x" into char temp of thestring
+end repeat
+
+put empty into char 1 of questionstoask
+
+
+put shuffle(questionstoask) into questionstoask
+
+showscore
+get hasmemory (800000000)
+
+repeat with x = 1 to 4
+put "picture" & x into temp
+put the loc of cd graphic temp into line x of cd fld "picloc"
+put "button" & x into temp
+put the loc of cd graphic temp into line x of cd fld "butloc"
+end repeat
+
+
+askques
+end opencard
+
+
+on unjumble
+-- this unjumbles the 4 pictures
+repeat with x = 1 to 4
+put "picture" & x into temp
+set the loc of cd graphic temp to line x of cd fld "picloc"
+put "button" & x into temp
+set the loc of cd graphic temp to line x of cd fld "butloc"
+
+end repeat
+
+end unjumble
+
+
+
+on jumble
+
+-- this jumble the 4 pictures
+put "1,2,3,4" into shuffledorder
+put shuffle(shuffledorder) into shuffledorder
+repeat with x = 1 to 4
+put "picture" & x into temp
+set the loc of cd graphic temp to line (item x of shuffledorder) of cd fld "picloc"
+put "button" & x into temp
+set the loc of cd graphic temp to line (item x of shuffledorder) of cd fld "butloc"
+
+end repeat
+
+end jumble
+
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+askques
+end if
+end idle
+
+
+on askques
+watch
+unjumble
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+--  setqtloc 1
+--  unlock screen
+global tnprojpath,sndtoplay,chosen,theonetoask,quesno,questionstoask
+put empty into chosen
+put quesno+1 into quesno
+
+show cd grc ("q"&quesno)
+repeat with x=1 to 41
+put 0 into item x of possibles
+end repeat
+
+put item quesno of questionstoask into theonetoask
+put 1 into item theonetoask of possibles
+put theonetoask into item 1 of chosen
+
+-- now choose three others
+
+repeat with temp = 2 to 4
+put 1 into zz
+repeat until zz ≠ 1
+put random(41) into x
+put item x of possibles into zz
+end repeat
+put 1 into item x of possibles
+put x into item temp of chosen
+end repeat
+
+put shuffle(chosen) into chosen
+
+-- now dispaly the four pictures
+
+repeat with temp = 1 to 4
+put item temp of chosen into x
+put "picture" & temp into picturetoshow
+set the picturedata of cd graphic picturetoshow to tnprojpath &"data:interface:food:images:fd" & x & ".png"
+put "fd" & x into sndtoplay
+playvideoq
+get hasmemory (800000000)
+end repeat
+
+jumble
+
+get hasmemory (800000000)
+
+--  setqtloc 2
+put "fd" & theonetoask into sndtoplay
+playvideoq
+end askques
+
+
+
+on clickonitem
+
+get hasmemory (800000000)
+
+global tnprojpath,sndtoplay,chosen,theonetoask,score,quesno,potsoundspicked,questionstoask,weight
+if score<0 then exit clickonitem
+watch
+if potsoundspicked is empty then put "0,0,0,0,0,0,0,0,0,0" into potsoundspicked
+put last char of the short name of the target into temp
+if item temp of chosen = theonetoask then
+show cd graphic "tick" at the loc of cd grc ("picture"&temp)
+playvideoy
+hide cd graphic "tick"
+
+-- this bit puts the object in the cupboard
+opendoor
+wait 10
+hide cd grc ("s"&quesno)
+
+set the picturedata of cd graphic ("s"&quesno) to tnprojpath &"data:interface:food:easy:shelf:fd" & theonetoask &"shel.png"
+
+put theonetoask into item quesno of potsoundspicked
+
+show cd grc ("s"&quesno)
+set the picturedata of cd grc ("picture"&temp) to none
+
+
+show cd grc ("s"&quesno)
+
+wait 60
+closedoor
+
+repeat with x = 1 to 5
+put score + 1 into score
+
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat
+
+--this subtracts 1 from the weight variable
+if char(item temp of chosen) of line 3 of weight = 0 then
+put 5 into char (item temp of chosen) of line 3 of weight
+else
+subtract 1 from char (item temp of chosen) of line 3 of weight
+end if
+
+if quesno < 10 then
+put score * (-1) into score
+get hasmemory (800000000)
+else
+go cd "cauldron"
+
+end if
+else
+
+put "fd" & item temp of chosen into sndtoplay
+get hasmemory (800000000)
+playvideoq
+
+--show cd graphic "cross" at the loc of the target
+show cd graphic "cross" at the loc of cd grc ("picture"&temp)
+playvideon
+hide cd graphic "cross"
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+
+put "fd" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+--this adds 1 to the weight variable
+if char theonetoask of line 3 of weight = 9 then
+put 5 into char theonetoask of line 3 of weight
+else
+add 1 to char theonetoask of line 3 of weight
+end if
+end if
+
+hand
+end clickonitem
+
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+
+on opendoor
+hide cd grc "handles"
+wait 8 ticks
+hide cd grc "doors1"
+wait 3
+hide cd grc "doors2"
+wait 3
+hide cd grc "doors3"
+
+end opendoor
+
+on closedoor
+show cd grc "doors3"
+wait 2
+show cd grc "doors2"
+wait 2
+show cd grc "doors1"
+wait 8 ticks
+show cd grc "handles"
+end closedoor
+
+on closecard
+global allscores,score
+if (score = 0 and item 3 of allscores = "x") or (score > 0) then put score into item 3 of allscores
+
+
+--  remove movies
+-- temp till locked
+unjumble
+repeat with x = 1 to 4
+put "picture" & x into picturetoshow
+set the picturedata of cd graphic picturetoshow to none
+end repeat
+repeat with x = 1 to 10
+set the picturedata of cd graphic ("s"&x) to none
+end repeat
+repeat with x = 1 to 10
+hide cd grc ("q"&x)
+end repeat
+
+
+
+end closecard 
+
+ 

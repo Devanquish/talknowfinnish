@@ -1,0 +1,8181 @@
+[
+  {
+    "name": "TPrinterCanvas",
+    "parent": "TCanvas",
+    "vmt": "0x434e98",
+    "instanceSize": 92,
+    "methods": [
+      {
+        "name": "CreateHandle",
+        "address": "0x00434f78",
+        "fileOffset": 213880,
+        "tableOffset": 213702,
+        "classes": [
+          "TPrinterCanvas"
+        ]
+      },
+      {
+        "name": "Changing",
+        "address": "0x00434f9c",
+        "fileOffset": 213916,
+        "tableOffset": 213721,
+        "classes": [
+          "TPrinterCanvas"
+        ]
+      },
+      {
+        "name": "UpdateFont",
+        "address": "0x00434fbc",
+        "fileOffset": 213948,
+        "tableOffset": 213736,
+        "classes": [
+          "TPrinterCanvas"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TSaveDialog",
+    "parent": "TOpenDialog",
+    "vmt": "0x4374fc",
+    "instanceSize": 184,
+    "methods": [
+      {
+        "name": "Execute",
+        "address": "0x004385ac",
+        "fileOffset": 227756,
+        "tableOffset": 223554,
+        "classes": [
+          "TSaveDialog"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TShape",
+    "parent": "TGraphicControl",
+    "vmt": "0x439a10",
+    "instanceSize": 372,
+    "methods": [
+      {
+        "name": "StyleChanged",
+        "address": "0x0043ba2c",
+        "fileOffset": 241196,
+        "tableOffset": 233122,
+        "classes": [
+          "TShape"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Debug",
+    "parent": "TForm",
+    "vmt": "0x4cd574",
+    "instanceSize": 780,
+    "methods": [
+      {
+        "name": "Button_ClearClick",
+        "address": "0x004cd7e4",
+        "fileOffset": 838628,
+        "tableOffset": 838339,
+        "classes": [
+          "TForm_Debug"
+        ]
+      },
+      {
+        "name": "FormCreate",
+        "address": "0x004cd7f4",
+        "fileOffset": 838644,
+        "tableOffset": 838363,
+        "classes": [
+          "TForm_Debug"
+        ]
+      },
+      {
+        "name": "Button_SaveClick",
+        "address": "0x004cd92c",
+        "fileOffset": 838956,
+        "tableOffset": 838380,
+        "classes": [
+          "TForm_Debug"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_InsertCD",
+    "parent": "TForm",
+    "vmt": "0x4dee04",
+    "instanceSize": 812,
+    "methods": [
+      {
+        "name": "FormShow",
+        "address": "0x004df284",
+        "fileOffset": 910980,
+        "tableOffset": 910229,
+        "classes": [
+          "TForm_InsertCD"
+        ]
+      },
+      {
+        "name": "Timer1Timer",
+        "address": "0x004df294",
+        "fileOffset": 910996,
+        "tableOffset": 910244,
+        "classes": [
+          "TForm_InsertCD"
+        ]
+      },
+      {
+        "name": "BitBtn_OKClick",
+        "address": "0x004df2f8",
+        "fileOffset": 911096,
+        "tableOffset": 910262,
+        "classes": [
+          "TForm_InsertCD"
+        ]
+      },
+      {
+        "name": "BitBtn_CancelClick",
+        "address": "0x004df35c",
+        "fileOffset": 911196,
+        "tableOffset": 910283,
+        "classes": [
+          "TForm_InsertCD"
+        ]
+      },
+      {
+        "name": "BitBtn_BrowseClick",
+        "address": "0x004df368",
+        "fileOffset": 911208,
+        "tableOffset": 910308,
+        "classes": [
+          "TForm_InsertCD"
+        ]
+      },
+      {
+        "name": "FormCreate",
+        "address": "0x004df428",
+        "fileOffset": 911400,
+        "tableOffset": 910333,
+        "classes": [
+          "TForm_InsertCD"
+        ]
+      },
+      {
+        "name": "WndProc",
+        "address": "0x004df454",
+        "fileOffset": 911444,
+        "tableOffset": 910350,
+        "classes": [
+          "TForm_InsertCD"
+        ]
+      },
+      {
+        "name": "FormClose",
+        "address": "0x004df470",
+        "fileOffset": 911472,
+        "tableOffset": 910364,
+        "classes": [
+          "TForm_InsertCD"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Screen",
+    "parent": "TForm",
+    "vmt": "0x4e75e8",
+    "instanceSize": 868,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004e79c4",
+        "fileOffset": 945604,
+        "tableOffset": 945275,
+        "classes": [
+          "TForm_Screen"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x004e7aec",
+        "fileOffset": 945900,
+        "tableOffset": 945292,
+        "classes": [
+          "TForm_Screen"
+        ]
+      },
+      {
+        "name": "EtRecordWavRecordDone",
+        "address": "0x004e831c",
+        "fileOffset": 947996,
+        "tableOffset": 945310,
+        "classes": [
+          "TForm_Screen"
+        ]
+      },
+      {
+        "name": "EtRecordWavPlayDone",
+        "address": "0x004e8328",
+        "fileOffset": 948008,
+        "tableOffset": 945338,
+        "classes": [
+          "TForm_Screen"
+        ]
+      },
+      {
+        "name": "EtRecordWavRecordProgress",
+        "address": "0x004e8334",
+        "fileOffset": 948020,
+        "tableOffset": 945364,
+        "classes": [
+          "TForm_Screen"
+        ]
+      },
+      {
+        "name": "Recordmixer1Click",
+        "address": "0x004e885c",
+        "fileOffset": 949340,
+        "tableOffset": 945396,
+        "classes": [
+          "TForm_Screen"
+        ]
+      },
+      {
+        "name": "PlayMixer1Click",
+        "address": "0x004e886c",
+        "fileOffset": 949356,
+        "tableOffset": 945420,
+        "classes": [
+          "TForm_Screen"
+        ]
+      },
+      {
+        "name": "EtMedia1MediaComplete",
+        "address": "0x004e887c",
+        "fileOffset": 949372,
+        "tableOffset": 945442,
+        "classes": [
+          "TForm_Screen"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Practice",
+    "parent": "TForm_Screen",
+    "vmt": "0x4e8924",
+    "instanceSize": 896,
+    "methods": [
+      {
+        "name": "DIBButton_RecordClick",
+        "address": "0x004e8b90",
+        "fileOffset": 950160,
+        "tableOffset": 949885,
+        "classes": [
+          "TForm_Practice"
+        ]
+      },
+      {
+        "name": "FormCreate",
+        "address": "0x004e8b5c",
+        "fileOffset": 950108,
+        "tableOffset": 949913,
+        "classes": [
+          "TForm_Practice"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x004e8cd4",
+        "fileOffset": 950484,
+        "tableOffset": 949930,
+        "classes": [
+          "TForm_Practice"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x004e8d8c",
+        "fileOffset": 950668,
+        "tableOffset": 949956,
+        "classes": [
+          "TForm_Practice"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x004e8da4",
+        "fileOffset": 950692,
+        "tableOffset": 949984,
+        "classes": [
+          "TForm_Practice"
+        ]
+      },
+      {
+        "name": "DIBButton_SeqClick",
+        "address": "0x004e8e00",
+        "fileOffset": 950784,
+        "tableOffset": 950014,
+        "classes": [
+          "TForm_Practice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "THelpDlg",
+    "parent": "TForm",
+    "vmt": "0x4e8ecc",
+    "instanceSize": 780,
+    "methods": [
+      {
+        "name": "DIBBS_ExitClick",
+        "address": "0x004e9090",
+        "fileOffset": 951440,
+        "tableOffset": 951336,
+        "classes": [
+          "THelpDlg"
+        ]
+      },
+      {
+        "name": "FormCreate",
+        "address": "0x004e91e8",
+        "fileOffset": 951784,
+        "tableOffset": 951358,
+        "classes": [
+          "THelpDlg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_FoodPractice",
+    "parent": "TForm_Practice",
+    "vmt": "0x4e9288",
+    "instanceSize": 1092,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004e9a8c",
+        "fileOffset": 953996,
+        "tableOffset": 952721,
+        "classes": [
+          "TForm_FoodPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_LeftClick",
+        "address": "0x004e9c04",
+        "fileOffset": 954372,
+        "tableOffset": 952738,
+        "classes": [
+          "TForm_FoodPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_RightClick",
+        "address": "0x004e9c20",
+        "fileOffset": 954400,
+        "tableOffset": 952764,
+        "classes": [
+          "TForm_FoodPractice"
+        ]
+      },
+      {
+        "name": "DIBButtonClick",
+        "address": "0x004e9c3c",
+        "fileOffset": 954428,
+        "tableOffset": 952791,
+        "classes": [
+          "TForm_FoodPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x004e9cc4",
+        "fileOffset": 954564,
+        "tableOffset": 952812,
+        "classes": [
+          "TForm_FoodPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x004e9d00",
+        "fileOffset": 954624,
+        "tableOffset": 952838,
+        "classes": [
+          "TForm_FoodPractice"
+        ]
+      },
+      {
+        "name": "DIBI_PictureClick",
+        "address": "0x004e9d14",
+        "fileOffset": 954644,
+        "tableOffset": 952864,
+        "classes": [
+          "TForm_FoodPractice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_SubMenu",
+    "parent": "TForm",
+    "vmt": "0x4e9e6c",
+    "instanceSize": 832,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004ea15c",
+        "fileOffset": 955740,
+        "tableOffset": 955595,
+        "classes": [
+          "TForm_SubMenu"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x004ea178",
+        "fileOffset": 955768,
+        "tableOffset": 955612,
+        "classes": [
+          "TForm_SubMenu"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x004ea18c",
+        "fileOffset": 955788,
+        "tableOffset": 955638,
+        "classes": [
+          "TForm_SubMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Print",
+    "parent": "TForm",
+    "vmt": "0x4f6dbc",
+    "instanceSize": 908,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004f7b78",
+        "fileOffset": 1011576,
+        "tableOffset": 1008650,
+        "classes": [
+          "TForm_Print"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_FoodPrint",
+    "parent": "TForm_Print",
+    "vmt": "0x4f7e78",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004f8060",
+        "fileOffset": 1012832,
+        "tableOffset": 1012626,
+        "classes": [
+          "TForm_FoodPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_FoodMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x4f8168",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004f8340",
+        "fileOffset": 1013568,
+        "tableOffset": 1013369,
+        "classes": [
+          "TForm_FoodMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x004f83d4",
+        "fileOffset": 1013716,
+        "tableOffset": 1013386,
+        "classes": [
+          "TForm_FoodMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x004f83e8",
+        "fileOffset": 1013736,
+        "tableOffset": 1013412,
+        "classes": [
+          "TForm_FoodMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x004f83fc",
+        "fileOffset": 1013756,
+        "tableOffset": 1013435,
+        "classes": [
+          "TForm_FoodMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x004f8410",
+        "fileOffset": 1013776,
+        "tableOffset": 1013457,
+        "classes": [
+          "TForm_FoodMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x004f8424",
+        "fileOffset": 1013796,
+        "tableOffset": 1013479,
+        "classes": [
+          "TForm_FoodMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_WordsPrint",
+    "parent": "TForm_Print",
+    "vmt": "0x4f8570",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004f875c",
+        "fileOffset": 1014620,
+        "tableOffset": 1014410,
+        "classes": [
+          "TForm_WordsPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_WordsMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x4f8890",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004f8a68",
+        "fileOffset": 1015400,
+        "tableOffset": 1015201,
+        "classes": [
+          "TForm_WordsMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x004f8afc",
+        "fileOffset": 1015548,
+        "tableOffset": 1015218,
+        "classes": [
+          "TForm_WordsMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x004f8b10",
+        "fileOffset": 1015568,
+        "tableOffset": 1015244,
+        "classes": [
+          "TForm_WordsMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x004f8b24",
+        "fileOffset": 1015588,
+        "tableOffset": 1015267,
+        "classes": [
+          "TForm_WordsMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x004f8b38",
+        "fileOffset": 1015608,
+        "tableOffset": 1015289,
+        "classes": [
+          "TForm_WordsMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x004f8b4c",
+        "fileOffset": 1015628,
+        "tableOffset": 1015311,
+        "classes": [
+          "TForm_WordsMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Speak",
+    "parent": "TForm_Screen",
+    "vmt": "0x4f9b10",
+    "instanceSize": 1020,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004f9fb4",
+        "fileOffset": 1020852,
+        "tableOffset": 1020233,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x004fa05c",
+        "fileOffset": 1021020,
+        "tableOffset": 1020250,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "ButtonClick",
+        "address": "0x004fa0a0",
+        "fileOffset": 1021088,
+        "tableOffset": 1020276,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1WaitButtonExit",
+        "address": "0x004fa298",
+        "fileOffset": 1021592,
+        "tableOffset": 1020294,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x004fa1f8",
+        "fileOffset": 1021432,
+        "tableOffset": 1020327,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1NewStripEntry",
+        "address": "0x004fa3e4",
+        "fileOffset": 1021924,
+        "tableOffset": 1020351,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1NewStripExit",
+        "address": "0x004fa5cc",
+        "fileOffset": 1022412,
+        "tableOffset": 1020383,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1ListenEntry",
+        "address": "0x004fa5dc",
+        "fileOffset": 1022428,
+        "tableOffset": 1020414,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x004faaa0",
+        "fileOffset": 1023648,
+        "tableOffset": 1020444,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1RecordEntry",
+        "address": "0x004fa6c0",
+        "fileOffset": 1022656,
+        "tableOffset": 1020472,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1RecordExit",
+        "address": "0x004fa7dc",
+        "fileOffset": 1022940,
+        "tableOffset": 1020502,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1WaitButtonEntry",
+        "address": "0x004fa238",
+        "fileOffset": 1021496,
+        "tableOffset": 1020531,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1ClickEntry",
+        "address": "0x004fa658",
+        "fileOffset": 1022552,
+        "tableOffset": 1020565,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1Play1Entry",
+        "address": "0x004fa8ec",
+        "fileOffset": 1023212,
+        "tableOffset": 1020594,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1Play2Entry",
+        "address": "0x004fa974",
+        "fileOffset": 1023348,
+        "tableOffset": 1020623,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtStateList1Play2Exit",
+        "address": "0x004faa70",
+        "fileOffset": 1023600,
+        "tableOffset": 1020652,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x004fabf8",
+        "fileOffset": 1023992,
+        "tableOffset": 1020680,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x004fac04",
+        "fileOffset": 1024004,
+        "tableOffset": 1020706,
+        "classes": [
+          "TForm_Speak"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x004fac0c",
+        "fileOffset": 1024012,
+        "tableOffset": 1020734,
+        "classes": [
+          "TForm_Speak"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Game",
+    "parent": "TForm_Screen",
+    "vmt": "0x4faca0",
+    "instanceSize": 924,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004faec4",
+        "fileOffset": 1024708,
+        "tableOffset": 1024556,
+        "classes": [
+          "TForm_Game"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_QuizEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x4fb3c0",
+    "instanceSize": 1372,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004fbd44",
+        "fileOffset": 1028420,
+        "tableOffset": 1027081,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x004fc830",
+        "fileOffset": 1031216,
+        "tableOffset": 1027098,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartGameEntry",
+        "address": "0x004fcb2c",
+        "fileOffset": 1031980,
+        "tableOffset": 1027124,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartRoundExit",
+        "address": "0x004fcb44",
+        "fileOffset": 1032004,
+        "tableOffset": 1027157,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1DealCardEntry",
+        "address": "0x004fcbc0",
+        "fileOffset": 1032128,
+        "tableOffset": 1027190,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1DealCardExit",
+        "address": "0x004fcd3c",
+        "fileOffset": 1032508,
+        "tableOffset": 1027222,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x004fcdac",
+        "fileOffset": 1032620,
+        "tableOffset": 1027253,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x004fcdb8",
+        "fileOffset": 1032632,
+        "tableOffset": 1027284,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WaitUserEntry",
+        "address": "0x004fce50",
+        "fileOffset": 1032784,
+        "tableOffset": 1027314,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x004fcaa0",
+        "fileOffset": 1031840,
+        "tableOffset": 1027346,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x004fcacc",
+        "fileOffset": 1031884,
+        "tableOffset": 1027370,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "DIBI_CardClick",
+        "address": "0x004fc85c",
+        "fileOffset": 1031260,
+        "tableOffset": 1027393,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongSpeakEntry",
+        "address": "0x004fd1b8",
+        "fileOffset": 1033656,
+        "tableOffset": 1027414,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongSpeakExit",
+        "address": "0x004fd20c",
+        "fileOffset": 1033740,
+        "tableOffset": 1027448,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongShakeEntry",
+        "address": "0x004fd214",
+        "fileOffset": 1033748,
+        "tableOffset": 1027481,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongScoreEntry",
+        "address": "0x004fd2a8",
+        "fileOffset": 1033896,
+        "tableOffset": 1027515,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightNodEntry",
+        "address": "0x004fd2b4",
+        "fileOffset": 1033908,
+        "tableOffset": 1027549,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightNodExit",
+        "address": "0x004fd394",
+        "fileOffset": 1034132,
+        "tableOffset": 1027581,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightScoreEntry",
+        "address": "0x004fd3a0",
+        "fileOffset": 1034144,
+        "tableOffset": 1027612,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextCardEntry",
+        "address": "0x004fd418",
+        "fileOffset": 1034264,
+        "tableOffset": 1027646,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextCardExit",
+        "address": "0x004fd4ec",
+        "fileOffset": 1034476,
+        "tableOffset": 1027678,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WaitUserExit",
+        "address": "0x004fd0c8",
+        "fileOffset": 1033416,
+        "tableOffset": 1027709,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x004fd698",
+        "fileOffset": 1034904,
+        "tableOffset": 1027740,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SaySelectedEntry",
+        "address": "0x004fce3c",
+        "fileOffset": 1032764,
+        "tableOffset": 1027773,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SaySelectedExit",
+        "address": "0x004fce48",
+        "fileOffset": 1032776,
+        "tableOffset": 1027808,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SelectWordEntry",
+        "address": "0x004fce08",
+        "fileOffset": 1032712,
+        "tableOffset": 1027842,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongShakeExit",
+        "address": "0x004fd29c",
+        "fileOffset": 1033884,
+        "tableOffset": 1027876,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartSpreadEntry",
+        "address": "0x004fcdfc",
+        "fileOffset": 1032700,
+        "tableOffset": 1027909,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1UndealEntry",
+        "address": "0x004fd560",
+        "fileOffset": 1034592,
+        "tableOffset": 1027944,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1UndealCardEntry",
+        "address": "0x004fd56c",
+        "fileOffset": 1034604,
+        "tableOffset": 1027974,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1UndealCardExit",
+        "address": "0x004fd5ac",
+        "fileOffset": 1034668,
+        "tableOffset": 1028008,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "Timer_IdleTimer",
+        "address": "0x004fcec4",
+        "fileOffset": 1032900,
+        "tableOffset": 1028041,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x004fc508",
+        "fileOffset": 1030408,
+        "tableOffset": 1028063,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "PaintBox1Click",
+        "address": "0x004fc514",
+        "fileOffset": 1030420,
+        "tableOffset": 1028089,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x004fd6a4",
+        "fileOffset": 1034916,
+        "tableOffset": 1028110,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x004fd704",
+        "fileOffset": 1035012,
+        "tableOffset": 1028142,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x004fd734",
+        "fileOffset": 1035060,
+        "tableOffset": 1028173,
+        "classes": [
+          "TForm_QuizEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_WordsPractice",
+    "parent": "TForm_Practice",
+    "vmt": "0x4fd828",
+    "instanceSize": 976,
+    "methods": [
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x004fdd44",
+        "fileOffset": 1036612,
+        "tableOffset": 1035759,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "FormCreate",
+        "address": "0x004fdd88",
+        "fileOffset": 1036680,
+        "tableOffset": 1035785,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "DIBBS_UpMouseDown",
+        "address": "0x004fde74",
+        "fileOffset": 1036916,
+        "tableOffset": 1035802,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "DIBBS_UpMouseUp",
+        "address": "0x004fde94",
+        "fileOffset": 1036948,
+        "tableOffset": 1035826,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "DIBBS_DownMouseDown",
+        "address": "0x004fdea4",
+        "fileOffset": 1036964,
+        "tableOffset": 1035848,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "DIBBS_DownMouseUp",
+        "address": "0x004fdec4",
+        "fileOffset": 1036996,
+        "tableOffset": 1035874,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "DIBI_ListMouseMove",
+        "address": "0x004fe0fc",
+        "fileOffset": 1037564,
+        "tableOffset": 1035898,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "DIBI_ListClick",
+        "address": "0x004fe10c",
+        "fileOffset": 1037580,
+        "tableOffset": 1035923,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x004fe3b4",
+        "fileOffset": 1038260,
+        "tableOffset": 1035944,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      },
+      {
+        "name": "DIBI_ImageClick",
+        "address": "0x004fe3d0",
+        "fileOffset": 1038288,
+        "tableOffset": 1035970,
+        "classes": [
+          "TForm_WordsPractice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_WordsHard",
+    "parent": "TForm_Game",
+    "vmt": "0x4fe648",
+    "instanceSize": 1132,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x004fec44",
+        "fileOffset": 1040452,
+        "tableOffset": 1039509,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x004fefd4",
+        "fileOffset": 1041364,
+        "tableOffset": 1039526,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x004ff0e8",
+        "fileOffset": 1041640,
+        "tableOffset": 1039550,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x004fee74",
+        "fileOffset": 1041012,
+        "tableOffset": 1039573,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x004ff138",
+        "fileOffset": 1041720,
+        "tableOffset": 1039599,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowImageEntry",
+        "address": "0x004ff2ec",
+        "fileOffset": 1042156,
+        "tableOffset": 1039636,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowImageExit",
+        "address": "0x004ff404",
+        "fileOffset": 1042436,
+        "tableOffset": 1039669,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x004ff438",
+        "fileOffset": 1042488,
+        "tableOffset": 1039701,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "ImageClick",
+        "address": "0x004feee8",
+        "fileOffset": 1041128,
+        "tableOffset": 1039732,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x004ff670",
+        "fileOffset": 1043056,
+        "tableOffset": 1039749,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x004ff9cc",
+        "fileOffset": 1043916,
+        "tableOffset": 1039779,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x004ff9d8",
+        "fileOffset": 1043928,
+        "tableOffset": 1039812,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x004ff7e4",
+        "fileOffset": 1043428,
+        "tableOffset": 1039844,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x004ff764",
+        "fileOffset": 1043300,
+        "tableOffset": 1039870,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x004ff7d8",
+        "fileOffset": 1043416,
+        "tableOffset": 1039899,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x004ff818",
+        "fileOffset": 1043480,
+        "tableOffset": 1039927,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x004ff88c",
+        "fileOffset": 1043596,
+        "tableOffset": 1039956,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x004ff8b4",
+        "fileOffset": 1043636,
+        "tableOffset": 1039984,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x004ff920",
+        "fileOffset": 1043744,
+        "tableOffset": 1040016,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x004ff954",
+        "fileOffset": 1043796,
+        "tableOffset": 1040047,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x004ff988",
+        "fileOffset": 1043848,
+        "tableOffset": 1040075,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x004feea0",
+        "fileOffset": 1041056,
+        "tableOffset": 1040102,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NoExit",
+        "address": "0x004ff804",
+        "fileOffset": 1043460,
+        "tableOffset": 1040128,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x004feeac",
+        "fileOffset": 1041068,
+        "tableOffset": 1040153,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x004feec0",
+        "fileOffset": 1041088,
+        "tableOffset": 1040179,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x004feed4",
+        "fileOffset": 1041108,
+        "tableOffset": 1040207,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x004ffa00",
+        "fileOffset": 1043968,
+        "tableOffset": 1040237,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x004ffa30",
+        "fileOffset": 1044016,
+        "tableOffset": 1040268,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      },
+      {
+        "name": "Timer_TestTimer",
+        "address": "0x004ff61c",
+        "fileOffset": 1042972,
+        "tableOffset": 1040300,
+        "classes": [
+          "TForm_WordsHard"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_WordsEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x4ffb0c",
+    "instanceSize": 1108,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0050009c",
+        "fileOffset": 1045660,
+        "tableOffset": 1044772,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x005003ec",
+        "fileOffset": 1046508,
+        "tableOffset": 1044789,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x00500500",
+        "fileOffset": 1046784,
+        "tableOffset": 1044813,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x00500204",
+        "fileOffset": 1046020,
+        "tableOffset": 1044836,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x00500550",
+        "fileOffset": 1046864,
+        "tableOffset": 1044862,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowWordEntry",
+        "address": "0x00500724",
+        "fileOffset": 1047332,
+        "tableOffset": 1044899,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowWordExit",
+        "address": "0x0050089c",
+        "fileOffset": 1047708,
+        "tableOffset": 1044931,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x00500988",
+        "fileOffset": 1047944,
+        "tableOffset": 1044962,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x005009bc",
+        "fileOffset": 1047996,
+        "tableOffset": 1044993,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x00500d40",
+        "fileOffset": 1048896,
+        "tableOffset": 1045023,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x00500d4c",
+        "fileOffset": 1048908,
+        "tableOffset": 1045056,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowCoverEntry",
+        "address": "0x005008d0",
+        "fileOffset": 1047760,
+        "tableOffset": 1045088,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x00500afc",
+        "fileOffset": 1048316,
+        "tableOffset": 1045121,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x00500a7c",
+        "fileOffset": 1048188,
+        "tableOffset": 1045147,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x00500af0",
+        "fileOffset": 1048304,
+        "tableOffset": 1045176,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x00500b1c",
+        "fileOffset": 1048348,
+        "tableOffset": 1045204,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x00500b90",
+        "fileOffset": 1048464,
+        "tableOffset": 1045233,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x00500bb8",
+        "fileOffset": 1048504,
+        "tableOffset": 1045261,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x00500c24",
+        "fileOffset": 1048612,
+        "tableOffset": 1045293,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x00500c58",
+        "fileOffset": 1048664,
+        "tableOffset": 1045324,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0050031c",
+        "fileOffset": 1046300,
+        "tableOffset": 1045352,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "WordClick",
+        "address": "0x00500230",
+        "fileOffset": 1046064,
+        "tableOffset": 1045378,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowCoverExit",
+        "address": "0x0050094c",
+        "fileOffset": 1047884,
+        "tableOffset": 1045394,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x005001c0",
+        "fileOffset": 1045952,
+        "tableOffset": 1045426,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x005003d8",
+        "fileOffset": 1046488,
+        "tableOffset": 1045444,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x00500d74",
+        "fileOffset": 1048948,
+        "tableOffset": 1045470,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x00500da4",
+        "fileOffset": 1048996,
+        "tableOffset": 1045501,
+        "classes": [
+          "TForm_WordsEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_FoodEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x500e80",
+    "instanceSize": 1332,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00501744",
+        "fileOffset": 1051460,
+        "tableOffset": 1050105,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x00501b84",
+        "fileOffset": 1052548,
+        "tableOffset": 1050122,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x00501c58",
+        "fileOffset": 1052760,
+        "tableOffset": 1050146,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x00501ac8",
+        "fileOffset": 1052360,
+        "tableOffset": 1050169,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x00501c9c",
+        "fileOffset": 1052828,
+        "tableOffset": 1050195,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemEntry",
+        "address": "0x00501df4",
+        "fileOffset": 1053172,
+        "tableOffset": 1050232,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemExit",
+        "address": "0x00501f20",
+        "fileOffset": 1053472,
+        "tableOffset": 1050264,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x00501fe8",
+        "fileOffset": 1053672,
+        "tableOffset": 1050295,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "ItemClick",
+        "address": "0x00501b54",
+        "fileOffset": 1052500,
+        "tableOffset": 1050326,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x00502028",
+        "fileOffset": 1053736,
+        "tableOffset": 1050342,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x005029c4",
+        "fileOffset": 1056196,
+        "tableOffset": 1050372,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x005029d0",
+        "fileOffset": 1056208,
+        "tableOffset": 1050405,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleExit",
+        "address": "0x00501fd8",
+        "fileOffset": 1053656,
+        "tableOffset": 1050437,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleEntry",
+        "address": "0x00501f54",
+        "fileOffset": 1053524,
+        "tableOffset": 1050467,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x005021e4",
+        "fileOffset": 1054180,
+        "tableOffset": 1050498,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x0050215c",
+        "fileOffset": 1054044,
+        "tableOffset": 1050524,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x005021d8",
+        "fileOffset": 1054168,
+        "tableOffset": 1050553,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x00502204",
+        "fileOffset": 1054212,
+        "tableOffset": 1050581,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x00502274",
+        "fileOffset": 1054324,
+        "tableOffset": 1050610,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x00502418",
+        "fileOffset": 1054744,
+        "tableOffset": 1050638,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x00502484",
+        "fileOffset": 1054852,
+        "tableOffset": 1050670,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x005024b8",
+        "fileOffset": 1054904,
+        "tableOffset": 1050701,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x00502520",
+        "fileOffset": 1055008,
+        "tableOffset": 1050729,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00501b78",
+        "fileOffset": 1052536,
+        "tableOffset": 1050756,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x00501af4",
+        "fileOffset": 1052404,
+        "tableOffset": 1050782,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x00501b08",
+        "fileOffset": 1052424,
+        "tableOffset": 1050808,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x00501b1c",
+        "fileOffset": 1052444,
+        "tableOffset": 1050836,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1OpenDoorsEntry",
+        "address": "0x00502280",
+        "fileOffset": 1054336,
+        "tableOffset": 1050866,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1FlyEntry",
+        "address": "0x0050237c",
+        "fileOffset": 1054588,
+        "tableOffset": 1050899,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1FlyExit",
+        "address": "0x005023ac",
+        "fileOffset": 1054636,
+        "tableOffset": 1050926,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1CloseDoorsEntry",
+        "address": "0x005023d8",
+        "fileOffset": 1054680,
+        "tableOffset": 1050952,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1CloseDoorsExit",
+        "address": "0x00502400",
+        "fileOffset": 1054720,
+        "tableOffset": 1050986,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowPotEntry",
+        "address": "0x00502564",
+        "fileOffset": 1055076,
+        "tableOffset": 1051019,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowPotExit",
+        "address": "0x0050274c",
+        "fileOffset": 1055564,
+        "tableOffset": 1051050,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItem2Entry",
+        "address": "0x00502774",
+        "fileOffset": 1055604,
+        "tableOffset": 1051080,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1DropExit",
+        "address": "0x00502974",
+        "fileOffset": 1056116,
+        "tableOffset": 1051113,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1DropEntry",
+        "address": "0x005027a0",
+        "fileOffset": 1055648,
+        "tableOffset": 1051140,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x00501a8c",
+        "fileOffset": 1052300,
+        "tableOffset": 1051168,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SmashEntry",
+        "address": "0x00502988",
+        "fileOffset": 1056136,
+        "tableOffset": 1051186,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SmashExit",
+        "address": "0x00502990",
+        "fileOffset": 1056144,
+        "tableOffset": 1051215,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "Button1Click",
+        "address": "0x00501b30",
+        "fileOffset": 1052464,
+        "tableOffset": 1051243,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x005029f8",
+        "fileOffset": 1056248,
+        "tableOffset": 1051262,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x00502a28",
+        "fileOffset": 1056296,
+        "tableOffset": 1051293,
+        "classes": [
+          "TForm_FoodEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_FoodHard",
+    "parent": "TForm_Game",
+    "vmt": "0x502b04",
+    "instanceSize": 1116,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00502fb0",
+        "fileOffset": 1057712,
+        "tableOffset": 1056970,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x0050332c",
+        "fileOffset": 1058604,
+        "tableOffset": 1056987,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x00503398",
+        "fileOffset": 1058712,
+        "tableOffset": 1057011,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x00503210",
+        "fileOffset": 1058320,
+        "tableOffset": 1057034,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x005033e8",
+        "fileOffset": 1058792,
+        "tableOffset": 1057060,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x005036ec",
+        "fileOffset": 1059564,
+        "tableOffset": 1057097,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "ButtonClick",
+        "address": "0x0050323c",
+        "fileOffset": 1058364,
+        "tableOffset": 1057128,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x00503740",
+        "fileOffset": 1059648,
+        "tableOffset": 1057146,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x005039d8",
+        "fileOffset": 1060312,
+        "tableOffset": 1057176,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x00503a5c",
+        "fileOffset": 1060444,
+        "tableOffset": 1057209,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x00503848",
+        "fileOffset": 1059912,
+        "tableOffset": 1057241,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x005037f8",
+        "fileOffset": 1059832,
+        "tableOffset": 1057267,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x00503868",
+        "fileOffset": 1059944,
+        "tableOffset": 1057296,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x005038bc",
+        "fileOffset": 1060028,
+        "tableOffset": 1057325,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x005038d4",
+        "fileOffset": 1060052,
+        "tableOffset": 1057353,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x00503940",
+        "fileOffset": 1060160,
+        "tableOffset": 1057385,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x00503994",
+        "fileOffset": 1060244,
+        "tableOffset": 1057416,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00503260",
+        "fileOffset": 1058400,
+        "tableOffset": 1057443,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x0050326c",
+        "fileOffset": 1058412,
+        "tableOffset": 1057469,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x00503974",
+        "fileOffset": 1060212,
+        "tableOffset": 1057495,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x00503a84",
+        "fileOffset": 1060484,
+        "tableOffset": 1057523,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x00503ab4",
+        "fileOffset": 1060532,
+        "tableOffset": 1057554,
+        "classes": [
+          "TForm_FoodHard"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_QuizHard",
+    "parent": "TForm_Game",
+    "vmt": "0x503b90",
+    "instanceSize": 1372,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0050460c",
+        "fileOffset": 1063436,
+        "tableOffset": 1061849,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x005050fc",
+        "fileOffset": 1066236,
+        "tableOffset": 1061866,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartGameEntry",
+        "address": "0x00505410",
+        "fileOffset": 1067024,
+        "tableOffset": 1061892,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartRoundExit",
+        "address": "0x00505440",
+        "fileOffset": 1067072,
+        "tableOffset": 1061925,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1DealCardEntry",
+        "address": "0x005054bc",
+        "fileOffset": 1067196,
+        "tableOffset": 1061958,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1DealCardExit",
+        "address": "0x00505638",
+        "fileOffset": 1067576,
+        "tableOffset": 1061990,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WaitUserEntry",
+        "address": "0x005058a0",
+        "fileOffset": 1068192,
+        "tableOffset": 1062021,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x00505384",
+        "fileOffset": 1066884,
+        "tableOffset": 1062053,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x005053b0",
+        "fileOffset": 1066928,
+        "tableOffset": 1062077,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "DIBI_CardClick",
+        "address": "0x00505128",
+        "fileOffset": 1066280,
+        "tableOffset": 1062100,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongSpeakEntry",
+        "address": "0x00505de0",
+        "fileOffset": 1069536,
+        "tableOffset": 1062121,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongSpeakExit",
+        "address": "0x00505e34",
+        "fileOffset": 1069620,
+        "tableOffset": 1062155,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongShakeEntry",
+        "address": "0x00505e3c",
+        "fileOffset": 1069628,
+        "tableOffset": 1062188,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongScoreEntry",
+        "address": "0x00505ed0",
+        "fileOffset": 1069776,
+        "tableOffset": 1062222,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightNodEntry",
+        "address": "0x0050606c",
+        "fileOffset": 1070188,
+        "tableOffset": 1062256,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightNodExit",
+        "address": "0x0050614c",
+        "fileOffset": 1070412,
+        "tableOffset": 1062288,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightScoreEntry",
+        "address": "0x00506158",
+        "fileOffset": 1070424,
+        "tableOffset": 1062319,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextCardExit",
+        "address": "0x005062c8",
+        "fileOffset": 1070792,
+        "tableOffset": 1062353,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WaitUserExit",
+        "address": "0x00505b58",
+        "fileOffset": 1068888,
+        "tableOffset": 1062384,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x005064fc",
+        "fileOffset": 1071356,
+        "tableOffset": 1062415,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SaySelectedEntry",
+        "address": "0x0050588c",
+        "fileOffset": 1068172,
+        "tableOffset": 1062448,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SaySelectedExit",
+        "address": "0x00505898",
+        "fileOffset": 1068184,
+        "tableOffset": 1062483,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SelectWordEntry",
+        "address": "0x00505858",
+        "fileOffset": 1068120,
+        "tableOffset": 1062517,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongShakeExit",
+        "address": "0x00505ec4",
+        "fileOffset": 1069764,
+        "tableOffset": 1062551,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartSpreadEntry",
+        "address": "0x0050584c",
+        "fileOffset": 1068108,
+        "tableOffset": 1062584,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1UndealEntry",
+        "address": "0x0050633c",
+        "fileOffset": 1070908,
+        "tableOffset": 1062619,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1UndealCardEntry",
+        "address": "0x00506348",
+        "fileOffset": 1070920,
+        "tableOffset": 1062649,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1UndealCardExit",
+        "address": "0x00506388",
+        "fileOffset": 1070984,
+        "tableOffset": 1062683,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "Timer_IdleTimer",
+        "address": "0x00505954",
+        "fileOffset": 1068372,
+        "tableOffset": 1062716,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00504dd4",
+        "fileOffset": 1065428,
+        "tableOffset": 1062738,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "PaintBox1Click",
+        "address": "0x00504de0",
+        "fileOffset": 1065440,
+        "tableOffset": 1062764,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1PauseExit",
+        "address": "0x00505750",
+        "fileOffset": 1067856,
+        "tableOffset": 1062785,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Deal2Exit",
+        "address": "0x005056a8",
+        "fileOffset": 1067688,
+        "tableOffset": 1062813,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1TurnCardEntry",
+        "address": "0x0050575c",
+        "fileOffset": 1067868,
+        "tableOffset": 1062841,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1TurnCardExit",
+        "address": "0x005057d8",
+        "fileOffset": 1067992,
+        "tableOffset": 1062873,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1TurnAgainEntry",
+        "address": "0x00505c9c",
+        "fileOffset": 1069212,
+        "tableOffset": 1062904,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1TurnAgainExit",
+        "address": "0x00505d60",
+        "fileOffset": 1069408,
+        "tableOffset": 1062937,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongScoreExit",
+        "address": "0x00505fd4",
+        "fileOffset": 1070036,
+        "tableOffset": 1062969,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1PauseEntry",
+        "address": "0x00505710",
+        "fileOffset": 1067792,
+        "tableOffset": 1063002,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ChangeGameEntry",
+        "address": "0x00506498",
+        "fileOffset": 1071256,
+        "tableOffset": 1063031,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextCardEntry",
+        "address": "0x005061d0",
+        "fileOffset": 1070544,
+        "tableOffset": 1063065,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1TimeoutEntry",
+        "address": "0x00506010",
+        "fileOffset": 1070096,
+        "tableOffset": 1063097,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x00506508",
+        "fileOffset": 1071368,
+        "tableOffset": 1063128,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x005065c0",
+        "fileOffset": 1071552,
+        "tableOffset": 1063160,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x005065f0",
+        "fileOffset": 1071600,
+        "tableOffset": 1063191,
+        "classes": [
+          "TForm_QuizHard"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Language",
+    "parent": "TForm",
+    "vmt": "0x50670c",
+    "instanceSize": 868,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00506ca8",
+        "fileOffset": 1073320,
+        "tableOffset": 1072417,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBBS_ExitClick",
+        "address": "0x005070d0",
+        "fileOffset": 1074384,
+        "tableOffset": 1072434,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBBS_HelpClick",
+        "address": "0x00507118",
+        "fileOffset": 1074456,
+        "tableOffset": 1072456,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBBS_UpMouseDown",
+        "address": "0x00507124",
+        "fileOffset": 1074468,
+        "tableOffset": 1072478,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBBS_UpMouseUp",
+        "address": "0x00507144",
+        "fileOffset": 1074500,
+        "tableOffset": 1072502,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBBS_DownMouseDown",
+        "address": "0x00507154",
+        "fileOffset": 1074516,
+        "tableOffset": 1072524,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBBS_DownMouseUp",
+        "address": "0x00507174",
+        "fileOffset": 1074548,
+        "tableOffset": 1072550,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x005070bc",
+        "fileOffset": 1074364,
+        "tableOffset": 1072574,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBI_ListClick",
+        "address": "0x005076ec",
+        "fileOffset": 1075948,
+        "tableOffset": 1072592,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBI_ListMouseMove",
+        "address": "0x005077a4",
+        "fileOffset": 1076132,
+        "tableOffset": 1072613,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseDown",
+        "address": "0x005077b4",
+        "fileOffset": 1076148,
+        "tableOffset": 1072638,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseMove",
+        "address": "0x005077f0",
+        "fileOffset": 1076208,
+        "tableOffset": 1072665,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseUp",
+        "address": "0x005077d4",
+        "fileOffset": 1076180,
+        "tableOffset": 1072692,
+        "classes": [
+          "TForm_Language"
+        ]
+      },
+      {
+        "name": "EtMixerPanel1ControlChange",
+        "address": "0x00507858",
+        "fileOffset": 1076312,
+        "tableOffset": 1072717,
+        "classes": [
+          "TForm_Language"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_NewUser",
+    "parent": "TForm",
+    "vmt": "0x507998",
+    "instanceSize": 796,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00507be0",
+        "fileOffset": 1077216,
+        "tableOffset": 1077041,
+        "classes": [
+          "TForm_NewUser"
+        ]
+      },
+      {
+        "name": "DIBBS_HelpClick",
+        "address": "0x00507f7c",
+        "fileOffset": 1078140,
+        "tableOffset": 1077058,
+        "classes": [
+          "TForm_NewUser"
+        ]
+      },
+      {
+        "name": "Timer1Timer",
+        "address": "0x00508084",
+        "fileOffset": 1078404,
+        "tableOffset": 1077080,
+        "classes": [
+          "TForm_NewUser"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x005080a0",
+        "fileOffset": 1078432,
+        "tableOffset": 1077098,
+        "classes": [
+          "TForm_NewUser"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Actor",
+    "parent": "TForm",
+    "vmt": "0x50895c",
+    "instanceSize": 1008,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00508edc",
+        "fileOffset": 1082076,
+        "tableOffset": 1081517,
+        "classes": [
+          "TForm_Actor"
+        ]
+      },
+      {
+        "name": "DIBBS_ExitClick",
+        "address": "0x0050993c",
+        "fileOffset": 1084732,
+        "tableOffset": 1081534,
+        "classes": [
+          "TForm_Actor"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseDown",
+        "address": "0x005099dc",
+        "fileOffset": 1084892,
+        "tableOffset": 1081556,
+        "classes": [
+          "TForm_Actor"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseMove",
+        "address": "0x00509aa8",
+        "fileOffset": 1085096,
+        "tableOffset": 1081583,
+        "classes": [
+          "TForm_Actor"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseUp",
+        "address": "0x005099fc",
+        "fileOffset": 1084924,
+        "tableOffset": 1081610,
+        "classes": [
+          "TForm_Actor"
+        ]
+      },
+      {
+        "name": "EtMixerPanel1ControlChange",
+        "address": "0x00509b10",
+        "fileOffset": 1085200,
+        "tableOffset": 1081635,
+        "classes": [
+          "TForm_Actor"
+        ]
+      },
+      {
+        "name": "DIBI_LThumbClick",
+        "address": "0x00509b54",
+        "fileOffset": 1085268,
+        "tableOffset": 1081668,
+        "classes": [
+          "TForm_Actor"
+        ]
+      },
+      {
+        "name": "DIBI_RThumbClick",
+        "address": "0x00509cf4",
+        "fileOffset": 1085684,
+        "tableOffset": 1081691,
+        "classes": [
+          "TForm_Actor"
+        ]
+      },
+      {
+        "name": "DIBAnimList1AnimNotify",
+        "address": "0x00509f24",
+        "fileOffset": 1086244,
+        "tableOffset": 1081714,
+        "classes": [
+          "TForm_Actor"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Start",
+    "parent": "TForm",
+    "vmt": "0x509fb8",
+    "instanceSize": 880,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0050ab78",
+        "fileOffset": 1089400,
+        "tableOffset": 1087215,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_QuitClick",
+        "address": "0x0050b30c",
+        "fileOffset": 1091340,
+        "tableOffset": 1087232,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_HelpClick",
+        "address": "0x0050b398",
+        "fileOffset": 1091480,
+        "tableOffset": 1087254,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_StartClick",
+        "address": "0x0050b3a4",
+        "fileOffset": 1091492,
+        "tableOffset": 1087276,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_RecordsClick",
+        "address": "0x0050b3b0",
+        "fileOffset": 1091504,
+        "tableOffset": 1087299,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_LicenceClick",
+        "address": "0x0050b4b8",
+        "fileOffset": 1091768,
+        "tableOffset": 1087324,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_InformationClick",
+        "address": "0x0050b62c",
+        "fileOffset": 1092140,
+        "tableOffset": 1087349,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_ReadMeClick",
+        "address": "0x0050b708",
+        "fileOffset": 1092360,
+        "tableOffset": 1087378,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_ChangeLangClick",
+        "address": "0x0050b87c",
+        "fileOffset": 1092732,
+        "tableOffset": 1087402,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x0050b160",
+        "fileOffset": 1090912,
+        "tableOffset": 1087430,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "DIBBS_BoxExitClick",
+        "address": "0x0050b3cc",
+        "fileOffset": 1091532,
+        "tableOffset": 1087448,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "Button_GoWrongClick",
+        "address": "0x0050b888",
+        "fileOffset": 1092744,
+        "tableOffset": 1087473,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "ListBox_LangDrawItem",
+        "address": "0x0050b928",
+        "fileOffset": 1092904,
+        "tableOffset": 1087499,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "ListBox_LangClick",
+        "address": "0x0050baf0",
+        "fileOffset": 1093360,
+        "tableOffset": 1087526,
+        "classes": [
+          "TForm_Start"
+        ]
+      },
+      {
+        "name": "EtMedia_IntroMediaComplete",
+        "address": "0x0050b218",
+        "fileOffset": 1091096,
+        "tableOffset": 1087550,
+        "classes": [
+          "TForm_Start"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ChooseName",
+    "parent": "TForm",
+    "vmt": "0x50bc74",
+    "instanceSize": 860,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0050c1d4",
+        "fileOffset": 1095124,
+        "tableOffset": 1094289,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBBS_ExitClick",
+        "address": "0x0050c514",
+        "fileOffset": 1095956,
+        "tableOffset": 1094306,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBBS_HelpClick",
+        "address": "0x0050c52c",
+        "fileOffset": 1095980,
+        "tableOffset": 1094328,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBBS_UpMouseDown",
+        "address": "0x0050c558",
+        "fileOffset": 1096024,
+        "tableOffset": 1094350,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBBS_UpMouseUp",
+        "address": "0x0050c578",
+        "fileOffset": 1096056,
+        "tableOffset": 1094374,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBBS_DownMouseDown",
+        "address": "0x0050c588",
+        "fileOffset": 1096072,
+        "tableOffset": 1094396,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBBS_DownMouseUp",
+        "address": "0x0050c5a8",
+        "fileOffset": 1096104,
+        "tableOffset": 1094422,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x0050c504",
+        "fileOffset": 1095940,
+        "tableOffset": 1094446,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBI_ListClick",
+        "address": "0x0050c718",
+        "fileOffset": 1096472,
+        "tableOffset": 1094464,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBI_ListMouseMove",
+        "address": "0x0050c774",
+        "fileOffset": 1096564,
+        "tableOffset": 1094485,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBBS_ButtonClick",
+        "address": "0x0050c784",
+        "fileOffset": 1096580,
+        "tableOffset": 1094510,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "Edit_NameChange",
+        "address": "0x0050c888",
+        "fileOffset": 1096840,
+        "tableOffset": 1094534,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "DIBI_ListDblClick",
+        "address": "0x0050c92c",
+        "fileOffset": 1097004,
+        "tableOffset": 1094556,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      },
+      {
+        "name": "Edit_NameKeyPress",
+        "address": "0x0050c94c",
+        "fileOffset": 1097036,
+        "tableOffset": 1094580,
+        "classes": [
+          "TForm_ChooseName"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_TypeName",
+    "parent": "TForm",
+    "vmt": "0x50c9e0",
+    "instanceSize": 804,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0050cc6c",
+        "fileOffset": 1097836,
+        "tableOffset": 1097616,
+        "classes": [
+          "TForm_TypeName"
+        ]
+      },
+      {
+        "name": "DIBBS_ExitClick",
+        "address": "0x0050cf90",
+        "fileOffset": 1098640,
+        "tableOffset": 1097633,
+        "classes": [
+          "TForm_TypeName"
+        ]
+      },
+      {
+        "name": "DIBBS_HelpClick",
+        "address": "0x0050cfb4",
+        "fileOffset": 1098676,
+        "tableOffset": 1097655,
+        "classes": [
+          "TForm_TypeName"
+        ]
+      },
+      {
+        "name": "DIBBS_ButtonClick",
+        "address": "0x0050cfdc",
+        "fileOffset": 1098716,
+        "tableOffset": 1097677,
+        "classes": [
+          "TForm_TypeName"
+        ]
+      },
+      {
+        "name": "Edit_NameChange",
+        "address": "0x0050d0b8",
+        "fileOffset": 1098936,
+        "tableOffset": 1097701,
+        "classes": [
+          "TForm_TypeName"
+        ]
+      },
+      {
+        "name": "Edit_NameKeyPress",
+        "address": "0x0050d134",
+        "fileOffset": 1099060,
+        "tableOffset": 1097723,
+        "classes": [
+          "TForm_TypeName"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Menu",
+    "parent": "TForm",
+    "vmt": "0x50d1e0",
+    "instanceSize": 1292,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0050de54",
+        "fileOffset": 1102420,
+        "tableOffset": 1100882,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBBS_ExitClick",
+        "address": "0x0050e494",
+        "fileOffset": 1104020,
+        "tableOffset": 1100899,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBBS_HelpClick",
+        "address": "0x0050e4d4",
+        "fileOffset": 1104084,
+        "tableOffset": 1100921,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "SectClick",
+        "address": "0x0050e4e0",
+        "fileOffset": 1104096,
+        "tableOffset": 1100943,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "SectMouseLeave",
+        "address": "0x0050e628",
+        "fileOffset": 1104424,
+        "tableOffset": 1100959,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x0050e464",
+        "fileOffset": 1103972,
+        "tableOffset": 1100980,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "SectMouseEnter",
+        "address": "0x0050e5d0",
+        "fileOffset": 1104336,
+        "tableOffset": 1100998,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBImageContainer1MouseMove",
+        "address": "0x0050e6c4",
+        "fileOffset": 1104580,
+        "tableOffset": 1101019,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "Timer_IdleTimer",
+        "address": "0x0050e704",
+        "fileOffset": 1104644,
+        "tableOffset": 1101053,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBBS_LanguageClick",
+        "address": "0x0050e7d4",
+        "fileOffset": 1104852,
+        "tableOffset": 1101075,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBBS_AwardClick",
+        "address": "0x0050e7ec",
+        "fileOffset": 1104876,
+        "tableOffset": 1101101,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBBS_WWWClick",
+        "address": "0x0050e804",
+        "fileOffset": 1104900,
+        "tableOffset": 1101124,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseDown",
+        "address": "0x0050e8d0",
+        "fileOffset": 1105104,
+        "tableOffset": 1101145,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseUp",
+        "address": "0x0050e8f0",
+        "fileOffset": 1105136,
+        "tableOffset": 1101172,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBI_SliderMouseMove",
+        "address": "0x0050e99c",
+        "fileOffset": 1105308,
+        "tableOffset": 1101197,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "EtMixerPanel1ControlChange",
+        "address": "0x0050ea04",
+        "fileOffset": 1105412,
+        "tableOffset": 1101224,
+        "classes": [
+          "TForm_Menu"
+        ]
+      },
+      {
+        "name": "DIBBS_ActorClick",
+        "address": "0x0050ea48",
+        "fileOffset": 1105480,
+        "tableOffset": 1101257,
+        "classes": [
+          "TForm_Menu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_QuizMenu",
+    "parent": "TForm",
+    "vmt": "0x50eb50",
+    "instanceSize": 1052,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0050f218",
+        "fileOffset": 1107480,
+        "tableOffset": 1106911,
+        "classes": [
+          "TForm_QuizMenu"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x0050f564",
+        "fileOffset": 1108324,
+        "tableOffset": 1106928,
+        "classes": [
+          "TForm_QuizMenu"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x0050f570",
+        "fileOffset": 1108336,
+        "tableOffset": 1106946,
+        "classes": [
+          "TForm_QuizMenu"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0050f588",
+        "fileOffset": 1108360,
+        "tableOffset": 1106972,
+        "classes": [
+          "TForm_QuizMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x0050f594",
+        "fileOffset": 1108372,
+        "tableOffset": 1106998,
+        "classes": [
+          "TForm_QuizMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x0050f5d4",
+        "fileOffset": 1108436,
+        "tableOffset": 1107020,
+        "classes": [
+          "TForm_QuizMenu"
+        ]
+      },
+      {
+        "name": "DIBImageContainer1MouseMove",
+        "address": "0x0050f614",
+        "fileOffset": 1108500,
+        "tableOffset": 1107042,
+        "classes": [
+          "TForm_QuizMenu"
+        ]
+      },
+      {
+        "name": "Timer1Timer",
+        "address": "0x0050f724",
+        "fileOffset": 1108772,
+        "tableOffset": 1107076,
+        "classes": [
+          "TForm_QuizMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ColoursHard",
+    "parent": "TForm_Game",
+    "vmt": "0x50f96c",
+    "instanceSize": 1212,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0050ffb4",
+        "fileOffset": 1110964,
+        "tableOffset": 1110117,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x0051021c",
+        "fileOffset": 1111580,
+        "tableOffset": 1110134,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x005108f4",
+        "fileOffset": 1113332,
+        "tableOffset": 1110158,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowPicEntry",
+        "address": "0x0051032c",
+        "fileOffset": 1111852,
+        "tableOffset": 1110181,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SpeakEntry",
+        "address": "0x00510404",
+        "fileOffset": 1112068,
+        "tableOffset": 1110212,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x00510520",
+        "fileOffset": 1112352,
+        "tableOffset": 1110241,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x00510594",
+        "fileOffset": 1112468,
+        "tableOffset": 1110270,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x005105c0",
+        "fileOffset": 1112512,
+        "tableOffset": 1110298,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x005106c0",
+        "fileOffset": 1112768,
+        "tableOffset": 1110327,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x005105a0",
+        "fileOffset": 1112480,
+        "tableOffset": 1110355,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1YesEntry",
+        "address": "0x00510794",
+        "fileOffset": 1112980,
+        "tableOffset": 1110381,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextPicEntry",
+        "address": "0x005108b8",
+        "fileOffset": 1113272,
+        "tableOffset": 1110408,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ClickEntry",
+        "address": "0x005106cc",
+        "fileOffset": 1112780,
+        "tableOffset": 1110439,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1FlyEntry",
+        "address": "0x0051086c",
+        "fileOffset": 1113196,
+        "tableOffset": 1110468,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1FlyExit",
+        "address": "0x00510894",
+        "fileOffset": 1113236,
+        "tableOffset": 1110495,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x005107cc",
+        "fileOffset": 1113036,
+        "tableOffset": 1110521,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x00510838",
+        "fileOffset": 1113144,
+        "tableOffset": 1110553,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1YesExit",
+        "address": "0x005107a4",
+        "fileOffset": 1112996,
+        "tableOffset": 1110584,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x00510938",
+        "fileOffset": 1113400,
+        "tableOffset": 1110610,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x005101e8",
+        "fileOffset": 1111528,
+        "tableOffset": 1110643,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "DIBButtonClick",
+        "address": "0x00510444",
+        "fileOffset": 1112132,
+        "tableOffset": 1110675,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x005101a8",
+        "fileOffset": 1111464,
+        "tableOffset": 1110696,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x005101bc",
+        "fileOffset": 1111484,
+        "tableOffset": 1110722,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SpeakExit",
+        "address": "0x00510468",
+        "fileOffset": 1112168,
+        "tableOffset": 1110748,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00510210",
+        "fileOffset": 1111568,
+        "tableOffset": 1110776,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x00510944",
+        "fileOffset": 1113412,
+        "tableOffset": 1110802,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x00510974",
+        "fileOffset": 1113460,
+        "tableOffset": 1110833,
+        "classes": [
+          "TForm_ColoursHard"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ColoursPrint",
+    "parent": "TForm_Print",
+    "vmt": "0x510a50",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00510c40",
+        "fileOffset": 1114176,
+        "tableOffset": 1113962,
+        "classes": [
+          "TForm_ColoursPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ColoursMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x510d4c",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00510f2c",
+        "fileOffset": 1114924,
+        "tableOffset": 1114717,
+        "classes": [
+          "TForm_ColoursMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x00510fc0",
+        "fileOffset": 1115072,
+        "tableOffset": 1114734,
+        "classes": [
+          "TForm_ColoursMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x00510fd4",
+        "fileOffset": 1115092,
+        "tableOffset": 1114760,
+        "classes": [
+          "TForm_ColoursMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x00510fe8",
+        "fileOffset": 1115112,
+        "tableOffset": 1114783,
+        "classes": [
+          "TForm_ColoursMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x00510ffc",
+        "fileOffset": 1115132,
+        "tableOffset": 1114805,
+        "classes": [
+          "TForm_ColoursMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x00511010",
+        "fileOffset": 1115152,
+        "tableOffset": 1114827,
+        "classes": [
+          "TForm_ColoursMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_PhrasesPrint",
+    "parent": "TForm_Print",
+    "vmt": "0x51115c",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051134c",
+        "fileOffset": 1115980,
+        "tableOffset": 1115766,
+        "classes": [
+          "TForm_PhrasesPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_PhrasesMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x511458",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00511638",
+        "fileOffset": 1116728,
+        "tableOffset": 1116521,
+        "classes": [
+          "TForm_PhrasesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x005116cc",
+        "fileOffset": 1116876,
+        "tableOffset": 1116538,
+        "classes": [
+          "TForm_PhrasesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x005116e0",
+        "fileOffset": 1116896,
+        "tableOffset": 1116564,
+        "classes": [
+          "TForm_PhrasesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x005116f4",
+        "fileOffset": 1116916,
+        "tableOffset": 1116587,
+        "classes": [
+          "TForm_PhrasesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x00511708",
+        "fileOffset": 1116936,
+        "tableOffset": 1116609,
+        "classes": [
+          "TForm_PhrasesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x0051171c",
+        "fileOffset": 1116956,
+        "tableOffset": 1116631,
+        "classes": [
+          "TForm_PhrasesMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_BodyPrint",
+    "parent": "TForm_Print",
+    "vmt": "0x511868",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00511a50",
+        "fileOffset": 1117776,
+        "tableOffset": 1117570,
+        "classes": [
+          "TForm_BodyPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_BodyMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x511b5c",
+    "instanceSize": 836,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00511d34",
+        "fileOffset": 1118516,
+        "tableOffset": 1118317,
+        "classes": [
+          "TForm_BodyMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x00511dc8",
+        "fileOffset": 1118664,
+        "tableOffset": 1118334,
+        "classes": [
+          "TForm_BodyMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x00511ddc",
+        "fileOffset": 1118684,
+        "tableOffset": 1118360,
+        "classes": [
+          "TForm_BodyMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x00511df0",
+        "fileOffset": 1118704,
+        "tableOffset": 1118383,
+        "classes": [
+          "TForm_BodyMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x00511e04",
+        "fileOffset": 1118724,
+        "tableOffset": 1118405,
+        "classes": [
+          "TForm_BodyMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x00511e18",
+        "fileOffset": 1118744,
+        "tableOffset": 1118427,
+        "classes": [
+          "TForm_BodyMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_NumbersPrint",
+    "parent": "TForm_Print",
+    "vmt": "0x511f64",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00512154",
+        "fileOffset": 1119572,
+        "tableOffset": 1119358,
+        "classes": [
+          "TForm_NumbersPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_NumbersMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x512264",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00512444",
+        "fileOffset": 1120324,
+        "tableOffset": 1120117,
+        "classes": [
+          "TForm_NumbersMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x005124d8",
+        "fileOffset": 1120472,
+        "tableOffset": 1120134,
+        "classes": [
+          "TForm_NumbersMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x005124ec",
+        "fileOffset": 1120492,
+        "tableOffset": 1120160,
+        "classes": [
+          "TForm_NumbersMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x00512500",
+        "fileOffset": 1120512,
+        "tableOffset": 1120183,
+        "classes": [
+          "TForm_NumbersMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x00512514",
+        "fileOffset": 1120532,
+        "tableOffset": 1120205,
+        "classes": [
+          "TForm_NumbersMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x00512528",
+        "fileOffset": 1120552,
+        "tableOffset": 1120227,
+        "classes": [
+          "TForm_NumbersMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_TimePrint",
+    "parent": "TForm_Print",
+    "vmt": "0x512674",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051285c",
+        "fileOffset": 1121372,
+        "tableOffset": 1121166,
+        "classes": [
+          "TForm_TimePrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_TimeMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x512968",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00512b40",
+        "fileOffset": 1122112,
+        "tableOffset": 1121913,
+        "classes": [
+          "TForm_TimeMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x00512bd4",
+        "fileOffset": 1122260,
+        "tableOffset": 1121930,
+        "classes": [
+          "TForm_TimeMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x00512be8",
+        "fileOffset": 1122280,
+        "tableOffset": 1121956,
+        "classes": [
+          "TForm_TimeMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x00512bfc",
+        "fileOffset": 1122300,
+        "tableOffset": 1121979,
+        "classes": [
+          "TForm_TimeMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x00512c10",
+        "fileOffset": 1122320,
+        "tableOffset": 1122001,
+        "classes": [
+          "TForm_TimeMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x00512c24",
+        "fileOffset": 1122340,
+        "tableOffset": 1122023,
+        "classes": [
+          "TForm_TimeMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ShoppingPrint",
+    "parent": "TForm_Print",
+    "vmt": "0x512d70",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00512f64",
+        "fileOffset": 1123172,
+        "tableOffset": 1122954,
+        "classes": [
+          "TForm_ShoppingPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ShoppingMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x513078",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051325c",
+        "fileOffset": 1123932,
+        "tableOffset": 1123721,
+        "classes": [
+          "TForm_ShoppingMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x005132f0",
+        "fileOffset": 1124080,
+        "tableOffset": 1123738,
+        "classes": [
+          "TForm_ShoppingMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x00513304",
+        "fileOffset": 1124100,
+        "tableOffset": 1123764,
+        "classes": [
+          "TForm_ShoppingMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x00513318",
+        "fileOffset": 1124120,
+        "tableOffset": 1123787,
+        "classes": [
+          "TForm_ShoppingMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x0051332c",
+        "fileOffset": 1124140,
+        "tableOffset": 1123809,
+        "classes": [
+          "TForm_ShoppingMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x00513340",
+        "fileOffset": 1124160,
+        "tableOffset": 1123831,
+        "classes": [
+          "TForm_ShoppingMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_CountriesPrint",
+    "parent": "TForm_Print",
+    "vmt": "0x51348c",
+    "instanceSize": 916,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00513684",
+        "fileOffset": 1124996,
+        "tableOffset": 1124774,
+        "classes": [
+          "TForm_CountriesPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_CountriesMenu",
+    "parent": "TForm_SubMenu",
+    "vmt": "0x513790",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00513974",
+        "fileOffset": 1125748,
+        "tableOffset": 1125537,
+        "classes": [
+          "TForm_CountriesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PracticeClick",
+        "address": "0x00513a08",
+        "fileOffset": 1125896,
+        "tableOffset": 1125554,
+        "classes": [
+          "TForm_CountriesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_SpeakClick",
+        "address": "0x00513a1c",
+        "fileOffset": 1125916,
+        "tableOffset": 1125580,
+        "classes": [
+          "TForm_CountriesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_EasyClick",
+        "address": "0x00513a30",
+        "fileOffset": 1125936,
+        "tableOffset": 1125603,
+        "classes": [
+          "TForm_CountriesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_HardClick",
+        "address": "0x00513a44",
+        "fileOffset": 1125956,
+        "tableOffset": 1125625,
+        "classes": [
+          "TForm_CountriesMenu"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x00513a58",
+        "fileOffset": 1125976,
+        "tableOffset": 1125647,
+        "classes": [
+          "TForm_CountriesMenu"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_BodyPractice",
+    "parent": "TForm_Practice",
+    "vmt": "0x513ba4",
+    "instanceSize": 1208,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x005140e4",
+        "fileOffset": 1127652,
+        "tableOffset": 1127374,
+        "classes": [
+          "TForm_BodyPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x005142e0",
+        "fileOffset": 1128160,
+        "tableOffset": 1127391,
+        "classes": [
+          "TForm_BodyPractice"
+        ]
+      },
+      {
+        "name": "DIBButtonStripClick",
+        "address": "0x0051431c",
+        "fileOffset": 1128220,
+        "tableOffset": 1127417,
+        "classes": [
+          "TForm_BodyPractice"
+        ]
+      },
+      {
+        "name": "DIBButtonStripMouseEnter",
+        "address": "0x00514390",
+        "fileOffset": 1128336,
+        "tableOffset": 1127443,
+        "classes": [
+          "TForm_BodyPractice"
+        ]
+      },
+      {
+        "name": "DIBButtonStripMouseLeave",
+        "address": "0x005143b0",
+        "fileOffset": 1128368,
+        "tableOffset": 1127474,
+        "classes": [
+          "TForm_BodyPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0051452c",
+        "fileOffset": 1128748,
+        "tableOffset": 1127505,
+        "classes": [
+          "TForm_BodyPractice"
+        ]
+      },
+      {
+        "name": "DIBImageClick",
+        "address": "0x00514540",
+        "fileOffset": 1128768,
+        "tableOffset": 1127531,
+        "classes": [
+          "TForm_BodyPractice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_CountriesPractice",
+    "parent": "TForm_Practice",
+    "vmt": "0x514670",
+    "instanceSize": 964,
+    "methods": [
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x00515240",
+        "fileOffset": 1132096,
+        "tableOffset": 1129542,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "FormCreate",
+        "address": "0x00514e10",
+        "fileOffset": 1131024,
+        "tableOffset": 1129568,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "DIBI_FlagsClick",
+        "address": "0x00515294",
+        "fileOffset": 1132180,
+        "tableOffset": 1129585,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "DIBI_FlagsMouseMove",
+        "address": "0x00515284",
+        "fileOffset": 1132164,
+        "tableOffset": 1129607,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "DIBBS_BackMouseDown",
+        "address": "0x005154bc",
+        "fileOffset": 1132732,
+        "tableOffset": 1129633,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "DIBBS_ForwardMouseDown",
+        "address": "0x00515530",
+        "fileOffset": 1132848,
+        "tableOffset": 1129659,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "DIBBS_BackMouseUp",
+        "address": "0x005154dc",
+        "fileOffset": 1132764,
+        "tableOffset": 1129688,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "DIBBS_ForwardMouseUp",
+        "address": "0x00515550",
+        "fileOffset": 1132880,
+        "tableOffset": 1129712,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0051559c",
+        "fileOffset": 1132956,
+        "tableOffset": 1129739,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "DIBI_GlassClick",
+        "address": "0x005155b0",
+        "fileOffset": 1132976,
+        "tableOffset": 1129765,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      },
+      {
+        "name": "EtCM_GlobeMediaComplete",
+        "address": "0x00514de8",
+        "fileOffset": 1130984,
+        "tableOffset": 1129787,
+        "classes": [
+          "TForm_CountriesPractice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_CountriesEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x515730",
+    "instanceSize": 1100,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00515d08",
+        "fileOffset": 1134856,
+        "tableOffset": 1133883,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x00515f98",
+        "fileOffset": 1135512,
+        "tableOffset": 1133900,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x0051607c",
+        "fileOffset": 1135740,
+        "tableOffset": 1133924,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x00515f0c",
+        "fileOffset": 1135372,
+        "tableOffset": 1133947,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x005160c0",
+        "fileOffset": 1135808,
+        "tableOffset": 1133973,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemEntry",
+        "address": "0x00516204",
+        "fileOffset": 1136132,
+        "tableOffset": 1134010,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemExit",
+        "address": "0x00516330",
+        "fileOffset": 1136432,
+        "tableOffset": 1134042,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x0051649c",
+        "fileOffset": 1136796,
+        "tableOffset": 1134073,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "FlagClick",
+        "address": "0x00515f74",
+        "fileOffset": 1135476,
+        "tableOffset": 1134104,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x005164dc",
+        "fileOffset": 1136860,
+        "tableOffset": 1134120,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x00516868",
+        "fileOffset": 1137768,
+        "tableOffset": 1134150,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x00516874",
+        "fileOffset": 1137780,
+        "tableOffset": 1134183,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ScreenDownExit",
+        "address": "0x0051647c",
+        "fileOffset": 1136764,
+        "tableOffset": 1134215,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ScreenDownEntry",
+        "address": "0x00516364",
+        "fileOffset": 1136484,
+        "tableOffset": 1134248,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x0051665c",
+        "fileOffset": 1137244,
+        "tableOffset": 1134282,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x005165d4",
+        "fileOffset": 1137108,
+        "tableOffset": 1134308,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x00516650",
+        "fileOffset": 1137232,
+        "tableOffset": 1134337,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x0051667c",
+        "fileOffset": 1137276,
+        "tableOffset": 1134365,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x005166ec",
+        "fileOffset": 1137388,
+        "tableOffset": 1134394,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x00516714",
+        "fileOffset": 1137428,
+        "tableOffset": 1134422,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x00516780",
+        "fileOffset": 1137536,
+        "tableOffset": 1134454,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x005167b4",
+        "fileOffset": 1137588,
+        "tableOffset": 1134485,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x00516824",
+        "fileOffset": 1137700,
+        "tableOffset": 1134513,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00515f00",
+        "fileOffset": 1135360,
+        "tableOffset": 1134540,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x00515f38",
+        "fileOffset": 1135416,
+        "tableOffset": 1134566,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x00515f4c",
+        "fileOffset": 1135436,
+        "tableOffset": 1134592,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x00515f60",
+        "fileOffset": 1135456,
+        "tableOffset": 1134620,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x0051689c",
+        "fileOffset": 1137820,
+        "tableOffset": 1134650,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x005168cc",
+        "fileOffset": 1137868,
+        "tableOffset": 1134681,
+        "classes": [
+          "TForm_CountriesEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ColoursPractice",
+    "parent": "TForm_Practice",
+    "vmt": "0x5169a8",
+    "instanceSize": 1020,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00516e70",
+        "fileOffset": 1139312,
+        "tableOffset": 1138678,
+        "classes": [
+          "TForm_ColoursPractice"
+        ]
+      },
+      {
+        "name": "DIBButtonClick",
+        "address": "0x00516fd8",
+        "fileOffset": 1139672,
+        "tableOffset": 1138695,
+        "classes": [
+          "TForm_ColoursPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x0051704c",
+        "fileOffset": 1139788,
+        "tableOffset": 1138716,
+        "classes": [
+          "TForm_ColoursPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00517088",
+        "fileOffset": 1139848,
+        "tableOffset": 1138742,
+        "classes": [
+          "TForm_ColoursPractice"
+        ]
+      },
+      {
+        "name": "DIBI_PictureClick",
+        "address": "0x0051709c",
+        "fileOffset": 1139868,
+        "tableOffset": 1138768,
+        "classes": [
+          "TForm_ColoursPractice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_NumbersPractice",
+    "parent": "TForm_Practice",
+    "vmt": "0x5171a4",
+    "instanceSize": 1092,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00517760",
+        "fileOffset": 1141600,
+        "tableOffset": 1140884,
+        "classes": [
+          "TForm_NumbersPractice"
+        ]
+      },
+      {
+        "name": "DIBButtonClick",
+        "address": "0x005178d0",
+        "fileOffset": 1141968,
+        "tableOffset": 1140901,
+        "classes": [
+          "TForm_NumbersPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x00517944",
+        "fileOffset": 1142084,
+        "tableOffset": 1140922,
+        "classes": [
+          "TForm_NumbersPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00517980",
+        "fileOffset": 1142144,
+        "tableOffset": 1140948,
+        "classes": [
+          "TForm_NumbersPractice"
+        ]
+      },
+      {
+        "name": "DIBI_PictureClick",
+        "address": "0x00517994",
+        "fileOffset": 1142164,
+        "tableOffset": 1140974,
+        "classes": [
+          "TForm_NumbersPractice"
+        ]
+      },
+      {
+        "name": "DIBI_TargetClick",
+        "address": "0x00517a28",
+        "fileOffset": 1142312,
+        "tableOffset": 1140998,
+        "classes": [
+          "TForm_NumbersPractice"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x00517a5c",
+        "fileOffset": 1142364,
+        "tableOffset": 1141021,
+        "classes": [
+          "TForm_NumbersPractice"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x00517a9c",
+        "fileOffset": 1142428,
+        "tableOffset": 1141049,
+        "classes": [
+          "TForm_NumbersPractice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_NumbersHard",
+    "parent": "TForm_Game",
+    "vmt": "0x517b68",
+    "instanceSize": 1292,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051828c",
+        "fileOffset": 1144460,
+        "tableOffset": 1143521,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x005184dc",
+        "fileOffset": 1145052,
+        "tableOffset": 1143538,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x005185b0",
+        "fileOffset": 1145264,
+        "tableOffset": 1143562,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x0051848c",
+        "fileOffset": 1144972,
+        "tableOffset": 1143585,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x005185f4",
+        "fileOffset": 1145332,
+        "tableOffset": 1143611,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x00518760",
+        "fileOffset": 1145696,
+        "tableOffset": 1143648,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x005187c0",
+        "fileOffset": 1145792,
+        "tableOffset": 1143679,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x00518bf0",
+        "fileOffset": 1146864,
+        "tableOffset": 1143709,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x00518bfc",
+        "fileOffset": 1146876,
+        "tableOffset": 1143742,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x00518998",
+        "fileOffset": 1146264,
+        "tableOffset": 1143774,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x00518948",
+        "fileOffset": 1146184,
+        "tableOffset": 1143800,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x005189cc",
+        "fileOffset": 1146316,
+        "tableOffset": 1143829,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x00518a1c",
+        "fileOffset": 1146396,
+        "tableOffset": 1143858,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x00518a64",
+        "fileOffset": 1146468,
+        "tableOffset": 1143886,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x00518ad0",
+        "fileOffset": 1146576,
+        "tableOffset": 1143918,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x00518b04",
+        "fileOffset": 1146628,
+        "tableOffset": 1143949,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00518c24",
+        "fileOffset": 1146916,
+        "tableOffset": 1143976,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x00518c30",
+        "fileOffset": 1146928,
+        "tableOffset": 1144002,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x00518c44",
+        "fileOffset": 1146948,
+        "tableOffset": 1144028,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x00518c58",
+        "fileOffset": 1146968,
+        "tableOffset": 1144056,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "NumberClick",
+        "address": "0x005184b8",
+        "fileOffset": 1145016,
+        "tableOffset": 1144086,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowPrizeEntry",
+        "address": "0x00518888",
+        "fileOffset": 1145992,
+        "tableOffset": 1144104,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowPrizeExit",
+        "address": "0x00518918",
+        "fileOffset": 1146136,
+        "tableOffset": 1144137,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NoExit",
+        "address": "0x005189b8",
+        "fileOffset": 1146296,
+        "tableOffset": 1144169,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionExit",
+        "address": "0x0051873c",
+        "fileOffset": 1145660,
+        "tableOffset": 1144194,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1PopEntry",
+        "address": "0x00518b48",
+        "fileOffset": 1146696,
+        "tableOffset": 1144230,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x00518ca8",
+        "fileOffset": 1147048,
+        "tableOffset": 1144257,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x00518cd8",
+        "fileOffset": 1147096,
+        "tableOffset": 1144288,
+        "classes": [
+          "TForm_NumbersHard"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_TimePractice",
+    "parent": "TForm_Practice",
+    "vmt": "0x518db4",
+    "instanceSize": 1160,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x005193a4",
+        "fileOffset": 1148836,
+        "tableOffset": 1148269,
+        "classes": [
+          "TForm_TimePractice"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x00519678",
+        "fileOffset": 1149560,
+        "tableOffset": 1148286,
+        "classes": [
+          "TForm_TimePractice"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x005196b4",
+        "fileOffset": 1149620,
+        "tableOffset": 1148312,
+        "classes": [
+          "TForm_TimePractice"
+        ]
+      },
+      {
+        "name": "DIBBS_HourClick",
+        "address": "0x00519718",
+        "fileOffset": 1149720,
+        "tableOffset": 1148338,
+        "classes": [
+          "TForm_TimePractice"
+        ]
+      },
+      {
+        "name": "DIBBS_MinClick",
+        "address": "0x00519784",
+        "fileOffset": 1149828,
+        "tableOffset": 1148360,
+        "classes": [
+          "TForm_TimePractice"
+        ]
+      },
+      {
+        "name": "Timer_FlashTimer",
+        "address": "0x00519980",
+        "fileOffset": 1150336,
+        "tableOffset": 1148381,
+        "classes": [
+          "TForm_TimePractice"
+        ]
+      },
+      {
+        "name": "DIBI_TargetClick",
+        "address": "0x00519b74",
+        "fileOffset": 1150836,
+        "tableOffset": 1148404,
+        "classes": [
+          "TForm_TimePractice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ColoursEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x519c18",
+    "instanceSize": 1064,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051a210",
+        "fileOffset": 1152528,
+        "tableOffset": 1151454,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x0051a400",
+        "fileOffset": 1153024,
+        "tableOffset": 1151471,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x0051a4d4",
+        "fileOffset": 1153236,
+        "tableOffset": 1151495,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x0051a368",
+        "fileOffset": 1152872,
+        "tableOffset": 1151518,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x0051a518",
+        "fileOffset": 1153304,
+        "tableOffset": 1151544,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemEntry",
+        "address": "0x0051a67c",
+        "fileOffset": 1153660,
+        "tableOffset": 1151581,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemExit",
+        "address": "0x0051a7b4",
+        "fileOffset": 1153972,
+        "tableOffset": 1151613,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x0051a878",
+        "fileOffset": 1154168,
+        "tableOffset": 1151644,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "ItemClick",
+        "address": "0x0051a3d0",
+        "fileOffset": 1152976,
+        "tableOffset": 1151675,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x0051a8b8",
+        "fileOffset": 1154232,
+        "tableOffset": 1151691,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x0051ae00",
+        "fileOffset": 1155584,
+        "tableOffset": 1151721,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x0051ae0c",
+        "fileOffset": 1155596,
+        "tableOffset": 1151754,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleExit",
+        "address": "0x0051a868",
+        "fileOffset": 1154152,
+        "tableOffset": 1151786,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleEntry",
+        "address": "0x0051a7e8",
+        "fileOffset": 1154024,
+        "tableOffset": 1151816,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x0051aa38",
+        "fileOffset": 1154616,
+        "tableOffset": 1151847,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x0051a9b0",
+        "fileOffset": 1154480,
+        "tableOffset": 1151873,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x0051aa2c",
+        "fileOffset": 1154604,
+        "tableOffset": 1151902,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x0051aa58",
+        "fileOffset": 1154648,
+        "tableOffset": 1151930,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x0051aac8",
+        "fileOffset": 1154760,
+        "tableOffset": 1151959,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x0051accc",
+        "fileOffset": 1155276,
+        "tableOffset": 1151987,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x0051ad38",
+        "fileOffset": 1155384,
+        "tableOffset": 1152019,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x0051ad6c",
+        "fileOffset": 1155436,
+        "tableOffset": 1152050,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x0051adbc",
+        "fileOffset": 1155516,
+        "tableOffset": 1152078,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0051a3f4",
+        "fileOffset": 1153012,
+        "tableOffset": 1152105,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x0051a394",
+        "fileOffset": 1152916,
+        "tableOffset": 1152131,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x0051a3a8",
+        "fileOffset": 1152936,
+        "tableOffset": 1152157,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x0051a3bc",
+        "fileOffset": 1152956,
+        "tableOffset": 1152185,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Paint1Entry",
+        "address": "0x0051aad4",
+        "fileOffset": 1154772,
+        "tableOffset": 1152215,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Paint2Entry",
+        "address": "0x0051ac28",
+        "fileOffset": 1155112,
+        "tableOffset": 1152245,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Paint3Entry",
+        "address": "0x0051ac40",
+        "fileOffset": 1155136,
+        "tableOffset": 1152275,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Paint3Exit",
+        "address": "0x0051aca4",
+        "fileOffset": 1155236,
+        "tableOffset": 1152305,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x0051ae34",
+        "fileOffset": 1155636,
+        "tableOffset": 1152334,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x0051ae64",
+        "fileOffset": 1155684,
+        "tableOffset": 1152365,
+        "classes": [
+          "TForm_ColoursEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_BodyEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x51af40",
+    "instanceSize": 1188,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051b72c",
+        "fileOffset": 1157932,
+        "tableOffset": 1156648,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x0051bcc0",
+        "fileOffset": 1159360,
+        "tableOffset": 1156665,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x0051bd94",
+        "fileOffset": 1159572,
+        "tableOffset": 1156689,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x0051b980",
+        "fileOffset": 1158528,
+        "tableOffset": 1156712,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x0051bde0",
+        "fileOffset": 1159648,
+        "tableOffset": 1156738,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemEntry",
+        "address": "0x0051bf24",
+        "fileOffset": 1159972,
+        "tableOffset": 1156775,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemExit",
+        "address": "0x0051c04c",
+        "fileOffset": 1160268,
+        "tableOffset": 1156807,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x0051c108",
+        "fileOffset": 1160456,
+        "tableOffset": 1156838,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "ItemClick",
+        "address": "0x0051b9fc",
+        "fileOffset": 1158652,
+        "tableOffset": 1156869,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x0051c148",
+        "fileOffset": 1160520,
+        "tableOffset": 1156885,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x0051c88c",
+        "fileOffset": 1162380,
+        "tableOffset": 1156915,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x0051c898",
+        "fileOffset": 1162392,
+        "tableOffset": 1156948,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleExit",
+        "address": "0x0051c0f8",
+        "fileOffset": 1160440,
+        "tableOffset": 1156980,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleEntry",
+        "address": "0x0051c080",
+        "fileOffset": 1160320,
+        "tableOffset": 1157010,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x0051c304",
+        "fileOffset": 1160964,
+        "tableOffset": 1157041,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x0051c27c",
+        "fileOffset": 1160828,
+        "tableOffset": 1157067,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x0051c2f8",
+        "fileOffset": 1160952,
+        "tableOffset": 1157096,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x0051c324",
+        "fileOffset": 1160996,
+        "tableOffset": 1157124,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x0051c394",
+        "fileOffset": 1161108,
+        "tableOffset": 1157153,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x0051c404",
+        "fileOffset": 1161220,
+        "tableOffset": 1157181,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x0051c470",
+        "fileOffset": 1161328,
+        "tableOffset": 1157213,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x0051c4a4",
+        "fileOffset": 1161380,
+        "tableOffset": 1157244,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x0051c50c",
+        "fileOffset": 1161484,
+        "tableOffset": 1157272,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0051ba30",
+        "fileOffset": 1158704,
+        "tableOffset": 1157299,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x0051b9ac",
+        "fileOffset": 1158572,
+        "tableOffset": 1157325,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x0051b9c0",
+        "fileOffset": 1158592,
+        "tableOffset": 1157351,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x0051b9d4",
+        "fileOffset": 1158612,
+        "tableOffset": 1157379,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1BuildEntry",
+        "address": "0x0051c3a0",
+        "fileOffset": 1161120,
+        "tableOffset": 1157409,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1BuildExit",
+        "address": "0x0051c3b4",
+        "fileOffset": 1161140,
+        "tableOffset": 1157438,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SparkEntry",
+        "address": "0x0051c550",
+        "fileOffset": 1161552,
+        "tableOffset": 1157466,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SparkExit",
+        "address": "0x0051c5dc",
+        "fileOffset": 1161692,
+        "tableOffset": 1157495,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1FrankEntry",
+        "address": "0x0051c600",
+        "fileOffset": 1161728,
+        "tableOffset": 1157523,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x0051b954",
+        "fileOffset": 1158484,
+        "tableOffset": 1157552,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1FrankExit",
+        "address": "0x0051c864",
+        "fileOffset": 1162340,
+        "tableOffset": 1157570,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "Button1Click",
+        "address": "0x0051b9e8",
+        "fileOffset": 1158632,
+        "tableOffset": 1157598,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x0051c8c0",
+        "fileOffset": 1162432,
+        "tableOffset": 1157617,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWellDoneEntry",
+        "address": "0x0051c8f0",
+        "fileOffset": 1162480,
+        "tableOffset": 1157648,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      },
+      {
+        "name": "EtCM_FrankMediaComplete",
+        "address": "0x0051ba20",
+        "fileOffset": 1158688,
+        "tableOffset": 1157683,
+        "classes": [
+          "TForm_BodyEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_TimeEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x51c9cc",
+    "instanceSize": 1032,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051cf10",
+        "fileOffset": 1164048,
+        "tableOffset": 1163147,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x0051d0cc",
+        "fileOffset": 1164492,
+        "tableOffset": 1163164,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x0051d1a0",
+        "fileOffset": 1164704,
+        "tableOffset": 1163188,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x0051d05c",
+        "fileOffset": 1164380,
+        "tableOffset": 1163211,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x0051d1e4",
+        "fileOffset": 1164772,
+        "tableOffset": 1163237,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x0051d3ec",
+        "fileOffset": 1165292,
+        "tableOffset": 1163274,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "ItemClick",
+        "address": "0x0051d09c",
+        "fileOffset": 1164444,
+        "tableOffset": 1163305,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x0051d448",
+        "fileOffset": 1165384,
+        "tableOffset": 1163321,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x0051d7e4",
+        "fileOffset": 1166308,
+        "tableOffset": 1163351,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x0051d7f0",
+        "fileOffset": 1166320,
+        "tableOffset": 1163384,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x0051d590",
+        "fileOffset": 1165712,
+        "tableOffset": 1163416,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x0051d508",
+        "fileOffset": 1165576,
+        "tableOffset": 1163442,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x0051d584",
+        "fileOffset": 1165700,
+        "tableOffset": 1163471,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x0051d5b0",
+        "fileOffset": 1165744,
+        "tableOffset": 1163499,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x0051d620",
+        "fileOffset": 1165856,
+        "tableOffset": 1163528,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x0051d6a8",
+        "fileOffset": 1165992,
+        "tableOffset": 1163556,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x0051d714",
+        "fileOffset": 1166100,
+        "tableOffset": 1163588,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x0051d748",
+        "fileOffset": 1166152,
+        "tableOffset": 1163619,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0051d0c0",
+        "fileOffset": 1164480,
+        "tableOffset": 1163646,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x0051d088",
+        "fileOffset": 1164424,
+        "tableOffset": 1163672,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1MoveArmEntry",
+        "address": "0x0051d62c",
+        "fileOffset": 1165868,
+        "tableOffset": 1163698,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1MoveArmExit",
+        "address": "0x0051d690",
+        "fileOffset": 1165968,
+        "tableOffset": 1163729,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ThumbsUpEntry",
+        "address": "0x0051d798",
+        "fileOffset": 1166232,
+        "tableOffset": 1163759,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ThumbsDownEntry",
+        "address": "0x0051d7d8",
+        "fileOffset": 1166296,
+        "tableOffset": 1163791,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ThumbsUpExit",
+        "address": "0x0051d7a4",
+        "fileOffset": 1166244,
+        "tableOffset": 1163825,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x0051d818",
+        "fileOffset": 1166360,
+        "tableOffset": 1163856,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x0051d848",
+        "fileOffset": 1166408,
+        "tableOffset": 1163887,
+        "classes": [
+          "TForm_TimeEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_TimeHard",
+    "parent": "TForm_Game",
+    "vmt": "0x51d97c",
+    "instanceSize": 1104,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051df40",
+        "fileOffset": 1168192,
+        "tableOffset": 1167307,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x0051e1d8",
+        "fileOffset": 1168856,
+        "tableOffset": 1167324,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x0051e2ac",
+        "fileOffset": 1169068,
+        "tableOffset": 1167348,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x0051e140",
+        "fileOffset": 1168704,
+        "tableOffset": 1167371,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x0051e2f0",
+        "fileOffset": 1169136,
+        "tableOffset": 1167397,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x0051e4fc",
+        "fileOffset": 1169660,
+        "tableOffset": 1167434,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "ItemClick",
+        "address": "0x0051e1b4",
+        "fileOffset": 1168820,
+        "tableOffset": 1167465,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x0051e558",
+        "fileOffset": 1169752,
+        "tableOffset": 1167481,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x0051e948",
+        "fileOffset": 1170760,
+        "tableOffset": 1167511,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x0051e954",
+        "fileOffset": 1170772,
+        "tableOffset": 1167544,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x0051e6d8",
+        "fileOffset": 1170136,
+        "tableOffset": 1167576,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x0051e650",
+        "fileOffset": 1170000,
+        "tableOffset": 1167602,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x0051e6cc",
+        "fileOffset": 1170124,
+        "tableOffset": 1167631,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x0051e6f8",
+        "fileOffset": 1170168,
+        "tableOffset": 1167659,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x0051e768",
+        "fileOffset": 1170280,
+        "tableOffset": 1167688,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x0051e864",
+        "fileOffset": 1170532,
+        "tableOffset": 1167716,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x0051e8d0",
+        "fileOffset": 1170640,
+        "tableOffset": 1167748,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x0051e904",
+        "fileOffset": 1170692,
+        "tableOffset": 1167779,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0051e16c",
+        "fileOffset": 1168748,
+        "tableOffset": 1167806,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x0051e178",
+        "fileOffset": 1168760,
+        "tableOffset": 1167832,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x0051e18c",
+        "fileOffset": 1168780,
+        "tableOffset": 1167858,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x0051e1a0",
+        "fileOffset": 1168800,
+        "tableOffset": 1167886,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowClockExit",
+        "address": "0x0051e834",
+        "fileOffset": 1170484,
+        "tableOffset": 1167916,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowClockEntry",
+        "address": "0x0051e774",
+        "fileOffset": 1170292,
+        "tableOffset": 1167948,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x0051e118",
+        "fileOffset": 1168664,
+        "tableOffset": 1167981,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x0051e97c",
+        "fileOffset": 1170812,
+        "tableOffset": 1167999,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x0051e9ac",
+        "fileOffset": 1170860,
+        "tableOffset": 1168030,
+        "classes": [
+          "TForm_TimeHard"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_CountriesHard",
+    "parent": "TForm_Game",
+    "vmt": "0x51ea88",
+    "instanceSize": 1136,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0051f0e4",
+        "fileOffset": 1172708,
+        "tableOffset": 1171754,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x0051f3f0",
+        "fileOffset": 1173488,
+        "tableOffset": 1171771,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x0051f4c4",
+        "fileOffset": 1173700,
+        "tableOffset": 1171795,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x0051f364",
+        "fileOffset": 1173348,
+        "tableOffset": 1171818,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x0051f508",
+        "fileOffset": 1173768,
+        "tableOffset": 1171844,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x0051f72c",
+        "fileOffset": 1174316,
+        "tableOffset": 1171881,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "FlagClick",
+        "address": "0x0051f3cc",
+        "fileOffset": 1173452,
+        "tableOffset": 1171912,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x0051f788",
+        "fileOffset": 1174408,
+        "tableOffset": 1171928,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x0051fc58",
+        "fileOffset": 1175640,
+        "tableOffset": 1171958,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x0051fc64",
+        "fileOffset": 1175652,
+        "tableOffset": 1171991,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x0051f908",
+        "fileOffset": 1174792,
+        "tableOffset": 1172023,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x0051f880",
+        "fileOffset": 1174656,
+        "tableOffset": 1172049,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x0051f8fc",
+        "fileOffset": 1174780,
+        "tableOffset": 1172078,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x0051f928",
+        "fileOffset": 1174824,
+        "tableOffset": 1172106,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x0051f998",
+        "fileOffset": 1174936,
+        "tableOffset": 1172135,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x0051fb54",
+        "fileOffset": 1175380,
+        "tableOffset": 1172163,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x0051fbc0",
+        "fileOffset": 1175488,
+        "tableOffset": 1172195,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x0051fbf4",
+        "fileOffset": 1175540,
+        "tableOffset": 1172226,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x0051fc14",
+        "fileOffset": 1175572,
+        "tableOffset": 1172254,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x0051f358",
+        "fileOffset": 1173336,
+        "tableOffset": 1172281,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x0051f390",
+        "fileOffset": 1173392,
+        "tableOffset": 1172307,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x0051f3a4",
+        "fileOffset": 1173412,
+        "tableOffset": 1172333,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x0051f3b8",
+        "fileOffset": 1173432,
+        "tableOffset": 1172361,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Pin1Entry",
+        "address": "0x0051f9a4",
+        "fileOffset": 1174948,
+        "tableOffset": 1172391,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Pin2Entry",
+        "address": "0x0051fa2c",
+        "fileOffset": 1175084,
+        "tableOffset": 1172419,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Pin3Entry",
+        "address": "0x0051fa8c",
+        "fileOffset": 1175180,
+        "tableOffset": 1172447,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1Pin3Exit",
+        "address": "0x0051fb2c",
+        "fileOffset": 1175340,
+        "tableOffset": 1172475,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x0051fc8c",
+        "fileOffset": 1175692,
+        "tableOffset": 1172502,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x0051fcbc",
+        "fileOffset": 1175740,
+        "tableOffset": 1172533,
+        "classes": [
+          "TForm_CountriesHard"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ShoppingPractice",
+    "parent": "TForm_Practice",
+    "vmt": "0x51fd98",
+    "instanceSize": 1092,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x005205b0",
+        "fileOffset": 1178032,
+        "tableOffset": 1176737,
+        "classes": [
+          "TForm_ShoppingPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_LeftClick",
+        "address": "0x00520728",
+        "fileOffset": 1178408,
+        "tableOffset": 1176754,
+        "classes": [
+          "TForm_ShoppingPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_RightClick",
+        "address": "0x00520744",
+        "fileOffset": 1178436,
+        "tableOffset": 1176780,
+        "classes": [
+          "TForm_ShoppingPractice"
+        ]
+      },
+      {
+        "name": "DIBButtonClick",
+        "address": "0x00520760",
+        "fileOffset": 1178464,
+        "tableOffset": 1176807,
+        "classes": [
+          "TForm_ShoppingPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x005207e8",
+        "fileOffset": 1178600,
+        "tableOffset": 1176828,
+        "classes": [
+          "TForm_ShoppingPractice"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x00520824",
+        "fileOffset": 1178660,
+        "tableOffset": 1176854,
+        "classes": [
+          "TForm_ShoppingPractice"
+        ]
+      },
+      {
+        "name": "DIBI_PictureClick",
+        "address": "0x00520838",
+        "fileOffset": 1178680,
+        "tableOffset": 1176880,
+        "classes": [
+          "TForm_ShoppingPractice"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_ShoppingEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x520990",
+    "instanceSize": 1164,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00521090",
+        "fileOffset": 1180816,
+        "tableOffset": 1179694,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x00521354",
+        "fileOffset": 1181524,
+        "tableOffset": 1179711,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x00521428",
+        "fileOffset": 1181736,
+        "tableOffset": 1179735,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x005212b4",
+        "fileOffset": 1181364,
+        "tableOffset": 1179758,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x0052146c",
+        "fileOffset": 1181804,
+        "tableOffset": 1179784,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemEntry",
+        "address": "0x005215b0",
+        "fileOffset": 1182128,
+        "tableOffset": 1179821,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemExit",
+        "address": "0x005216dc",
+        "fileOffset": 1182428,
+        "tableOffset": 1179853,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x00521798",
+        "fileOffset": 1182616,
+        "tableOffset": 1179884,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "ItemClick",
+        "address": "0x00521330",
+        "fileOffset": 1181488,
+        "tableOffset": 1179915,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x005217d8",
+        "fileOffset": 1182680,
+        "tableOffset": 1179931,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x00521d88",
+        "fileOffset": 1184136,
+        "tableOffset": 1179961,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x00521d94",
+        "fileOffset": 1184148,
+        "tableOffset": 1179994,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleExit",
+        "address": "0x00521788",
+        "fileOffset": 1182600,
+        "tableOffset": 1180026,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleEntry",
+        "address": "0x00521710",
+        "fileOffset": 1182480,
+        "tableOffset": 1180056,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x00521994",
+        "fileOffset": 1183124,
+        "tableOffset": 1180087,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x0052190c",
+        "fileOffset": 1182988,
+        "tableOffset": 1180113,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x00521988",
+        "fileOffset": 1183112,
+        "tableOffset": 1180142,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x005219b4",
+        "fileOffset": 1183156,
+        "tableOffset": 1180170,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x00521a24",
+        "fileOffset": 1183268,
+        "tableOffset": 1180199,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x00521b80",
+        "fileOffset": 1183616,
+        "tableOffset": 1180227,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x00521bec",
+        "fileOffset": 1183724,
+        "tableOffset": 1180259,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x00521c20",
+        "fileOffset": 1183776,
+        "tableOffset": 1180290,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x00521c88",
+        "fileOffset": 1183880,
+        "tableOffset": 1180318,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x005212a8",
+        "fileOffset": 1181352,
+        "tableOffset": 1180345,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x005212e0",
+        "fileOffset": 1181408,
+        "tableOffset": 1180371,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x005212f4",
+        "fileOffset": 1181428,
+        "tableOffset": 1180397,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x00521308",
+        "fileOffset": 1181448,
+        "tableOffset": 1180425,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1BeltEntry",
+        "address": "0x00521a30",
+        "fileOffset": 1183280,
+        "tableOffset": 1180455,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "Button1Click",
+        "address": "0x0052131c",
+        "fileOffset": 1181468,
+        "tableOffset": 1180483,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1TillEntry",
+        "address": "0x00521ccc",
+        "fileOffset": 1183948,
+        "tableOffset": 1180502,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WizzEntry",
+        "address": "0x00521d38",
+        "fileOffset": 1184056,
+        "tableOffset": 1180530,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WizzExit",
+        "address": "0x00521d7c",
+        "fileOffset": 1184124,
+        "tableOffset": 1180558,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1BeltExit",
+        "address": "0x00521b68",
+        "fileOffset": 1183592,
+        "tableOffset": 1180585,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x00521dbc",
+        "fileOffset": 1184188,
+        "tableOffset": 1180612,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x00521dec",
+        "fileOffset": 1184236,
+        "tableOffset": 1180643,
+        "classes": [
+          "TForm_ShoppingEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_NumbersEasy",
+    "parent": "TForm_Game",
+    "vmt": "0x521ec8",
+    "instanceSize": 1324,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00522590",
+        "fileOffset": 1186192,
+        "tableOffset": 1185016,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Start",
+        "address": "0x005229f4",
+        "fileOffset": 1187316,
+        "tableOffset": 1185033,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Stop",
+        "address": "0x00522ac8",
+        "fileOffset": 1187528,
+        "tableOffset": 1185057,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_QuitClick",
+        "address": "0x00522878",
+        "fileOffset": 1186936,
+        "tableOffset": 1185080,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1StartQuestionEntry",
+        "address": "0x00522b0c",
+        "fileOffset": 1187596,
+        "tableOffset": 1185106,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemEntry",
+        "address": "0x00522c50",
+        "fileOffset": 1187920,
+        "tableOffset": 1185143,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowItemExit",
+        "address": "0x00522d7c",
+        "fileOffset": 1188220,
+        "tableOffset": 1185175,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordEntry",
+        "address": "0x00522edc",
+        "fileOffset": 1188572,
+        "tableOffset": 1185206,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "ItemClick",
+        "address": "0x00522978",
+        "fileOffset": 1187192,
+        "tableOffset": 1185237,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayWordExit",
+        "address": "0x00522f1c",
+        "fileOffset": 1188636,
+        "tableOffset": 1185253,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShowScoreEntry",
+        "address": "0x005234bc",
+        "fileOffset": 1190076,
+        "tableOffset": 1185283,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreEntry",
+        "address": "0x005234c8",
+        "fileOffset": 1190088,
+        "tableOffset": 1185316,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleExit",
+        "address": "0x00522eac",
+        "fileOffset": 1188524,
+        "tableOffset": 1185348,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1ShuffleEntry",
+        "address": "0x00522db0",
+        "fileOffset": 1188272,
+        "tableOffset": 1185378,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoEntry",
+        "address": "0x005230d8",
+        "fileOffset": 1189080,
+        "tableOffset": 1185409,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongEntry",
+        "address": "0x00523050",
+        "fileOffset": 1188944,
+        "tableOffset": 1185435,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WrongExit",
+        "address": "0x005230cc",
+        "fileOffset": 1189068,
+        "tableOffset": 1185464,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightEntry",
+        "address": "0x005231ec",
+        "fileOffset": 1189356,
+        "tableOffset": 1185492,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1RightExit",
+        "address": "0x005232e8",
+        "fileOffset": 1189608,
+        "tableOffset": 1185521,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreEntry",
+        "address": "0x00523310",
+        "fileOffset": 1189648,
+        "tableOffset": 1185549,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1IncScoreExit",
+        "address": "0x005233dc",
+        "fileOffset": 1189852,
+        "tableOffset": 1185581,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextEntry",
+        "address": "0x00523410",
+        "fileOffset": 1189904,
+        "tableOffset": 1185612,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NextExit",
+        "address": "0x00523478",
+        "fileOffset": 1190008,
+        "tableOffset": 1185640,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_HelpClick",
+        "address": "0x005234f0",
+        "fileOffset": 1190128,
+        "tableOffset": 1185667,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "DIBButton_PlayClick",
+        "address": "0x005228a4",
+        "fileOffset": 1186980,
+        "tableOffset": 1185693,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtCM_MaleSpeakerClick",
+        "address": "0x005228b8",
+        "fileOffset": 1187000,
+        "tableOffset": 1185719,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtCM_FemaleSpeakerClick",
+        "address": "0x005228cc",
+        "fileOffset": 1187020,
+        "tableOffset": 1185747,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x0052283c",
+        "fileOffset": 1186876,
+        "tableOffset": 1185777,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "Button1Click",
+        "address": "0x005228e0",
+        "fileOffset": 1187040,
+        "tableOffset": 1185795,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1DecScoreEntry",
+        "address": "0x00523138",
+        "fileOffset": 1189176,
+        "tableOffset": 1185814,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1DecScoreExit",
+        "address": "0x005231b8",
+        "fileOffset": 1189304,
+        "tableOffset": 1185846,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1NoExit",
+        "address": "0x005230e8",
+        "fileOffset": 1189096,
+        "tableOffset": 1185877,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Safe1Entry",
+        "address": "0x005234fc",
+        "fileOffset": 1190140,
+        "tableOffset": 1185902,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Safe2Entry",
+        "address": "0x005235f0",
+        "fileOffset": 1190384,
+        "tableOffset": 1185931,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1Safe3Entry",
+        "address": "0x0052365c",
+        "fileOffset": 1190492,
+        "tableOffset": 1185960,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1SayScoreExit",
+        "address": "0x005236a0",
+        "fileOffset": 1190560,
+        "tableOffset": 1185989,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      },
+      {
+        "name": "EtStateList1WellDoneEntry",
+        "address": "0x005236d0",
+        "fileOffset": 1190608,
+        "tableOffset": 1186020,
+        "classes": [
+          "TForm_NumbersEasy"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Certificate",
+    "parent": "TForm",
+    "vmt": "0x5237ac",
+    "instanceSize": 836,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00524154",
+        "fileOffset": 1193300,
+        "tableOffset": 1191361,
+        "classes": [
+          "TForm_Certificate"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Award",
+    "parent": "TForm",
+    "vmt": "0x5248a4",
+    "instanceSize": 856,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00524f38",
+        "fileOffset": 1196856,
+        "tableOffset": 1195794,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "DIBBS_ExitClick",
+        "address": "0x00525348",
+        "fileOffset": 1197896,
+        "tableOffset": 1195811,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x00525318",
+        "fileOffset": 1197848,
+        "tableOffset": 1195833,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1NoAwardEntry",
+        "address": "0x0052552c",
+        "fileOffset": 1198380,
+        "tableOffset": 1195851,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1NoAwardExit",
+        "address": "0x00525594",
+        "fileOffset": 1198484,
+        "tableOffset": 1195882,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1FinishedEntry",
+        "address": "0x0052583c",
+        "fileOffset": 1199164,
+        "tableOffset": 1195912,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1BronzeEntry",
+        "address": "0x005255d0",
+        "fileOffset": 1198544,
+        "tableOffset": 1195944,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1BronzeExit",
+        "address": "0x0052565c",
+        "fileOffset": 1198684,
+        "tableOffset": 1195974,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1SilverEntry",
+        "address": "0x00525698",
+        "fileOffset": 1198744,
+        "tableOffset": 1196003,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1SilverExit",
+        "address": "0x00525724",
+        "fileOffset": 1198884,
+        "tableOffset": 1196033,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1GoldEntry",
+        "address": "0x00525760",
+        "fileOffset": 1198944,
+        "tableOffset": 1196062,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1GoldExit",
+        "address": "0x005257e0",
+        "fileOffset": 1199072,
+        "tableOffset": 1196090,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "EtStateList1PerfectEntry",
+        "address": "0x0052581c",
+        "fileOffset": 1199132,
+        "tableOffset": 1196117,
+        "classes": [
+          "TForm_Award"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x00525a70",
+        "fileOffset": 1199728,
+        "tableOffset": 1196148,
+        "classes": [
+          "TForm_Award"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TDeleteDlg",
+    "parent": "TForm",
+    "vmt": "0x525b78",
+    "instanceSize": 784,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00525d64",
+        "fileOffset": 1200484,
+        "tableOffset": 1200340,
+        "classes": [
+          "TDeleteDlg"
+        ]
+      },
+      {
+        "name": "DIBBS_TickClick",
+        "address": "0x00525d98",
+        "fileOffset": 1200536,
+        "tableOffset": 1200357,
+        "classes": [
+          "TDeleteDlg"
+        ]
+      },
+      {
+        "name": "DIBBS_CrossClick",
+        "address": "0x00525ddc",
+        "fileOffset": 1200604,
+        "tableOffset": 1200379,
+        "classes": [
+          "TDeleteDlg"
+        ]
+      },
+      {
+        "name": "FormShow",
+        "address": "0x00525d80",
+        "fileOffset": 1200512,
+        "tableOffset": 1200402,
+        "classes": [
+          "TDeleteDlg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_RecordsPrint",
+    "parent": "TForm",
+    "vmt": "0x525e74",
+    "instanceSize": 872,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00526b60",
+        "fileOffset": 1204064,
+        "tableOffset": 1201341,
+        "classes": [
+          "TForm_RecordsPrint"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Records",
+    "parent": "TForm",
+    "vmt": "0x526d9c",
+    "instanceSize": 900,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00527390",
+        "fileOffset": 1206160,
+        "tableOffset": 1205345,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_ExitClick",
+        "address": "0x00527770",
+        "fileOffset": 1207152,
+        "tableOffset": 1205362,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_HelpClick",
+        "address": "0x005277b4",
+        "fileOffset": 1207220,
+        "tableOffset": 1205384,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_UpMouseDown",
+        "address": "0x005277c0",
+        "fileOffset": 1207232,
+        "tableOffset": 1205406,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_UpMouseUp",
+        "address": "0x005277e0",
+        "fileOffset": 1207264,
+        "tableOffset": 1205430,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_DownMouseDown",
+        "address": "0x005277f0",
+        "fileOffset": 1207280,
+        "tableOffset": 1205452,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_DownMouseUp",
+        "address": "0x00527810",
+        "fileOffset": 1207312,
+        "tableOffset": 1205478,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x00527760",
+        "fileOffset": 1207136,
+        "tableOffset": 1205502,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBI_ListClick",
+        "address": "0x00527d50",
+        "fileOffset": 1208656,
+        "tableOffset": 1205520,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBI_ListMouseMove",
+        "address": "0x00527d90",
+        "fileOffset": 1208720,
+        "tableOffset": 1205541,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_FlagClick",
+        "address": "0x00527da0",
+        "fileOffset": 1208736,
+        "tableOffset": 1205566,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_CreateClick",
+        "address": "0x00527dc0",
+        "fileOffset": 1208768,
+        "tableOffset": 1205588,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_DeleteClick",
+        "address": "0x00527de0",
+        "fileOffset": 1208800,
+        "tableOffset": 1205612,
+        "classes": [
+          "TForm_Records"
+        ]
+      },
+      {
+        "name": "DIBBS_PrintClick",
+        "address": "0x00527ef0",
+        "fileOffset": 1209072,
+        "tableOffset": 1205636,
+        "classes": [
+          "TForm_Records"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_CustomStart",
+    "parent": "TForm",
+    "vmt": "0x528004",
+    "instanceSize": 816,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0052843c",
+        "fileOffset": 1210428,
+        "tableOffset": 1209672,
+        "classes": [
+          "TForm_CustomStart"
+        ]
+      },
+      {
+        "name": "DIBImageContainer1Click",
+        "address": "0x005285b8",
+        "fileOffset": 1210808,
+        "tableOffset": 1209689,
+        "classes": [
+          "TForm_CustomStart"
+        ]
+      },
+      {
+        "name": "DIBImageContainer1MouseMove",
+        "address": "0x00528540",
+        "fileOffset": 1210688,
+        "tableOffset": 1209719,
+        "classes": [
+          "TForm_CustomStart"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_CustomEnd",
+    "parent": "TForm",
+    "vmt": "0x5286d8",
+    "instanceSize": 816,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00528b04",
+        "fileOffset": 1212164,
+        "tableOffset": 1211420,
+        "classes": [
+          "TForm_CustomEnd"
+        ]
+      },
+      {
+        "name": "DIBImageContainer1Click",
+        "address": "0x00528c7c",
+        "fileOffset": 1212540,
+        "tableOffset": 1211437,
+        "classes": [
+          "TForm_CustomEnd"
+        ]
+      },
+      {
+        "name": "DIBImageContainer1MouseMove",
+        "address": "0x00528c04",
+        "fileOffset": 1212420,
+        "tableOffset": 1211467,
+        "classes": [
+          "TForm_CustomEnd"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TLoginDialog",
+    "parent": "TForm",
+    "vmt": "0x52d9a8",
+    "instanceSize": 804,
+    "methods": [
+      {
+        "name": "FormShow",
+        "address": "0x0052dfa8",
+        "fileOffset": 1233832,
+        "tableOffset": 1232707,
+        "classes": [
+          "TLoginDialog"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TPasswordDialog",
+    "parent": "TForm",
+    "vmt": "0x52e0d0",
+    "instanceSize": 796,
+    "methods": [
+      {
+        "name": "EditChange",
+        "address": "0x0052e380",
+        "fileOffset": 1234816,
+        "tableOffset": 1234516,
+        "classes": [
+          "TPasswordDialog"
+        ]
+      },
+      {
+        "name": "AddButtonClick",
+        "address": "0x0052e408",
+        "fileOffset": 1234952,
+        "tableOffset": 1234533,
+        "classes": [
+          "TPasswordDialog"
+        ]
+      },
+      {
+        "name": "RemoveButtonClick",
+        "address": "0x0052e480",
+        "fileOffset": 1235072,
+        "tableOffset": 1234554,
+        "classes": [
+          "TPasswordDialog"
+        ]
+      },
+      {
+        "name": "RemoveAllButtonClick",
+        "address": "0x0052e4f0",
+        "fileOffset": 1235184,
+        "tableOffset": 1234578,
+        "classes": [
+          "TPasswordDialog"
+        ]
+      },
+      {
+        "name": "OKButtonClick",
+        "address": "0x0052e510",
+        "fileOffset": 1235216,
+        "tableOffset": 1234605,
+        "classes": [
+          "TPasswordDialog"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_iPod",
+    "parent": "TForm",
+    "vmt": "0x53f1d8",
+    "instanceSize": 840,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x0053f7b4",
+        "fileOffset": 1305524,
+        "tableOffset": 1304512,
+        "classes": [
+          "TForm_iPod"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x0053f8d8",
+        "fileOffset": 1305816,
+        "tableOffset": 1304529,
+        "classes": [
+          "TForm_iPod"
+        ]
+      },
+      {
+        "name": "FormShow",
+        "address": "0x0053f8f4",
+        "fileOffset": 1305844,
+        "tableOffset": 1304547,
+        "classes": [
+          "TForm_iPod"
+        ]
+      },
+      {
+        "name": "FormClose",
+        "address": "0x0053f92c",
+        "fileOffset": 1305900,
+        "tableOffset": 1304562,
+        "classes": [
+          "TForm_iPod"
+        ]
+      },
+      {
+        "name": "deAudioConvertorAudioConverted",
+        "address": "0x00541a84",
+        "fileOffset": 1314436,
+        "tableOffset": 1304578,
+        "classes": [
+          "TForm_iPod"
+        ]
+      },
+      {
+        "name": "DIBBS_CancelClick",
+        "address": "0x0053f988",
+        "fileOffset": 1305992,
+        "tableOffset": 1304615,
+        "classes": [
+          "TForm_iPod"
+        ]
+      },
+      {
+        "name": "DIBBS_MP3Click",
+        "address": "0x005410f8",
+        "fileOffset": 1311992,
+        "tableOffset": 1304639,
+        "classes": [
+          "TForm_iPod"
+        ]
+      },
+      {
+        "name": "DIBBS_iTunesClick",
+        "address": "0x0053ff44",
+        "fileOffset": 1307460,
+        "tableOffset": 1304660,
+        "classes": [
+          "TForm_iPod"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_StartNew",
+    "parent": "TForm_Start",
+    "vmt": "0x541d94",
+    "instanceSize": 912,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x005422a8",
+        "fileOffset": 1316520,
+        "tableOffset": 1315664,
+        "classes": [
+          "TForm_StartNew"
+        ]
+      },
+      {
+        "name": "DIBBS_iPodClick",
+        "address": "0x00542344",
+        "fileOffset": 1316676,
+        "tableOffset": 1315681,
+        "classes": [
+          "TForm_StartNew"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "TForm_Main",
+    "parent": "TForm",
+    "vmt": "0x542680",
+    "instanceSize": 3316,
+    "methods": [
+      {
+        "name": "FormCreate",
+        "address": "0x00547320",
+        "fileOffset": 1337120,
+        "tableOffset": 1317990,
+        "classes": [
+          "TForm_Main"
+        ]
+      },
+      {
+        "name": "FormDestroy",
+        "address": "0x00547ca8",
+        "fileOffset": 1339560,
+        "tableOffset": 1318007,
+        "classes": [
+          "TForm_Main"
+        ]
+      },
+      {
+        "name": "FormKeyPress",
+        "address": "0x00547ab0",
+        "fileOffset": 1339056,
+        "tableOffset": 1318025,
+        "classes": [
+          "TForm_Main"
+        ]
+      },
+      {
+        "name": "FormShow",
+        "address": "0x00547948",
+        "fileOffset": 1338696,
+        "tableOffset": 1318044,
+        "classes": [
+          "TForm_Main"
+        ]
+      },
+      {
+        "name": "FormCloseQuery",
+        "address": "0x00547c24",
+        "fileOffset": 1339428,
+        "tableOffset": 1318059,
+        "classes": [
+          "TForm_Main"
+        ]
+      },
+      {
+        "name": "Timer_InactivityTimer",
+        "address": "0x00549a34",
+        "fileOffset": 1347124,
+        "tableOffset": 1318080,
+        "classes": [
+          "TForm_Main"
+        ]
+      }
+    ]
+  }
+]

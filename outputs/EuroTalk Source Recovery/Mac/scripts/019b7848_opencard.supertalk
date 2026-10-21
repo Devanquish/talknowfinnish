@@ -1,0 +1,84 @@
+on opencard
+global sus,country,fonttouse,picture,pic,tnprojpath,lang,allscores,whatdone,targetlang
+
+
+set the picturedata of cd graphic cdfront to tnprojpath & "data:sources:" &targetlang & "source:general:" & "cdfront" & ".png"
+--set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+if exists (file,tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png") then
+set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &lang & "source:general:" & "learn" & targetlang & ".png"
+else
+set the picturedata of cd graphic cdtext to tnprojpath & "data:sources:" &targetlang & "source:general:" & "default" & targetlang & ".png"
+end if
+
+
+
+--next two lines aa bug fix for student records error
+put "x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x" into allscores
+put "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0" into whatdone
+
+set the idleticks to 35
+get the mouseclick
+get hasmemory (8000000)
+
+
+put 0 into picture
+put 0 into pic
+
+applyfont
+
+get the mouseclick
+
+delete char 1 of cd field "name"
+select before char 1 of cd field "name"
+set the allowkeyinfield to true
+
+set the picturedata of cd graphic newstu to tnprojpath & "data:sources:" &lang & "source:general:" & "newstu" & ".png"
+--oops!
+end opencard
+
+
+
+
+
+on returninfield
+send mouseup to cd graphic "ok1"
+end returninfield
+
+on enterinfield
+send mouseup to cd graphic "ok1"
+end enterinfield
+
+on closecard
+get hasmemory (8000000)
+get the mouseclick
+put "" into cd field "name"
+set the idleticks to 0
+
+get hasmemory(8000000)
+end closecard
+
+on closeproject
+-- dummy to trap
+end closeproject 
+
+on openwindow
+-- dummy to trap
+end openwindow 
+
+--on idle
+--  global tnprojpath,picture,pic
+--  if picture = 20 then put 0 into picture
+--  if pic = 12 then put 0 into pic
+--  put picture+1 into picture
+--  put pic+1 into pic
+--  
+--  put "pic" & pic into temp1
+--  
+--  put tnprojpath & "mac:word game pics:" & picture into temp2
+--  --oops!
+--  
+--  set the picturedata of cd graphic temp1 to temp2
+--end idle
+
+
+

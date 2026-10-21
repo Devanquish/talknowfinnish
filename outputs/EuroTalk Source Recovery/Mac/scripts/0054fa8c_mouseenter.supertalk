@@ -1,0 +1,23 @@
+on mouseenter
+set the loc of cd grc "highlight" to 444,427
+end mouseenter
+
+on mousedown
+set the loc of cd grc "highlight" to 444,427
+show cd grc (the short name of me & "in")
+end mousedown
+
+on mouseleave
+set the loc of cd grc "highlight" to 945,845
+hide cd grc (the short name of me & "in")
+end mouseleave
+
+on mouseup
+watch
+wait 20 ticks
+set the loc of cd grc "highlight" to 945,845
+hide cd grc (the short name of me & "in")
+go cd "quiz,useful phrases,easy"
+
+end mouseup
+

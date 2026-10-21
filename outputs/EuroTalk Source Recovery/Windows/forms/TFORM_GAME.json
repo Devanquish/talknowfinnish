@@ -1,0 +1,384 @@
+{
+  "className": "TForm_Game",
+  "name": "Form_Game",
+  "inherited": true,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 211,
+    "Top": 306,
+    "Caption": "Form_Game",
+    "OldCreateOrder": true,
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": true,
+      "inline": false,
+      "childPosition": null,
+      "properties": {},
+      "children": [
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Record",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Top": 688
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Play",
+          "inherited": true,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Visible": true
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Questions",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 5,
+          "properties": {
+            "Left": 37,
+            "Top": 45,
+            "Width": 325,
+            "Height": 35,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Game",
+            "IndexMain.DIBImageList": "DIBVIL_Game",
+            "IndexMain.DIBIndex": 2,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_Score",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 6,
+          "properties": {
+            "Left": 912,
+            "Top": 38,
+            "Width": 66,
+            "Height": 55,
+            "Alignment": "taCenter",
+            "AutoSize": false,
+            "Caption": "0",
+            "Color": "clBtnFace",
+            "Font.Charset": "ANSI_CHARSET",
+            "Font.Color": "clRed",
+            "Font.Height": -48,
+            "Font.Name": "Arial",
+            "Font.Style": {
+              "set": []
+            },
+            "ParentColor": false,
+            "ParentFont": false,
+            "Transparent": true
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Cross",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 7,
+          "properties": {
+            "Left": 959,
+            "Top": 91,
+            "Width": 61,
+            "Height": 69,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Game",
+            "IndexMain.DIBImageList": "DIBVIL_Game",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Tick",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 8,
+          "properties": {
+            "Left": 959,
+            "Top": 160,
+            "Width": 61,
+            "Height": 69,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Game",
+            "IndexMain.DIBImageList": "DIBVIL_Game",
+            "IndexMain.DIBIndex": 0,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": false,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBImage",
+          "name": "DIBI_Score",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 9,
+          "properties": {
+            "Left": 929,
+            "Top": 232,
+            "Width": 305,
+            "Height": 305,
+            "Accelerator": "\u0000",
+            "Angle": 0,
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Game",
+            "IndexMain.DIBImageList": "DIBVIL_Game",
+            "IndexMain.DIBIndex": 3,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "Stretch": true,
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TLabel",
+          "name": "Label_EndScore",
+          "inherited": false,
+          "inline": false,
+          "childPosition": 10,
+          "properties": {
+            "Left": 1006,
+            "Top": 309,
+            "Width": 150,
+            "Height": 150,
+            "Caption": "50",
+            "Color": "clBtnFace",
+            "Font.Charset": "DEFAULT_CHARSET",
+            "Font.Color": "clYellow",
+            "Font.Height": 150,
+            "Font.Name": "Arial",
+            "Font.Style": {
+              "set": []
+            },
+            "ParentColor": false,
+            "ParentFont": false,
+            "Transparent": true,
+            "Visible": false
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_Game",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Tick",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 69,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 61,
+                "DIB.FilePath": "Interface\\Common\\Games\\tick.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_GAME_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Cross",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 69,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 61,
+                "DIB.FilePath": "Interface\\Common\\Games\\cross.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_GAME_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Questions",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 35,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": false,
+                "DIB.TransparentColor": 21803513,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 325,
+                "DIB.FilePath": "Interface\\Common\\Games\\Questions.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_GAME_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "ScoreFront",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 305,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 305,
+                "DIB.FilePath": "Interface\\Common\\Games\\ScoreFront.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_GAME_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "ScoreBack",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 305,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 305,
+                "DIB.FilePath": "Interface\\Common\\Games\\ScoreBack.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_GAME_005.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 8,
+        "Top": 47
+      },
+      "children": []
+    }
+  ],
+  "resource": "TFORM_GAME",
+  "parsedBytes": 3236,
+  "resourceBytes": 3236
+}

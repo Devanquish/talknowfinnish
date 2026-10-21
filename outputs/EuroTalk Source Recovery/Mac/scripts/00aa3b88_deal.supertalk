@@ -1,0 +1,131 @@
+ on opencard
+global studentname,level,allscores,tnprojpath,lang,topic
+put "????" into topic
+
+set the picturedata of cd graphic labels to tnprojpath & "data:sources:" &lang & "source:general:" & "memlabel.png"
+
+repeat with x = 20 to 28
+if item x of allscores ≠ "x" then
+put item x of allscores into cd fld ("escore"&x)
+--2 new line till locked
+else
+put 0 into cd fld ("escore"&x)
+end if
+end repeat
+
+repeat with x = 29 to 37
+if item x of allscores ≠ "x" then
+put item x of allscores into cd fld ("hscore"&x)
+--2 new line till locked
+else
+put 0 into cd fld ("hscore"&x)
+end if
+end repeat
+put 0 into total
+repeat with x = 1 to 37
+if item x of allscores ≠ "x" then add item x of allscores to total
+end repeat
+
+put total into cd fld "thescore"
+
+
+get hasmemory(8000000)
+hand
+set the idleticks to 400
+end opencard
+
+on deal
+global onetouse
+blink
+--deal
+show cd grc ("nod" & onetouse)
+if the vis of cd grc  ("deal0" & onetouse) = true then
+show cd grc ("deal1" & onetouse)
+wait 10
+show cd grc ("deal2" & onetouse)
+wait 10
+show cd grc ("deal3" & onetouse)
+wait 10
+show cd grc ("deal4" & onetouse)
+wait 10
+lock screen
+hide cd grc ("deal4" & onetouse)
+hide cd grc ("deal3" & onetouse)
+hide cd grc ("deal2" & onetouse)
+hide cd grc ("deal1" & onetouse)
+hide cd grc ("deal0" & onetouse)
+unlock screen
+else
+lock screen
+show cd grc ("deal4" & onetouse)
+show cd grc ("deal3" & onetouse)
+show cd grc ("deal2" & onetouse)
+show cd grc ("deal1" & onetouse)
+show cd grc ("deal0" & onetouse)
+unlock screen
+wait 10
+hide cd grc ("deal4" & onetouse)
+wait 10
+hide cd grc ("deal3" & onetouse)
+wait 10
+hide cd grc ("deal2" & onetouse)
+wait 10
+hide cd grc ("deal1" & onetouse)
+end if
+hide cd grc ("nod" & onetouse)
+end deal
+
+
+
+on idle
+put random (4) into xx
+
+if xx = 3 then
+deal
+else
+blink
+end if
+
+end idle
+
+
+
+on blink
+global onetouse
+show cd grc ("blink" & onetouse)
+wait 10
+hide cd grc ("blink" & onetouse)
+end blink
+
+on nod
+
+global onetouse
+
+--nod
+show cd grc ("nod" & onetouse)
+wait 10
+hide cd grc ("nod" & onetouse)
+
+end nod
+
+on hideallcards
+global onetouse
+
+
+if onetouse="e" then
+hide cd grc "lightoffe"
+show cd grc "lightoffh"
+else
+hide cd grc "lightoffh"
+show cd grc "lightoffe"
+end if
+
+deal
+end hideallcards
+
+on closecard
+set the idleticks to 1
+end closecard
+
+
+ 

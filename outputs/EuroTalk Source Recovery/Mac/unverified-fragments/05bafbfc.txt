@@ -1,0 +1,21 @@
+D--on mouseDown
+--  global projpathET,TheLanguage,TheLanguageNumber
+--  put "" into cd fld "TheName"
+--  set itemdel to "|"
+--  lock screen
+--  put "" into cd fld "report"
+--  set the textcolor of me to 256
+--  
+--  set the textcolor of line word 2 of the clickline of me to 139
+--  
+--  put item 1 of line word 2 of the clickline of me into TheLanguageNumber
+--  put item 2 of line word 2 of the clickline of me into TheLanguage
+--  
+--  put TheLanguage into cd  fld "TheName"
+--  show cd btn "record"
+--  unlock screen
+--  
+--  
+--  
+--  
+--end mouseDown 

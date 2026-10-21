@@ -1,0 +1,161 @@
+inherited Form_StartNew: TForm_StartNew
+  Caption = "Form_StartNew"
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    object DIBI_iPodUpper: TDIBImage
+      Left = 735
+      Top = 256
+      Width = 245
+      Height = 189
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBIndex = 1
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBBS_iPodUpper: TDIBButtonStrip
+      Left = 883
+      Top = 404
+      Width = 29
+      Height = 29
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBIndex = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBBS_iPodClick"
+    end
+    inherited DIBI_LangFrame: TDIBImage
+      Left = 716
+      Top = 62
+    end
+    object DIBI_iPodLower: TDIBImage
+      Left = 737
+      Top = 458
+      Width = 245
+      Height = 189
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBIndex = 2
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBBS_iPodLower: TDIBButtonStrip
+      Left = 885
+      Top = 606
+      Width = 29
+      Height = 29
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBIndex = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBBS_iPodClick"
+    end
+    object DIBI_iPodMulti: TDIBImage
+      Left = 105
+      Top = 253
+      Width = 245
+      Height = 195
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBIndex = 4
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    object DIBBS_iPodMulti: TDIBButtonStrip
+      Left = 255
+      Top = 403
+      Width = 29
+      Height = 29
+      Accelerator = "\u0000"
+      AutoSize = true
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBIndex = 3
+      Opacity = 255
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      DIBTabOrder = -1
+      Visible = false
+      OnClick = "DIBBS_iPodClick"
+    end
+    object DIBI_BlackMask: TDIBImage
+      Left = 282
+      Top = 514
+      Width = 406
+      Height = 114
+      Accelerator = "\u0000"
+      Angle = 0
+      AutoSize = false
+      Center = false
+      Children = {"collection": []}
+      DIBFeatures = {"collection": []}
+      DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBImageList = "DIBVIL_iPod"
+      IndexMain.DIBIndex = 0
+      Opacity = 153
+      Scale = {"extended80_hex": "00000000000000c80540"}
+      Stretch = false
+      DIBTabOrder = -1
+      Visible = false
+    end
+    inherited ListBox_Lang: TListBox
+      Left = 737
+      Top = 115
+      Width = 198
+      Height = 308
+      IntegralHeight = true
+    end
+  end
+  object DIBVIL_iPod: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "BlackMask", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 768, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 16777216, "DIB.TransparentMode": "tmAuto", "DIB.Width": 1024, "DIB.FilePath": "Interface\\iPod\\Black.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_STARTNEW_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "iPodUpper", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 189, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 28599432, "DIB.TransparentMode": "tmAuto", "DIB.Width": 245, "DIB.FilePath": "sources\\2source\\general\\iPodUpper.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_STARTNEW_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "iPodLower", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 189, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 24855387, "DIB.TransparentMode": "tmAuto", "DIB.Width": 245, "DIB.FilePath": "sources\\2source\\general\\iPodLower.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_STARTNEW_003.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "iPodButton", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 29, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 27430289, "DIB.TransparentMode": "tmAuto", "DIB.Width": 116, "DIB.FilePath": "Interface\\iPod\\iPodBtn.png", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_STARTNEW_004.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "iPodMulti", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 195, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 28730248, "DIB.TransparentMode": "tmAuto", "DIB.Width": 245, "DIB.FilePath": "sources\\2source\\general\\iPodMulti.png", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_STARTNEW_005.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 112
+    Top = 8
+  end
+end

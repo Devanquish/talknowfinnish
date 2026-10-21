@@ -1,0 +1,44 @@
+[
+  {
+    "offset": 1806504,
+    "length": 3330,
+    "file": "001b90a8.txt",
+    "reason": "Unverified text run: may be stale/deleted data, comments, embedded text or script fragment; not a validated source record"
+  },
+  {
+    "offset": 24065410,
+    "length": 387,
+    "file": "016f3582.txt",
+    "reason": "Unverified text run: may be stale/deleted data, comments, embedded text or script fragment; not a validated source record"
+  },
+  {
+    "offset": 25914882,
+    "length": 387,
+    "file": "018b6e02.txt",
+    "reason": "Unverified text run: may be stale/deleted data, comments, embedded text or script fragment; not a validated source record"
+  },
+  {
+    "offset": 96140284,
+    "length": 559,
+    "file": "05bafbfc.txt",
+    "reason": "Unverified text run: may be stale/deleted data, comments, embedded text or script fragment; not a validated source record"
+  },
+  {
+    "offset": 96168124,
+    "length": 256,
+    "file": "05bb68bc.txt",
+    "reason": "Unverified text run: may be stale/deleted data, comments, embedded text or script fragment; not a validated source record"
+  },
+  {
+    "offset": 113464090,
+    "length": 314,
+    "file": "06c3531a.txt",
+    "reason": "Unverified text run: may be stale/deleted data, comments, embedded text or script fragment; not a validated source record"
+  },
+  {
+    "offset": 113685312,
+    "length": 22106,
+    "file": "06c6b340.txt",
+    "reason": "Unverified text run: may be stale/deleted data, comments, embedded text or script fragment; not a validated source record"
+  }
+]

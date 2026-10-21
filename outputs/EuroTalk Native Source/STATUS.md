@@ -1,0 +1,69 @@
+# EuroTalk Finnish native reconstruction — 0.2, 2026-10-20
+
+This is an incomplete native Apple Silicon reconstruction, not a finished 1:1 port.
+No Wine, Windows executable, Rosetta, or emulator is used by the native application.
+
+## Implemented
+- Original Delphi form inheritance, artwork, sprite button states and menu navigation.
+- Food practice: all 41 original items, Russian/Finnish text, 82 Finnish recordings, pagination and sequential playback.
+- Food hard game: original ten scene backgrounds and game.ini button positions, randomized scene order, question choice, wrong-answer repetition, score floor 0, -2 wrong, +5 correct, end screen.
+- Session-local adaptive question weights (100 initial, x2 incorrect capped 800, x0.71 correct floored 1). Profile persistence is not implemented.
+- Original male2/female2 movies decoded to 668 PNG frames. Playback is native AppKit at 25 fps. Cue timecode base 30 and palindrome idle behavior are recovered from Mac SuperTalk tc2frames/playvideoq/playfemaleidle/playmaleidle, not guessed from movie fps.
+- ScoreFront rendering: centered yellow score and 5px black shadow; 1000ms scale/rotation.
+- Native accessibility button actions.
+
+## Evidence
+- Windows pseudocode: FoodHard methods 0050332c through 00503ab4; score drawing 004faf3c and animation 004fb050.
+- Mac script: ../EuroTalk Source Recovery/Mac/scripts/01ef3afa_updateVolume.supertalk.
+- Resource manifest includes source hashes; original ISO unchanged.
+- --self-test checks practice paging/audio, original movie frame decoding and idle frame selection, all ten hard-game questions, wrong/correct score paths and final display. Test output: ../../work/native/verification/checks.json.
+- Static rendering of 74 forms does NOT mean 74 functional screens.
+
+## Still required for one-to-one completion
+- Games outside Food, Quiz and Speak (all nine learning sections are implemented in 0.5).
+- Full original profile management, persistent scores/awards, language/actor selection, microphone recording, print/help/settings.
+- Persistent results, awards and remaining end-of-game behavior outside Food.
+- Confirm Windows/Mac version differences in actor behavior, voices, scoring and final screen by comparison against an original running installation. Current game state logic comes from Windows; movie cue behavior comes from recovered Mac source.
+- Full UI interaction and audio listening comparison; automated model tests alone do not prove equivalence.
+- Installer image and final installation/launch validation for the completed app.
+
+## Rebuild
+Run Tools/prepare.py (requires Pillow), Tools/prepare_video.py (requires ffmpeg), then Tools/build.sh (Xcode command line tools). The data/recovery folders must remain beside this source folder. Runtime app is self-contained.
+
+## Packaged preview
+EuroTalk Finnish Native Preview 0.2.dmg (94,553,956 bytes), SHA256 e77ca0a93f832f8e86ce88e46b73705f1c33998582e3a3dc12283500271c5f78. Image checksum verified, 1554 app files match the build, self-tests also pass when executed from the read-only mounted DMG. The DMG remains an incomplete preview.
+
+Live UI verification: native macOS window opened; AX button actions navigated Menu → FoodMenu → FoodHard. Answering all five first-scene choices exercised repeated wrong answers followed by correct answer; visible question indicator advanced from 1 to 2 and score became 5. Separate screenshots show different actor frames. Full live ten-question/audio-listening comparison is still pending.
+
+## 0.3 additions — 2026-10-20
+- Food Easy state flow ported from Windows methods 00501b84–005029f8: four unique choices, successive introductions, 250ms shuffle, 10 unique target words, first-attempt adaptive weights, -2 penalty, +5 in individual bing increments, 500ms door/fly animations, collected shelf items and cauldron finale.
+- Shared per-point bing increments now used by Food Hard too.
+- Native renderer now honors the transparency color stored in the original DIB resource. This fixes magenta interiors on the opening cupboard doors.
+- Voice selector 3 is alternating, selector 2 retains the current voice (004e7ba0). Food Easy follows this instead of playing both recordings in sequence. Mac and Windows behavior differ; Windows state flow remains the implementation reference.
+- Additional checks: both full ten-question games, unique targets/choices, penalties, cauldron completion, all 82 small/shelf images, 7 game effects. Timed test using actual audio/timers reached question 2 with score 5 in 13.6 seconds. Live window navigation Menu → Food → Easy also checked.
+
+### Remaining differences within Food Easy
+Exact equivalence is NOT established. Cauldron drop trajectory currently uses a native interpolated curve; original callback 005028dc needs instruction-level reconstruction/comparison. Intro speech default and transition timing need side-by-side verification. Final score narration/congratulations, persistent results and original help remain incomplete. This build does not complete the Food module or the whole course.
+
+## 0.4 additions — 2026-10-20
+- Food Easy drop motion now follows disassembled callback 005028dc: integer steps, squared descent, rotation and bounding-box compensation. Exact raster/rounding parity still needs comparison.
+- Successive introduction words alternate actors (original voice selector 3).
+- Original Finnish score recordings 0–50 for both voices and Russian congratulations at 50 points.
+- Original Russian help sheets for Main Menu, Food Menu, Practice, Easy and Hard, displayed as native AppKit sheets without resetting game state. Help IDs 4/3/11/21/22; Hard ID confirmed at call 005460d4 into initializer 005030bc.
+- State/resource tests pass for both full games, five help sheets, 668 actor frames, 82 food recordings and all score/effect recordings. Real audio/timer finale test completed ten drops, score 50 and congratulations in 24.8 seconds.
+- Preview remains incomplete: other sections, Quiz, profiles/persistence, microphone recording, settings and printing are not implemented. Full side-by-side original behavior verification remains outstanding.
+
+0.4 package verification: DMG checksum VALID; all 1734 bundled files match the build; full state/resource tests pass from the read-only mounted DMG. SHA256 417afdc632b40feab74873dc268d1c5ff28a86443e2f4cf02b28617ab85a0e78. Real first-question test advanced with score 5 in 12.1 seconds. Live main-menu help opened and closed correctly; original Russian content and exit button inspected in the native window.
+
+## 0.5 — all learning sections, 2026-10-21
+User priority: finish vocabulary/listening in every section, defer new games.
+- Added Words (44), Phrases (30), Colours (12), Body (18), Numbers (21, including zero), Time (36), Shopping (49), Countries (24): 234 additional entries and 468 original Finnish recordings. With Food: 275 entries, 550 recordings.
+- Original form layouts, Russian/Finnish bitmap text, illustrations, male/female actor playback, individual voice selection and automatic consecutive playback. Words/Phrases share the original WordsPractice form and seven-row list. Countries has a five-flag scrolling strip. Shopping uses the 49-item order read from EXE 005500f8; Time uses the 36 minute/recording pairs at 0054fe5c.
+- Added original Russian learning help for all sections.
+- Native code, no Wine. Source ISO remains unchanged.
+- Deferred: remaining games/Quiz, profiles and saved progress, recording your own voice, settings and printing. Exact full parity remains unverified; list movement and globe transitions currently use static updates, without original scrolling/globe movie animation. Body highlights and clock hands are rendered natively.
+- Validation: all learning-menu routes; every additional entry selected; all associated images and 468 recordings decoded; first/last screen snapshots inspected for all eight new sections. Existing Food checks retained. Actual two-voice automatic playback checked separately.
+
+Actual playback verification passed for all eight added sections: both voices followed by automatic advance (22.7 seconds total). Live UI verified Phrases menu → learning → first phrase → list scroll. Blue repeat button now replays the course entry while learner recording remains deferred.
+
+Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regression and all-section learning tests also pass from the read-only mounted image. SHA256 90830bb90441c3d53cba46b4cb0ef70c556d09ab2d5806568725f74801710da3.

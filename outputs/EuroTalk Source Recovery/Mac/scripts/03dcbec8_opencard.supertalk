@@ -1,0 +1,263 @@
+
+
+
+on opencard
+global score,quesno,questionstoask,chosen,voice
+put "m" into voice
+openmovies
+global movieref,moviereff
+get movie(movieref,set,rectangle,rect of cd grc "malevideo")
+get movie(moviereff,set,rectangle,rect of cd grc "femalevideo")
+playmaleidle
+playfemaleidle
+
+
+
+put empty into chosen
+put 0 into quesno
+put 0 into score
+put "1,2,3,4,5,6,7,8,9,10,11,12" into questionstoask
+put shuffle(questionstoask) into questionstoask
+showscore
+askques
+
+end opencard
+
+on unjumble
+-- this unjumbles the 4 pictures
+--  put 160 into tempx
+--  put 143 into tempy
+put 0 into tempx
+put 0 into tempy
+put "608,414,541,467" into xx
+put "502,577,587,489" into yy
+
+repeat with x = 1 to 4
+put "picture" &  x into temp
+set the loc of cd graphic temp to item x of xx+tempx,item x of yy+tempy
+end repeat
+
+end unjumble
+
+
+
+on jumble
+-- this jumble the 4 pictures
+put "1234" into temp
+put random (4) into temp1
+put char temp1 of temp into char 1 of temp2
+put empty into char temp1 of temp
+
+put random (3) into temp1
+put char temp1 of temp into char 2 of temp2
+put empty into char temp1 of temp
+
+put random (2) into temp1
+put char temp1 of temp into char 3 of temp2
+put empty into char temp1 of temp
+
+
+put char 1 of temp into char 4 of temp2
+
+--  put 160 into tempx
+--  put 143 into tempy
+put 0 into tempx
+put 0 into tempy
+put "608,414,541,467" into xx
+put "502,577,587,489" into yy
+repeat with x = 1 to 4
+put "picture" & char x of temp2 into temp
+set the loc of cd graphic temp to item x of xx+tempx,item x of yy+tempy
+end repeat
+
+end jumble
+
+
+
+on askques
+watch
+
+set the picturedata of cd graphic "car" to none
+unjumble
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+
+
+global tnprojpath,sndtoplay,chosen,theonetoask,quesno,questionstoask
+put empty into chosen
+add one to quesno
+if quesno = 11 then
+go cd "sub menu,colours"
+exit askques
+end if
+show cd grc ("q"&quesno)
+
+--first choose the onetoask
+put "0,0,0,0,0,0,0,0,0,0,0,0" into possibles
+put item quesno of questionstoask into theonetoask
+put 1 into item theonetoask of possibles
+put theonetoask into item 1 of chosen
+
+-- now choose three others
+
+repeat with temp = 2 to 4
+put 1 into zz
+repeat until zz ≠ 1
+put random(12) into x
+put item x of possibles into zz
+end repeat
+put 1 into item x of possibles
+put x into item temp of chosen
+end repeat
+
+put shuffle(chosen) into chosen
+
+-- now dispaly the four pictures
+
+repeat with temp = 1 to 4
+put item temp of chosen into x
+put "picture" & temp into picturetoshow
+set the picturedata of cd graphic picturetoshow to tnprojpath &"data:interface:colours:easy:colours:co" & x&".png"
+
+put "co" & x into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+end repeat
+
+jumble
+
+
+put "co" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+--  set the picturedata of cd graphic "car" to tnprojpath & "data:interface:colours:easy:cox.png"
+
+playvideoq
+hand
+end askques
+
+
+on clickonitem
+
+global tnprojpath,sndtoplay,chosen,theonetoask,score
+if score<0 then exit clickonitem
+watch
+put last char of the short name of the target into temp
+if item temp of chosen = theonetoask then
+show cd graphic "tick" at the loc of the target
+--
+playvideoy
+hide cd graphic "tick"
+
+if the loc of the target = "382,576" then 
+-- botch to fix brush knackering male movie
+
+put "brush" & theonetoask into temp
+
+
+
+show cd graphic "brush" at 350,538
+wait 5
+show cd graphic "brushx" at 350,538
+wait 10
+hide cd graphic "brush"
+
+hide cd graphic "brushx"
+show cd graphic temp  at 350,538
+
+wait 10
+move cd grc temp to item 1 of the loc of cd grc "car"  - 60, item 2 of the loc of cd grc "car" -60
+wait 10
+
+else
+show cd graphic "brush" at item 1 of the loc of the target  - 100, item 2 of the loc of the target -60
+wait 5
+show cd graphic "brushx" at item 1 of the loc of the target  - 103, item 2 of the loc of the target -59
+wait 10
+hide cd graphic "brush"
+
+hide cd graphic "brushx"
+put "brush" & theonetoask into temp
+show cd graphic temp  at item 1 of the loc of the target  - 101, item 2 of the loc of the target -60
+
+wait 10
+move cd grc temp to item 1 of the loc of cd grc "car"  - 60, item 2 of the loc of cd grc "car" -60
+wait 10
+end if
+
+set the picturedata of cd graphic "car" to tnprojpath &"data:interface:colours:easy:cars:co" & theonetoask & "x" & ".png"
+
+
+
+repeat with x = 1 to 5
+put score + 1 into score
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+showscore
+wait until the sound is "done"
+
+end repeat
+
+hide cd graphic temp
+put score * (-1) into score
+get hasmemory (800000000)
+
+else
+put "co" & item temp of chosen into sndtoplay
+get hasmemory (800000000)
+playvideoq
+show cd graphic "cross" at the loc of the target
+playvideon
+hide cd graphic "cross"
+put score -2 into score
+if score <0 then put 0 into score
+
+showscore
+
+put "co" & theonetoask into sndtoplay
+get hasmemory (800000000)
+
+playvideoq
+
+end if
+hand
+end clickonitem
+
+on idle
+global score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+askques
+end if
+end idle
+
+on showscore
+global score
+put score into cd field "score"
+end showscore
+
+
+on closecard
+global allscores,score
+remove movies
+if (score = 0 and item 5 of allscores = "x") or (score > 0) then put score into item 5 of allscores
+set the picturedata of cd graphic "picture1" to none
+set the picturedata of cd graphic "picture2" to none
+set the picturedata of cd graphic "picture3" to none
+set the picturedata of cd graphic "picture4" to none
+set the picturedata of cd graphic "car" to none
+
+hide cd graphic "tick"
+hide cd graphic "cross"
+movestar
+
+
+-- temp until locked
+repeat with x = 1 to 10
+hide cd grc( "q" & x)
+end repeat
+
+end closecard 

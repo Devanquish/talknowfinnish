@@ -1,0 +1,54 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+global recordspath,theprefs,linenum
+put cd field "name" into cardname
+hide cd grc "bin closed"
+wait 20 ticks
+show cd grc "doc" at 464,277
+wait 30 ticks
+move cd grc "doc" to 464,377 nudge 1
+wait 10 ticks
+show cd grc "bin closed"
+
+
+
+
+
+
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+--  put studentdata & return & return into cd fld "theerrors"
+delete line linenum of  studentdata
+
+open file theprefs
+write studentdata to file theprefs
+close file theprefs
+--  put studentdata & return & return after cd fld "theerrors"
+
+
+hide cd grc "dlog"
+hide cd grc "yes"
+hide cd grc "no"
+hide cd grc "bin closed"
+hide cd grc "doc"
+hide cd grc "binfront"
+hide cd grc "delete this record"
+show cd grc "boxcover"
+opencard
+unlock screen
+end mouseup

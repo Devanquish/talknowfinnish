@@ -1,0 +1,13 @@
+on mouseenter
+show cd grc "jawr"
+end mouseenter
+
+on mouseleave
+hide cd grc "jawr"
+end mouseleave
+
+on mouseup
+playaudioq "woman"
+hide cd grc "jawr"
+end mouseup
+

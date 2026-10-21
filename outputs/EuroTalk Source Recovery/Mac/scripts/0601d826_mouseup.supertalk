@@ -1,0 +1,3 @@
+on mouseup
+playaudio
+end mouseup

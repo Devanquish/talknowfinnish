@@ -1,0 +1,51 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+get the mouseclick
+if the top of cd grc "theflags" ≤ 385 then 
+--      show cd grc "down"
+hide cd grc "downdisable"
+repeat 6 times
+set the top of cd grc "theflags" to the top of cd grc "theflags" + 5
+set the top of cd grc "cover" to the top of cd grc "cover" + 5
+end repeat
+else
+--      hide cd grc "up"
+show cd grc "updisable"
+end if
+wait 10 ticks
+
+
+end mousedown
+
+
+on mousestilldown
+if the top of cd grc "theflags" ≤ 385 then 
+hide cd grc "downdisable"
+
+repeat 6 times
+set the top of cd grc "theflags" to the top of cd grc "theflags" + 10
+set the top of cd grc "cover" to the top of cd grc "cover" + 10
+end repeat
+else
+--hide cd grc "up"
+show cd grc "updisable"
+end if
+end mousestilldown
+
+
+
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+
+
+end mouseup

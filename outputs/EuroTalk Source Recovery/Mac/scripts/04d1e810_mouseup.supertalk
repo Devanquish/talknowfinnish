@@ -1,0 +1,7 @@
+on mouseup
+global hours,minutes
+put random(12) into hours
+put (random(13)-1)*5 into minutes
+etsettime 48,160,14,1
+
+end mouseup

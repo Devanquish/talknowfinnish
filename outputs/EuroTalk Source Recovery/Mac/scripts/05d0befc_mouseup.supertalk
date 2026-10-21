@@ -1,0 +1,6 @@
+on mouseup
+
+close all windows
+
+
+end mouseup

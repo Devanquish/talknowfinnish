@@ -1,0 +1,7 @@
+on openField 
+set the textcolor of cd field "names" to 256
+set the textstyle of cd field "names" to plain
+end openField
+
+
+ 

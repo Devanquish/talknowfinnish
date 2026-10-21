@@ -1,0 +1,18 @@
+on mouseEnter
+set the sourceRect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseEnter
+
+on mouseLeave
+set the sourceRect of me to 0,0,the width of me,the height of me
+end mouseLeave
+
+
+on mouseDown
+set the sourceRect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mouseDown
+
+on mouseUp
+set the sourceRect of me to 0,0,the width of me,the height of me
+
+playVideoq
+end mouseUp

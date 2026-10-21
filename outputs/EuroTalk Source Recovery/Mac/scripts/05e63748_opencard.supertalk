@@ -1,0 +1,507 @@
+on opencard
+global totalcards,quesno,score,doanim,animline,startline,ticksgone,category,tnprojpath
+set the picturedata of cd graphic "icon" to (tnprojpath &"data:interface:memory:icons:"& category & "icon.png")
+put 1 into ticksgone
+put 1 into animline
+put "off" into doanim
+put "1,18,27,34,41" into startline
+put 0 into quesno
+put 2 into totalcards
+put 0 into score
+showscore
+prepare
+cardtimer
+hidethem
+askques
+end opencard 
+
+on showscore
+global score
+if score <10 then
+put 0 into thehundreds
+put 0 into thetens
+put score into theunits
+end if
+
+if score >9 and score < 100 then
+put 0 into thehundreds
+put char 1 of score into thetens
+put char 2 of score into theunits
+end if
+
+if score >99 then
+put char 1 of score into thehundreds
+put char 2 of score into thetens
+put char 3 of score into theunits
+end if
+
+
+repeat with x = 1 to 7
+
+put random(500) into temp1
+put random(500) into temp2
+put random(500) into temp3
+set the sourcerect of cd grc "scoreu" to 0,temp1,28,temp1+56
+set the sourcerect of cd grc "scoret" to  0,temp2,28,temp2+56
+set the sourcerect of cd grc "scoreh" to  0,temp3,28,temp3+56
+
+wait 3
+end repeat
+
+set the sourcerect of cd grc "scoreu" to 0,(theunits*56),28,((theunits+1)*56)
+set the sourcerect of cd grc "scoret" to 0,(thetens*56),28,((thetens+1)*56)
+set the sourcerect of cd grc "scoreh" to 0,(thehundreds*56),28,((thehundreds+1)*56)
+end showscore
+
+
+on prepare
+global tnprojpath,chosen,totalcards,sndtoplay,poolsize,category,categoryforall
+set the points of cd grc "rarm" to line 12 of cd fld "rarmpositions"
+set the loc of cd grc "rhand"  to line 12 of cd fld "rhandpositions"
+set the points of cd grc "larm" to line 12 of cd fld "larmpositions"
+set the loc of cd grc "lhand"  to line 12 of cd fld "lhandpositions"
+
+cleartable
+
+
+repeat with x=1 to poolsize
+put 0 into item x of possibles
+end repeat
+
+-- this corrects irish problem!
+if category = "fw" then put "11011110001000000000000000000000000000000000" into possibles
+if category = "fg" then put "010010000000000000" into possibles
+if category = "all" then
+
+
+put "1" into char 4 of possibles
+put "1" into char 5 of possibles
+put "1" into char 6 of possibles
+put "1" into char 11 of possibles
+put "1" into char 99 of possibles
+put "1" into char 102 of possibles
+put "1" into char 22 of possibles
+put "1" into char 23 of possibles
+put "1" into char 24 of possibles
+
+end if
+
+
+
+put empty into chosen
+repeat with temp = 1 to totalcards
+--new stuff
+hide cd grc ("card"&temp)
+hide cd grc ("picture" & temp)
+hide cd grc ("up" & temp)
+--
+show cd grc flip at the loc of cd grc ("up" & temp)
+
+--    wait 5
+--    hide cd grc flip
+--    show cd grc ("picture" & temp)
+--    show cd grc ("up" & temp)
+
+
+put 1 into zz
+repeat until zz ≠ 1
+put random(poolsize) into x
+put item x of possibles into zz
+end repeat
+put 1 into item x of possibles
+put x into item temp of chosen
+put "picture" & temp into picturetoshow
+put "r,l,r,r,l,r,l,r,l,r,l" into list
+lock screen
+set the points of cd grc (item temp of list & "arm") to line temp of cd fld (item temp of list & "armpositions")
+set the loc of cd grc (item temp of list & "hand")  to line temp of cd fld (item temp of list & "handpositions")
+unlock screen
+hide cd grc flip
+--    show cd grc ("up"& temp)
+
+if category = "all" then
+--set the picturedata of cd graphic picturetoshow to tnprojpath &"mac:memgame:"& item 2 of (line x of cd fld alllist)
+set the picturedata of cd graphic picturetoshow to (tnprojpath &"data:interface:memory:pics:"& item 1 of (line (item temp of chosen) of cd fld alllist)& ":" & item 2 of (line (item temp of chosen) of cd fld alllist)& ".png")
+
+else
+--      set the picturedata of cd graphic picturetoshow to tnprojpath &"mac:memgame:"& category & x
+set the picturedata of cd graphic picturetoshow to tnprojpath &"data:interface:memory:pics:"& category &":"& category& x& ".png"
+end if
+hide cd grc flip
+show cd grc ("picture" & temp)
+show cd grc ("up" & temp)
+--    show cd grc ("up"& temp)
+
+get hasmemory (8000000)
+
+if category = "all" then
+--put line x of cd fld alllist into sndtoplay
+put item 1 of (line x of cd fld alllist) into categoryforall
+put item 2 of (line x of cd fld alllist) into sndtoplay
+
+else
+put category & x into sndtoplay
+end if
+
+show cd grc ("number"&temp)
+put 360 - temp*36 into starta
+set the arcangle of cd grc timer to starta
+
+
+end repeat
+resetarms
+end prepare
+
+
+
+
+on resetarms
+lock screen
+set the points of cd grc "rarm" to line 12 of cd fld "rarmpositions"
+set the loc of cd grc "rhand"  to line 12 of cd fld "rhandpositions"
+set the points of cd grc "larm" to line 12 of cd fld "larmpositions"
+set the loc of cd grc "lhand"  to line 12 of cd fld "lhandpositions"
+unlock screen
+end resetarms
+
+
+
+
+on hidethem
+global totalcards
+--  put totalcards
+repeat with temp = 1 to totalcards
+
+hide cd grc ("card"&temp)
+hide cd grc ("picture" & temp)
+hide cd grc ("up" & temp)
+show cd grc flip at the loc of cd grc ("card"&temp)
+wait 10
+hide cd grc flip
+show cd grc ("card"&temp)
+show cd grc ("card"&temp)
+show cd grc ("picture" & temp)
+show cd grc ("up" & temp)
+
+end repeat
+
+end hidethem
+
+on cardtimer 
+global totalcards
+
+put totalcards into useme
+--  put useme*60+100 into howlong
+put useme*60+400 into howlong
+put the ticks into timestart
+get the mouseclick
+put 360 - useme*36 into starta
+put 360 - starta into arcleft
+set the arcangle of cd grc timer to starta
+repeat until the ticks > (timestart +howlong ) or the mouse is down
+set the arcangle of cd grc timer to  starta +round(arcleft*(the ticks-timestart)/howlong)
+
+end repeat
+set the arcangle of cd grc timer to  360
+--  if the mouseclick then
+--    
+--    click at the mouseloc
+--  end if
+
+
+end cardtimer
+
+
+
+
+on askques
+
+global tnprojpath,sndtoplay,chosen,theonetoask,quesno,cardtoask,totalcards,category,categoryforall
+add 1 to quesno
+if quesno=totalcards then
+put 1 into quesno
+add 1 to totalcards
+
+if totalcards = 7 then
+go cd "memorygame,hard2"
+exit askques
+end if
+
+-- make shore all cards are hidden
+repeat with x = 1 to totalcards
+hide cd grc ("card"& x)
+end repeat
+
+prepare
+-- display
+cardtimer
+hidethem
+end if
+
+put 0 into xx
+repeat until xx ≠ 0
+put random(totalcards) into cardtoask
+put item cardtoask of chosen into xx
+end repeat
+put "0" into item cardtoask of chosen
+put xx into theonetoask
+
+if category = "all" then
+put item 1 of (line theonetoask of cd fld alllist) into categoryforall
+put item 2 of (line theonetoask of cd fld alllist) into sndtoplay
+
+else
+put category & theonetoask into sndtoplay
+end if
+
+get hasmemory (800000000)
+
+playaudio2
+
+end askques
+
+
+on playaudio2
+get the mouseclick
+global  sndtoplay,tnprojpath,targetlang,category,categoryforall,folderforprefs
+
+hide cd grc "smile"
+show cd grc "talkmouth1"
+
+if category = "all" then
+put tnprojpath & "data:targets:target" & targetlang &":" &  categoryforall & ":" &"m" & sndtoplay &".aif" into zzz
+else
+put tnprojpath & "data:targets:target" & targetlang &":" &  category & ":" &"m" & sndtoplay &".aif" into zzz
+end if
+
+play file zzz
+
+
+repeat until the sound is "done"
+put the ticks into temp
+if the mouseclick then
+play stop
+hide cd grc "talkmouth1"
+show cd grc "smile"
+click at the mouseloc
+exit playaudio2
+end if
+
+set the vis of cd grc "talkmouth2" to not the vis of cd grc "talkmouth2"
+repeat  until (the ticks > temp+9)
+if the mouseclick then
+play stop
+hide cd grc "talkmouth1"
+show cd grc "smile"
+click at the mouseloc
+exit playaudio2
+end if   
+end repeat   
+end repeat
+
+hide cd grc "talkmouth1"
+show cd grc "smile"
+end playaudio2
+on playaudio
+global  sndtoplay,tnprojpath,targetlang,category,categoryforall,folderforprefs
+hide cd grc "smile"
+show cd grc "talkmouth1"
+
+if category = "all" then
+put tnprojpath & "data:targets:target" & targetlang &":" &  categoryforall & ":" &"m" & sndtoplay &".aif" into zzz
+else
+put tnprojpath & "data:targets:target" & targetlang &":" &  category & ":" &"m" & sndtoplay &".aif" into zzz
+end if
+
+play file zzz
+
+
+repeat until the sound is "done" or the mouse is down
+set the vis of cd grc "talkmouth2" to not the vis of cd grc "talkmouth2"
+wait 10
+end repeat
+play stop
+hide cd grc "talkmouth1"
+show cd grc "smile"
+end playaudio
+
+
+
+on clickonitem
+global tnprojpath,sndtoplay,chosen,theonetoask,score,cardtoask,totalcards,doanim,category
+if score<0 then exit clickonitem
+put "off" into doanim
+hide cd grc "drum1"
+hide cd grc "drum2"
+hide cd grc "drum3"
+hide cd grc "drum4"
+hide cd grc "eyesl"
+hide cd grc "eyesr"
+hide cd grc "blink"
+hide cd grc "bowtie"
+hide cd grc "eyebrows"
+
+put the short name of the target into temp
+
+
+repeat with x = 1 to 4
+put empty into char 1 of temp
+end repeat
+
+
+put "r,l,r,r,l,r,l,r,l,r,l" into list
+lock screen
+set the points of cd grc (item temp of list & "arm") to line temp of cd fld (item temp of list & "armpositions")
+set the loc of cd grc (item temp of list & "hand")  to line temp of cd fld (item temp of list & "handpositions")
+unlock screen
+wait 10
+--new stuff
+hide cd grc ("card"&temp)
+hide cd grc ("picture" & temp)
+hide cd grc ("up" & temp)
+--
+
+show cd grc flip at the loc of cd grc ("card" & temp)
+
+wait 5
+hide cd grc flip
+show cd grc ("picture" & temp)
+show cd grc ("up" & temp)
+
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:click.WAV"
+--hide cd grc ("card"&temp)
+
+set the points of cd grc (item temp of list & "arm") to line 12 of cd fld (item temp of list & "armpositions")
+set the loc of cd grc (item temp of list & "hand")  to line 12 of cd fld (item temp of list & "handpositions")
+
+if temp =  cardtoask then
+
+show cd graphic "tick" at the loc of the target
+nod
+
+hide cd graphic "tick"
+
+put score + 1 into score
+play sound using QuickTime file tnprojpath & "data:interface:common:sounds:bing.WAV"
+global score
+showscore
+wait until the sound is "done"
+
+put score * (-1) into score
+get hasmemory (800000000)  
+
+exit clickonitem
+else
+
+if category = "all" then
+put line (item temp of chosen) of cd fld alllist into sndtoplay
+else
+put category & item temp of chosen into sndtoplay
+end if
+get hasmemory (800000000)
+
+playaudio
+show cd graphic "cross" at the loc of the target
+shake
+
+
+put "no"&random(4) into sndtoplay
+playaudio
+hide cd graphic "cross"
+put score -1 into score
+if score <0 then put 0 into score
+
+showscore
+
+hide cd grc ("picture" & temp)
+hide cd grc ("up"&temp)
+show cd grc flip at the loc of cd grc ("card"&temp)
+wait 5
+hide cd grc flip
+show cd grc ("card"&temp)
+show cd grc ("picture" & temp)
+show cd grc ("up"&temp)
+if category = "all" then
+put line theonetoask of cd fld alllist into sndtoplay
+else
+put category & theonetoask into sndtoplay
+end if
+get hasmemory (800000000)
+
+playaudio2
+
+end if
+
+end clickonitem
+
+on nod
+show cd grc "nod1"
+wait 10 ticks
+repeat 3 times
+set the vis of cd grc "nod2" to not the vis of cd grc "nod2"
+wait 10 ticks
+end repeat
+hide cd grc "nod1"
+hide cd grc "nod2"
+end nod
+
+
+on shake
+show cd grc "shake1"
+wait 10 ticks
+repeat 3 times
+set the vis of cd grc "shake2" to not the vis of cd grc "shake2"
+wait 12 ticks
+end repeat
+hide cd grc "shake1"
+hide cd grc "shake2"
+end shake
+
+on cleartable
+lock screen
+repeat with x = 1 to 11
+set the picturedata of cd graphic ("picture" & x) to none
+hide cd grc ("card"&x)
+hide cd grc ("up"&x)
+hide cd grc ("number"&x)
+end repeat
+unlock screen
+end cleartable
+
+
+
+on idle
+global animline, startline, doanim,ticksgone,score
+get hasmemory (10000000)
+if score < 0 then
+put score* (-1) into score
+askques
+exit idle
+end if
+
+if doanim = "off" and random (80) = 1 then
+put random (5) into x
+put item x of startline into animline
+put "on" into doanim
+else if doanim = "on" and the ticks ≥ ticksgone then
+do line animline of cd fld animcode
+put the ticks + 7 into ticksgone
+add 1 to animline
+end if
+end idle
+
+on closecard
+cleartable
+global score,allscores,category
+if category = "fw" and (score > 0) then put score into item 29 of allscores
+if category = "fd" and (score > 0) then put score into item 30 of allscores
+if category = "co" and (score > 0) then put score into item 31 of allscores
+if category = "fg" and (score > 0) then put score into item 32 of allscores
+if category = "sc" and (score > 0) then put score into item 33 of allscores
+if category = "t" and (score > 0) then put score into item 34 of allscores
+if category = "sh" and (score > 0) then put score into item 35 of allscores
+if category = "cy" and (score > 0) then put score into item 36 of allscores
+if category = "all" and (score > 0) then put score into item 37 of allscores
+
+end closecard
+ 

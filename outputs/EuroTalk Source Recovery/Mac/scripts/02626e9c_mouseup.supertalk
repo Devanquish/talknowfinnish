@@ -1,0 +1,20 @@
+on mouseup
+global tnprojpath,sndtoplay,pic,topic
+
+
+put empty into char 1 to 2 of sndtoplay
+
+
+put "nu" & sndtoplay into sndtoplay
+
+get hasmemory (800000000)
+changevoice
+put "nu" into topic
+
+playvideoq
+put "sc" into topic
+
+put empty into char 1 to 2 of sndtoplay
+put "sc" & sndtoplay into sndtoplay
+
+end mouseup 

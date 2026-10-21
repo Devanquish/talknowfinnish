@@ -1,0 +1,19 @@
+
+
+on idle
+global recordspath,returncard,theprefs
+open file theprefs
+read from file theprefs until eof
+put it into studentdata
+close file theprefs
+put number of lines in studentdata into noofstudents
+if noofstudents = 0 then
+put "firsttimeuser" into returncard
+go cd "new student"
+else
+go cd "registration"
+end if
+
+end idle
+
+

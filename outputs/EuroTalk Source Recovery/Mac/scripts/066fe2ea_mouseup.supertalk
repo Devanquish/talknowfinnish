@@ -1,0 +1,11 @@
+on mouseup
+--repeat until the mouseclick is true
+repeat with n = 1 to 11
+set the sourcerect of me to (the width of me*n),0,(the width of me*(n+1)),the height of me
+wait 3 ticks 
+end repeat
+--end repeat
+end mouseup
+
+
+

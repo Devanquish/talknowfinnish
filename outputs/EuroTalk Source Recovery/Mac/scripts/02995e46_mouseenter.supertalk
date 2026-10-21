@@ -1,0 +1,52 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+get the mouseclick
+
+stopglobe
+global flagpos
+get the mouseclick
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+add 1 to flagpos
+if flagpos>19 then
+put 19 into flagpos 
+show cd grc "leftdisable" 
+exit mousedown
+end if
+hide cd grc "rightdisable"
+repeat with flgx = ((flagpos-1)*135)/15 to flagpos*135/15
+set the sourcerect of cd grc "flagstrip" to flgx*15,0,(flgx*15+715),80
+wait 2
+end repeat
+end mousedown
+
+on mousestilldown
+
+global flagpos
+put flagpos+1 into flagpos
+if flagpos>19 then
+put 19 into flagpos 
+show cd grc "leftdisable" 
+exit mousestilldown
+end if
+
+repeat with flgx = ((flagpos-1)*135)/15 to flagpos*135/15
+set the sourcerect of cd grc "flagstrip" to flgx*15,0,(flgx*15+715),80
+wait 1
+end repeat
+
+end mousestilldown
+
+on mouseup
+get the mouseclick
+global flagpos
+set the sourcerect of me to 0,0,the width of me,the height of me
+click at the loc of cd grc "cursor"
+end mouseup

@@ -1,0 +1,73 @@
+on mouseenter
+set the sourcerect of me to (the width of me*3),0,(the width of me*4),the height of me
+end mouseenter
+
+on mouseleave
+set the sourcerect of me to 0,0,the width of me,the height of me
+end mouseleave
+
+
+on mousedown
+set the sourcerect of me to (the width of me*2),0,(the width of me*3),the height of me
+end mousedown
+
+on mouseup
+set the sourcerect of me to 0,0,the width of me,the height of me
+
+hide cd grc "mike"
+global sndtoplay,howhard,list,tnprojpath,targetlang,etloc,topic,folderforprefs,zz,voice
+get hasmemory (8000000)
+hide cd graphic "play"
+hide cd graphic "record"
+hide cd graphic "test"
+
+set cursor to watch
+
+repeat with zz = 1 to howhard
+put zz into x
+
+put folderforprefs & x & "audio" into audiofile
+
+get hasmemory (8000000)
+
+put voice & topic & item x of list into xxx
+play using quicktime file (tnprojpath & "data:targets:target" & targetlang &":" &  topic & ":" &xxx&".aif")
+
+
+show cd grc "tape1"
+repeat until the sound is "done"
+wait 4
+set the vis of cd grc "tape3" to not the vis of cd grc "tape3"
+wait 4
+set the vis of cd grc "tape2" to not the vis of cd grc "tape2"
+end repeat
+
+put  x into toplay
+
+get hasmemory (8000000)
+play using quicktime audiofile
+get the mouseclick
+repeat until the sound is "done" or the mouseclick
+end repeat
+play stop quicktime
+
+get hasmemory (8000000)
+
+if the mouseclick or the mouse is down then exit repeat
+if howhard > 1 then scrollforward
+end repeat
+
+repeat with zz=howhard down to 1
+scrollback
+end repeat
+
+show cd graphic "play"
+show cd grc "record"
+show cd graphic "test"
+hide cd grc "tape1"
+hide cd grc "tape2"
+hide cd grc "tape3"
+set cursor to hand
+get hasmemory (8000000)
+show cd grc "mike"
+end mouseup

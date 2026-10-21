@@ -1,0 +1,185 @@
+on idle
+updateVolume false
+end idle
+
+
+on opencard
+-- andrew - get number of movies here
+-- put it into t
+-- setupthumbs t
+set the idleTicks to 20
+updateVolume true
+remove movies
+
+
+global mnum,fnum,moviestouse
+set itemdel to ","
+put mnum into item 1 of moviestouse
+put fnum into item 2 of moviestouse
+put 2 into t
+setupthumbs t
+
+end opencard
+
+
+
+on setupthumbs t -- t is number of pairs of movies. get this from direcory poll.
+global tnprojpath,moviestouse -- set moviestouse from text file???
+
+--  put "1,1" into moviestouse -- this line temporary - should be set by text file????!
+
+hide cd grc "lhilite"
+hide cd grc "rhilite"
+
+repeat with n = 1 to 8
+hide cd grc ("lthumb"&n)
+hide cd grc ("rthumb"&n)
+end repeat
+
+set the picturedata of cd grc "thumbs" to tnprojpath & "data:interface:chooseact:"&t&"thumbs.png"
+show cd grc "thumbs" 
+
+put ¬
+"1" & return & ¬
+"220,520 329,520" & return & ¬
+"163,520 272,520 381,520" & return & ¬
+"110,520 220,520 329,520 438,520" & return & ¬
+"163,464 272,464 381,464 219,581 329,581" & return & ¬
+"163,464 273,464 382,464 163,581 272,581 382,581" & return & ¬
+"110,464 220,464 329,464 438,464 163,581 273,581 382,581" & return & ¬
+"110,464 220,464 329,464 438,464 110,581 220,581 329,581 438,581" into coords
+
+hide cd grc "bigmale"
+hide cd grc "bigfemale"
+
+
+repeat with n = 1 to t
+set the loc of cd grc ("lthumb"&n) to word n of line t of coords
+show cd grc ("lthumb"&n)
+set the topleft of cd grc ("rthumb"&n) to the left of cd grc ("lthumb"&n) + 471, the top of cd grc ("lthumb"&n)
+show cd grc ("rthumb"&n)
+end repeat
+
+--  --  repeat with n = 1 to t
+--  --    -- set the picturedata of cd grc ("lthumb"&n) to tnprojpath & "data:videom:male"&t&":male.png" -- andrew, fix path?
+--  --    -- set the picturedata of cd grc ("lthumb"&n) to tnprojpath & "data:videof:female"&t&":female.png" -- andrew, fix path?
+--  --  end repeat
+-- temp for just 2 options!
+set the picturedata of cd grc ("lthumb1") to tnprojpath & "data:videom:male1:actor.png"
+set the picturedata of cd grc ("lthumb2") to tnprojpath & "data:videom:male2:actor.png"
+set the picturedata of cd grc ("rthumb1") to tnprojpath & "data:videof:female1:actor.png"
+set the picturedata of cd grc ("rthumb2") to tnprojpath & "data:videof:female2:actor.png" 
+
+
+send mouseup to cd grc ("lthumb"& item 1 of moviestouse)
+send mouseup to cd grc ("rthumb"& item 2 of moviestouse)
+--  put moviestouse
+
+
+end setupthumbs
+
+
+
+
+
+on thumbenter
+--
+end thumbenter
+
+on thumbleave
+--
+end thumbleave
+
+on thumbdown
+--
+end thumbdown
+
+
+
+on thumbup
+global moviestouse
+show cd grc (char 1 of the short name of the target & "hilite") at the loc of the target
+put last char of the short name of the target into t
+if (char 1 of the short name of the target) = "l" then
+set the picturedata of cd grc "bigmale" to none
+set the picturedata of cd grc "floater" to the picturedata of cd grc the short name of the target
+show cd grc "floater" at the loc of the target
+move cd grc "floater" to the loc of cd grc "bigmale" jump 10
+set the ink of cd grc "floater" to "transparent"
+put 3 into stepz
+
+put left of cd grc "floater" into startleft
+put top of cd grc "floater" into starttop
+put right of cd grc "floater" into startright
+put bottom of cd grc "floater" into startbottom
+
+put left of cd grc "bigmale" into endleft
+put top of cd grc "bigmale" into endtop
+put right of cd grc "bigmale" into endright
+put bottom of cd grc "bigmale" into endbottom
+
+repeat with n = 1 to stepz
+set the rect of cd grc "floater" to ¬
+startleft-((startleft-endleft)/(stepz+1-n)),starttop-((starttop-endtop)/(stepz+1-n)),startright+((endright-startright)/(stepz+1-n)),startbottom+((endbottom-startbottom)/(stepz+1-n))
+wait 1 tick  
+end repeat
+
+set the picturedata of cd grc "bigmale" to the picturedata of cd grc the short name of the target
+
+hide cd grc floater
+set the rect of cd grc "floater" to "468,221,543,310"
+set the ink of cd grc "floater" to "srccopy"
+
+show cd grc "bigmale"
+put t into item 1 of moviestouse
+else
+set the picturedata of cd grc "bigfemale" to none
+set the picturedata of cd grc "floater" to the picturedata of cd grc the short name of the target
+show cd grc "floater" at the loc of the target
+move cd grc "floater" to the loc of cd grc "bigfemale" jump 10
+set the ink of cd grc "floater" to "transparent"
+put 8 into stepz
+
+put left of cd grc "floater" into startleft
+put top of cd grc "floater" into starttop
+put right of cd grc "floater" into startright
+put bottom of cd grc "floater" into startbottom
+
+put left of cd grc "bigfemale" into endleft
+put top of cd grc "bigfemale" into endtop
+put right of cd grc "bigfemale" into endright
+put bottom of cd grc "bigfemale" into endbottom
+
+repeat with n = 1 to stepz
+set the rect of cd grc "floater" to ¬
+startleft-((startleft-endleft)/(stepz+1-n)),starttop-((starttop-endtop)/(stepz+1-n)),startright+((endright-startright)/(stepz+1-n)),startbottom+((endbottom-startbottom)/(stepz+1-n))
+end repeat
+
+set the picturedata of cd grc "bigfemale" to the picturedata of cd grc the short name of the target
+
+hide cd grc floater
+set the rect of cd grc "floater" to "468,221,543,310"
+set the ink of cd grc "floater" to "srccopy"
+show cd grc "bigfemale"
+put t into item 2 of moviestouse
+end if
+end thumbup
+
+
+
+
+
+on closecard
+hide cd grc "lhilite"
+hide cd grc "rhilite"
+hide cd grc "thumbs"
+hide cd grc "bigmale"
+hide cd grc "bigfemale"
+repeat with n = 1 to 8
+hide cd grc ("lthumb"&n)
+hide cd grc ("rthumb"&n)
+end repeat
+openmovies
+end closecard
+
+

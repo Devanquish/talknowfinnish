@@ -1,0 +1,15 @@
+on mouseenter
+set the loc of cd grc "hilite" to the loc of cd btn ("button" & word 2 of the short name of me)
+end mouseenter
+
+on mousedown
+set the loc of cd grc "hilite" to the loc of cd btn ("button" & word 2 of the short name of me)
+end mousedown
+
+on mouseleave
+set the loc of cd grc "hilite" to 700,700
+end mouseleave
+
+on mouseup
+send mouseup to cd btn ("button" & word 2 of the short name of me)
+end mouseup

@@ -1,0 +1,4 @@
+on openbackground
+global tnprojpath
+set the picturedata of bg graphic "thebg" to tnprojpath &"interface:colours:hard:col hard bg.jpg"
+end openbackground 

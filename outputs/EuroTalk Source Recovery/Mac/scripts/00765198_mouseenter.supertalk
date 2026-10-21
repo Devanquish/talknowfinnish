@@ -1,0 +1,22 @@
+on mouseenter
+set the loc of cd grc "highlight" to 584,323
+end mouseenter
+
+on mousedown
+set the loc of cd grc "highlight" to 584,323
+show cd grc (the short name of me & "in")
+end mousedown
+
+on mouseleave
+set the loc of cd grc "highlight" to 790,796
+hide cd grc (the short name of me & "in")
+end mouseleave
+
+on mouseup
+watch
+wait 20 ticks
+set the loc of cd grc "highlight" to 790,796
+hide cd grc (the short name of me & "in")
+go cd ("speaking,"&item 2 of the short name of this cd)
+end mouseup
+

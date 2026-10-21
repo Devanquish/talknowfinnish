@@ -1,0 +1,20 @@
+on mouseenter
+show cd grc ("h" & the short name of me)
+end mouseenter
+
+on mousedown
+show cd grc ("p" & the short name of me)
+end mousedown
+
+on mouseleave
+hide cd grc ("p" & the short name of me)
+hide cd grc ("h" & the short name of me)
+end mouseleave
+
+on mouseup
+hide cd grc ("p" & the short name of me)
+hide cd grc ("h" & the short name of me)
+
+open cd (item 2 of the short name of this cd & "," & item 3 of the short name of this cd) of wd "help"
+
+end mouseup 

@@ -1,0 +1,13 @@
+on mouseup
+set the textcolor of me to 136
+global TargetLang, theTargets
+put the itemdel into deltemp
+set the itemdel to "|"
+put abs(item 1 of line (word 2 of the clickLine) of theTargets) into TargetLang
+set the textcolor of line word 2 of the clickLine of me to 22
+set the itemdel to deltemp
+SetItUp
+end mouseup
+
+
+

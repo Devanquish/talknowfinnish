@@ -1,0 +1,541 @@
+{
+  "className": "TForm_Screen",
+  "name": "Form_Screen",
+  "inherited": false,
+  "inline": false,
+  "childPosition": null,
+  "properties": {
+    "Left": 295,
+    "Top": 254,
+    "BorderStyle": "bsNone",
+    "Caption": "Form_Screen",
+    "ClientHeight": 768,
+    "ClientWidth": 1024,
+    "Color": "clBtnFace",
+    "Font.Charset": "DEFAULT_CHARSET",
+    "Font.Color": "clWindowText",
+    "Font.Height": -11,
+    "Font.Name": "MS Sans Serif",
+    "Font.Style": {
+      "set": []
+    },
+    "OldCreateOrder": false,
+    "Scaled": false,
+    "ShowHint": true,
+    "OnCreate": "FormCreate",
+    "OnDestroy": "FormDestroy",
+    "PixelsPerInch": 96,
+    "TextHeight": 13
+  },
+  "children": [
+    {
+      "className": "TDIBImageContainer",
+      "name": "DIBImageContainer1",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 0,
+        "Top": 0,
+        "Width": 1024,
+        "Height": 768,
+        "IndexImage.DIBIndex": -1,
+        "TileMethod": "tmCenter",
+        "Align": "alClient",
+        "BorderDrawPosition": "bdOverControls",
+        "TabOrder": 0,
+        "UseDockManager": true
+      },
+      "children": [
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Help",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 23,
+            "Top": 706,
+            "Width": 44,
+            "Height": 47,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBIndex": 0,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Quit",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 960,
+            "Top": 706,
+            "Width": 44,
+            "Height": 47,
+            "Accelerator": "\u0000",
+            "AutoSize": true,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBIndex": 4,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Record",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 357,
+            "Top": 689,
+            "Width": 58,
+            "Height": 57,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBIndex": 1,
+            "Opacity": 255,
+            "PopupMenu": "PopupMenu_Record",
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Play",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 479,
+            "Top": 683,
+            "Width": 70,
+            "Height": 69,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBIndex": 2,
+            "Opacity": 255,
+            "PopupMenu": "PopupMenu_Play",
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TDIBButtonStrip",
+          "name": "DIBButton_Seq",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 611,
+            "Top": 688,
+            "Width": 58,
+            "Height": 57,
+            "Accelerator": "\u0000",
+            "AutoSize": false,
+            "Center": false,
+            "Children": {
+              "collection": []
+            },
+            "DIBFeatures": {
+              "collection": []
+            },
+            "DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBImageList": "DIBVIL_Buttons",
+            "IndexMain.DIBIndex": 3,
+            "Opacity": 255,
+            "Scale": {
+              "extended80_hex": "00000000000000c80540"
+            },
+            "DIBTabOrder": -1,
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_MaleSpeaker",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 15,
+            "Top": 424,
+            "Width": 240,
+            "Height": 284,
+            "Color": "clWhite",
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TEtCuedMedia",
+          "name": "EtCM_FemaleSpeaker",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 765,
+            "Top": 424,
+            "Width": 240,
+            "Height": 284,
+            "Color": "clWhite",
+            "Visible": false
+          },
+          "children": []
+        },
+        {
+          "className": "TEtRecordWav",
+          "name": "EtRecordWav",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 48,
+            "Top": 8,
+            "Width": 32,
+            "Height": 32,
+            "DoubleBuffered": true,
+            "NumImages": 9,
+            "ImageIndex": 1,
+            "SampleTime": 50,
+            "OnPlayDone": "EtRecordWavPlayDone",
+            "SamplesPerSec": 44100,
+            "OnRecordDone": "EtRecordWavRecordDone",
+            "OnRecordProgress": "EtRecordWavRecordProgress"
+          },
+          "children": []
+        },
+        {
+          "className": "TEtMedia",
+          "name": "EtMedia1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Left": 216,
+            "Top": 8,
+            "Width": 41,
+            "Height": 41,
+            "Color": "clBlack",
+            "Visible": false,
+            "OnMediaComplete": "EtMedia1MediaComplete"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TDIBVolatileImageList",
+      "name": "DIBVIL_Buttons",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "DIBImages": {
+          "collection": [
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Help",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 47,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 176,
+                "DIB.FilePath": "Interface\\Common\\BotStrip\\help.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_SCREEN_001.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Record",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 56,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 216,
+                "DIB.FilePath": "Interface\\Common\\BotStrip\\record.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_SCREEN_002.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Play",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 70,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 272,
+                "DIB.FilePath": "Interface\\Common\\BotStrip\\play.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_SCREEN_003.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Seq",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 56,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 216,
+                "DIB.FilePath": "Interface\\Common\\BotStrip\\seq.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_SCREEN_004.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "Exit",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 47,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 176,
+                "DIB.FilePath": "Interface\\Common\\BotStrip\\exit.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_SCREEN_005.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            },
+            {
+              "position": null,
+              "properties": {
+                "DisplayName": "SeqStop",
+                "DIB.Angle": 0,
+                "DIB.AutoSize": false,
+                "DIB.Height": 56,
+                "DIB.Masked": false,
+                "DIB.Opacity": 255,
+                "DIB.Scale": {
+                  "extended80_hex": "00000000000000c80540"
+                },
+                "DIB.Transparent": true,
+                "DIB.TransparentColor": 33554431,
+                "DIB.TransparentMode": "tmAuto",
+                "DIB.Width": 216,
+                "DIB.FilePath": "Interface\\Common\\BotStrip\\seqStop.png",
+                "DIB.AutoLoad": true,
+                "DIB.Data": {
+                  "binary": "binary/TFORM_SCREEN_006.bin",
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                }
+              }
+            }
+          ]
+        },
+        "FileRoot": "C:\\EuroTalk\\TalkNowPlus\\Release\\Data",
+        "Left": 9,
+        "Top": 8
+      },
+      "children": []
+    },
+    {
+      "className": "TPopupMenu",
+      "name": "PopupMenu_Record",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 93,
+        "Top": 9
+      },
+      "children": [
+        {
+          "className": "TMenuItem",
+          "name": "Recordmixer1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Caption": "Record Mixer",
+            "OnClick": "Recordmixer1Click"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TPopupMenu",
+      "name": "PopupMenu_Play",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 134,
+        "Top": 9
+      },
+      "children": [
+        {
+          "className": "TMenuItem",
+          "name": "PlayMixer1",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Caption": "Play Mixer",
+            "OnClick": "PlayMixer1Click"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "className": "TPopupMenu",
+      "name": "PopupMenu_RecPlay",
+      "inherited": false,
+      "inline": false,
+      "childPosition": null,
+      "properties": {
+        "Left": 177,
+        "Top": 11
+      },
+      "children": [
+        {
+          "className": "TMenuItem",
+          "name": "PlayMixer2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Caption": "Play Mixer",
+            "OnClick": "PlayMixer1Click"
+          },
+          "children": []
+        },
+        {
+          "className": "TMenuItem",
+          "name": "RecordMixer2",
+          "inherited": false,
+          "inline": false,
+          "childPosition": null,
+          "properties": {
+            "Caption": "Record Mixer",
+            "OnClick": "Recordmixer1Click"
+          },
+          "children": []
+        }
+      ]
+    }
+  ],
+  "resource": "TFORM_SCREEN",
+  "parsedBytes": 4571,
+  "resourceBytes": 4571
+}

@@ -1,0 +1,8 @@
+on mouseup
+--  lock screen
+hide me
+click at the mouseloc
+show me
+--  unlock screen
+end mouseup 
+

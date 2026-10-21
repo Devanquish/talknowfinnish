@@ -1,0 +1,24 @@
+on mouseEnter
+set the picturedata of cd grc "ipod" to the picturedata of cd grc "ipodHilite"
+end mouseEnter
+
+on mouseLeave
+set the picturedata of cd grc "ipod" to the picturedata of cd grc "ipodNormal"
+end mouseLeave
+
+on mouseUp
+global tnprojpath
+global lang
+global targetlang
+
+lock screen
+set the picturedata of cd grc "ipod" to the picturedata of cd grc "ipodDown"
+show cd grc "mask"
+unlock screen with visual "dissolve"
+additunes
+lock screen
+set the picturedata of cd grc "ipod" to the picturedata of cd grc "ipodNormal"
+hide cd grc "mask"
+unlock screen with visual "dissolve"
+
+end mouseUp

@@ -1,0 +1,770 @@
+import AppKit
+import AVFoundation
+
+// Native view model for the original Delphi forms. Coordinates are preserved in
+// the original 1024 × 768 top-left coordinate system. No Windows runtime is used.
+final class Element {
+    let name: String
+    let kind: String
+    var properties: [String: Any]
+    var children: [Element]
+    init(_ raw: [String: Any]) {
+        name = raw["name"] as? String ?? ""
+        kind = raw["className"] as? String ?? ""
+        properties = raw["properties"] as? [String: Any] ?? [:]
+        children = (raw["children"] as? [[String: Any]] ?? []).map(Element.init)
+    }
+    func number(_ key: String, _ fallback: Double = 0) -> Double { (properties[key] as? NSNumber)?.doubleValue ?? fallback }
+    func string(_ key: String) -> String { properties[key] as? String ?? "" }
+    var visible: Bool { properties["Visible"] as? Bool ?? true }
+    func find(_ target: String) -> Element? {
+        if name == target { return self }
+        for child in children { if let found = child.find(target) { return found } }
+        return nil
+    }
+}
+
+// Plays original movie frames with the recovered SuperTalk cue semantics.
+// Decoding at build time avoids depending on obsolete Sorenson QuickTime codecs.
+final class ActorFrames {
+    let folder: URL
+    let count: Int
+    let cues: [String: [Double]]
+    let cache = NSCache<NSNumber, NSImage>()
+    var mode = "Idle"
+    var start = 0.0
+    var end = 0.0
+    var began = ProcessInfo.processInfo.systemUptime
+    init(folder: URL, metadata: [String: Any]) {
+        self.folder = folder; count = metadata["count"] as? Int ?? 0
+        cues = metadata["cues"] as? [String: [Double]] ?? [:]
+        cache.countLimit = 24; set("Idle")
+    }
+    func set(_ mode: String, duration: Double = 0) {
+        guard let cue = cues[mode], cue.count == 2 else { return }
+        self.mode = mode; start = cue[0]; end = cue[1]
+        if mode == "Speak" { start = max(0, end - duration) }
+        began = ProcessInfo.processInfo.systemUptime
+    }
+    func frameIndex(elapsed: Double) -> Int {
+        let length = max(0.04, end - start)
+        var offset = max(0, elapsed)
+        if mode == "Idle" {
+            offset = offset.truncatingRemainder(dividingBy: length * 2)
+            if offset > length { offset = length * 2 - offset }
+        } else { offset = min(offset, length) }
+        return min(count - 1, max(0, Int((start + offset) * 25)))
+    }
+    func image() -> NSImage? {
+        let index = frameIndex(elapsed: ProcessInfo.processInfo.systemUptime - began)
+        if let image = cache.object(forKey: NSNumber(value: index)) { return image }
+        guard let image = NSImage(contentsOf: folder.appendingPathComponent(String(format: "%04d.png", index))) else { return nil }
+        cache.setObject(image, forKey: NSNumber(value: index)); return image
+    }
+}
+
+final class CourseButtonAccessibility: NSAccessibilityElement {
+    weak var course: CourseView?
+    var node: Element!
+    override func accessibilityPerformPress() -> Bool {
+        guard let course = course else { return false }
+        course.activate(node); return true
+    }
+}
+
+final class CourseView: NSView, AVAudioPlayerDelegate {
+    override var isFlipped: Bool { true }
+    override var acceptsFirstResponder: Bool { true }
+    let resources: URL
+    var forms: [String: [String: Any]]
+    var root: Element!
+    var screen = "TForm_Menu"
+    var lists: [String: [Any]] = [:]
+    var images: [String: NSImage] = [:]
+    var hovered: String?
+    var pressed: String?
+    var hitRegions: [(Element, NSRect)] = []
+    var accessibilityButtons: [String: CourseButtonAccessibility] = [:]
+    var tracking: NSTrackingArea?
+    var section = "Words"
+    var pendingNotice: String?
+    var food: [String: [String: Any]] = [:]
+    var pageStart = 1
+    var selectedFood = 0
+    var audio: AVAudioPlayer?
+    var audioQueue: [String] = []
+    var sequential = false { didSet { root?.find("DIBButton_Seq")?.properties["IndexMain.DIBIndex"] = sequential ? 5 : 3; needsDisplay = true } }
+    var actors: [String: ActorFrames] = [:]
+    var animationTimer: Timer?
+    var speakingVoice: String?
+    var audioGeneration = 0
+    var audioCompletion: (() -> Void)?
+    var easyAssets: [String: [String: Any]] = [:]
+    var practice: [String:[String:Any]] = [:]
+    var practiceTables: [String:[Int]] = [:]
+    var practiceIndex = -1
+    var practiceStart = 0
+    var practiceHour = 1
+    var helpPanel: NSPanel?
+    var gameFinaleFinished = false
+    var easyVoice = "m"
+    var easyCollected: [Int] = []
+    var hardScreens: [[String: Any]] = []
+    var gameOrder: [Int] = []
+    var gameQuestion = 0
+    var gameScore = 0
+    var gameChoices: [Int] = []
+    var gameAnswer = 0
+    var gameAsked = Set<Int>()
+    var gameBusy = false
+    var gameGeneration = 0
+    var gameTesting = false
+    var scoreAnimationStart: TimeInterval?
+    var firstAttempt = true
+    var weights: [Int: Int] = [:]
+
+    let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
+    var onScreenChanged: ((String) -> Void)?
+    var canvasScale: CGFloat { min(bounds.width / 1024, bounds.height / 768) }
+    var origin: NSPoint { NSPoint(x: (bounds.width - 1024 * canvasScale) / 2, y: (bounds.height - 768 * canvasScale) / 2) }
+
+    init(resources: URL) throws {
+        self.resources = resources
+        let bytes = try Data(contentsOf: resources.appendingPathComponent("forms.json"))
+        guard let decoded = try JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] else {
+            throw NSError(domain: "EuroTalk", code: 1, userInfo: [NSLocalizedDescriptionKey: "Не удалось прочитать экраны курса."])
+        }
+        forms = decoded
+        super.init(frame: NSRect(x: 0, y: 0, width: 1024, height: 768))
+        setAccessibilityElement(true)
+        setAccessibilityRole(.group)
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food.json")), let values = try? JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] { food = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-hard.json")), let values = try? JSONSerialization.jsonObject(with: bytes) as? [[String: Any]] { hardScreens = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/manifest.json")), let manifest = try? JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] {
+            for (voice, metadata) in manifest { actors[voice] = ActorFrames(folder: resources.appendingPathComponent("video/" + voice), metadata: metadata) }
+        }
+        animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
+            guard let self = self, self.window?.isVisible == true else { return }
+            if self.screen.hasSuffix("Practice") || self.isFoodGame { self.needsDisplay = true }
+        }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { easyAssets = values }
+        if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { practice = values }
+        if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice-tables.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { practiceTables = values }
+        if let words = forms["TForm_WordsPractice"] { forms["TForm_PhrasesPractice"] = words }
+        show("TForm_Menu")
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+    func show(_ name: String) {
+        guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
+        audio?.stop(); audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1; gameGeneration += 1
+        for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
+        gameFinaleFinished = false; scoreAnimationStart = nil
+        screen = name
+        if name.hasSuffix("Practice") { section = name.replacingOccurrences(of:"TForm_",with:"").replacingOccurrences(of:"Practice",with:"") }
+        root = Element(raw)
+        lists = raw["imageLists"] as? [String: [Any]] ?? [:]
+        hovered = nil; pressed = nil
+        if name == "TForm_Menu" { root.find("Label_Name")?.properties["Caption"] = "Ученик" }
+        if name == "TForm_FoodPractice" {
+            section = "Food"; pageStart = 1; selectedFood = 0; updateFoodPage()
+            root.find("EtCM_MaleSpeaker")?.properties["Visible"] = true
+            root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
+        }
+        if otherPractice { configurePractice() }
+        if name == "TForm_FoodHard" { startHardGame() }
+        if name == "TForm_FoodEasy" { startEasyGame() }
+        setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
+        needsDisplay = true
+        onScreenChanged?(name)
+    }
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let area = tracking { removeTrackingArea(area) }
+        let area = NSTrackingArea(rect: bounds, options: [.mouseMoved, .mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect], owner: self, userInfo: nil)
+        addTrackingArea(area); tracking = area
+    }
+    override func draw(_ dirtyRect: NSRect) {
+        NSColor.black.setFill(); bounds.fill()
+        NSGraphicsContext.saveGraphicsState()
+        let transform = NSAffineTransform()
+        transform.translateX(by: origin.x, yBy: origin.y)
+        transform.scale(by: canvasScale); transform.concat()
+        NSRect(x: 0, y: 0, width: 1024, height: 768).clip()
+        hitRegions.removeAll()
+        render(root, offset: .zero, isRoot: true)
+        NSGraphicsContext.restoreGraphicsState()
+        if let window = window {
+            var children: [CourseButtonAccessibility] = []
+            for (node, rect) in hitRegions {
+                let child = accessibilityButtons[node.name] ?? CourseButtonAccessibility()
+                child.course = self; child.node = node; child.setAccessibilityRole(.button); child.setAccessibilityEnabled(true)
+                let titles = ["DIBBS_Practice":"Учить слова", "DIBBS_Hard":"Сложная игра", "DIBBS_Easy":"Простая игра", "DIBButton_Quit":"Назад", "DIBButton_Play":"Повторить", "DIBI_Picture":"Произнести слово"]
+                child.setAccessibilityLabel(titles[node.name] ?? node.name)
+                child.setAccessibilityParent(self)
+                let local = NSRect(x: origin.x + rect.minX * canvasScale, y: origin.y + rect.minY * canvasScale, width: rect.width * canvasScale, height: rect.height * canvasScale)
+                child.setAccessibilityFrame(window.convertToScreen(convert(local, to: nil)))
+                accessibilityButtons[node.name] = child; children.append(child)
+            }
+            setAccessibilityChildren(children)
+        }
+    }
+    func asset(_ node: Element) -> [String: Any]? {
+        if let a = node.properties["NativeAsset"] as? [String:Any] { return a }
+        let container = node.kind == "TDIBImageContainer"
+        let prefix = container ? "IndexImage" : "IndexMain"
+        let list = node.string(prefix + ".DIBImageList").isEmpty ? node.string("DIBImageList") : node.string(prefix + ".DIBImageList")
+        let index = Int(node.number(prefix + ".DIBIndex", -1))
+        guard let array = lists[list], array.indices.contains(index) else { return nil }
+        return array[index] as? [String: Any]
+    }
+    func render(_ node: Element, offset: NSPoint, isRoot: Bool = false) {
+        guard node.visible else { return }
+        var frame = NSRect(x: offset.x + (isRoot ? 0 : node.number("Left")), y: offset.y + (isRoot ? 0 : node.number("Top")), width: node.number("Width", isRoot ? 1024 : 0), height: node.number("Height", isRoot ? 768 : 0))
+        if let a = asset(node), let file = a["file"] as? String {
+            if node.properties["AutoSize"] as? Bool == true {
+                let columns = node.kind == "TDIBButtonStrip" ? 4 : max(1, Int(node.number("NumImagesX", 1)))
+                let rows = max(1, Int(node.number("NumImagesY", 1)))
+                frame.size = NSSize(width: (a["width"] as? Int ?? Int(frame.width)) / columns, height: (a["height"] as? Int ?? Int(frame.height)) / rows)
+            }
+            let image: NSImage?
+            if let cached = images[file] { image = cached }
+            else { image = NSImage(contentsOf: resources.appendingPathComponent("assets/" + file)); images[file] = image }
+            if let image = image {
+                var nx = max(1, Int(node.number("NumImagesX", 1)))
+                let ny = max(1, Int(node.number("NumImagesY", 1)))
+                if node.kind == "TDIBButtonStrip" { nx = 4 }
+                var index = Int(node.number("ImageIndex", 0))
+                if node.kind == "TDIBButtonStrip" { index = pressed == node.name ? 1 : (hovered == node.name ? 3 : 0) }
+                // The original SectMouseEnter/SectClick handlers set frame 9.
+                if node.string("OnMouseEnter") == "SectMouseEnter" && hovered == node.name { index = 9 }
+                if let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) {
+                    let w = cg.width / nx, h = cg.height / ny
+                    let source = CGRect(x: (index % nx) * w, y: min(ny - 1, index / nx) * h, width: w, height: h)
+                    if let crop = cg.cropping(to: source) {
+                        let sprite = NSImage(cgImage: crop, size: NSSize(width: w, height: h))
+                        NSGraphicsContext.saveGraphicsState()
+                        if node.name == "DIBI_Questions" && isFoodGame {
+                            NSRect(x: frame.minX, y: frame.minY, width: frame.width * CGFloat(min(gameQuestion + 1, 10)) / 10, height: frame.height).clip()
+                        }
+                        if node.name == "DIBI_Score" && isFoodGame, let start = scoreAnimationStart {
+                            let progress = min(1, max(0.001, (ProcessInfo.processInfo.systemUptime - start)))
+                            let motion = NSAffineTransform()
+                            motion.translateX(by: frame.midX, yBy: frame.midY)
+                            motion.rotate(byDegrees: 360 * progress)
+                            motion.scale(by: progress)
+                            motion.translateX(by: -frame.midX, yBy: -frame.midY); motion.concat()
+                        }
+                        if let rotation = node.properties["PracticeRotation"] as? Double {
+                            let motion = NSAffineTransform(); motion.translateX(by:frame.midX,yBy:frame.midY)
+                            motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
+                        }
+                        var spriteFrame = frame
+                        if let rotation = node.properties["NativeRotation"] as? Double {
+                            let motion = NSAffineTransform(); motion.translateX(by:frame.midX,yBy:frame.midY)
+                            motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
+                            spriteFrame = NSRect(x:frame.midX-62.5,y:frame.midY-65,width:125,height:130)
+                        }
+                        sprite.draw(in: spriteFrame, from: .zero, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
+                        if node.name == "DIBI_Score" && isFoodGame {
+                            let text = String(gameScore)
+                            let font = NSFont(name: "Arial", size: 128)!
+                            let size = text.size(withAttributes: [.font: font])
+                            let point = NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2)
+                            text.draw(at: NSPoint(x: point.x + 5, y: point.y + 5), withAttributes: [.font: font, .foregroundColor: NSColor.black])
+                            text.draw(at: point, withAttributes: [.font: font, .foregroundColor: NSColor.yellow])
+                        }
+                        NSGraphicsContext.restoreGraphicsState()
+                    }
+                }
+            }
+        } else if ["TLabel", "TStaticText"].contains(node.kind) {
+            let title = node.string("Caption")
+            let styles = node.properties["Font.Style"] as? [String: [String]]
+            let bold = styles?["set"]?.contains("fsBold") ?? false
+            var font = NSFont(name: bold ? "Arial-BoldMT" : "Arial", size: abs(node.number("Font.Height", -13))) ?? NSFont.systemFont(ofSize: 13)
+            if node.name == "Label_EndScore" {
+                while (title.size(withAttributes: [.font: font]).width > frame.width || font.ascender - font.descender > frame.height) && font.pointSize > 12 {
+                    font = NSFont(name: "Arial", size: font.pointSize - 1)!
+                }
+            }
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.alignment = (node.string("Alignment") == "taCenter" || node.name == "Label_EndScore") ? .center : .left
+            let color: NSColor = ["clRed": NSColor.red, "clWhite": .white, "clYellow": .yellow][node.string("Font.Color")] ?? .black
+            title.draw(in: frame, withAttributes: [.font: font, .foregroundColor: color, .paragraphStyle: paragraph])
+        } else if node.kind == "TEtCuedMedia" {
+            let voice = node.name.contains("Female") ? "f" : "m"
+            if let image = actors[voice]?.image() ?? NSImage(contentsOf: resources.appendingPathComponent(voice + "-actor.png")) {
+                image.draw(in: frame, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+            }
+        } else if node.kind == "TShape" && (frame.width <= 1 || frame.height <= 1) {
+            NSColor.gray.setFill(); frame.fill()
+        }
+        if !node.string("OnClick").isEmpty && frame.width > 0 && frame.height > 0 && !node.kind.contains("Container") {
+            hitRegions.append((node, frame))
+        }
+        // Nonvisual components can have designer Left/Top properties: do not draw them.
+        for child in node.children { render(child, offset: isRoot ? .zero : frame.origin) }
+    }
+    func point(_ event: NSEvent) -> NSPoint {
+        let p = convert(event.locationInWindow, from: nil)
+        return NSPoint(x: (p.x - origin.x) / canvasScale, y: (p.y - origin.y) / canvasScale)
+    }
+    func hit(_ event: NSEvent) -> Element? {
+        let p = point(event)
+        return hitRegions.reversed().first(where: { $0.1.contains(p) })?.0
+    }
+    override func mouseMoved(with event: NSEvent) {
+        let new = hit(event)?.name
+        if hovered != new { hovered = new; needsDisplay = true }
+        if new != nil { NSCursor.pointingHand.set() } else { NSCursor.arrow.set() }
+    }
+    override func mouseExited(with event: NSEvent) { hovered = nil; needsDisplay = true }
+    override func mouseDown(with event: NSEvent) { pressed = hit(event)?.name; needsDisplay = true }
+    override func mouseUp(with event: NSEvent) {
+        let node = hit(event); let chosen = pressed; pressed = nil; needsDisplay = true
+        if let node = node, chosen == node.name { activate(node) }
+    }
+    override func keyDown(with event: NSEvent) {
+        if event.keyCode == 53 { show("TForm_Menu") } else { super.keyDown(with: event) }
+    }
+    func activate(_ node: Element) {
+        let event = node.string("OnClick")
+        if otherPractice && activatePractice(node) { return }
+        if screen == "TForm_FoodEasy" {
+            if event == "ItemClick" { answerEasyGame(Int(node.number("Tag"))-1); return }
+            if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
+                if !gameBusy { sayEasyQuestion(event.contains("MaleSpeaker") ? "m" : (event.contains("FemaleSpeaker") ? "f" : nil)) }; return
+            }
+        }
+        if screen == "TForm_FoodHard" {
+            if event == "ButtonClick" { answerHardGame(Int(node.number("Tag")) - 1); return }
+            if event == "DIBButton_PlayClick" { if !gameBusy && gameQuestion < 10 { sayGameQuestion() }; return }
+        }
+        if screen == "TForm_FoodPractice" {
+            if event == "DIBButtonClick" {
+                sequential = false; selectFood(pageStart + Int(node.number("Tag")) - 1); return
+            }
+            if event == "DIBButton_LeftClick" || event == "DIBButton_RightClick" {
+                stopPracticeAudio()
+                pageStart = max(1, min(37, pageStart + (event.contains("Left") ? -18 : 18)))
+                updateFoodPage(); return
+            }
+            if event == "DIBI_PictureClick" || event == "DIBButton_PlayClick" { sequential = false; playFood(["m", "f"]); return }
+            if event == "EtCM_MaleSpeakerClick" || event == "EtCM_FemaleSpeakerClick" {
+                sequential = false; playFood([event.contains("Female") ? "f" : "m"]); return
+            }
+            if event == "DIBButton_SeqClick" {
+                if sequential { sequential = false; audio?.stop(); audioQueue = []; audioGeneration += 1 }
+                else { sequential = true; selectFood(selectedFood > 0 ? selectedFood : 1) }
+                return
+            }
+        }
+        if event == "SectClick" {
+            let index = Int(node.number("Tag")) - 1
+            if sections.indices.contains(index) { section = sections[index]; show("TForm_" + section + "Menu") }
+        } else if event.contains("PracticeClick") { show("TForm_" + section + "Practice")
+        } else if event.contains("SpeakClick") { show("TForm_Speak")
+        } else if event.contains("EasyClick") && section == "Food" { show("TForm_FoodEasy")
+        } else if event.contains("HardClick") && section == "Food" { show("TForm_FoodHard")
+        } else if event.contains("EasyClick") || event.contains("HardClick") {
+            notice("Игра ещё переносится из оригинального кода. В этой проверочной сборке она пока не запускается.")
+        } else if event.contains("HelpClick") { showHelp()
+        } else if event.contains("ActorClick") { show("TForm_Actor")
+        } else if event.contains("AwardClick") { show("TForm_Award")
+        } else if event.contains("LanguageClick") || event.contains("ChangeLangClick") { show("TForm_Language")
+        } else if event.contains("RecordsClick") { show("TForm_Records")
+        } else if event.contains("StartClick") { show("TForm_NewUser")
+        } else if event.contains("QuitClick") || event.contains("ExitClick") {
+            if screen == "TForm_Menu" { show("TForm_Start") }
+            else if screen.hasSuffix("Menu") || screen == "TForm_Start" { show("TForm_Menu") }
+            else { show("TForm_" + section + "Menu") }
+        } else { notice("Эта функция оригинала ещё не подключена в проверочной сборке.") }
+    }
+    // Ported from 004e96bc, 004e98f4, 004e9c04/20/3c and 004e9d2c.
+    // Food ordering in the original data table at 0054d838 is 1...41.
+    func updateFoodPage() {
+        for slot in 1...18 {
+            guard let node = root.find("DIBButton\(slot)") else { continue }
+            let id = pageStart + slot - 1
+            node.properties["Visible"] = id <= 41
+            if id <= 41, let a = food[String(id)]?["button"] { replaceAsset(slot + 5, a) }
+        }
+        root.find("DIBButton_Left")?.properties["Visible"] = pageStart > 1
+        root.find("DIBButton_Right")?.properties["Visible"] = pageStart + 18 <= 41
+        needsDisplay = true
+    }
+    func replaceAsset(_ index: Int, _ value: Any) {
+        guard var array = lists["DIBVIL_General"], array.indices.contains(index) else { return }
+        array[index] = value; lists["DIBVIL_General"] = array
+    }
+    func selectFood(_ id: Int, play: Bool = true) {
+        guard (1...41).contains(id), let item = food[String(id)] else { return }
+        selectedFood = id
+        let newPage = ((id - 1) / 18) * 18 + 1
+        if pageStart != newPage { pageStart = newPage; updateFoodPage() }
+        for (index, key) in [(1,"source"),(2,"target"),(3,"picture")] {
+            if let a = item[key] { replaceAsset(index, a) }
+        }
+        for name in ["DIBI_Source", "DIBI_Target", "DIBI_Picture"] { root.find(name)?.properties["Visible"] = true }
+        needsDisplay = true
+        if play { playFood(["m", "f"]) }
+    }
+    func playFood(_ voices: [String]) {
+        guard selectedFood > 0 else { return }
+        audio?.stop(); audioGeneration += 1
+        audioQueue = voices.map { "\($0)fd\(selectedFood).aif" }
+        playNextAudio()
+    }
+    func playNextAudio() {
+        guard !audioQueue.isEmpty else {
+            if let done = audioCompletion { audioCompletion = nil; done(); return }
+            if sequential && otherPractice {
+                if practiceIndex+1 < practiceOrder.count {
+                    let generation = audioGeneration
+                    DispatchQueue.main.asyncAfter(deadline:.now()+0.6) { [weak self] in
+                        guard let self = self, self.sequential, self.audioGeneration == generation else { return }
+                        self.selectPractice(self.practiceIndex+1)
+                    }
+                } else { sequential = false }
+                return
+            }
+            if sequential && selectedFood < 41 {
+                let generation = audioGeneration
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+                    guard let self = self, self.sequential, self.audioGeneration == generation else { return }
+                    self.selectFood(self.selectedFood + 1)
+                }
+            } else { sequential = false }
+            return
+        }
+        do {
+            let name = audioQueue.removeFirst()
+            audio = try AVAudioPlayer(contentsOf: resources.appendingPathComponent("audio/" + name))
+            if let previous = speakingVoice { actors[previous]?.set("Idle") }
+            let voice = String(name.prefix(1)); speakingVoice = actors[voice] == nil ? nil : voice
+            actors[voice]?.set(name.contains("yes") ? "Yes" : (name.contains("no") ? "No" : "Speak"), duration: audio?.duration ?? 0)
+            audio?.delegate = self
+            if audio?.play() != true { audioCompletion = nil; gameBusy = false; notice("Не удалось воспроизвести запись.") }
+        } catch { sequential = false; audioCompletion = nil; gameBusy = false; notice("Не удалось прочитать запись: \(error.localizedDescription)") }
+    }
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        guard player === audio else { return }
+        guard flag else { sequential = false; audioQueue = []; audioCompletion = nil; gameBusy = false; return }
+        let generation = audioGeneration
+        let actor = speakingVoice.flatMap { actors[$0] }
+        let remaining = actor.map { max(0, $0.end - $0.start - (ProcessInfo.processInfo.systemUptime - $0.began)) } ?? 0
+        // Original waits for both the recorded sound and the reaction movie.
+        DispatchQueue.main.asyncAfter(deadline: .now() + remaining) { [weak self] in
+            guard let self = self, self.audioGeneration == generation else { return }
+            if let voice = self.speakingVoice { self.actors[voice]?.set("Idle") }; self.speakingVoice = nil
+            self.playNextAudio()
+        }
+    }
+    // Port of FoodHard's ten-question state machine (0050332c–00503ab4).
+    // Adaptive weights remain session-local until original profile storage is ported.
+    func startHardGame() {
+        section = "Food"; gameOrder = Array(hardScreens.indices).shuffled()
+        gameQuestion = 0; gameScore = 0; gameAsked = []; gameBusy = false
+        nextHardQuestion()
+    }
+    func nextHardQuestion() {
+        guard gameQuestion < gameOrder.count else { finishHardGame(); return }
+        let page = hardScreens[gameOrder[gameQuestion]]
+        guard let buttons = page["buttons"] as? [[Int]], let background = page["background"] else { return }
+        replaceAsset(0, background); gameChoices = buttons.map { $0[2] }
+        for i in 0..<8 {
+            let node = root.find("DIBBS_\(i+1)")
+            node?.properties["Visible"] = i < buttons.count
+            if i < buttons.count { node?.properties["Left"] = buttons[i][0]; node?.properties["Top"] = buttons[i][1] }
+        }
+        var candidates = gameChoices.filter { !gameAsked.contains($0) }
+        if candidates.isEmpty { candidates = gameChoices }
+        var draw = Int.random(in: 0..<candidates.reduce(0) { $0 + (weights[$1] ?? 100) })
+        gameAnswer = candidates.last!
+        for id in candidates {
+            draw -= weights[id] ?? 100
+            if draw < 0 { gameAnswer = id; break }
+        }
+        gameAsked.insert(gameAnswer); firstAttempt = true; gameBusy = false
+        for n in ["DIBI_Tick", "DIBI_Cross", "DIBI_Score", "Label_EndScore"] { root.find(n)?.properties["Visible"] = false }
+        root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
+        updateGameScore(); needsDisplay = true
+        if !gameTesting { later(0.5) { self.sayGameQuestion() } }
+    }
+    func later(_ delay: Double, _ action: @escaping () -> Void) {
+        let generation = gameGeneration
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard let self = self, self.isFoodGame, self.gameGeneration == generation else { return }
+            action()
+        }
+    }
+    func gameAudio(_ names: [String], then: @escaping () -> Void) {
+        if gameTesting { then(); return }
+        audio?.stop(); audioGeneration += 1; audioQueue = names; audioCompletion = then; playNextAudio()
+    }
+    func sayGameQuestion() {
+        guard gameQuestion < 10 else { return }
+        gameBusy = true
+        gameAudio(["ffd\(gameAnswer).aif"]) { self.gameBusy = false }
+    }
+    func updateGameScore() {
+        root.find("Label_Score")?.properties["Caption"] = String(gameScore); needsDisplay = true
+    }
+    func answerHardGame(_ slot: Int) {
+        guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot) else { return }
+        gameBusy = true
+        let correct = gameChoices[slot] == gameAnswer
+        if firstAttempt {
+            let weight = weights[gameAnswer] ?? 100
+            weights[gameAnswer] = correct ? max(1, weight * 71 / 100) : min(800, weight * 2)
+            firstAttempt = false
+        }
+        root.find(correct ? "DIBI_Tick" : "DIBI_Cross")?.properties["Visible"] = true
+        needsDisplay = true
+        if correct {
+            gameAudio(["fyes\(Int.random(in: 1...4)).aif"]) {
+                let advance = {
+                    self.gameQuestion += 1; self.nextHardQuestion()
+                }
+                self.incrementGamePoints(5) { if self.gameTesting { advance() } else { self.later(0.5, advance) } }
+            }
+        } else {
+            gameAudio(["ffd\(gameChoices[slot]).aif", "fno\(Int.random(in: 1...4)).aif"]) {
+                self.gameScore = max(0, self.gameScore - 2); self.updateGameScore()
+                let repeatQuestion = {
+                    self.root.find("DIBI_Cross")?.properties["Visible"] = false
+                    self.sayGameQuestion(); self.needsDisplay = true
+                }
+                if self.gameTesting { repeatQuestion() } else { self.later(0.5, repeatQuestion) }
+            }
+        }
+    }
+    func finishHardGame() {
+        gameBusy = true
+        for i in 1...8 { root.find("DIBBS_\(i)")?.properties["Visible"] = false }
+        if screen == "TForm_FoodHard", let base = forms["TForm_FoodHard"]?["imageLists"] as? [String: [Any]], let background = base["DIBVIL_General"]?.first { replaceAsset(0, background) }
+        for n in ["DIBI_Tick", "DIBI_Cross", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }
+        // Original FUN_004faf3c draws centered yellow text with a 5px black shadow
+        // directly on ScoreFront, then FUN_004fb050 grows/spins it for 1000ms.
+        for (name, x, y) in [("DIBI_Score", 359, 231), ("Label_EndScore", 436, 308)] {
+            root.find(name)?.properties["Visible"] = true
+            root.find(name)?.properties["Left"] = x; root.find(name)?.properties["Top"] = y
+        }
+        root.find("Label_EndScore")?.properties["Caption"] = String(gameScore)
+        root.find("Label_EndScore")?.properties["Visible"] = false
+        scoreAnimationStart = gameTesting ? nil : ProcessInfo.processInfo.systemUptime
+        if !gameTesting {
+            animateScore()
+            later(1) {
+                let voice = self.screen == "TForm_FoodHard" ? "f" : (self.easyVoice == "m" ? "f" : "m")
+                self.easyVoice = voice
+                self.root.find(voice == "m" ? "EtCM_MaleSpeaker" : "EtCM_FemaleSpeaker")?.properties["Visible"] = true
+                self.gameAudio(["\(voice)sc\(self.gameScore).aif"]) {
+                    self.later(1) {
+                        if self.gameScore >= 50 { self.gameAudio(["7wdone.mp3"]) { self.gameFinaleFinished = true } }
+                        else { self.gameFinaleFinished = true }
+                    }
+                }
+            }
+        }
+        needsDisplay = true
+    }
+    func animateScore() {
+        needsDisplay = true
+        if let start = scoreAnimationStart, ProcessInfo.processInfo.systemUptime - start < 1 {
+            later(1.0 / 60) { self.animateScore() }
+        }
+    }
+    func notice(_ message: String) {
+        guard let window = window else { pendingNotice = message; return }
+        let alert = NSAlert(); alert.messageText = "EuroTalk — проверочная сборка"; alert.informativeText = message
+        alert.addButton(withTitle: "Понятно"); alert.beginSheetModal(for: window)
+    }
+    func exportSnapshot(to path: String) throws {
+        let image = NSImage(size: NSSize(width: 1024, height: 768))
+        let old = frame
+        frame = NSRect(x: 0, y: 0, width: 1024, height: 768)
+        image.lockFocusFlipped(true); draw(bounds); image.unlockFocus(); frame = old
+        guard let tiff = image.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff), let data = rep.representation(using: .png, properties: [:]) else { return }
+        try data.write(to: URL(fileURLWithPath: path))
+    }
+}
+
+final class Delegate: NSObject, NSApplicationDelegate {
+    var window: NSWindow!
+    var course: CourseView!
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        do {
+            guard let resources = Bundle.main.resourceURL else { throw NSError(domain: "EuroTalk", code: 2) }
+            course = try CourseView(resources: resources)
+            window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1024, height: 768), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            window.title = "EuroTalk Finnish — нативная проверочная сборка"
+            window.contentAspectRatio = NSSize(width: 1024, height: 768)
+            window.minSize = NSSize(width: 640, height: 500)
+            window.contentView = course; window.center()
+            let menu = NSMenu(); let appItem = NSMenuItem(); menu.addItem(appItem)
+            let appMenu = NSMenu(); appItem.submenu = appMenu
+            appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+            let screenItem = NSMenuItem(title: "Проверка экранов", action: nil, keyEquivalent: "");menu.addItem(screenItem)
+            let screens = NSMenu();screenItem.submenu = screens
+            for name in course.forms.keys.sorted() {
+                let item = NSMenuItem(title: name.replacingOccurrences(of: "TForm_", with: ""), action: #selector(selectScreen(_:)), keyEquivalent: "")
+                item.target = self; item.representedObject = name;screens.addItem(item)
+            }
+            NSApp.mainMenu = menu
+            let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--practice-audio-test"), args.count > i+1 { startPracticeAudioCheck(target:URL(fileURLWithPath:args[i+1])); return }
+            if let i = args.firstIndex(of:"--finale-test"), args.count > i+1 {
+                let target = URL(fileURLWithPath:args[i+1]); course.gameTesting = true
+                course.show("TForm_FoodEasy"); course.gameTesting = false
+                course.easyCollected = Array(1...10); course.gameQuestion = 10; course.gameScore = 50
+                course.showEasyPot()
+                let started = ProcessInfo.processInfo.systemUptime
+                Timer.scheduledTimer(withTimeInterval:0.05,repeats:true) { timer in
+                    let elapsed = ProcessInfo.processInfo.systemUptime-started
+                    if self.course.gameFinaleFinished || elapsed > 90 {
+                        timer.invalidate()
+                        let result: [String:Any] = ["status":self.course.gameFinaleFinished ? "passed" : "failed", "elapsedSeconds":elapsed,"score":self.course.gameScore,"realCauldronScoreAndCongratulations":true]
+                        if let data = try? JSONSerialization.data(withJSONObject:result,options:.prettyPrinted) { try? data.write(to:target) }
+                        NSApp.terminate(nil)
+                    }
+                }
+                return
+            }
+            if let i = args.firstIndex(of: "--timed-test"), args.count > i+1 {
+                let target = URL(fileURLWithPath:args[i+1])
+                course.show("TForm_FoodEasy")
+                let started = ProcessInfo.processInfo.systemUptime
+                var answered = false
+                Timer.scheduledTimer(withTimeInterval:0.05,repeats:true) { timer in
+                    if !answered && !self.course.gameBusy {
+                        answered = true
+                        self.course.answerEasyGame(self.course.gameChoices.firstIndex(of:self.course.gameAnswer)!)
+                    }
+                    let elapsed = ProcessInfo.processInfo.systemUptime - started
+                    if self.course.gameQuestion == 1 || elapsed > 60 {
+                        timer.invalidate()
+                        let ok = self.course.gameQuestion == 1 && self.course.gameScore == 5
+                        let result: [String:Any] = ["status":ok ? "passed" : "failed", "elapsedSeconds":elapsed,"question":self.course.gameQuestion,"score":self.course.gameScore,"realAudioAndTimers":true]
+                        if let data = try? JSONSerialization.data(withJSONObject:result,options:.prettyPrinted) { try? data.write(to:target) }
+                        NSApp.terminate(nil)
+                    }
+                }
+                return
+            }
+            if let i = args.firstIndex(of: "--self-test"), args.count > i+1 {
+                try runChecks(folder: URL(fileURLWithPath: args[i+1])); try runPracticeChecks(folder: URL(fileURLWithPath: args[i+1])); NSApp.terminate(nil); return
+            }
+            if let i = args.firstIndex(of: "--snapshot"), args.count > i+2 {
+                course.show(args[i+1]);try course.exportSnapshot(to: args[i+2]);NSApp.terminate(nil);return
+            }
+            window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps: true)
+        } catch { fputs("EuroTalk: \(error)\n", stderr);NSApp.terminate(nil) }
+    }
+    func runChecks(folder: URL) throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        func require(_ condition: Bool, _ message: String) throws {
+            if !condition { throw NSError(domain: "EuroTalk.Test", code: 1, userInfo: [NSLocalizedDescriptionKey: message]) }
+        }
+        try course.exportSnapshot(to: folder.appendingPathComponent("menu.png").path)
+        guard let section = course.root.find("DIBIS_Sect2") else { throw NSError(domain: "Test", code: 2) }
+        course.activate(section); try require(course.screen == "TForm_FoodMenu", "Food menu navigation")
+        try course.exportSnapshot(to: folder.appendingPathComponent("food-menu.png").path)
+        guard let practice = course.root.find("DIBBS_Practice") else { throw NSError(domain: "Test", code: 3) }
+        course.activate(practice); try require(course.screen == "TForm_FoodPractice", "Practice navigation")
+        try require(course.root.find("DIBButton18")?.visible == true, "First page contains 18 choices")
+        try require(course.root.find("DIBButton_Left")?.visible == false, "First page has no previous arrow")
+        for id in 1...41 {
+            course.selectFood(id, play: false)
+            try require(course.selectedFood == id, "Selected food ID")
+            try require(course.pageStart == ((id-1)/18)*18+1, "Page boundary")
+            for voice in ["m", "f"] {
+                let player = try AVAudioPlayer(contentsOf: course.resources.appendingPathComponent("audio/\(voice)fd\(id).aif"))
+                try require(player.duration > 0, "Audio duration")
+            }
+        }
+        try require(course.root.find("DIBButton5")?.visible == true && course.root.find("DIBButton6")?.visible == false, "Last page has exactly five choices")
+        try require(course.root.find("DIBButton_Right")?.visible == false, "Last page has no next arrow")
+        try course.exportSnapshot(to: folder.appendingPathComponent("food-last-page.png").path)
+        course.selectFood(1, play: false)
+        try course.exportSnapshot(to: folder.appendingPathComponent("food-first-word.png").path)
+        try require(course.actors.count == 2, "Both original actor movies loaded")
+        for actor in course.actors.values {
+            let idleLength = actor.end - actor.start
+            try require(actor.frameIndex(elapsed: 0) == actor.frameIndex(elapsed: idleLength * 2), "Idle palindrome returns to start")
+            try require(actor.frameIndex(elapsed: 0) != actor.frameIndex(elapsed: idleLength / 2), "Actor animation changes frames")
+            for index in 0..<actor.count {
+                try require(NSImage(contentsOf: actor.folder.appendingPathComponent(String(format: "%04d.png", index))) != nil, "Actor frame decodes")
+            }
+        }
+        course.gameTesting = true
+        course.show("TForm_FoodHard")
+        try require(course.gameOrder.count == 10 && Set(course.gameOrder).count == 10, "Each original screen appears once")
+        let wrong = course.gameChoices.firstIndex { $0 != course.gameAnswer }!
+        course.answerHardGame(wrong)
+        try require(course.gameScore == 0 && course.gameQuestion == 0 && !course.gameBusy, "Wrong answer clamps at zero and repeats")
+        try course.exportSnapshot(to: folder.appendingPathComponent("food-hard.png").path)
+        for question in 0..<10 {
+            try require(course.gameQuestion == question, "Question advances exactly once")
+            if question == 1 {
+                course.answerHardGame(course.gameChoices.firstIndex { $0 != course.gameAnswer }!)
+                try require(course.gameScore == 3, "Wrong answer deducts two points")
+            }
+            course.answerHardGame(course.gameChoices.firstIndex(of: course.gameAnswer)!)
+        }
+        try require(course.gameQuestion == 10 && course.gameScore == 48, "Ten-question final score")
+        try require(course.root.find("Label_EndScore")?.string("Caption") == "48", "Final score displayed")
+        try require(course.root.find("DIBBS_1")?.visible == false, "Final answers hidden")
+        try course.exportSnapshot(to: folder.appendingPathComponent("food-hard-score.png").path)
+        for name in ["bing.wav", "7wdone.mp3"] + (1...6).map({ "pot\($0).wav" }) + (0...50).flatMap({ ["msc\($0).aif", "fsc\($0).aif"] }) {
+            let player = try AVAudioPlayer(contentsOf:course.resources.appendingPathComponent("audio/"+name))
+            try require(player.duration > 0, "Easy sound decodes: " + name)
+        }
+        for id in 1...41 {
+            for key in ["small", "shelf"] {
+                let asset = course.easyAssets[String(id)]?[key] as? [String:Any]
+                try require(asset?["file"] as? String != nil, "Easy item resource exists")
+                let image = NSImage(contentsOf:course.resources.appendingPathComponent("assets/" + (asset!["file"] as! String)))
+                try require(image != nil, "Easy item resource decodes")
+            }
+        }
+        course.show("TForm_FoodMenu")
+        course.activate(course.root.find("DIBBS_Easy")!)
+        try require(course.screen == "TForm_FoodEasy", "Easy game menu navigation")
+        try require(course.gameChoices.count == 4 && Set(course.gameChoices).count == 4, "Four distinct choices")
+        try course.exportSnapshot(to:folder.appendingPathComponent("food-easy.png").path)
+        for question in 0..<10 {
+            try require(course.gameQuestion == question && !course.gameBusy, "Easy question unlocked")
+            if question == 0 || question == 1 {
+                course.answerEasyGame(course.gameChoices.firstIndex { $0 != course.gameAnswer }!)
+                try require(course.gameScore == (question == 0 ? 0 : 3), "Easy penalty and zero clamp")
+            }
+            course.answerEasyGame(course.gameChoices.firstIndex(of:course.gameAnswer)!)
+        }
+        try require(course.gameScore == 48 && course.gameQuestion == 10, "Easy final score")
+        try require(Set(course.easyCollected).count == 10, "Ten distinct collected foods")
+        try require(course.root.find("DIBI_Drop10")?.visible == false, "Final cauldron item removed")
+        try course.exportSnapshot(to:folder.appendingPathComponent("food-easy-score.png").path)
+        for name in ["TForm_Menu", "TForm_FoodMenu", "TForm_FoodPractice", "TForm_FoodEasy", "TForm_FoodHard"] {
+            course.show(name)
+            try require(course.helpContent() != nil, "Original help image decodes: " + name)
+            let question = course.gameQuestion, score = course.gameScore
+            course.showHelp()
+            try require(course.helpPanel != nil, "Help sheet opens")
+            if name == "TForm_FoodEasy", let view = course.helpPanel?.contentView {
+                let image = NSImage(size:view.bounds.size)
+                image.lockFocusFlipped(true); view.draw(view.bounds); image.unlockFocus()
+                if let tiff = image.tiffRepresentation, let rep = NSBitmapImageRep(data:tiff), let png = rep.representation(using:.png, properties:[:]) {
+                    try png.write(to:folder.appendingPathComponent("food-easy-help.png"))
+                }
+            }
+            course.closeOriginalHelp()
+            try require(course.helpPanel == nil && course.screen == name && course.gameQuestion == question && course.gameScore == score, "Help closes without resetting course")
+        }
+        let report: [String: Any] = ["status":"passed", "formsLoaded":course.forms.count, "foodItems":41, "audioFilesDecoded":82, "actorFramesDecoded": course.actors.values.reduce(0) { $0 + $1.count }, "easyGameQuestions":10, "hardGameQuestions":10, "hardGameWrongAndCorrectPaths":true, "architecture":"arm64", "fullCourseParityVerified":false]
+        try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]).write(to: folder.appendingPathComponent("checks.json"))
+        print("Native checks passed: food practice, both ten-question games, scoring, 668 actor frames.")
+    }
+    @objc func selectScreen(_ sender: NSMenuItem) { if let name = sender.representedObject as? String { course.show(name) } }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}

@@ -1,0 +1,5 @@
+on mouseup
+hide me
+click at the loc of me
+show me
+end mouseup

@@ -1,0 +1,26 @@
+
+
+on mouseenter
+show cd grc ("h" & the short name of me)
+end mouseenter
+
+on mousedown
+show cd grc ("p" & the short name of me)
+end mousedown
+
+on mouseleave
+hide cd grc ("p" & the short name of me)
+hide cd grc ("h" & the short name of me)
+end mouseleave
+
+on mouseup
+global seqstatus
+hide cd grc ("p" & the short name of me)
+hide cd grc ("H" & the short name of me)
+lock screen
+put "false" into seqstatus
+idle
+hide bg grc "autostop"
+go next cd
+unlock screen
+end mouseup 

@@ -1,0 +1,40 @@
+inherited Form_MultiStart: TForm_MultiStart
+  Left = 253
+  Top = 199
+  Caption = "Form_MultiStart"
+  OldCreateOrder = true
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    inherited DIBI_Disk: TDIBImage
+      Left = 172
+      Top = 228
+    end
+    inherited DIBI_Mask: TDIBImage
+      Left = 142
+      Top = 209
+    end
+    inherited DIBI_Label: TDIBImage
+      Left = 204
+      Top = 297
+    end
+    inherited DIBBS_Records: TDIBButtonStrip
+      Visible = false
+    end
+    inherited DIBBS_Licence: TDIBButtonStrip
+      Visible = false
+    end
+    inherited DIBBS_Information: TDIBButtonStrip
+      Visible = false
+    end
+    inherited DIBBS_ReadMe: TDIBButtonStrip
+      Visible = false
+    end
+    inherited ListBox_Lang: TListBox
+      Left = 588
+      Top = 191
+      Width = 288
+      Height = 374
+    end
+  end
+end

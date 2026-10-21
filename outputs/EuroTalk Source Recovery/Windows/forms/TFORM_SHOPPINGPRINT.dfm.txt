@@ -1,0 +1,28 @@
+inherited Form_ShoppingPrint: TForm_ShoppingPrint
+  Left = -50
+  Top = 233
+  Caption = "Form_ShoppingPrint"
+  OldCreateOrder = true
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited DIBImageContainer1: TDIBImageContainer
+    inherited DIBI_Image: TDIBImage
+      Left = 218
+      Width = 189
+      Height = 148
+      DIBImageList = "DIBVIL_Specific"
+      IndexMain.DIBImageList = "DIBVIL_Specific"
+      Scale = {"extended80_hex": "00000000000000ec0440"}
+    end
+    inherited DIBI_Section: TDIBImage
+      DIBImageList = "DIBVIL_Specific"
+      IndexMain.DIBImageList = "DIBVIL_Specific"
+    end
+  end
+  object DIBVIL_Specific: TDIBVolatileImageList
+    DIBImages = {"collection": [{"position": null, "properties": {"DisplayName": "Section", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 57, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 57, "DIB.FilePath": "Interface\\Common\\Print\\sections\\s8.PNG", "DIB.AutoLoad": true, "DIB.Data": {"binary": "binary/TFORM_SHOPPINGPRINT_001.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}, {"position": null, "properties": {"DisplayName": "Image", "DIB.Angle": 0, "DIB.AutoSize": false, "DIB.Height": 250, "DIB.Masked": false, "DIB.Opacity": 255, "DIB.Scale": {"extended80_hex": "00000000000000c80540"}, "DIB.Transparent": false, "DIB.TransparentColor": 33554431, "DIB.TransparentMode": "tmAuto", "DIB.Width": 320, "DIB.FilePath": "Interface\\Shopping\\Images\\1.PNG", "DIB.AutoLoad": false, "DIB.Data": {"binary": "binary/TFORM_SHOPPINGPRINT_002.bin", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}]}
+    FileRoot = "C:\\EuroTalk\\TalkNowPlus\\Release\\Data"
+    Left = 19
+    Top = 277
+  end
+end

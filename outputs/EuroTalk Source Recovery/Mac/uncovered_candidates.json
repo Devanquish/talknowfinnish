@@ -1,0 +1,226 @@
+[
+  {
+    "offset": 1806741,
+    "text": "on mouseenter\r"
+  },
+  {
+    "offset": 1806821,
+    "text": "on mousedown\r"
+  },
+  {
+    "offset": 1806941,
+    "text": "on mouseleave\r"
+  },
+  {
+    "offset": 1807064,
+    "text": "on mouseup\r"
+  },
+  {
+    "offset": 1807422,
+    "text": "on printpages\r"
+  },
+  {
+    "offset": 24065419,
+    "text": "on closecard \r"
+  },
+  {
+    "offset": 25914891,
+    "text": "on closecard \r"
+  },
+  {
+    "offset": 96140288,
+    "text": "on mouseDown\r"
+  },
+  {
+    "offset": 96168161,
+    "text": "on a network.\r"
+  },
+  {
+    "offset": 96168245,
+    "text": "on a network.\r"
+  },
+  {
+    "offset": 113464204,
+    "text": "on to the version as string\r"
+  },
+  {
+    "offset": 113464245,
+    "text": "on is not greater than or equal to the required_version then\r"
+  },
+  {
+    "offset": 113464345,
+    "text": "on error\r"
+  },
+  {
+    "offset": 113685920,
+    "text": "on startup\r"
+  },
+  {
+    "offset": 113686778,
+    "text": "on hiderecpanel\r"
+  },
+  {
+    "offset": 113686997,
+    "text": "on openURL tURL\r"
+  },
+  {
+    "offset": 113687163,
+    "text": "on ascopyfile sourcefile, destfile\r"
+  },
+  {
+    "offset": 113689268,
+    "text": "on copydatatohd\r"
+  },
+  {
+    "offset": 113690044,
+    "text": "on showrecpanel\r"
+  },
+  {
+    "offset": 113691396,
+    "text": "on mouseup\r"
+  },
+  {
+    "offset": 113691663,
+    "text": "on switchbackdrop\r"
+  },
+  {
+    "offset": 113692196,
+    "text": "on hideplaybackpanel\r"
+  },
+  {
+    "offset": 113692344,
+    "text": "on showplaybackpanel\r"
+  },
+  {
+    "offset": 113692492,
+    "text": "on setenvironment\r"
+  },
+  {
+    "offset": 113693314,
+    "text": "on getSysLang\r"
+  },
+  {
+    "offset": 113694069,
+    "text": "on openmovies\r"
+  },
+  {
+    "offset": 113695880,
+    "text": "on movieclick clickedrefnum, movtime, whereclick\r"
+  },
+  {
+    "offset": 113695990,
+    "text": "on man movie\r"
+  },
+  {
+    "offset": 113696154,
+    "text": "on woman movie\r"
+  },
+  {
+    "offset": 113696329,
+    "text": "on globe movie\r"
+  },
+  {
+    "offset": 113696462,
+    "text": "on spinglobe\r"
+  },
+  {
+    "offset": 113696788,
+    "text": "on stopglobe\r"
+  },
+  {
+    "offset": 113696970,
+    "text": "on arrowkey direction\r"
+  },
+  {
+    "offset": 113697002,
+    "text": "on is \"left\" then\r"
+  },
+  {
+    "offset": 113697235,
+    "text": "function shuffle thestring\r"
+  },
+  {
+    "offset": 113697489,
+    "text": "on closeproject\r"
+  },
+  {
+    "offset": 113697546,
+    "text": "on scripterror theerror\r"
+  },
+  {
+    "offset": 113697798,
+    "text": "on menukey which\r"
+  },
+  {
+    "offset": 113697995,
+    "text": "on watch\r"
+  },
+  {
+    "offset": 113698064,
+    "text": "on hand\r"
+  },
+  {
+    "offset": 113698132,
+    "text": "on changevoice\r"
+  },
+  {
+    "offset": 113698248,
+    "text": "on playfemaleidle\r"
+  },
+  {
+    "offset": 113698520,
+    "text": "on playmaleidle\r"
+  },
+  {
+    "offset": 113698777,
+    "text": "on playvideon\r"
+  },
+  {
+    "offset": 113699502,
+    "text": "on playvideoy\r"
+  },
+  {
+    "offset": 113700314,
+    "text": "function tc2frames tc\r"
+  },
+  {
+    "offset": 113700521,
+    "text": "function frames2tc f\r"
+  },
+  {
+    "offset": 113700905,
+    "text": "on playvideoq\r"
+  },
+  {
+    "offset": 113702463,
+    "text": "on newstudent\r"
+  },
+  {
+    "offset": 113703677,
+    "text": "on setfont\r"
+  },
+  {
+    "offset": 113704001,
+    "text": "on applyfont\r"
+  },
+  {
+    "offset": 113704828,
+    "text": "on readrecords\r"
+  },
+  {
+    "offset": 113705592,
+    "text": "on updaterecords\r"
+  },
+  {
+    "offset": 113706428,
+    "text": "on readFile S\r"
+  },
+  {
+    "offset": 113706538,
+    "text": "on getKey D, SI, TI, S\r"
+  },
+  {
+    "offset": 113706813,
+    "text": "on theend\r"
+  }
+]

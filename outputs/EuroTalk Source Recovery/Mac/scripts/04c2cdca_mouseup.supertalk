@@ -1,0 +1,17 @@
+on mouseup
+global score
+hide cd grc star
+--  set the rect of cd grc star to 445,120,522,195
+set the rect of cd grc star to 455,130,512,185
+hide cd fld "thescore"
+show cd grc "object10"
+show cd grc "cork" at 168,198
+wait 20 ticks
+play pop
+move cd grc "cork" to 168,-20 jump 20
+wait until the sound is "done"
+wait until the mouse is "down"
+hide cd fld "thescore"
+hide cd grc star
+hide cd grc "object10"
+end mouseup
