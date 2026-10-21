@@ -10540,5 +10540,222 @@
     "width": 380,
     "height": 500,
     "sourceSHA256": "0e303ee9647d16d537b0d3fabef84f57ef2c6f073b8c2b3d439dbf1ea17a445f"
+  },
+  "interface/colours/easy/cars/co1x.png|True": {
+    "source": "interface/colours/easy/cars/co1x.png",
+    "file": "75ac48cb0b3a13c2d542.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "4569b7733dc4b391569cd4df8e13fcf6b12399a674ee5540821e2f78b6bb7719"
+  },
+  "interface/colours/easy/cars/co2x.png|True": {
+    "source": "interface/colours/easy/cars/co2x.png",
+    "file": "466ed9bc06307866ddc2.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "527bffa2ed53b70e8a7b0c2fa1cba684c1d759a783dba6c4134e4a0b269d5105"
+  },
+  "interface/colours/easy/brushes/brush2.png|True": {
+    "source": "interface/colours/easy/brushes/brush2.png",
+    "file": "9de7e52a33eb11f0d2ce.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "cc35e46460194731c5a872dc30a9a0abe6f427142dadf42c2831384894f38aff"
+  },
+  "interface/colours/easy/cars/co3x.png|True": {
+    "source": "interface/colours/easy/cars/co3x.png",
+    "file": "ab30a73bd3926477e173.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "b62066ce1deb48e3c7977e2ad110e54dc5b762920c2a22624e68cde6c97bd06a"
+  },
+  "interface/colours/easy/brushes/brush3.png|True": {
+    "source": "interface/colours/easy/brushes/brush3.png",
+    "file": "cfc7e11e959f69ced941.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "03b996ca78ff4dd38f717796a0bc1e55f6727120b1d7c670392ebc21891d7107"
+  },
+  "interface/colours/easy/colours/co4.png|True": {
+    "source": "interface/colours/easy/colours/co4.png",
+    "file": "9b699457b402bc782a96.png",
+    "width": 128,
+    "height": 91,
+    "sourceSHA256": "739928afb0637b307e70036767aeb5460641b6cdd0f9a73c53f5a07ddc12eeec"
+  },
+  "interface/colours/easy/cars/co4x.png|True": {
+    "source": "interface/colours/easy/cars/co4x.png",
+    "file": "c112ae20c9aa87e074f8.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "75cdbe6e6375e4225f568e28beefefd0cb2ca820955b71d2c48878e8daaeb79c"
+  },
+  "interface/colours/easy/brushes/brush4.png|True": {
+    "source": "interface/colours/easy/brushes/brush4.png",
+    "file": "bec29994697a3bfb154e.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "36c3f18b56e88c2c2b3966aca5a05e43baaa599aa25a77fdf03cbac6edee6a92"
+  },
+  "interface/colours/easy/colours/co5.png|True": {
+    "source": "interface/colours/easy/colours/co5.png",
+    "file": "1fdec36be872b325924d.png",
+    "width": 128,
+    "height": 91,
+    "sourceSHA256": "0ba4bf3270db2f89b1f127cdc1a3d189822a3300a8dcc7a50bcefc589bc103ac"
+  },
+  "interface/colours/easy/cars/co5x.png|True": {
+    "source": "interface/colours/easy/cars/co5x.png",
+    "file": "46610ecfe41c0479eb2a.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "47e435cc95e9f5c86b7049c35cc03459912c699102fb2d4518a8ef9ed6a844f0"
+  },
+  "interface/colours/easy/brushes/brush5.png|True": {
+    "source": "interface/colours/easy/brushes/brush5.png",
+    "file": "8777691bdb5e5455d882.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "8eea0d88ea8691827be5ac51d06636d173172ae4efb53c37e1427119409ad05c"
+  },
+  "interface/colours/easy/cars/co6x.png|True": {
+    "source": "interface/colours/easy/cars/co6x.png",
+    "file": "bfd56ff94906368f48b7.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "36a1753c33fed017f786d819f334c165a2599235c04891173f58c279faa7b017"
+  },
+  "interface/colours/easy/brushes/brush6.png|True": {
+    "source": "interface/colours/easy/brushes/brush6.png",
+    "file": "62570dfb920c71b05ef6.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "68c69233f6bb675d493f7519e7959970b34f1cda1f256efe69f6d368541d8dbc"
+  },
+  "interface/colours/easy/colours/co7.png|True": {
+    "source": "interface/colours/easy/colours/co7.png",
+    "file": "1006366ac9970dea1db7.png",
+    "width": 128,
+    "height": 91,
+    "sourceSHA256": "a1ea10c108a9369d0a213c052bb82857c5c19f9712e56a5da55c08d3c57f55f0"
+  },
+  "interface/colours/easy/cars/co7x.png|True": {
+    "source": "interface/colours/easy/cars/co7x.png",
+    "file": "8f623858d936b03f0a8f.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "8bd6791880d991049ca3d47f86d426d1680944ec262b8f083e5ba909390b3d7b"
+  },
+  "interface/colours/easy/brushes/brush7.png|True": {
+    "source": "interface/colours/easy/brushes/brush7.png",
+    "file": "b4490813afdae0f1d7e1.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "7328f17c4e398eab62bcae274e8004d8da089c69e4132b4b9f755a28db240281"
+  },
+  "interface/colours/easy/colours/co8.png|True": {
+    "source": "interface/colours/easy/colours/co8.png",
+    "file": "337776b2fc4be57ecc78.png",
+    "width": 128,
+    "height": 91,
+    "sourceSHA256": "07a86f3ddf83a27741a67cb1d62decdfe19b1ccd2ab50f99ac72b2c55a040c44"
+  },
+  "interface/colours/easy/cars/co8x.png|True": {
+    "source": "interface/colours/easy/cars/co8x.png",
+    "file": "129b10cf9e1151060a94.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "d39f116d37569a2f01776fff3d1fcf5988323fb70fbba04db2f4c18a7ae42272"
+  },
+  "interface/colours/easy/brushes/brush8.png|True": {
+    "source": "interface/colours/easy/brushes/brush8.png",
+    "file": "6b7f02544bc212803b7c.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "263650ad1acb198a8dcd035cf159cf5a40d6a0fe76f483a54e418d676250ed32"
+  },
+  "interface/colours/easy/colours/co9.png|True": {
+    "source": "interface/colours/easy/colours/co9.png",
+    "file": "88f350ebd285a1551fe3.png",
+    "width": 128,
+    "height": 91,
+    "sourceSHA256": "3d81da7765645f265ae0258fd22e6aa1c8d457e4633aa2b906490cb47391005d"
+  },
+  "interface/colours/easy/cars/co9x.png|True": {
+    "source": "interface/colours/easy/cars/co9x.png",
+    "file": "e20a68c71a2f60771344.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "f3c1b3af5b222be28df448b98158f588a3ebbd958f5e1b9257febf87959ea112"
+  },
+  "interface/colours/easy/brushes/brush9.png|True": {
+    "source": "interface/colours/easy/brushes/brush9.png",
+    "file": "b1235f122fe6fb9f78bf.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "c2f565c245fd6050c6fbfaed8c20e8413978e8fead8b5d3823537bb8acfe6ed6"
+  },
+  "interface/colours/easy/colours/co10.png|True": {
+    "source": "interface/colours/easy/colours/co10.png",
+    "file": "144ba0dfefd206d0b110.png",
+    "width": 128,
+    "height": 91,
+    "sourceSHA256": "f2b214220a77728eb4b2df807257ea1ce719295d3845aea2269a2c06be7fc230"
+  },
+  "interface/colours/easy/cars/co10x.png|True": {
+    "source": "interface/colours/easy/cars/co10x.png",
+    "file": "54aba6be53507f0b6369.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "0d280ca8adada0e57f34197bdb8e138af8e90c9b705131d1b286c1e8991a09f1"
+  },
+  "interface/colours/easy/brushes/brush10.png|True": {
+    "source": "interface/colours/easy/brushes/brush10.png",
+    "file": "38852848aecc2e14df49.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "3f4219a2256cad2c953e62d02430d7605a5350ddc623208772c0f292dccae1a2"
+  },
+  "interface/colours/easy/colours/co11.png|True": {
+    "source": "interface/colours/easy/colours/co11.png",
+    "file": "583f25f81ee0d5ae0e06.png",
+    "width": 128,
+    "height": 91,
+    "sourceSHA256": "6f36ea655c9248e9bb313a4fb519d9a0fa19a822fcf9d84fc87c58b3643da3f2"
+  },
+  "interface/colours/easy/cars/co11x.png|True": {
+    "source": "interface/colours/easy/cars/co11x.png",
+    "file": "5ad51351560aee0b4b36.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "58436b8cee14e6530392666baf03e0dbe2d74f50841f8db816ec0cbedaff87f5"
+  },
+  "interface/colours/easy/brushes/brush11.png|True": {
+    "source": "interface/colours/easy/brushes/brush11.png",
+    "file": "f602ba884400db491614.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "434794ef198eac23e75db4d36f5a26d421ff06759513af5a73825527dab4cdcb"
+  },
+  "interface/colours/easy/colours/co12.png|True": {
+    "source": "interface/colours/easy/colours/co12.png",
+    "file": "b3b912141dd3a213a845.png",
+    "width": 128,
+    "height": 91,
+    "sourceSHA256": "86b7606e8033d0020c891bcb9e22e8a5a3e7929a46ff44dd7919a9535f29f884"
+  },
+  "interface/colours/easy/cars/co12x.png|True": {
+    "source": "interface/colours/easy/cars/co12x.png",
+    "file": "20ccf9c5a3dcc15ff880.png",
+    "width": 224,
+    "height": 229,
+    "sourceSHA256": "5505216900dbd1c28fb0c6fc80b9895c3609b0499b9d45af6536703a9f37962d"
+  },
+  "interface/colours/easy/brushes/brush12.png|True": {
+    "source": "interface/colours/easy/brushes/brush12.png",
+    "file": "0cb45f622ebcc97e450a.png",
+    "width": 198,
+    "height": 147,
+    "sourceSHA256": "c5dcc9baf6fefdd846b01e78f4618bb4924b301d9960c87eba505c6288a2bfb2"
   }
 }

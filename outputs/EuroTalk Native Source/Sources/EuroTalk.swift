@@ -100,6 +100,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     var audioGeneration = 0
     var audioCompletion: (() -> Void)?
     var easyAssets: [String: [String: Any]] = [:]
+    var coloursEasyAssets: [String: [String: Any]] = [:]
+    var coloursWeights: [Int:Int] = [:]
     var practice: [String:[String:Any]] = [:]
     var practiceTables: [String:[Int]] = [:]
     var practiceIndex = -1
@@ -145,9 +147,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         }
         animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
             guard let self = self, self.window?.isVisible == true else { return }
-            if self.screen.hasSuffix("Practice") || self.isFoodGame { self.needsDisplay = true }
+            if self.screen.hasSuffix("Practice") || self.isNativeGame { self.needsDisplay = true }
         }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { easyAssets = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("colours-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { coloursEasyAssets = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { practice = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice-tables.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { practiceTables = values }
         if let words = forms["TForm_WordsPractice"] { forms["TForm_PhrasesPractice"] = words }
@@ -172,6 +175,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         }
         if otherPractice { configurePractice() }
         if name == "TForm_FoodHard" { startHardGame() }
+        if name == "TForm_ColoursEasy" { startColoursEasy() }
         if name == "TForm_FoodEasy" { startEasyGame() }
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
         needsDisplay = true
@@ -243,10 +247,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
                     if let crop = cg.cropping(to: source) {
                         let sprite = NSImage(cgImage: crop, size: NSSize(width: w, height: h))
                         NSGraphicsContext.saveGraphicsState()
-                        if node.name == "DIBI_Questions" && isFoodGame {
+                        if node.name == "DIBI_Questions" && isNativeGame {
                             NSRect(x: frame.minX, y: frame.minY, width: frame.width * CGFloat(min(gameQuestion + 1, 10)) / 10, height: frame.height).clip()
                         }
-                        if node.name == "DIBI_Score" && isFoodGame, let start = scoreAnimationStart {
+                        if node.name == "DIBI_Score" && isNativeGame, let start = scoreAnimationStart {
                             let progress = min(1, max(0.001, (ProcessInfo.processInfo.systemUptime - start)))
                             let motion = NSAffineTransform()
                             motion.translateX(by: frame.midX, yBy: frame.midY)
@@ -265,7 +269,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
                             spriteFrame = NSRect(x:frame.midX-62.5,y:frame.midY-65,width:125,height:130)
                         }
                         sprite.draw(in: spriteFrame, from: .zero, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
-                        if node.name == "DIBI_Score" && isFoodGame {
+                        if node.name == "DIBI_Score" && isNativeGame {
                             let text = String(gameScore)
                             let font = NSFont(name: "Arial", size: 128)!
                             let size = text.size(withAttributes: [.font: font])
@@ -330,6 +334,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     func activate(_ node: Element) {
         let event = node.string("OnClick")
         if otherPractice && activatePractice(node) { return }
+        if screen == "TForm_ColoursEasy" {
+            if event == "ItemClick" { answerColoursEasy(Int(node.number("Tag"))-1); return }
+            if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
+                if !gameBusy { sayColoursQuestion(event.contains("MaleSpeaker") ? "m" : (event.contains("FemaleSpeaker") ? "f" : nil)) }; return
+            }
+        }
         if screen == "TForm_FoodEasy" {
             if event == "ItemClick" { answerEasyGame(Int(node.number("Tag"))-1); return }
             if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") {
@@ -365,6 +375,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
         } else if event.contains("PracticeClick") { show("TForm_" + section + "Practice")
         } else if event.contains("SpeakClick") { show("TForm_Speak")
         } else if event.contains("EasyClick") && section == "Food" { show("TForm_FoodEasy")
+        } else if event.contains("EasyClick") && section == "Colours" { show("TForm_ColoursEasy")
         } else if event.contains("HardClick") && section == "Food" { show("TForm_FoodHard")
         } else if event.contains("EasyClick") || event.contains("HardClick") {
             notice("Игра ещё переносится из оригинального кода. В этой проверочной сборке она пока не запускается.")
@@ -494,7 +505,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     func later(_ delay: Double, _ action: @escaping () -> Void) {
         let generation = gameGeneration
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
-            guard let self = self, self.isFoodGame, self.gameGeneration == generation else { return }
+            guard let self = self, self.isNativeGame, self.gameGeneration == generation else { return }
             action()
         }
     }
@@ -542,6 +553,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate {
     func finishHardGame() {
         gameBusy = true
         for i in 1...8 { root.find("DIBBS_\(i)")?.properties["Visible"] = false }
+        if screen == "TForm_ColoursEasy" {
+            for i in 1...4 { root.find("DIBI_Colour\(i)")?.properties["Visible"] = false }
+            for n in ["DIBI_Brush", "DIBI_Picture", "EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }
+        }
         if screen == "TForm_FoodHard", let base = forms["TForm_FoodHard"]?["imageLists"] as? [String: [Any]], let background = base["DIBVIL_General"]?.first { replaceAsset(0, background) }
         for n in ["DIBI_Tick", "DIBI_Cross", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }
         // Original FUN_004faf3c draws centered yellow text with a 5px black shadow

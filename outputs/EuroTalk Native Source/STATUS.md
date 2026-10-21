@@ -67,3 +67,8 @@ User priority: finish vocabulary/listening in every section, defer new games.
 Actual playback verification passed for all eight added sections: both voices followed by automatic advance (22.7 seconds total). Live UI verified Phrases menu → learning → first phrase → list scroll. Blue repeat button now replays the course entry while learner recording remains deferred.
 
 Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regression and all-section learning tests also pass from the read-only mounted image. SHA256 90830bb90441c3d53cba46b4cb0ef70c556d09ab2d5806568725f74801710da3.
+
+## 0.6 in development — Colours Easy
+- Reconstructed the Colours Easy question flow from Windows handlers 0051a400–0051ae64. The native screen now has four original colour choices, Finnish voice prompts, answer markers, adaptive weights, wrong-answer penalties, painted-car sequence and score finale.
+- Prepared all 12 original colour, car and brush variants from the user's disc. The brush switches through the original image-list frames 6, 7 and 8 before its movement toward the car.
+- This work is source-only. At the user's request, 0.6 has not been built or tested; the verified 0.5 app and DMG remain the usable preview. Timing and visual equivalence still need comparison with the original program.

@@ -1,7 +1,7 @@
 import AppKit
 
 extension CourseView {
-    var isFoodGame: Bool { screen == "TForm_FoodHard" || screen == "TForm_FoodEasy" }
+    var isNativeGame: Bool { ["TForm_FoodHard", "TForm_FoodEasy", "TForm_ColoursEasy"].contains(screen) }
     func startEasyGame() {
         section = "Food"; gameQuestion = 0; gameScore = 0; gameAsked = []
         easyCollected = []; easyVoice = "m"; nextEasyQuestion()
