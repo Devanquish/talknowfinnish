@@ -237,6 +237,28 @@ for n in range(1,25):
 (out/'practice.json').write_text(json.dumps(practice))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 
+# The original print forms specify the section artwork, picture family and item count.
+# Preserve the same item order and source/target text bitmaps for native printing.
+print_catalog={}
+for section in ['Words','Food','Colours','Phrases','Body','Numbers','Time','Shopping','Countries']:
+ form=compiled[f'TForm_{section}Print']
+ section_icon=form['imageLists']['DIBVIL_Specific'][0]
+ order=list(range(1,42)) if section=='Food' else [n for n in practice[section]['order'] if section!='Numbers' or n>0]
+ entries=[]
+ for n in order:
+  original=food[str(n)] if section=='Food' else practice[section]['items'][str(n)]
+  picture={'Body':f'interface/body/smallimages/fg{n}.png',
+           'Numbers':f'interface/numbers/smallimages/nu{n}.png',
+           'Time':f'interface/time/smallimages/t{n}.png',
+           'Countries':f'interface/countries/images/cy{n}.png'}.get(section)
+  item={key:original[key] for key in ['source','target']}
+  item['picture']=asset({'DIB.FilePath':picture,'DIB.Transparent':True}) if picture else original['picture']
+  assert all(item.values()),(section,n)
+  entries.append(item)
+ print_catalog[section]={'icon':section_icon,'items':entries}
+(out/'print.json').write_text(json.dumps(print_catalog))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
 # Dynamic original artwork for the next porting target, Colours Easy.
 # The form contains only a few initial frames; handlers load all 12 variants.
 colour_easy={}

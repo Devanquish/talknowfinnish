@@ -95,3 +95,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 ## 0.6 continuation — Body and Shopping hard modes
 - Reconstructed two additional native game routes from the original `interface/body/hard` and `interface/shopping/hard` data. Each uses ten original scenes, its own four-frame button art and `game.ini` coordinates, plus the corresponding Finnish recordings. Their ten-question scoring state currently shares the Food Hard implementation; this reuse is provisional because no distinct Body Hard or Shopping Hard form/handler was found in the recovered Windows executable.
 - All referenced scene art and spoken prompt files were found locally. Source typechecking and app packaging succeeded; gameplay and visual comparison were deferred at the user's request. The native source now has 18 game modes, but full one-to-one parity is not established.
+
+## 0.6 continuation — section printing
+- Connected the Print buttons in all nine study menus. Native macOS printing now builds multi-page sheets from the original printable page art, section icons, 274 original item pictures and their Russian/Finnish text images. Original Windows print form counts and print picture families determine the item selection; ten items are arranged on each page.
+- Every generated print-catalog image resolves to a prepared asset. Swift typechecking and app packaging succeeded, but print preview/paper output and exact original layout have not been visually compared at the user's request.

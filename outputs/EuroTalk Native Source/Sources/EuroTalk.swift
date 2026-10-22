@@ -592,6 +592,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         } else if event.contains("EasyClick") || event.contains("HardClick") {
             notice("Игра ещё переносится из оригинального кода. В этой проверочной сборке она пока не запускается.")
         } else if event.contains("HelpClick") { showHelp()
+        } else if event == "DIBBS_PrintClick" && screen.hasSuffix("Menu") { printStudySection()
         } else if event.contains("ActorClick") { show("TForm_Actor")
         } else if event.contains("AwardClick") { show("TForm_Award")
         } else if event.contains("LanguageClick") || event.contains("ChangeLangClick") { languageReturnScreen = screen; show("TForm_Language")
