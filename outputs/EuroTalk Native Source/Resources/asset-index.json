@@ -5410,6 +5410,174 @@
     "height": 768,
     "sourceSHA256": "e9ab17c373cb2b27ba9fc4f222e667de458fa43dfcdc97618976f38a1dca4b22"
   },
+  "interface/body/hard/button.png|True": {
+    "source": "interface/body/hard/button.png",
+    "file": "bb9f71028f1f94a28747.png",
+    "width": 168,
+    "height": 42,
+    "sourceSHA256": "042554cf1384e598393104074b44332a8054f6426e0c286612a9b4a93efe6ec4"
+  },
+  "interface/body/hard/screens/bg1.png|False": {
+    "source": "interface/body/hard/screens/bg1.png",
+    "file": "c2bceb94a1aebd38b102.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "aa9e7906d9e7f2c8d10154c3ae516fe9bc37f8cc4bbf77f573a4bda9a46d714f"
+  },
+  "interface/body/hard/bg.png|False": {
+    "source": "interface/body/hard/bg.png",
+    "file": "00d79ce6895c2ec7baa9.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "5cdd43ce42fa378a44f057d83a49b5ba5b7bb09e931883581cef7b8d3411c3b0"
+  },
+  "interface/body/hard/screens/bg2.png|False": {
+    "source": "interface/body/hard/screens/bg2.png",
+    "file": "e886e053ec30c960b0b1.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "2436da13b2cdfb64616f76cbda3844cb402a3c5c5ed9977414e5473f7f64f748"
+  },
+  "interface/body/hard/screens/bg3.png|False": {
+    "source": "interface/body/hard/screens/bg3.png",
+    "file": "97dea0f8e345501dae9d.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "e5b9a9292c6b1ec5a739394777a3d3f973f74fb23f760d91ccbdd1bdbe2406c1"
+  },
+  "interface/body/hard/screens/bg4.png|False": {
+    "source": "interface/body/hard/screens/bg4.png",
+    "file": "0bffe912479866ff9b27.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "ab2d2ca23fe722867eb4464dd6d3ee410d1c7e9584cd5eea4c258de8c6a432b5"
+  },
+  "interface/body/hard/screens/bg5.png|False": {
+    "source": "interface/body/hard/screens/bg5.png",
+    "file": "ec07fc6dbd89fb4e3b0a.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "1090e9f98384e152dc6c2de0fd82f9b07b972a9da0687a194504fed9e93bda07"
+  },
+  "interface/body/hard/screens/bg6.png|False": {
+    "source": "interface/body/hard/screens/bg6.png",
+    "file": "f11a0b33ad9cadc6c0c9.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "f0f1a4c4641b8fc3ce7816c5f4ef76218b3f5961ec343ca13d9c313608e09032"
+  },
+  "interface/body/hard/screens/bg7.png|False": {
+    "source": "interface/body/hard/screens/bg7.png",
+    "file": "d5f07dd3f7d2fcb94583.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "616b59231e140bb1ae48bb651790d6407896c10f2c98dba1c19a98841be597dc"
+  },
+  "interface/body/hard/screens/bg8.png|False": {
+    "source": "interface/body/hard/screens/bg8.png",
+    "file": "778058c0341fdf3b8f27.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "827033af889524ab6b457493132dd95e3db93dc2c30b69099403db7f1a8c206d"
+  },
+  "interface/body/hard/screens/bg9.png|False": {
+    "source": "interface/body/hard/screens/bg9.png",
+    "file": "11c7b1912bfa52a7a33b.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "21084655acb0a2f188a6ab38dbb4e9860f639e84350f3df2f81af1f6a45a8b19"
+  },
+  "interface/body/hard/screens/bg10.png|False": {
+    "source": "interface/body/hard/screens/bg10.png",
+    "file": "9cb7e45d8bb46ce02d9f.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "002389bcd0ccb7d36d30f90a43177ede9ea0352aa1b175eb810cb2d7cf27ebe6"
+  },
+  "interface/shopping/hard/button.png|True": {
+    "source": "interface/shopping/hard/button.png",
+    "file": "503367b0123e25b8e626.png",
+    "width": 212,
+    "height": 54,
+    "sourceSHA256": "b821f80a6e06896bae21434b4987cd9d4b1cfbc953e66d8fda5c5474c6663ef9"
+  },
+  "interface/shopping/hard/screens/bg1.png|False": {
+    "source": "interface/shopping/hard/screens/bg1.png",
+    "file": "61be2158e8e6956ec3b2.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "34d9f7ed406e1c8bfb6b36edd022700f26117f6421ff10b09ccddbbce4dfe788"
+  },
+  "interface/shopping/hard/bg.png|False": {
+    "source": "interface/shopping/hard/bg.png",
+    "file": "4f57e57e269e05058806.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "5cdd43ce42fa378a44f057d83a49b5ba5b7bb09e931883581cef7b8d3411c3b0"
+  },
+  "interface/shopping/hard/screens/bg2.png|False": {
+    "source": "interface/shopping/hard/screens/bg2.png",
+    "file": "bce694228a660a14310c.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "85a842280e42993241438cfeb29b12fb873a7e78e1bd22a2bb2b3dde2db17368"
+  },
+  "interface/shopping/hard/screens/bg3.png|False": {
+    "source": "interface/shopping/hard/screens/bg3.png",
+    "file": "902fd0a38d41ddecc419.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "ae651e84397f6d75388f4f6c3b4803541262b0690c57fadb5b97f719597f7d58"
+  },
+  "interface/shopping/hard/screens/bg4.png|False": {
+    "source": "interface/shopping/hard/screens/bg4.png",
+    "file": "f48c1dc5ec7587ec093b.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "1eed947909439c6cee045675955fce3cad7d8c1326e049f0dc159c960dec8d72"
+  },
+  "interface/shopping/hard/screens/bg5.png|False": {
+    "source": "interface/shopping/hard/screens/bg5.png",
+    "file": "6e7d64b46c0fc0af5e82.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "1e18a4a59ebaa357cae8adf1d183e71440e66ca15b6f2919f0dbceb6853f175a"
+  },
+  "interface/shopping/hard/screens/bg6.png|False": {
+    "source": "interface/shopping/hard/screens/bg6.png",
+    "file": "dd7d50bbc190c405ffd2.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "6df8b58f14941af1acfa4e228f8614b7f781c5b77cc8f2df9aa088271c694fa4"
+  },
+  "interface/shopping/hard/screens/bg7.png|False": {
+    "source": "interface/shopping/hard/screens/bg7.png",
+    "file": "86adf8f3218b5fcf2e7f.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "4f999b2a167d1f19adfe752fbc4f554096fc92728d98bf00201a895278810255"
+  },
+  "interface/shopping/hard/screens/bg8.png|False": {
+    "source": "interface/shopping/hard/screens/bg8.png",
+    "file": "30eb1a8c48f174d7452d.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "2d244ccfee040883b7bbcba448e1a0675bc00264717b9e660d2825ca8b959abd"
+  },
+  "interface/shopping/hard/screens/bg9.png|False": {
+    "source": "interface/shopping/hard/screens/bg9.png",
+    "file": "8a05359cb47c5b60e92c.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "ffcaae76dca56180bb850c70481b1ea67fd34b016c1e199b6992a88b4f1f337c"
+  },
+  "interface/shopping/hard/screens/bg10.png|False": {
+    "source": "interface/shopping/hard/screens/bg10.png",
+    "file": "ba0c2337b1194b028bd3.png",
+    "width": 1024,
+    "height": 768,
+    "sourceSHA256": "a409fca9e2099d59b11c9b539a43dcc763a9b934eba981d6550fee470e23c8cd"
+  },
   "interface/food/smallimages/fd11.png|True": {
     "source": "interface/food/smallimages/fd11.png",
     "file": "d2882dca9dc24fcccef4.png",

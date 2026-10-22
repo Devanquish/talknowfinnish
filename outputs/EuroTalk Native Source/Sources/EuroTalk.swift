@@ -131,6 +131,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var easyVoice = "m"
     var easyCollected: [Int] = []
     var hardScreens: [[String: Any]] = []
+    var foodHardScreens: [[String: Any]] = []
+    var bodyHardScreens: [[String: Any]] = []
+    var shoppingHardScreens: [[String: Any]] = []
     var gameOrder: [Int] = []
     var gameQuestion = 0
     var gameScore = 0
@@ -184,7 +187,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food.json")), let values = try? JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] { food = values }
-        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-hard.json")), let values = try? JSONSerialization.jsonObject(with: bytes) as? [[String: Any]] { hardScreens = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-hard.json")), let values = try? JSONSerialization.jsonObject(with: bytes) as? [[String: Any]] { hardScreens = values; foodHardScreens = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("body-hard.json")), let values = try? JSONSerialization.jsonObject(with: bytes) as? [[String: Any]] { bodyHardScreens = values }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("shopping-hard.json")), let values = try? JSONSerialization.jsonObject(with: bytes) as? [[String: Any]] { shoppingHardScreens = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/manifest.json")), let manifest = try? JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] {
             for (voice, metadata) in manifest { actors[voice] = ActorFrames(folder: resources.appendingPathComponent("video/" + voice), metadata: metadata) }
         }
@@ -210,6 +215,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { practice = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice-tables.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { practiceTables = values }
         if let words = forms["TForm_WordsPractice"] { forms["TForm_PhrasesPractice"] = words }
+        if let base = forms["TForm_FoodHard"] { forms["TForm_BodyHard"] = base; forms["TForm_ShoppingHard"] = base }
         loadLearnerProfiles()
         show("TForm_Menu")
     }
@@ -233,7 +239,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
         }
         if otherPractice { configurePractice() }
-        if name == "TForm_FoodHard" { startHardGame() }
+        if name == "TForm_FoodHard" { startHardGame(sectionName:"Food") }
+        if name == "TForm_BodyHard" { startHardGame(sectionName:"Body") }
+        if name == "TForm_ShoppingHard" { startHardGame(sectionName:"Shopping") }
         if name == "TForm_WordsHard" { startWordsHard() }
         if name == "TForm_WordsEasy" { startWordsEasy() }
         if name == "TForm_ColoursEasy" { startColoursEasy() }
@@ -537,7 +545,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                 if !gameBusy { sayEasyQuestion(event.contains("MaleSpeaker") ? "m" : (event.contains("FemaleSpeaker") ? "f" : nil)) }; return
             }
         }
-        if screen == "TForm_FoodHard" {
+        if ["TForm_FoodHard","TForm_BodyHard","TForm_ShoppingHard"].contains(screen) {
             if event == "ButtonClick" { answerHardGame(Int(node.number("Tag")) - 1); return }
             if event == "DIBButton_PlayClick" { if !gameBusy && gameQuestion < 10 { sayGameQuestion() }; return }
         }
@@ -578,7 +586,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         } else if event.contains("EasyClick") && section == "Time" { show("TForm_TimeEasy")
         } else if event.contains("HardClick") && section == "Time" { show("TForm_TimeHard")
         } else if event.contains("EasyClick") && section == "Body" { show("TForm_BodyEasy")
+        } else if event.contains("HardClick") && section == "Body" { show("TForm_BodyHard")
         } else if event.contains("EasyClick") && section == "Shopping" { show("TForm_ShoppingEasy")
+        } else if event.contains("HardClick") && section == "Shopping" { show("TForm_ShoppingHard")
         } else if event.contains("EasyClick") || event.contains("HardClick") {
             notice("Игра ещё переносится из оригинального кода. В этой проверочной сборке она пока не запускается.")
         } else if event.contains("HelpClick") { showHelp()
@@ -675,8 +685,19 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     }
     // Port of FoodHard's ten-question state machine (0050332c–00503ab4).
     // Adaptive weights remain session-local until original profile storage is ported.
-    func startHardGame() {
-        section = "Food"; gameOrder = Array(hardScreens.indices).shuffled()
+    var hardPrefix: String { section == "Body" ? "fg" : (section == "Shopping" ? "sh" : "fd") }
+    func hardWeight(_ id: Int) -> Int {
+        section == "Body" ? (bodyWeights[id] ?? 100) : (section == "Shopping" ? (shoppingWeights[id] ?? 100) : (weights[id] ?? 100))
+    }
+    func setHardWeight(_ id: Int, _ weight: Int) {
+        if section == "Body" { bodyWeights[id] = weight }
+        else if section == "Shopping" { shoppingWeights[id] = weight }
+        else { weights[id] = weight }
+    }
+    func startHardGame(sectionName: String = "Food") {
+        section = sectionName
+        hardScreens = sectionName == "Body" ? bodyHardScreens : (sectionName == "Shopping" ? shoppingHardScreens : foodHardScreens)
+        gameOrder = Array(hardScreens.indices).shuffled()
         gameQuestion = 0; gameScore = 0; gameAsked = []; gameBusy = false
         nextHardQuestion()
     }
@@ -684,18 +705,26 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         guard gameQuestion < gameOrder.count else { finishHardGame(); return }
         let page = hardScreens[gameOrder[gameQuestion]]
         guard let buttons = page["buttons"] as? [[Int]], let background = page["background"] else { return }
-        replaceAsset(0, background); gameChoices = buttons.map { $0[2] }
+        replaceAsset(0, background)
+        if let button = page["button"] { replaceAsset(1,button) }
+        gameChoices = buttons.map { $0[2] }
         for i in 0..<8 {
             let node = root.find("DIBBS_\(i+1)")
             node?.properties["Visible"] = i < buttons.count
-            if i < buttons.count { node?.properties["Left"] = buttons[i][0]; node?.properties["Top"] = buttons[i][1] }
+            if i < buttons.count {
+                node?.properties["Left"] = buttons[i][0]; node?.properties["Top"] = buttons[i][1]
+                if let button = page["button"] as? [String: Any],
+                   let width = button["width"] as? Int, let height = button["height"] as? Int {
+                    node?.properties["Width"] = width / 4; node?.properties["Height"] = height
+                }
+            }
         }
         var candidates = gameChoices.filter { !gameAsked.contains($0) }
         if candidates.isEmpty { candidates = gameChoices }
-        var draw = Int.random(in: 0..<candidates.reduce(0) { $0 + (weights[$1] ?? 100) })
+        var draw = Int.random(in: 0..<candidates.reduce(0) { $0 + hardWeight($1) })
         gameAnswer = candidates.last!
         for id in candidates {
-            draw -= weights[id] ?? 100
+            draw -= hardWeight(id)
             if draw < 0 { gameAnswer = id; break }
         }
         gameAsked.insert(gameAnswer); firstAttempt = true; gameBusy = false
@@ -718,7 +747,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     func sayGameQuestion() {
         guard gameQuestion < 10 else { return }
         gameBusy = true
-        gameAudio(["ffd\(gameAnswer).aif"]) { self.gameBusy = false }
+        gameAudio(["f\(hardPrefix)\(gameAnswer).aif"]) { self.gameBusy = false }
     }
     func updateGameScore() {
         root.find("Label_Score")?.properties["Caption"] = String(gameScore); needsDisplay = true
@@ -728,8 +757,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         if firstAttempt {
-            let weight = weights[gameAnswer] ?? 100
-            weights[gameAnswer] = correct ? max(1, weight * 71 / 100) : min(800, weight * 2)
+            let weight = hardWeight(gameAnswer)
+            setHardWeight(gameAnswer,correct ? max(1, weight * 71 / 100) : min(800, weight * 2))
             firstAttempt = false
         }
         root.find(correct ? "DIBI_Tick" : "DIBI_Cross")?.properties["Visible"] = true
@@ -742,7 +771,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                 self.incrementGamePoints(5) { if self.gameTesting { advance() } else { self.later(0.5, advance) } }
             }
         } else {
-            gameAudio(["ffd\(gameChoices[slot]).aif", "fno\(Int.random(in: 1...4)).aif"]) {
+            gameAudio(["f\(hardPrefix)\(gameChoices[slot]).aif", "fno\(Int.random(in: 1...4)).aif"]) {
                 self.gameScore = max(0, self.gameScore - 2); self.updateGameScore()
                 let repeatQuestion = {
                     self.root.find("DIBI_Cross")?.properties["Visible"] = false
@@ -796,6 +825,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             root.find("DIBI_Arm")?.properties["Visible"] = false
         }
         if screen == "TForm_FoodHard", let base = forms["TForm_FoodHard"]?["imageLists"] as? [String: [Any]], let background = base["DIBVIL_General"]?.first { replaceAsset(0, background) }
+        if ["TForm_BodyHard","TForm_ShoppingHard"].contains(screen), let background = hardScreens.first?["base"] { replaceAsset(0,background) }
         for n in ["DIBI_Tick", "DIBI_Cross", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }
         // Original FUN_004faf3c draws centered yellow text with a 5px black shadow
         // directly on ScoreFront, then FUN_004fb050 grows/spins it for 1000ms.
@@ -809,7 +839,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if !gameTesting {
             animateScore()
             later(1) {
-                let voice = self.screen == "TForm_FoodHard" ? "f" : (self.easyVoice == "m" ? "f" : "m")
+                let voice = ["TForm_FoodHard","TForm_BodyHard","TForm_ShoppingHard"].contains(self.screen) ? "f" : (self.easyVoice == "m" ? "f" : "m")
                 self.easyVoice = voice
                 self.root.find(voice == "m" ? "EtCM_MaleSpeaker" : "EtCM_FemaleSpeaker")?.properties["Visible"] = true
                 let scoreRecording = self.screen.hasPrefix("TForm_Quiz") && self.gameScore > 50

@@ -1,7 +1,7 @@
 import AppKit
 
 extension CourseView {
-    var isNativeGame: Bool { ["TForm_FoodHard", "TForm_FoodEasy", "TForm_ColoursEasy", "TForm_ColoursHard", "TForm_WordsHard", "TForm_WordsEasy", "TForm_CountriesEasy", "TForm_CountriesHard", "TForm_NumbersEasy", "TForm_NumbersHard", "TForm_TimeEasy", "TForm_TimeHard", "TForm_BodyEasy", "TForm_ShoppingEasy", "TForm_QuizEasy", "TForm_QuizHard"].contains(screen) }
+    var isNativeGame: Bool { ["TForm_FoodHard", "TForm_BodyHard", "TForm_ShoppingHard", "TForm_FoodEasy", "TForm_ColoursEasy", "TForm_ColoursHard", "TForm_WordsHard", "TForm_WordsEasy", "TForm_CountriesEasy", "TForm_CountriesHard", "TForm_NumbersEasy", "TForm_NumbersHard", "TForm_TimeEasy", "TForm_TimeHard", "TForm_BodyEasy", "TForm_ShoppingEasy", "TForm_QuizEasy", "TForm_QuizHard"].contains(screen) }
     func startEasyGame() {
         section = "Food"; gameQuestion = 0; gameScore = 0; gameAsked = []
         easyCollected = []; easyVoice = "m"; nextEasyQuestion()

@@ -81,6 +81,17 @@ hard=[]
 for n in range(1,11):
  hard.append({'background':asset({'DIB.FilePath':f'interface/food/hard/screens/bg{n}.png'}), 'buttons':[list(map(int,v.split(','))) for k,v in cfg[f'screen{n}'].items()]})
 (out/'food-hard.json').write_text(json.dumps(hard))
+for section,folder in [('Body','body'),('Shopping','shopping')]:
+ cfg_extra=configparser.ConfigParser();cfg_extra.read(data/f'interface/{folder}/hard/game.ini')
+ button_asset=asset({'DIB.FilePath':f'interface/{folder}/hard/button.png','DIB.Transparent':True})
+ screens=[]
+ for n in range(1,11):
+  screens.append({'background':asset({'DIB.FilePath':f'interface/{folder}/hard/screens/bg{n}.png'}),
+                  'base':asset({'DIB.FilePath':f'interface/{folder}/hard/bg.png'}),
+                  'button':button_asset,
+                  'buttons':[list(map(int,v.split(','))) for k,v in cfg_extra[f'screen{n}'].items()]})
+ (out/f'{folder}-hard.json').write_text(json.dumps(screens))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 for src in (data/'targets/target13/common').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 easy={}

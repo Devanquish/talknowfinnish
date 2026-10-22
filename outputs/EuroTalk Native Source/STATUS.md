@@ -1,9 +1,9 @@
-# EuroTalk Finnish native reconstruction — 0.2, 2026-10-20
+# EuroTalk Finnish native reconstruction — development log
 
 This is an incomplete native Apple Silicon reconstruction, not a finished 1:1 port.
 No Wine, Windows executable, Rosetta, or emulator is used by the native application.
 
-## Implemented
+## Initial 0.2 implementation — 2026-10-20
 - Original Delphi form inheritance, artwork, sprite button states and menu navigation.
 - Food practice: all 41 original items, Russian/Finnish text, 82 Finnish recordings, pagination and sequential playback.
 - Food hard game: original ten scene backgrounds and game.ini button positions, randomized scene order, question choice, wrong-answer repetition, score floor 0, -2 wrong, +5 correct, end screen.
@@ -19,7 +19,7 @@ No Wine, Windows executable, Rosetta, or emulator is used by the native applicat
 - --self-test checks practice paging/audio, original movie frame decoding and idle frame selection, all ten hard-game questions, wrong/correct score paths and final display. Test output: ../../work/native/verification/checks.json.
 - Static rendering of 74 forms does NOT mean 74 functional screens.
 
-## Still required for one-to-one completion
+## Outstanding after 0.2
 - Games outside Food, Quiz and Speak (all nine learning sections are implemented in 0.5).
 - Full original profile management, persistent scores/awards, language/actor selection, microphone recording, print/help/settings.
 - Persistent results, awards and remaining end-of-game behavior outside Food.
@@ -87,6 +87,11 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - User requested no gameplay tests during this phase. Compiler checking and packaging are allowed as build work; no claim of gameplay validation is made for 0.6. The 0.5 DMG remains the last fully verified release.
 
 ### Work remaining for full parity
+- Reconstruct the Phrases Easy/Hard routes: their menu handlers exist in the recovered executable, but the supplied form set has no corresponding game forms or dedicated game art. The native menus currently show an unfinished-feature message.
 - Run systematic gameplay and visual/audio comparison against the original Windows version for every native game; resolve differences in random selection, animations, score effects, and transitions. In particular Quiz Hard timing and category weighting are still approximate.
 - Compare and correct the new Award, printing, language and Start behavior against the Windows program. Verify microphone recording/playback, user profiles and score/award calculations. The single-disc language chooser currently exposes Finnish only.
 - Produce and verify the final DMG from the completed app; test install and launch on the current macOS.
+
+## 0.6 continuation — Body and Shopping hard modes
+- Reconstructed two additional native game routes from the original `interface/body/hard` and `interface/shopping/hard` data. Each uses ten original scenes, its own four-frame button art and `game.ini` coordinates, plus the corresponding Finnish recordings. Their ten-question scoring state currently shares the Food Hard implementation; this reuse is provisional because no distinct Body Hard or Shopping Hard form/handler was found in the recovered Windows executable.
+- All referenced scene art and spoken prompt files were found locally. Source typechecking and app packaging succeeded; gameplay and visual comparison were deferred at the user's request. The native source now has 18 game modes, but full one-to-one parity is not established.
