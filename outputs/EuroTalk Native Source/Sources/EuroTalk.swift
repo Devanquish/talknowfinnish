@@ -245,6 +245,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
+        // Every original game form writes its current score from
+        // EtStateList1Stop.  Leaving mid-round therefore updates Records and
+        // Award too; finalization may write the same value again harmlessly.
+        if isNativeGame && name != screen { recordGameResult() }
         if name != "TForm_ChooseName" { removeNameEntry() }
         if name != "TForm_Start" && name != "TForm_StartNew" { removeStartDocument() }
         if name != "TForm_Award" {
