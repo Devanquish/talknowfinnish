@@ -262,7 +262,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         lists = raw["imageLists"] as? [String: [Any]] ?? [:]
         hovered = nil; pressed = nil
         if name == "TForm_Menu" { root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? "Ученик" }
-        if name == "TForm_Menu" { updateVolumeSlider(courseVolume) }
+        if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(name) { updateVolumeSlider(courseVolume) }
         if name == "TForm_Records" { configureRecordsScreen() }
         if name == "TForm_ChooseName" { configureNameEntry() }
         if name == "TForm_FoodPractice" {
@@ -484,19 +484,19 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     override func mouseExited(with event: NSEvent) { hovered = nil; needsDisplay = true }
     override func mouseDown(with event: NSEvent) {
         pressed = hit(event)?.name
-        if screen == "TForm_Menu", pressed == "DIBI_Slider" {
-            volumeSliderDragging = true; updateVolumeSlider(Float((point(event).x - 432) / 150))
+        if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(screen), pressed == "DIBI_Slider" {
+            volumeSliderDragging = true; updateVolumeSlider(Float((point(event).x - sliderMinimumX) / 150))
         }
         needsDisplay = true
     }
     override func mouseDragged(with event: NSEvent) {
         guard volumeSliderDragging else { return }
-        updateVolumeSlider(Float((point(event).x - 432) / 150))
+        updateVolumeSlider(Float((point(event).x - sliderMinimumX) / 150))
     }
     override func mouseUp(with event: NSEvent) {
         lastClickPoint = point(event)
         let node = hit(event); let chosen = pressed; pressed = nil; needsDisplay = true
-        if volumeSliderDragging { volumeSliderDragging = false; updateVolumeSlider(Float((lastClickPoint.x - 432) / 150)); return }
+        if volumeSliderDragging { volumeSliderDragging = false; updateVolumeSlider(Float((lastClickPoint.x - sliderMinimumX) / 150)); return }
         if let node = node, chosen == node.name { activate(node) }
     }
     override func keyDown(with event: NSEvent) {
@@ -755,9 +755,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         courseVolume = min(1,max(0,requested))
         UserDefaults.standard.set(courseVolume,forKey:"EuroTalkVolume")
         audio?.volume = courseVolume; speakPlayer?.volume = courseVolume; practicePlayer?.volume = courseVolume
-        root?.find("DIBI_Slider")?.properties["Left"] = Double(432 + Int(courseVolume * 150))
+        root?.find("DIBI_Slider")?.properties["Left"] = Double(sliderMinimumX + CGFloat(Int(courseVolume * 150)))
         needsDisplay = true
     }
+    // Recovered from the three DIBI_SliderMouseMove handlers: Menu runs
+    // from x=432…582, while Language and Actor use x=427…577.
+    var sliderMinimumX: CGFloat { screen == "TForm_Menu" ? 432 : 427 }
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         guard player === audio else { return }
         guard flag else { sequential = false; audioQueue = []; audioCompletion = nil; gameBusy = false; return }
