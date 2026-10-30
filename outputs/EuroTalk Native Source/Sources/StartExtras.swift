@@ -1,6 +1,22 @@
 import AppKit
 
 extension CourseView {
+    // TForm_Start moves these components from their off-screen design positions
+    // into the built-in Information box; its artwork already contains the text.
+    func showStartInformation() {
+        guard screen == "TForm_Start" || screen == "TForm_StartNew" else { return }
+        for name in ["DIBBS_Start", "DIBBS_Records", "DIBBS_Licence", "DIBBS_Information", "DIBBS_ReadMe", "DIBBS_ChangeLang", "DIBBS_iPodUpper", "DIBBS_iPodLower", "DIBBS_iPodMulti"] {
+            root.find(name)?.properties["Visible"] = false
+        }
+        root.find("DIBI_Box")?.properties["Visible"] = true
+        root.find("DIBI_Box")?.properties["Left"] = 0
+        root.find("DIBI_InfoBox")?.properties["Visible"] = true
+        root.find("DIBI_InfoBox")?.properties["Left"] = 688
+        root.find("DIBBS_BoxExit")?.properties["Visible"] = true
+        root.find("DIBBS_BoxExit")?.properties["Left"] = 976
+        needsDisplay = true
+    }
+
     func showOriginalDocument(_ filename: String, title: String) {
         guard helpPanel == nil, let window = window,
               let data = try? Data(contentsOf:resources.appendingPathComponent("docs/"+filename)) else {

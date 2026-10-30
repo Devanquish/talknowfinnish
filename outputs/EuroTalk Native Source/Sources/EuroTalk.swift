@@ -516,7 +516,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if learnerProfiles.isEmpty { requestNewLearnerName() }
             return
         }
-        if startScreen, event == "DIBBS_InformationClick" { showHelp(page:5); return }
+        if startScreen, event == "DIBBS_InformationClick" { showStartInformation(); return }
         if startScreen, event == "DIBBS_BoxExitClick" { show("TForm_StartNew"); return }
         if startScreen, event == "DIBBS_LicenceClick" { showOriginalDocument("Licence.rtf",title:"Лицензия EuroTalk"); return }
         if startScreen, event == "DIBBS_ReadMeClick" { showOriginalDocument("PCReadMe.rtf",title:"О программе EuroTalk"); return }
