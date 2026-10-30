@@ -178,6 +178,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var speakAnimationStart = 0.0
     var languageReturnScreen = "TForm_Menu"
     var audioExporting = false
+    var audioExportProgress = 0.0
 
     let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
     var onScreenChanged: ((String) -> Void)?
@@ -408,6 +409,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             paragraph.alignment = (node.string("Alignment") == "taCenter" || node.name == "Label_EndScore") ? .center : .left
             let color: NSColor = ["clRed": NSColor.red, "clWhite": .white, "clYellow": .yellow][node.string("Font.Color")] ?? .black
             title.draw(in: frame, withAttributes: [.font: font, .foregroundColor: color, .paragraphStyle: paragraph])
+        } else if node.kind == "TPanel" && screen == "TForm_iPod" {
+            NSColor(calibratedWhite:0.95,alpha:1).setFill(); frame.fill()
+            NSColor.darkGray.setStroke(); NSBezierPath(rect:frame).stroke()
+        } else if node.kind == "TProgressBar" && screen == "TForm_iPod" {
+            NSColor(calibratedWhite:0.82,alpha:1).setFill(); frame.fill()
+            let completed = NSRect(x:frame.minX+2,y:frame.minY+2,width:max(0,(frame.width-4)*audioExportProgress),height:max(0,frame.height-4))
+            NSColor(calibratedRed:0.18,green:0.48,blue:0.9,alpha:1).setFill(); completed.fill()
+            NSColor.darkGray.setStroke(); NSBezierPath(rect:frame).stroke()
         } else if node.kind == "TEtCuedMedia" {
             if node.name == "EtCM_Frank" {
                 if let started = frankStarted, frankFrameCount > 0 {

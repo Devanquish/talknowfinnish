@@ -13,6 +13,7 @@ extension CourseView {
         let tracks = exportTracks()
         guard !tracks.isEmpty else { notice("Не найдены записи курса для экспорта."); return }
         audioExporting = true
+        audioExportProgress = 0
         root.find("DIBBS_MP3")?.properties["Enabled"] = false
         root.find("DIBBS_iTunes")?.properties["Enabled"] = false
         needsDisplay = true
@@ -25,9 +26,14 @@ extension CourseView {
                     let output = destination.appendingPathComponent(file)
                     try? FileManager.default.removeItem(at:output)
                     try self.exportAudio(track.source,to:output)
+                    DispatchQueue.main.async {
+                        self.audioExportProgress = Double(index+1) / Double(tracks.count)
+                        self.needsDisplay = true
+                    }
                 }
                 DispatchQueue.main.async {
                     self.audioExporting = false
+                    self.audioExportProgress = 1
                     self.root.find("DIBBS_MP3")?.properties["Enabled"] = true
                     self.root.find("DIBBS_iTunes")?.properties["Enabled"] = true
                     self.needsDisplay = true
