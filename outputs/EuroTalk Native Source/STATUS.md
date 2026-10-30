@@ -113,3 +113,8 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — main-menu utilities
 - Restored the original main-menu web button and volume-slider interaction. The web button opens EuroTalk's site in the default macOS browser; volume follows the original slider range, applies to course, game and learner-recording playback, and is retained in user preferences. Swift typechecking succeeded; UI comparison remains deferred.
+
+## 0.6 continuation — saved adaptation and portable audio
+- Adaptive question weights are now saved per learner and section alongside records. A word answered incorrectly remains more likely to recur after the app is relaunched; a repeatedly correct word becomes less frequent. This replaces the earlier session-only implementation.
+- Restored the original later-version StartNew/iPod route. On macOS its MP3/iTunes choices use native AVFoundation to export the supplied original Finnish recordings as M4A to `Music/EuroTalk Finnish Audio`; the iTunes route also reveals that folder in Finder for adding it to the Music library. No Windows converter, external command, or emulator is used.
+- Source typechecking and packaging succeeded. The current `EuroTalk Finnish Native Preview 0.6.dmg` was recreated and its disk-image checksum is valid. Per the user's request, no interactive game, microphone, printing, or export run was performed in this stage.

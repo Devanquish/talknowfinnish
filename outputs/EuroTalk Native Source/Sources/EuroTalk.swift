@@ -177,6 +177,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var speakPlayer: AVAudioPlayer?
     var speakAnimationStart = 0.0
     var languageReturnScreen = "TForm_Menu"
+    var audioExporting = false
 
     let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
     var onScreenChanged: ((String) -> Void)?
@@ -486,15 +487,21 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if event == "DIBI_RThumbClick" { chooseActor(voice:"f",number:Int(node.number("Tag"))); configureActorScreen(); return }
         }
         if ["TForm_Actor","TForm_Award"].contains(screen), event.contains("ExitClick") { show("TForm_Menu"); return }
-        if screen == "TForm_Start", event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
-        if screen == "TForm_Start", event == "DIBBS_StartClick" {
+        let startScreen = ["TForm_Start", "TForm_StartNew"].contains(screen)
+        if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
+        if startScreen, event == "DIBBS_StartClick" {
             show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")
             if learnerProfiles.isEmpty { requestNewLearnerName() }
             return
         }
-        if screen == "TForm_Start", event == "DIBBS_InformationClick" { showHelp(page:5); return }
-        if screen == "TForm_Start", event == "DIBBS_LicenceClick" { showOriginalDocument("Licence.rtf",title:"Лицензия EuroTalk"); return }
-        if screen == "TForm_Start", event == "DIBBS_ReadMeClick" { showOriginalDocument("PCReadMe.rtf",title:"О программе EuroTalk"); return }
+        if startScreen, event == "DIBBS_InformationClick" { showHelp(page:5); return }
+        if startScreen, event == "DIBBS_LicenceClick" { showOriginalDocument("Licence.rtf",title:"Лицензия EuroTalk"); return }
+        if startScreen, event == "DIBBS_ReadMeClick" { showOriginalDocument("PCReadMe.rtf",title:"О программе EuroTalk"); return }
+        if startScreen, event == "DIBBS_iPodClick" { show("TForm_iPod"); return }
+        if screen == "TForm_iPod", event == "DIBBS_CancelClick" { show("TForm_StartNew"); return }
+        if screen == "TForm_iPod", event == "DIBBS_MP3Click" || event == "DIBBS_iTunesClick" {
+            exportCourseAudio(revealInFinder:event == "DIBBS_iTunesClick"); return
+        }
         if screen == "TForm_Menu", event == "DIBBS_WWWClick" {
             if let url = URL(string:"https://www.eurotalk.com") { NSWorkspace.shared.open(url) }
             return
@@ -630,8 +637,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         } else if event.contains("RecordsClick") { show("TForm_Records")
         } else if event.contains("StartClick") { show("TForm_NewUser"); requestNewLearnerName()
         } else if event.contains("QuitClick") || event.contains("ExitClick") {
-            if screen == "TForm_Menu" { show("TForm_Start") }
-            else if screen.hasSuffix("Menu") || screen == "TForm_Start" { show("TForm_Menu") }
+            if screen == "TForm_Menu" { show("TForm_StartNew") }
+            else if screen.hasSuffix("Menu") || ["TForm_Start", "TForm_StartNew"].contains(screen) { show("TForm_Menu") }
             else { show("TForm_" + section + "Menu") }
         } else { notice("Эта функция оригинала ещё не подключена в проверочной сборке.") }
     }
@@ -727,7 +734,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
     }
     // Port of FoodHard's ten-question state machine (0050332c–00503ab4).
-    // Adaptive weights remain session-local until original profile storage is ported.
+    // Adaptive weights are restored and saved per learner and course section.
     var hardPrefix: String { section == "Body" ? "fg" : (section == "Shopping" ? "sh" : "fd") }
     func hardWeight(_ id: Int) -> Int {
         section == "Body" ? (bodyWeights[id] ?? 100) : (section == "Shopping" ? (shoppingWeights[id] ?? 100) : (weights[id] ?? 100))
