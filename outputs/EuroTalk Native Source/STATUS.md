@@ -169,3 +169,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — duplicate learner names
 - Recovered `FUN_0054718c` called by the original name-confirmation handler. It only appends a typed name not already in the student list; a duplicate beeps and clears the field rather than entering that learner. Native entry now follows this distinction, while list selection and its double-click route remain the way to reopen an existing learner.
+
+## 0.6 continuation — actual MP3 audio export
+- Restored the semantic split of the original `TForm_iPod` actions. MP3 now writes genuine `.mp3` files through the bundled macOS `afconvert` AudioToolbox encoder and opens the destination folder after conversion, matching the original MP3/Explorer route. The Music/iTunes artwork retains a separate M4A export path for current macOS Music support; neither route uses Wine, Rosetta or a Windows converter.

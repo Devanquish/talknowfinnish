@@ -3,9 +3,9 @@ import AVFoundation
 
 extension CourseView {
     // TForm_iPod in the original wrote a male target-language recording for every
-    // lesson item. The native replacement uses the system AAC encoder and writes
-    // the same original recordings into a Finder-visible course folder.
-    func exportCourseAudio(revealInFinder: Bool) {
+    // lesson item.  Its MP3 button produces actual MPEG Layer 3 files; the
+    // iTunes path is retained as M4A for current macOS Music compatibility.
+    func exportCourseAudio(asMP3: Bool, revealInFinder: Bool) {
         guard !audioExporting else { return }
         let music = FileManager.default.urls(for:.musicDirectory,in:.userDomainMask).first
             ?? FileManager.default.urls(for:.desktopDirectory,in:.userDomainMask).first!
@@ -22,10 +22,11 @@ extension CourseView {
             do {
                 try FileManager.default.createDirectory(at:destination,withIntermediateDirectories:true)
                 for (index,track) in tracks.enumerated() {
-                    let file = String(format:"%03d %@ %02d.m4a",index+1,track.section,track.id)
+                    let file = String(format:"%03d %@ %02d.%@",index+1,track.section,track.id,asMP3 ? "mp3" : "m4a")
                     let output = destination.appendingPathComponent(file)
                     try? FileManager.default.removeItem(at:output)
-                    try self.exportAudio(track.source,to:output)
+                    if asMP3 { try self.exportMP3(track.source,to:output) }
+                    else { try self.exportM4A(track.source,to:output) }
                     DispatchQueue.main.async {
                         self.audioExportProgress = Double(index+1) / Double(tracks.count)
                         self.needsDisplay = true
@@ -38,7 +39,8 @@ extension CourseView {
                     self.root.find("DIBBS_iTunes")?.properties["Enabled"] = true
                     self.needsDisplay = true
                     if revealInFinder { NSWorkspace.shared.activateFileViewerSelecting([destination]) }
-                    self.notice("Экспортировано (tracks.count) исходных финских записей в «Музыка/EuroTalk Finnish Audio». Формат M4A поддерживается приложением «Музыка» и современными устройствами Apple.")
+                    let format = asMP3 ? "MP3" : "M4A"
+                    self.notice("Экспортировано \(tracks.count) исходных финских записей в «Музыка/EuroTalk Finnish Audio». Формат \(format).")
                 }
             } catch {
                 DispatchQueue.main.async {
@@ -64,7 +66,7 @@ extension CourseView {
         }
     }
 
-    private func exportAudio(_ source:URL,to output:URL) throws {
+    private func exportM4A(_ source:URL,to output:URL) throws {
         guard let export = AVAssetExportSession(asset:AVURLAsset(url:source),presetName:AVAssetExportPresetAppleM4A) else {
             throw NSError(domain:"EuroTalk",code:50,userInfo:[NSLocalizedDescriptionKey:"AAC encoder is unavailable"])
         }
@@ -75,6 +77,21 @@ extension CourseView {
         completion.wait()
         if export.status != .completed {
             throw export.error ?? NSError(domain:"EuroTalk",code:51,userInfo:[NSLocalizedDescriptionKey:"Audio conversion failed"])
+        }
+    }
+
+    private func exportMP3(_ source: URL, to output: URL) throws {
+        // afconvert is Apple's bundled AudioToolbox converter.  MPG3/.mp3 is
+        // listed by the local system as an encoder, so the button's artwork
+        // and the generated extension now describe the same real format.
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath:"/usr/bin/afconvert")
+        process.arguments = ["-f","MPG3","-d",".mp3",source.path,output.path]
+        let diagnostics = Pipe(); process.standardError = diagnostics
+        try process.run(); process.waitUntilExit()
+        guard process.terminationStatus == 0 else {
+            let message = String(data:diagnostics.fileHandleForReading.readDataToEndOfFile(),encoding:.utf8) ?? "MP3 conversion failed"
+            throw NSError(domain:"EuroTalk",code:52,userInfo:[NSLocalizedDescriptionKey:message])
         }
     }
 }

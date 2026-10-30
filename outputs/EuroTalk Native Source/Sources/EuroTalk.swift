@@ -651,7 +651,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         if screen == "TForm_iPod", event == "DIBBS_CancelClick" { show("TForm_StartNew"); return }
         if screen == "TForm_iPod", event == "DIBBS_MP3Click" || event == "DIBBS_iTunesClick" {
-            exportCourseAudio(revealInFinder:event == "DIBBS_iTunesClick"); return
+            // The original MP3 route opens its destination in Explorer after
+            // conversion.  Keep iTunes' Music-friendly M4A route separate.
+            exportCourseAudio(asMP3:event == "DIBBS_MP3Click",revealInFinder:true); return
         }
         if screen == "TForm_Menu", event == "DIBBS_WWWClick" {
             if let url = URL(string:"https://www.eurotalk.com") { NSWorkspace.shared.open(url) }
