@@ -100,6 +100,7 @@ extension CourseView {
         do {
             let player=try AVAudioPlayer(contentsOf:url)
             practicePlayer=player
+            player.volume=courseVolume
             root.find("DIBI_Playback")?.properties["Visible"] = true
             guard player.play() else { throw NSError(domain:"EuroTalk",code:4) }
             needsDisplay=true

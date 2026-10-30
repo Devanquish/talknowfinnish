@@ -88,6 +88,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var tracking: NSTrackingArea?
     var section = "Words"
     var pendingNotice: String?
+    var courseVolume: Float = UserDefaults.standard.object(forKey:"EuroTalkVolume") as? Float ?? 1
+    var volumeSliderDragging = false
     var food: [String: [String: Any]] = [:]
     var pageStart = 1
     var selectedFood = 0
@@ -238,6 +240,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         lists = raw["imageLists"] as? [String: [Any]] ?? [:]
         hovered = nil; pressed = nil
         if name == "TForm_Menu" { root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? "Ученик" }
+        if name == "TForm_Menu" { updateVolumeSlider(courseVolume) }
         if name == "TForm_Records" { configureRecordsScreen() }
         if name == "TForm_FoodPractice" {
             section = "Food"; pageStart = 1; selectedFood = 0; updateFoodPage()
@@ -439,10 +442,21 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if new != nil { NSCursor.pointingHand.set() } else { NSCursor.arrow.set() }
     }
     override func mouseExited(with event: NSEvent) { hovered = nil; needsDisplay = true }
-    override func mouseDown(with event: NSEvent) { pressed = hit(event)?.name; needsDisplay = true }
+    override func mouseDown(with event: NSEvent) {
+        pressed = hit(event)?.name
+        if screen == "TForm_Menu", pressed == "DIBI_Slider" {
+            volumeSliderDragging = true; updateVolumeSlider(Float((point(event).x - 432) / 150))
+        }
+        needsDisplay = true
+    }
+    override func mouseDragged(with event: NSEvent) {
+        guard volumeSliderDragging else { return }
+        updateVolumeSlider(Float((point(event).x - 432) / 150))
+    }
     override func mouseUp(with event: NSEvent) {
         lastClickPoint = point(event)
         let node = hit(event); let chosen = pressed; pressed = nil; needsDisplay = true
+        if volumeSliderDragging { volumeSliderDragging = false; updateVolumeSlider(Float((lastClickPoint.x - 432) / 150)); return }
         if let node = node, chosen == node.name { activate(node) }
     }
     override func keyDown(with event: NSEvent) {
@@ -478,6 +492,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if screen == "TForm_Start", event == "DIBBS_InformationClick" { showHelp(page:5); return }
         if screen == "TForm_Start", event == "DIBBS_LicenceClick" { showOriginalDocument("Licence.rtf",title:"Лицензия EuroTalk"); return }
         if screen == "TForm_Start", event == "DIBBS_ReadMeClick" { showOriginalDocument("PCReadMe.rtf",title:"О программе EuroTalk"); return }
+        if screen == "TForm_Menu", event == "DIBBS_WWWClick" {
+            if let url = URL(string:"https://www.eurotalk.com") { NSWorkspace.shared.open(url) }
+            return
+        }
         if otherPractice && activatePractice(node) { return }
         if screen == "TForm_CountriesEasy" {
             if event == "FlagClick" { answerCountriesEasy(Int(node.number("Tag")) - 1); return }
@@ -677,12 +695,20 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         do {
             let name = audioQueue.removeFirst()
             audio = try AVAudioPlayer(contentsOf: resources.appendingPathComponent("audio/" + name))
+            audio?.volume = courseVolume
             if let previous = speakingVoice { actors[previous]?.set("Idle") }
             let voice = String(name.prefix(1)); speakingVoice = actors[voice] == nil ? nil : voice
             actors[voice]?.set(name.contains("yes") ? "Yes" : (name.contains("no") ? "No" : "Speak"), duration: audio?.duration ?? 0)
             audio?.delegate = self
             if audio?.play() != true { audioCompletion = nil; gameBusy = false; notice("Не удалось воспроизвести запись.") }
         } catch { sequential = false; audioCompletion = nil; gameBusy = false; notice("Не удалось прочитать запись: \(error.localizedDescription)") }
+    }
+    func updateVolumeSlider(_ requested: Float) {
+        courseVolume = min(1,max(0,requested))
+        UserDefaults.standard.set(courseVolume,forKey:"EuroTalkVolume")
+        audio?.volume = courseVolume; speakPlayer?.volume = courseVolume; practicePlayer?.volume = courseVolume
+        root?.find("DIBI_Slider")?.properties["Left"] = Double(432 + Int(courseVolume * 150))
+        needsDisplay = true
     }
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         guard player === audio else { return }

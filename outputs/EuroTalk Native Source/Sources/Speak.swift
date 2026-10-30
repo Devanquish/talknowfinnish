@@ -71,6 +71,7 @@ extension CourseView {
         do {
             let player = try AVAudioPlayer(contentsOf:url)
             speakPlayer = player
+            player.volume = courseVolume
             if let actor = actor { actors[actor]?.set("Speak",duration:player.duration) }
             guard player.play() else { speakBusy = false; notice("Не удалось воспроизвести запись."); return }
             let generation = speakGeneration

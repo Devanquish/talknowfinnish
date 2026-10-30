@@ -110,3 +110,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — complete help artwork catalogue
 - Prepared all 39 numbered Russian help sheets from the supplied disc. The Phrases generic games now open sheets 25/26, Body Hard opens 31 and Shopping Hard opens 37; all referenced images resolve in the native resource bundle. Exact page mapping still awaits original-side comparison.
+
+## 0.6 continuation — main-menu utilities
+- Restored the original main-menu web button and volume-slider interaction. The web button opens EuroTalk's site in the default macOS browser; volume follows the original slider range, applies to course, game and learner-recording playback, and is retained in user preferences. Swift typechecking succeeded; UI comparison remains deferred.
