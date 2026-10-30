@@ -6,6 +6,9 @@ struct LearnerProfile: Codable {
     var createdAt: Date
     var lastUsed: Date
     var sessions: Int
+    // The persisted key is retained for compatibility with earlier native
+    // builds, but its values model the EXE score matrix: the most recent
+    // completed result for each course/mode, not a personal-best table.
     var bestScores: [String: Int]
     var adaptiveWeights: [String: [String: Int]]?
     var total: Int { bestScores.values.reduce(0,+) }
@@ -143,7 +146,10 @@ extension CourseView {
         if screen.hasPrefix("TForm_Quiz") { game = "\(screen)-\(quizCategory)" }
         else if ["TForm_WordsEasy","TForm_WordsHard"].contains(screen) { game = "\(screen)-\(section)" }
         else { game = screen }
-        learnerProfiles[index].bestScores[game] = max(gameScore,learnerProfiles[index].bestScores[game] ?? 0)
+        // FUN_00548b68 writes the supplied result directly into the
+        // [section, mode] matrix and recomputes the aggregate.  It does not
+        // compare against an earlier high score.
+        learnerProfiles[index].bestScores[game] = gameScore
         saveAdaptiveWeights(for:section,at:index)
         learnerProfiles[index].lastUsed = Date()
         saveLearnerProfiles()
