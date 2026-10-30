@@ -53,9 +53,9 @@ extension CourseView {
         awardAnimationSerial += 1
         awardScalePlayer?.stop(); awardEffectPlayer?.stop()
         // TForm_Award is a four-stage state list: 0→900, 900→1200,
-        // 1200→1500 and 1500→1800.  The total is bounded at the original
-        // complete-course score while the learner record retains its raw data.
-        let score = min(1800,currentLearner?.total ?? 0)
+        // 1200→1500 and 1500→1800.  1800 is the Perfect threshold, not a
+        // cap: the EXE preserves and displays any higher accumulated score.
+        let score = currentLearner?.total ?? 0
         root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? "Ученик"
         root.find("Label_Score")?.properties["Caption"] = "0"
         root.find("DIBI_YesNo")?.properties["Visible"] = true
@@ -104,7 +104,9 @@ extension CourseView {
     }
 
     private func advanceAwardStage(_ score: Int, from: Int, to: Int, scaleDuration: Double, medal: String?, effect: String?) {
-        let endpoint = min(score,to)
+        // GoldEntry uses the actual total (not min(total, 1800)); 1800 only
+        // selects the following Perfect state.
+        let endpoint = to == 1800 ? score : min(score,to)
         let duration = Double(max(0,endpoint-from)) * scaleDuration / 1800.0
         // Bronze/Silver/Gold state entries reveal their medal and play the
         // corresponding ding at the start of the following score interval.
