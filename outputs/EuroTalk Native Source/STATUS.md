@@ -151,3 +151,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — records viewport
 - Corrected Records-list arrow navigation from page jumps to the original one-row viewport movement. `FUN_005278e0` and `FUN_00527924` update the twelve-name view by one row (with hold-to-repeat in the original UI); the native arrow actions now use that same unit.
+
+## 0.6 continuation — Speak-card state transitions
+- Recovered `TForm_Speak`'s `EtStateList1` transition map. Its Listen state returns directly to the button state after course audio finishes; it does not advance the strip. Recording and the original-then-user comparison continue through the explicit Next state. The native Speak route now retains the selected card after Listen and advances only after those original Next paths.

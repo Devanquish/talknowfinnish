@@ -88,8 +88,11 @@ extension CourseView {
         guard let source = speakSourceURL() else { return }
         speakBusy = true; speakGeneration += 1
         playSpeakFile(source,actor:speakVoice) {
+            // TForm_Speak's Listen state has no NextName: ettEndPlay returns
+            // directly to WaitButton.  Only Record and the two-stage Play
+            // comparison continue through the explicit Next state.
             self.speakBusy = false
-            self.advanceSpeakCard()
+            self.needsDisplay = true
         }
     }
 
