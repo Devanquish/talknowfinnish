@@ -115,6 +115,34 @@ extension CourseView {
         }
     }
 
+    func scrollNameList(by direction: Int) {
+        nameListOffset = min(max(0, nameListOffset + direction), max(0, learnerProfiles.count - 12))
+        needsDisplay = true
+    }
+
+    func beginNameListScroll(_ direction: Int) {
+        nameListScrollDirection = direction
+        nameListScrollSerial += 1
+        let serial = nameListScrollSerial
+        scrollNameList(by:direction)
+        // TForm_ChooseName seeds the original repeat timer with 400 ms on
+        // MouseDown, then continues one row at a time while held.
+        func repeatScroll(after delay: Double) {
+            DispatchQueue.main.asyncAfter(deadline:.now()+delay) { [weak self] in
+                guard let self, self.screen == "TForm_ChooseName", self.nameListScrollSerial == serial,
+                      self.nameListScrollDirection == direction else { return }
+                self.scrollNameList(by:direction)
+                repeatScroll(after:0.10)
+            }
+        }
+        repeatScroll(after:0.40)
+    }
+
+    func endNameListScroll() {
+        nameListScrollDirection = 0
+        nameListScrollSerial += 1
+    }
+
     func handleChooseNameEvent(_ event:String) -> Bool {
         switch event {
         case "DIBI_ListClick":
@@ -124,9 +152,9 @@ extension CourseView {
             }
             return true
         case "DIBBS_UpMouseDown":
-            nameListOffset=max(0,nameListOffset-1); needsDisplay=true; return true
+            scrollNameList(by:-1); return true
         case "DIBBS_DownMouseDown":
-            nameListOffset=min(max(0,learnerProfiles.count-12),nameListOffset+1); needsDisplay=true; return true
+            scrollNameList(by:1); return true
         case "DIBBS_ButtonClick": completeNameSelection(); return true
         case "DIBBS_ExitClick":
             show(learnerProfiles.isEmpty ? "TForm_StartNew" : "TForm_Records"); return true

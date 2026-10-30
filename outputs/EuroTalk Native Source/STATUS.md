@@ -154,3 +154,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Speak-card state transitions
 - Recovered `TForm_Speak`'s `EtStateList1` transition map. Its Listen state returns directly to the button state after course audio finishes; it does not advance the strip. Recording and the original-then-user comparison continue through the explicit Next state. The native Speak route now retains the selected card after Listen and advances only after those original Next paths.
+
+## 0.6 continuation — name-list viewport
+- Restored `TForm_ChooseName` arrow handling from `0050c558`–`0050c6bc`: each press moves the twelve-name viewport one row, and a held arrow waits 400 ms then repeats. This is separate from the name field and preserves the existing original list selection route.

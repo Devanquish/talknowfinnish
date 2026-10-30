@@ -188,6 +188,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var nameEntry: NSTextField?
     var nameListOffset = 0
     var nameSelectedIndex: Int?
+    var nameListScrollDirection = 0
+    var nameListScrollSerial = 0
     var startDocument: NSScrollView?
     // Award has its own original state list and runs outside a game form.
     // Keep its sound/animation lifetime separate from spoken course audio.
@@ -564,6 +566,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             needsDisplay = true
             return
         }
+        if screen == "TForm_ChooseName", let direction = pressed == "DIBBS_Up" ? -1 : (pressed == "DIBBS_Down" ? 1 : 0), direction != 0 {
+            beginNameListScroll(direction)
+            needsDisplay = true
+            return
+        }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(screen), pressed == "DIBI_Slider" {
             volumeSliderDragging = true; updateVolumeSlider(Float((point(event).x - sliderMinimumX) / 150))
         }
@@ -577,6 +584,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         lastClickPoint = point(event)
         if recordsScrollDirection != 0 {
             endRecordsScroll()
+            pressed = nil; needsDisplay = true
+            return
+        }
+        if nameListScrollDirection != 0 {
+            endNameListScroll()
             pressed = nil; needsDisplay = true
             return
         }
