@@ -471,7 +471,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if screen == "TForm_Speak", handleSpeakEvent(event,tag:Int(node.number("Tag"))) { return }
         if screen == "TForm_Award", event == "DIBBS_PrintClick" { printAward(); return }
         if screen == "TForm_Language" {
-            if event == "DIBI_ListClick" || event == "DIBBS_ExitClick" { show(languageReturnScreen); return }
+            if event == "DIBI_ListClick" || event == "ListBox_LangClick" || event == "DIBBS_ExitClick" { show(languageReturnScreen); return }
             if event == "DIBBS_UpMouseDown" || event == "DIBBS_DownMouseDown" { return }
         }
         if screen == "TForm_Records", handleRecordsEvent(event) { return }
@@ -495,6 +495,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             return
         }
         if startScreen, event == "DIBBS_InformationClick" { showHelp(page:5); return }
+        if startScreen, event == "DIBBS_BoxExitClick" { show("TForm_StartNew"); return }
         if startScreen, event == "DIBBS_LicenceClick" { showOriginalDocument("Licence.rtf",title:"Лицензия EuroTalk"); return }
         if startScreen, event == "DIBBS_ReadMeClick" { showOriginalDocument("PCReadMe.rtf",title:"О программе EuroTalk"); return }
         if startScreen, event == "DIBBS_iPodClick" { show("TForm_iPod"); return }
