@@ -7,6 +7,10 @@ final class EuroTalkCertificateView: NSView {
     let assets: [String:[String:Any]]
     let learner: LearnerProfile
     let medal: String
+    // TForm_Certificate's print canvas is 1177 × 1519.  It is intentionally
+    // not an A4 redraw: Delphi used poPrintToFit on this exact form canvas.
+    let originalWidth: CGFloat = 1177
+    let originalHeight: CGFloat = 1519
     init(resources: URL, assets: [String:[String:Any]], learner: LearnerProfile, medal: String) {
         self.resources = resources; self.assets = assets; self.learner = learner; self.medal = medal
         super.init(frame:NSRect(x:0,y:0,width:595,height:842))
@@ -19,33 +23,44 @@ final class EuroTalkCertificateView: NSView {
     }
     override func draw(_ dirtyRect: NSRect) {
         NSColor.white.setFill(); bounds.fill()
-        NSGraphicsContext.saveGraphicsState()
-        let transform = NSAffineTransform()
-        transform.translateX(by:3,yBy:40)
-        transform.scale(by:0.6); transform.concat()
-        let border = NSBezierPath(rect:NSRect(x:22,y:22,width:937,height:1222))
-        border.lineWidth = 5; NSColor.darkGray.setStroke(); border.stroke()
-        drawAsset("toplogo",at:NSRect(x:145,y:10,width:182,height:157))
-        drawAsset(medal,at:NSRect(x:303,y:184,width:376,height:410))
-        drawAsset("score",at:NSRect(x:400,y:625,width:181,height:181))
+        let scale = min(bounds.width / originalWidth, bounds.height / originalHeight)
+        let origin = NSPoint(x:(bounds.width-originalWidth*scale)/2, y:(bounds.height-originalHeight*scale)/2)
+        func rect(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat) -> NSRect {
+            NSRect(x:origin.x+x*scale, y:origin.y+y*scale, width:width*scale, height:height*scale)
+        }
+        // The layout already contains the certificate border and fixed
+        // artwork.  Dynamic Delphi controls replace the sample medal/name.
+        drawAsset("layout",at:rect(98,125,981,1266))
+        drawAsset(medal,at:rect(393,149,633,603))
+        drawAsset("score",at:rect(498,752,192,190))
         let centered = NSMutableParagraphStyle(); centered.alignment = .center
-        let scoreFont = NSFont(name:"Arial-BoldMT",size:48) ?? NSFont.boldSystemFont(ofSize:48)
-        String(learner.total).draw(in:NSRect(x:415,y:680,width:150,height:80),withAttributes:[.font:scoreFont,.foregroundColor:NSColor.white,.paragraphStyle:centered])
+        let scoreFont = NSFont(name:"Arial",size:56*scale) ?? NSFont.systemFont(ofSize:56*scale)
+        String(learner.total).draw(in:rect(531,812,108,56),withAttributes:[.font:scoreFont,.foregroundColor:NSColor.white,.paragraphStyle:centered])
+        drawAsset("toplogo",at:rect(243,135,182,157))
+        drawAsset("botlogo",at:rect(417,1285,339,57))
+        drawAsset("leftsig",at:rect(155,1200,209,155))
+        drawAsset("rightsig",at:rect(812,1200,209,155))
+        drawAsset("target",at:rect(199,805,214,70))
+        drawAsset("source",at:rect(764,805,214,70))
         let key = medal == "bronze" ? "batext" : (medal == "silver" ? "satext" : "gatext")
-        drawAsset(key,at:NSRect(x:76,y:815,width:829,height:254))
-        let nameFont = NSFont(name:"TimesNewRomanPS-BoldItalicMT",size:45) ?? NSFont.boldSystemFont(ofSize:45)
-        learner.name.draw(in:NSRect(x:115,y:900,width:750,height:65),withAttributes:[.font:nameFont,.foregroundColor:NSColor.black,.paragraphStyle:centered])
-        drawAsset("leftsig",at:NSRect(x:60,y:1080,width:200,height:149))
-        drawAsset("rightsig",at:NSRect(x:720,y:1080,width:200,height:149))
-        drawAsset("botlogo",at:NSRect(x:321,y:1161,width:339,height:57))
-        NSGraphicsContext.restoreGraphicsState()
+        drawAsset(key,at:rect(130,934,916,281))
+        let nameFont = NSFont(name:"TimesNewRomanPS-BoldItalicMT",size:56*scale) ?? NSFont.boldSystemFont(ofSize:56*scale)
+        learner.name.draw(in:rect(130,984,916,54),withAttributes:[.font:nameFont,.foregroundColor:NSColor.black,.paragraphStyle:centered])
     }
 }
 
 extension CourseView {
     func awardResources() -> [String:[String:Any]] {
         guard let bytes = try? Data(contentsOf:resources.appendingPathComponent("award.json")),
-              let images = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] else { return [:] }
+              var images = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] else { return [:] }
+        if let lists = forms["TForm_Certificate"]?["imageLists"] as? [String:[[String:Any]]],
+           let layout = lists["DIBVIL_General"]?.first {
+            images["layout"] = layout
+            // TForm_Certificate swaps the localized title pair at indices
+            // 5/6, then overlays them in the two original positions.
+            if let target = lists["DIBVIL_General"]?[6] { images["target"] = target }
+            if let source = lists["DIBVIL_General"]?[5] { images["source"] = source }
+        }
         return images
     }
 
