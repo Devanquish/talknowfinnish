@@ -277,3 +277,14 @@ for n in range(1,13):
  }
 (out/'colours-easy.json').write_text(json.dumps(colour_easy))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
+
+# TForm_Records initially embeds the Gold image, but the Delphi handler
+# replaces it at runtime with the matching 94×94 medal for the learner's
+# accumulated score.  Preserve all three supplied source images explicitly.
+records_medals={
+ 'bronze':asset({'DIB.FilePath':'interface/records/bronze.png'}),
+ 'silver':asset({'DIB.FilePath':'interface/records/silver.png'}),
+ 'gold':asset({'DIB.FilePath':'interface/records/gold.png'}),
+}
+(out/'records-medals.json').write_text(json.dumps(records_medals,ensure_ascii=False))
+(out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))

@@ -178,3 +178,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — practice-list arrow repeat
 - Restored 400 ms hold-to-repeat scrolling for `TForm_WordsPractice` and `TForm_CountriesPractice`. The Words/Phrases and Countries practice lists now take an immediate one-item step on mouse-down, then repeat while the original arrow remains held, matching `004fde74`–`004fdf28` and `005154bc`–`005154ec`.
+
+## 0.6 continuation — Records medal
+- Restored `FUN_00527978`'s selected-learner medal update. Records now hides the large medal below 900 points and swaps the original supplied 94×94 Bronze, Silver and Gold artwork at 900, 1200 and 1500 points respectively.

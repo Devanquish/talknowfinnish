@@ -15538,5 +15538,19 @@
     "width": 198,
     "height": 147,
     "sourceSHA256": "c5dcc9baf6fefdd846b01e78f4618bb4924b301d9960c87eba505c6288a2bfb2"
+  },
+  "interface/records/bronze.png|False": {
+    "source": "interface/records/bronze.png",
+    "file": "f4f6c68de30cd6961b88.png",
+    "width": 94,
+    "height": 94,
+    "sourceSHA256": "ebe32b18c3b0b125d1e0c8f5b844925ec98d4fa679ea46c20294828da0d3c8d1"
+  },
+  "interface/records/silver.png|False": {
+    "source": "interface/records/silver.png",
+    "file": "85603f1226d8e0ac6847.png",
+    "width": 94,
+    "height": 94,
+    "sourceSHA256": "452f3e9232b8843f8c77ece04dc99b910cabd9c25d7faf1230363efa822717c1"
   }
 }

@@ -285,10 +285,21 @@ extension CourseView {
             root.find("Label_Sessions")?.properties["Caption"] = String(selected.sessions)
             let date = DateFormatter(); date.dateStyle = .medium; date.timeStyle = .none
             root.find("Label_LastUsed")?.properties["Caption"] = date.string(from:selected.lastUsed)
+            // FUN_00527978 swaps the initially embedded gold image for the
+            // learner's current medal and hides the control below 900.
+            let medal = selected.total < 1200 ? "bronze" : (selected.total < 1500 ? "silver" : "gold")
+            let medalURL = resources.appendingPathComponent("records-medals.json")
+            if let data = try? Data(contentsOf:medalURL),
+               let medals = try? JSONSerialization.jsonObject(with:data) as? [String:[String:Any]],
+               let asset = medals[medal] {
+                root.find("DIBI_BigAward")?.properties["NativeAsset"] = asset
+            }
+            root.find("DIBI_BigAward")?.properties["Visible"] = selected.total >= 900
         } else {
             for name in ["Label_Name","Label_Score","Label_Sessions","Label_LastUsed"] {
                 root.find(name)?.properties["Caption"] = ""
             }
+            root.find("DIBI_BigAward")?.properties["Visible"] = false
         }
         root.find("DIBI_Cover")?.properties["Visible"] = learnerProfiles.isEmpty
         needsDisplay = true
