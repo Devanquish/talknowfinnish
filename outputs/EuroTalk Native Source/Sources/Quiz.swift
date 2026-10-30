@@ -127,7 +127,14 @@ extension CourseView {
         gameAudio([quizCards[quizTargetSlot].sound]) {
             self.gameBusy = false
             if self.quizHard && self.quizTimedMode && !self.gameTesting {
-                self.later(30) {
+                // TForm_QuizHard__WaitUserEntry uses
+                // DAT_0054fcf4[spread] * 1000 / 31.  These are the original
+                // table values for the 0...11-card layouts, rather than a
+                // single arbitrary timeout.
+                let coverWidths = [0, 42, 73, 99, 127, 162, 203, 238, 265, 290, 320, 359]
+                let width = coverWidths[min(self.quizSpreadSize, coverWidths.count - 1)]
+                let timeout = Double(width) / 31
+                self.later(timeout) {
                     guard self.quizTimerSerial == serial, !self.gameBusy, self.quizRemaining.contains(self.quizTargetSlot) else { return }
                     self.quizTimerSerial += 1
                     self.gameBusy = true
