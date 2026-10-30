@@ -128,6 +128,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var practiceTables: [String:[Int]] = [:]
     var practiceIndex = -1
     var practiceStart = 0
+    var practiceScrollDirection = 0
+    var practiceScrollSerial = 0
     var practiceHour = 1
     var practiceRecorder: AVAudioRecorder?
     var practicePlayer: AVAudioPlayer?
@@ -571,6 +573,19 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             needsDisplay = true
             return
         }
+        if otherPractice {
+            let direction: Int
+            if ["Words", "Phrases"].contains(section) {
+                direction = pressed == "DIBBS_Up" ? -1 : (pressed == "DIBBS_Down" ? 1 : 0)
+            } else if section == "Countries" {
+                direction = pressed == "DIBBS_Back" ? -1 : (pressed == "DIBBS_Forward" ? 1 : 0)
+            } else { direction = 0 }
+            if direction != 0 {
+                beginPracticeScroll(direction)
+                needsDisplay = true
+                return
+            }
+        }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(screen), pressed == "DIBI_Slider" {
             volumeSliderDragging = true; updateVolumeSlider(Float((point(event).x - sliderMinimumX) / 150))
         }
@@ -589,6 +604,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         if nameListScrollDirection != 0 {
             endNameListScroll()
+            pressed = nil; needsDisplay = true
+            return
+        }
+        if practiceScrollDirection != 0 {
+            endPracticeScroll()
             pressed = nil; needsDisplay = true
             return
         }

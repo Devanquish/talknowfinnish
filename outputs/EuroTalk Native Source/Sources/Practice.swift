@@ -70,6 +70,33 @@ extension CourseView {
         if section == "Countries" { cursor.properties["Left"] = 152+(practiceIndex-practiceStart)*135 }
         else { cursor.properties["Top"] = 376+(practiceIndex-practiceStart)*32 }
     }
+    func scrollPracticeViewport(by direction: Int) {
+        let visible = section == "Countries" ? 5 : 7
+        practiceStart = min(max(0,practiceStart+direction),max(0,practiceOrder.count-visible))
+        updatePracticePage()
+    }
+    func beginPracticeScroll(_ direction: Int) {
+        stopPracticeAudio()
+        practiceScrollDirection = direction
+        practiceScrollSerial += 1
+        let serial = practiceScrollSerial
+        scrollPracticeViewport(by:direction)
+        // TForm_WordsPractice and TForm_CountriesPractice both seed their
+        // button-repeat timer with 400 ms on MouseDown, then move one item.
+        func repeatScroll(after delay: Double) {
+            DispatchQueue.main.asyncAfter(deadline:.now()+delay) { [weak self] in
+                guard let self, self.otherPractice, self.practiceScrollSerial == serial,
+                      self.practiceScrollDirection == direction else { return }
+                self.scrollPracticeViewport(by:direction)
+                repeatScroll(after:0.10)
+            }
+        }
+        repeatScroll(after:0.40)
+    }
+    func endPracticeScroll() {
+        practiceScrollDirection = 0
+        practiceScrollSerial += 1
+    }
     func selectPractice(_ index: Int, play: Bool = true) {
         guard practiceOrder.indices.contains(index) else { return }
         if practiceIndex != index { stopPracticeCapture() }
@@ -122,11 +149,12 @@ extension CourseView {
         if event == "PracticeSelect" { stopPracticeAudio(); selectPractice(Int(node.number("Tag"))); return true }
         if ["PracticePrevious","PracticeNext","DIBButton_LeftClick","DIBButton_RightClick"].contains(event) {
             stopPracticeAudio()
-            let size = section == "Shopping" ? 18 : (section == "Countries" ? 5 : 7)
-            let step = section == "Shopping" ? 18 : 1
             let back = event == "PracticePrevious" || event.contains("Left")
-            practiceStart = max(0,min(section == "Shopping" ? 36 : practiceOrder.count-size,practiceStart+(back ? -step : step)))
-            updatePracticePage(); return true
+            if section == "Shopping" {
+                practiceStart = max(0,min(36,practiceStart+(back ? -18 : 18)))
+                updatePracticePage()
+            } else { scrollPracticeViewport(by:back ? -1 : 1) }
+            return true
         }
         if event == "DIBButtonClick" || event == "DIBButtonStripClick" {
             stopPracticeAudio(); selectPractice((section == "Shopping" ? practiceStart : 0)+Int(node.number("Tag"))-1); return true

@@ -175,3 +175,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Quiz canvas repeat action
 - Restored `PaintBox1Click` for both Quiz forms. The original sends its mouse-action trigger to the active Quiz state list, which repeats the current target prompt; clicking the native Quiz play field now follows the same repeat route when an answer transition is not in progress.
+
+## 0.6 continuation — practice-list arrow repeat
+- Restored 400 ms hold-to-repeat scrolling for `TForm_WordsPractice` and `TForm_CountriesPractice`. The Words/Phrases and Countries practice lists now take an immediate one-item step on mouse-down, then repeat while the original arrow remains held, matching `004fde74`–`004fdf28` and `005154bc`–`005154ec`.
