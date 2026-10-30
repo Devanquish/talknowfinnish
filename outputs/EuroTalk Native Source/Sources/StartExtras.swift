@@ -5,6 +5,7 @@ extension CourseView {
     // into the built-in Information box; its artwork already contains the text.
     func showStartInformation() {
         guard screen == "TForm_Start" || screen == "TForm_StartNew" else { return }
+        removeStartDocument()
         for name in ["DIBBS_Start", "DIBBS_Records", "DIBBS_Licence", "DIBBS_Information", "DIBBS_ReadMe", "DIBBS_ChangeLang", "DIBBS_iPodUpper", "DIBBS_iPodLower", "DIBBS_iPodMulti"] {
             root.find(name)?.properties["Visible"] = false
         }
@@ -17,7 +18,35 @@ extension CourseView {
         needsDisplay = true
     }
 
+    func showStartDocument(_ filename:String) {
+        guard screen == "TForm_Start" || screen == "TForm_StartNew",
+              let data=try? Data(contentsOf:resources.appendingPathComponent("docs/"+filename)) else {
+            notice("Исходный документ не найден."); return
+        }
+        showStartInformation()
+        root.find("DIBI_InfoBox")?.properties["Visible"] = false
+        let text = NSTextView(frame:.zero)
+        text.isEditable = false; text.isSelectable = true
+        text.drawsBackground = true; text.backgroundColor = .white
+        text.textContainerInset = NSSize(width:10,height:10)
+        if let rich = try? NSAttributedString(data:data,options:[.documentType:NSAttributedString.DocumentType.rtf],documentAttributes:nil) {
+            text.textStorage?.setAttributedString(rich)
+        } else { text.string = String(data:data,encoding:.utf8) ?? "" }
+        let scroll = NSScrollView(frame:.zero)
+        scroll.hasVerticalScroller = true; scroll.borderType = .noBorder; scroll.documentView = text
+        startDocument = scroll; addSubview(scroll); layoutStartDocument(); needsDisplay = true
+    }
+
+    func layoutStartDocument() {
+        guard let scroll=startDocument else { return }
+        let scale=canvasScale
+        scroll.frame=NSRect(x:origin.x+681*scale,y:origin.y+212*scale,width:341*scale,height:265*scale)
+    }
+
+    func removeStartDocument() { startDocument?.removeFromSuperview(); startDocument=nil }
+
     func showOriginalDocument(_ filename: String, title: String) {
+        if screen == "TForm_Start" || screen == "TForm_StartNew" { showStartDocument(filename); return }
         guard helpPanel == nil, let window = window,
               let data = try? Data(contentsOf:resources.appendingPathComponent("docs/"+filename)) else {
             notice("Исходный документ не найден."); return

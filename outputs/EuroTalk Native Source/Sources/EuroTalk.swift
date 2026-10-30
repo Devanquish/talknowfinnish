@@ -182,6 +182,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var nameEntry: NSTextField?
     var nameListOffset = 0
     var nameSelectedIndex: Int?
+    var startDocument: NSScrollView?
 
     let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
     var onScreenChanged: ((String) -> Void)?
@@ -237,6 +238,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     func show(_ name: String) {
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
         if name != "TForm_ChooseName" { removeNameEntry() }
+        if name != "TForm_Start" && name != "TForm_StartNew" { removeStartDocument() }
         if screen == "TForm_Speak" { stopSpeakSession() }
         if screen.hasSuffix("Practice") { stopPracticeSession() }
         audio?.stop(); audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1; gameGeneration += 1
@@ -295,6 +297,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     override func layout() {
         super.layout()
         layoutNameEntry()
+        layoutStartDocument()
     }
     override func draw(_ dirtyRect: NSRect) {
         NSColor.black.setFill(); bounds.fill()
