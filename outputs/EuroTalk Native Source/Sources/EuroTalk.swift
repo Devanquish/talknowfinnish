@@ -918,14 +918,22 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if !gameTesting {
             animateScore()
             later(1) {
-                let voice = ["TForm_FoodHard","TForm_BodyHard","TForm_ShoppingHard"].contains(self.screen) ? "f" : (self.easyVoice == "m" ? "f" : "m")
+                let isQuizEasy = self.screen == "TForm_QuizEasy"
+                let isQuizHard = self.screen == "TForm_QuizHard"
+                // Both original Quiz forms use the male score recordings.
+                let voice = (isQuizEasy || isQuizHard) ? "m" : (["TForm_FoodHard","TForm_BodyHard","TForm_ShoppingHard"].contains(self.screen) ? "f" : (self.easyVoice == "m" ? "f" : "m"))
                 self.easyVoice = voice
                 self.root.find(voice == "m" ? "EtCM_MaleSpeaker" : "EtCM_FemaleSpeaker")?.properties["Visible"] = true
-                let scoreRecording = self.screen.hasPrefix("TForm_Quiz") && self.gameScore > 50
+                // The recovered state lists have separate thresholds: Quiz
+                // Easy applauds only after the score recording, while Quiz
+                // Hard switches to applause from 51 points onward.
+                let scoreRecording = isQuizHard && self.gameScore >= 51
                     ? "applause.wav" : "\(voice)sc\(self.gameScore).aif"
+                let shouldWellDone = isQuizEasy ? self.gameScore >= 45
+                    : (isQuizHard ? self.gameScore >= 55 : self.gameScore >= 50)
                 self.gameAudio([scoreRecording]) {
                     self.later(1) {
-                        if self.gameScore >= 50 { self.gameAudio(["7wdone.mp3"]) { self.gameFinaleFinished = true } }
+                        if shouldWellDone { self.gameAudio(["7wdone.mp3"]) { self.gameFinaleFinished = true } }
                         else { self.gameFinaleFinished = true }
                     }
                 }
