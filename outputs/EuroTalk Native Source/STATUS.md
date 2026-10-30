@@ -181,3 +181,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Records medal
 - Restored `FUN_00527978`'s selected-learner medal update. Records now hides the large medal below 900 points and swaps the original supplied 94×94 Bronze, Silver and Gold artwork at 900, 1200 and 1500 points respectively.
+
+## 0.6 continuation — Quiz selection dashboard
+- Restored `TForm_QuizMenu`'s nine stored-result columns: the eight course buttons plus the all-courses button now show their last Easy/Hard result only after that exact route has been played, while the total follows `FUN_0050f0f8`. The original half-screen focus logic from `FUN_0050f644` also switches the supplied Easy/Hard light-off overlays as the pointer crosses the centre line.

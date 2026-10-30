@@ -10,6 +10,41 @@ struct QuizCard: Hashable {
 // Recovered from TForm_QuizEasy 004fbd44–004fd734 and QuizHard
 // 0050460c–005065c0. The original forms and all card faces come from the CD.
 extension CourseView {
+    func configureQuizMenu() {
+        // 0050f0f8 reads result types 5 and 6 for the eight individual
+        // courses plus the ninth (all-courses) Quiz button.  Labels remain
+        // hidden until that exact route has been completed, just as they do
+        // in the Delphi form.
+        let categories = Array(1...8) + [0]
+        for (offset, category) in categories.enumerated() {
+            let slot = offset + 1
+            let easy = currentLearner?.bestScores["TForm_QuizEasy-\(category)"]
+            let hard = currentLearner?.bestScores["TForm_QuizHard-\(category)"]
+            root.find("Label_Easy\(slot)")?.properties["Caption"] = easy.map(String.init) ?? "0"
+            root.find("Label_Easy\(slot)")?.properties["Visible"] = easy != nil
+            root.find("Label_Hard\(slot)")?.properties["Caption"] = hard.map(String.init) ?? "0"
+            root.find("Label_Hard\(slot)")?.properties["Visible"] = hard != nil
+        }
+        let total = categories.reduce(0) { partial, category in
+            partial + (currentLearner?.bestScores["TForm_QuizEasy-\(category)"] ?? 0)
+                + (currentLearner?.bestScores["TForm_QuizHard-\(category)"] ?? 0)
+        }
+        root.find("Label_Total")?.properties["Caption"] = String(total)
+        root.find("Label_Total")?.properties["Visible"] = total > 0
+        quizMenuSide = 1
+        selectQuizMenuSide(quizMenuSide)
+    }
+
+    func selectQuizMenuSide(_ side: Int) {
+        guard screen == "TForm_QuizMenu" else { return }
+        quizMenuSide = side
+        // FUN_0050f644: easy half hides EasyLightOff; hard half hides
+        // HardLightOff.  The supplied background provides the lit artwork.
+        root.find("DIBI_EasyLightOff")?.properties["Visible"] = side != 0
+        root.find("DIBI_HardLightOff")?.properties["Visible"] = side != 1
+        needsDisplay = true
+    }
+
     func startQuiz(hard: Bool) {
         section = "Quiz"; quizHard = hard; quizSpreadSize = 2; quizTimedMode = false
         gameQuestion = 0; gameScore = 0; gameBusy = true; quizTimerSerial += 1

@@ -157,6 +157,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var firstAttempt = true
     var weights: [Int: Int] = [:]
     var quizCategory = 0
+    // TForm_QuizMenu starts focused on Hard (0050f473) and swaps the two
+    // illuminated panels when the pointer crosses the centre line.
+    var quizMenuSide = 1
     var quizCatalog: [String: [String: [String: Any]]] = [:]
     var quizPool: [QuizCard] = []
     var quizCards: [QuizCard] = []
@@ -290,6 +293,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if name == "TForm_Records" { configureRecordsScreen() }
         if name == "TForm_ChooseName" { configureNameEntry() }
         if name == "TForm_NewUser" { configureNewUserScreen() }
+        if name == "TForm_QuizMenu" { configureQuizMenu() }
         if name == "TForm_FoodPractice" {
             section = "Food"; pageStart = 1; selectedFood = 0; updateFoodPage()
             root.find("EtCM_MaleSpeaker")?.properties["Visible"] = true
@@ -556,6 +560,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     }
     override func mouseMoved(with event: NSEvent) {
         if screen == "TForm_Menu" { resetMenuIdleTimer() }
+        if screen == "TForm_QuizMenu" { selectQuizMenuSide(point(event).x < 512 ? 0 : 1) }
         let new = hit(event)?.name
         if hovered != new { hovered = new; needsDisplay = true }
         if new != nil { NSCursor.pointingHand.set() } else { NSCursor.arrow.set() }
