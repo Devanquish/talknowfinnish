@@ -4283,6 +4283,20 @@
     "height": 768,
     "sourceSHA256": "84ef67cc292c4e200eb57db188f8efd57f29d60887f2b079becf583ac298abf9"
   },
+  "sources/2source/general/ipodupper.png|False": {
+    "source": "sources/2source/general/ipodupper.png",
+    "file": "44c5a41f1125a4eb0452.png",
+    "width": 245,
+    "height": 189,
+    "sourceSHA256": "3f3968df119e286e5bb34e1393d11fc1858d5bd6259bde50b17f28c646003478"
+  },
+  "sources/2source/general/ipodlower.png|False": {
+    "source": "sources/2source/general/ipodlower.png",
+    "file": "fb40340ca6a4280a35a2.png",
+    "width": 245,
+    "height": 189,
+    "sourceSHA256": "f1289987106efc25af7dbe6f386e42450d0b65dcede0f6184bacab8284ce8f70"
+  },
   "interface/ipod/ipodbtn.png|False": {
     "source": "interface/ipod/ipodbtn.png",
     "file": "775d36f86c6aeb60f566.png",

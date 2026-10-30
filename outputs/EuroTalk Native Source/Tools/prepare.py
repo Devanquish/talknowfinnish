@@ -20,7 +20,11 @@ def walk(o):
  yield o
  for c in o['children']:yield from walk(c)
 def asset(props):
- path=props.get('DIB.FilePath','').replace('\\','/').lower();path=re.sub(r'sources/(\d+)source/', lambda m: 'sources/13source/' if m.group(1)=='6' else 'sources/7source/',path)
+ path=props.get('DIB.FilePath','').replace('\\','/').lower()
+ # StartNew's iPod promotion art is shared with the older source-2 release
+ # and is not present in Finnish source-7. Keep those two original files.
+ if not path.startswith('sources/2source/general/ipod'):
+  path=re.sub(r'sources/(\d+)source/', lambda m: 'sources/13source/' if m.group(1)=='6' else 'sources/7source/',path)
  path=re.sub(r'/learn\d+\.png$', '/learn13.png', path)
  if not path:return None
  src=files.get(path)
