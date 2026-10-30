@@ -124,6 +124,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var shoppingEasyAssets: [String:[String:Any]] = [:]
     var frankStarted: TimeInterval?
     var frankFrameCount = 0
+    var globeCues: [String:[Double]] = [:]
+    var globeFrameCount = 0
+    var globeStarted: TimeInterval?
+    var globeCue: [Double]?
     var practice: [String:[String:Any]] = [:]
     var practiceTables: [String:[Int]] = [:]
     var practiceIndex = -1
@@ -252,6 +256,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("quiz.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:[String:Any]]] { quizCatalog = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("speak.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { speakCatalog = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/frank/manifest.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] { frankFrameCount = values["count"] as? Int ?? 0 }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/globe/manifest.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] {
+            globeFrameCount = values["count"] as? Int ?? 0
+            globeCues = values["cues"] as? [String:[Double]] ?? [:]
+        }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("country-pins.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { countryPins = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { practice = values }
         if let bytes = try? Data(contentsOf:resources.appendingPathComponent("practice-tables.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { practiceTables = values }
@@ -280,6 +288,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         audio?.stop(); audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1; gameGeneration += 1
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
+        globeStarted = nil; globeCue = nil
         screen = name
         if name.hasSuffix("Practice") { section = name.replacingOccurrences(of:"TForm_",with:"").replacingOccurrences(of:"Practice",with:"") }
         root = Element(raw)
@@ -488,6 +497,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                     images[path] = image
                     image?.draw(in:frame,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
                 }
+            } else if node.name == "EtCM_Globe", let started = globeStarted, let cue = globeCue, globeFrameCount > 0 {
+                let elapsed = min(max(0,ProcessInfo.processInfo.systemUptime-started),max(0,cue[1]-cue[0]))
+                let index = min(globeFrameCount-1,Int((cue[0]+elapsed)*25))
+                let path = String(format:"video/globe/%04d.png",index)
+                let image = images[path] ?? NSImage(contentsOf:resources.appendingPathComponent(path))
+                images[path] = image
+                image?.draw(in:frame,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
             } else {
                 let voice = node.name.contains("Female") ? "f" : "m"
                 if let image = actors[voice]?.image() ?? NSImage(contentsOf: resources.appendingPathComponent(voice + "-actor.png")) {

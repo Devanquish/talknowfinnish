@@ -99,6 +99,7 @@ extension CourseView {
     }
     func selectPractice(_ index: Int, play: Bool = true) {
         guard practiceOrder.indices.contains(index) else { return }
+        let previousIndex = practiceIndex
         if practiceIndex != index { stopPracticeCapture() }
         practiceIndex = index
         let id = practiceOrder[index], item = practiceItem(id)
@@ -111,6 +112,7 @@ extension CourseView {
         if section == "Body" {
             for i in 1...18 { root.find("DIBImage\(i)")?.properties["Visible"] = i == id }
         }
+        if section == "Countries", previousIndex != index { startCountryGlobe(for:id) }
         let size = section == "Shopping" ? 18 : (section == "Countries" ? 5 : 7)
         if ["Words","Phrases","Shopping","Countries"].contains(section) && !(practiceStart..<practiceStart+size).contains(index) {
             practiceStart = section == "Shopping" ? (index/size)*size : min((index/size)*size,max(0,practiceOrder.count-size)); updatePracticePage()
@@ -129,6 +131,19 @@ extension CourseView {
         }
         needsDisplay = true
         if play { playPractice(["m","f"]) }
+    }
+    func startCountryGlobe(for id: Int) {
+        guard let cue = globeCues["cy\(id)"], cue.count == 2, cue[1] > cue[0] else { return }
+        globeCue = cue; globeStarted = ProcessInfo.processInfo.systemUptime
+        root.find("EtCM_Globe")?.properties["Visible"] = true
+        root.find("DIBI_Glass")?.properties["Visible"] = false
+        needsDisplay = true
+        later(cue[1]-cue[0]) {
+            guard self.screen == "TForm_CountriesPractice", self.globeCue == cue else { return }
+            self.root.find("EtCM_Globe")?.properties["Visible"] = false
+            self.root.find("DIBI_Glass")?.properties["Visible"] = true
+            self.globeStarted = nil; self.needsDisplay = true
+        }
     }
     func setPracticeHour(_ hour: Int) {
         practiceHour = hour
