@@ -166,6 +166,14 @@ extension CourseView {
         for m in stride(from:0,to:60,by:5) { root.find("DIBBS_Min\(m)")?.properties["Visible"] = minutes.contains(m) }
         needsDisplay = true
     }
+    func setTimePracticeClock(hour: Int, minutes: Int) {
+        for (name, angle) in [("DIBI_LittleHand", Double(hour * 30) + Double(minutes) / 2),
+                              ("DIBI_BigHand", Double(minutes * 6))] {
+            root.find(name)?.properties["Visible"] = true
+            root.find(name)?.properties["PracticeRotation"] = angle
+        }
+        needsDisplay = true
+    }
     func setTimePracticeFlash(phase: Int) {
         timePracticeFlashPhase = phase
         timePracticeFlashVisible = true
@@ -215,11 +223,14 @@ extension CourseView {
             stopPracticeAudio(); selectPractice((section == "Shopping" ? practiceStart : 0)+Int(node.number("Tag"))-1); return true
         }
         if event == "DIBBS_HourClick" {
-            stopPracticeAudio(); let h = Int(node.number("Tag")); setPracticeHour(h)
+            stopPracticeAudio(); let h = Int(node.number("Tag")); setPracticeHour(h); setTimePracticeClock(hour:h,minutes:0)
             // 00519718 turns off the flashing blue hour arrows and starts
             // Timer_Flash on the red minute pair.
             setTimePracticeFlash(phase:2)
-            selectPractice((h-1)*3); return true
+            // The original Hour handler only moves the hands and reveals the
+            // three minute choices; it does not select or speak a word until
+            // DIBBS_MinClick is used.
+            return true
         }
         if event == "DIBBS_MinClick", let times = practiceTables["time"] {
             stopPracticeAudio()

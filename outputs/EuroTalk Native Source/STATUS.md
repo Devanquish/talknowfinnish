@@ -202,3 +202,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Time Practice flashing prompts
 - Restored `Timer_Flash`'s 500 ms two-stage prompt sequence. Blue hour arrows flash on entry, selecting an hour hides them and flashes the red minute arrows, and selecting a minute stops the timer and hides the prompt pair as in `00519718`, `00519784` and `00519980`.
+
+## 0.6 continuation — Time hour transition
+- Corrected `DIBBS_HourClick`: selecting an hour now moves the supplied clock hands to `hh:00` and reveals minute choices without prematurely selecting or speaking the hour's first vocabulary item. The item is selected only by the original minute-click route.
