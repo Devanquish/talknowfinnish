@@ -112,7 +112,7 @@ shutil.copy2(data/'interface/body/easy/sparkfx.wav',out/'audio/sparkfx.wav')
 for src in (data/'targets/target13/sc').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
 shutil.copy2(data/'sources/7source/general/aif/7wdone.mp3',out/'audio/7wdone.mp3')
 
-help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in [1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,27,28,29,30,32,33,34,35,36,39]}
+help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in range(1,40)}
 (out/'help.json').write_text(json.dumps(help_assets))
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 

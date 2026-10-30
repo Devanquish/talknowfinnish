@@ -107,3 +107,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 ## 0.6 continuation — Phrases games
 - Connected both Phrases game buttons. The recovered Phrases menu uses game routes 33 and 34, while the recovery contains no separate Phrases game class or screen data. The implementation reuses the original generic First Words Easy/Hard screen state machine and renders it with the 30 supplied phrase images, text bitmaps and Finnish recordings. Scores are stored separately from First Words.
 - Swift typechecking succeeded. Gameplay equivalence, including whether the original used the same generic screen factory, has not been tested yet.
+
+## 0.6 continuation — complete help artwork catalogue
+- Prepared all 39 numbered Russian help sheets from the supplied disc. The Phrases generic games now open sheets 25/26, Body Hard opens 31 and Shopping Hard opens 37; all referenced images resolve in the native resource bundle. Exact page mapping still awaits original-side comparison.

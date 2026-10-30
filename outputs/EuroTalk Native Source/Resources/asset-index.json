@@ -6019,6 +6019,13 @@
     "height": 768,
     "sourceSHA256": "166356fa4e82c690993297b84a99d5aa4f919701aef3470e29646480d24a61ec"
   },
+  "sources/7source/help/help2.png|True": {
+    "source": "sources/7source/help/help2.png",
+    "file": "9c31b1fcdc285cd29d4c.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "e3afe7a14c711899133225338144e6f3e5225cc222ca3aceb698bb061ff609cf"
+  },
   "sources/7source/help/help3.png|True": {
     "source": "sources/7source/help/help3.png",
     "file": "12ee033f8d880a73460b.png",
@@ -6173,6 +6180,20 @@
     "height": 251,
     "sourceSHA256": "3e53eba7cfce6ea6aabcddc8d219c58d7cb2f389abc409a01bd98dfa3c7fb668"
   },
+  "sources/7source/help/help25.png|True": {
+    "source": "sources/7source/help/help25.png",
+    "file": "2d05611a2fb5e9cff741.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "cba9c74c6dbee26aa836ac8f9963ede384ae650ded918cc5b2e08ff11742d380"
+  },
+  "sources/7source/help/help26.png|True": {
+    "source": "sources/7source/help/help26.png",
+    "file": "2146176de24fc01e2f92.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "b5522723158add554792b81b44d67f5072f8cd9747f4ca34f3fdda0b06ade4f2"
+  },
   "sources/7source/help/help27.png|True": {
     "source": "sources/7source/help/help27.png",
     "file": "66895e6aec84b0baa0ec.png",
@@ -6200,6 +6221,13 @@
     "width": 334,
     "height": 251,
     "sourceSHA256": "c6bf66b4e5b9e44ebebe8caaa91b857c91a553667e2cfe3113c95304228bb858"
+  },
+  "sources/7source/help/help31.png|True": {
+    "source": "sources/7source/help/help31.png",
+    "file": "9e622176154d4556f818.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "1f860e71c7b022bf2b46d7bf5504071017587c08631529c40d442508cffb1e07"
   },
   "sources/7source/help/help32.png|True": {
     "source": "sources/7source/help/help32.png",
@@ -6235,6 +6263,20 @@
     "width": 334,
     "height": 251,
     "sourceSHA256": "85f509595bac5c62e914a146f1d7d4baf85558c14369835d0f9591a3b99788a1"
+  },
+  "sources/7source/help/help37.png|True": {
+    "source": "sources/7source/help/help37.png",
+    "file": "c01b2aa0413ff515e5b1.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "4e93d8b25ab1fa42754f1dcaebf62195cb8ac9ee414281998158af521fada221"
+  },
+  "sources/7source/help/help38.png|True": {
+    "source": "sources/7source/help/help38.png",
+    "file": "db5e011b3cffc0979ee3.png",
+    "width": 334,
+    "height": 251,
+    "sourceSHA256": "c5f38dd8fb0b4ada7ee7bf516616e547c5c299dbc24ca9c45dd22c08cea6d5be"
   },
   "sources/7source/help/help39.png|True": {
     "source": "sources/7source/help/help39.png",
