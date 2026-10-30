@@ -172,3 +172,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — actual MP3 audio export
 - Restored the semantic split of the original `TForm_iPod` actions. MP3 now writes genuine `.mp3` files through the bundled macOS `afconvert` AudioToolbox encoder and opens the destination folder after conversion, matching the original MP3/Explorer route. The Music/iTunes artwork retains a separate M4A export path for current macOS Music support; neither route uses Wine, Rosetta or a Windows converter.
+
+## 0.6 continuation — Quiz canvas repeat action
+- Restored `PaintBox1Click` for both Quiz forms. The original sends its mouse-action trigger to the active Quiz state list, which repeats the current target prompt; clicking the native Quiz play field now follows the same repeat route when an answer transition is not in progress.

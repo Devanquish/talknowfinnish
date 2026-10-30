@@ -622,7 +622,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         if screen == "TForm_QuizEasy" || screen == "TForm_QuizHard" {
             if event == "DIBI_CardClick" { answerQuiz(Int(node.number("Tag"))-1); return }
-            if event == "DIBButton_PlayClick" || event.contains("SpeakerClick") { if !gameBusy { sayQuizTarget() }; return }
+            // Both original Quiz forms route PaintBox1Click through the same
+            // mouse-action state trigger as their repeat control.
+            if event == "DIBButton_PlayClick" || event == "PaintBox1Click" || event.contains("SpeakerClick") { if !gameBusy { sayQuizTarget() }; return }
         }
         if screen == "TForm_Actor" {
             if event == "DIBI_LThumbClick" { chooseActor(voice:"m",number:Int(node.number("Tag"))); configureActorScreen(); return }
