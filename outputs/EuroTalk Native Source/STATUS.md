@@ -133,3 +133,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 ## 0.6 continuation — Award state sequence
 - The native Award screen now follows the recovered original stage sequence rather than showing a static score: it animates through 0–900–1200–1500–1800, reveals Bronze/Silver/Gold at their state boundaries, and uses the original `Scale.wav`, `BADing.wav`, `SADing.wav`, `GADing.wav` and applause recordings. The print button becomes available when the sequence reaches the original award threshold.
 - The port is compiler-checked and packaged only; interactive award/printing comparison remains deferred with the rest of the test stage.
+
+## 0.6 continuation — original score matrix
+- Recovery of `FUN_00548b68` and `FUN_00548d78` confirmed that the Windows program maintains a 10×7 score matrix and aggregates score types 2, 3, 5 and 6 for every topic. Those cells represent the latest completed Easy, Hard, Quiz Easy and Quiz Hard results; they are not personal bests. Native profile persistence now overwrites the corresponding result after each completed game before recomputing Award/Records totals.
+- The recovered Award flow treats 1800 as the Perfect threshold, rather than a clamp. Scores above it are retained and displayed, then proceed into the original Perfect/applause state.
