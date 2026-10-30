@@ -196,3 +196,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Practice speaker selection
 - Corrected the generic Practice word action to use selector 3 from `FUN_004e7b08`/`FUN_004e7ba0`: each item now speaks once with the alternating original speaker, rather than queuing male and female recordings back-to-back. The two on-screen speaker controls continue to select their corresponding single voice directly.
+
+## 0.6 continuation — Countries magnifier advance
+- Restored `TForm_CountriesPractice.DIBI_GlassClick`/`005155c8`: the magnifier now advances to the next country (wrapping after 24), follows the original one-step flag viewport rule, and speaks the new country without replaying the globe-movie transition.

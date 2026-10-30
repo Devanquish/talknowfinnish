@@ -97,7 +97,7 @@ extension CourseView {
         practiceScrollDirection = 0
         practiceScrollSerial += 1
     }
-    func selectPractice(_ index: Int, play: Bool = true) {
+    func selectPractice(_ index: Int, play: Bool = true, animateGlobe: Bool = true) {
         guard practiceOrder.indices.contains(index) else { return }
         let previousIndex = practiceIndex
         if practiceIndex != index { stopPracticeCapture() }
@@ -112,9 +112,14 @@ extension CourseView {
         if section == "Body" {
             for i in 1...18 { root.find("DIBImage\(i)")?.properties["Visible"] = i == id }
         }
-        if section == "Countries", previousIndex != index { startCountryGlobe(for:id) }
+        if section == "Countries", previousIndex != index, animateGlobe { startCountryGlobe(for:id) }
         let size = section == "Shopping" ? 18 : (section == "Countries" ? 5 : 7)
-        if ["Words","Phrases","Shopping","Countries"].contains(section) && !(practiceStart..<practiceStart+size).contains(index) {
+        if section == "Countries" {
+            // 005155c8 keeps the automatically advanced flag near the fourth
+            // position, shifting the five-flag viewport one item at a time.
+            practiceStart = min(max(0,index-3),max(0,practiceOrder.count-size))
+            updatePracticePage()
+        } else if ["Words","Phrases","Shopping"].contains(section) && !(practiceStart..<practiceStart+size).contains(index) {
             practiceStart = section == "Shopping" ? (index/size)*size : min((index/size)*size,max(0,practiceOrder.count-size)); updatePracticePage()
         }
         updatePracticeCursor()
@@ -167,6 +172,15 @@ extension CourseView {
         if event == "DIBButton_RecordClick" { togglePracticeRecording(); return true }
         if event == "DIBButton_PlayClick" { playPracticeRecording(); return true }
         if event == "PracticeSelect" { stopPracticeAudio(); selectPractice(Int(node.number("Tag"))); return true }
+        if event == "DIBI_GlassClick", section == "Countries" {
+            // TForm_CountriesPractice.DIBI_GlassClick enters 005155c8: it
+            // advances (wrapping after country 24), keeps the magnifier
+            // visible rather than replaying the globe cue, then speaks once.
+            stopPracticeAudio()
+            let next = practiceIndex >= 0 ? (practiceIndex + 1) % practiceOrder.count : 0
+            selectPractice(next, play:true, animateGlobe:false)
+            return true
+        }
         if ["PracticePrevious","PracticeNext","DIBButton_LeftClick","DIBButton_RightClick"].contains(event) {
             stopPracticeAudio()
             let back = event == "PracticePrevious" || event.contains("Left")
@@ -194,7 +208,7 @@ extension CourseView {
             else { sequential = true; selectPractice(practiceIndex >= 0 ? practiceIndex : 0) }
             return true
         }
-        if event.contains("SpeakerClick") || ["DIBI_PictureClick","DIBI_TargetClick","DIBI_ImageClick","DIBI_GlassClick","DIBImageClick"].contains(event) {
+        if event.contains("SpeakerClick") || ["DIBI_PictureClick","DIBI_TargetClick","DIBI_ImageClick","DIBImageClick"].contains(event) {
             stopPracticeAudio()
             let voices: [String]
             if event.contains("FemaleSpeaker") { voices = ["f"] }
