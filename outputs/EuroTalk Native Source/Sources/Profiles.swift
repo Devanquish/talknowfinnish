@@ -1,5 +1,53 @@
 import AppKit
 
+// Native drawing of TDeleteDlg (244 x 206).  The Windows form does not use a
+// system message box: its question mark, bin lid and Tick/Cross strips are
+// supplied by the course disc.
+final class OriginalDeleteDialogView: NSView {
+    override var isFlipped: Bool { true }
+    let background: NSImage
+    let lid: NSImage
+    let tick: NSImage
+    let cross: NSImage
+    let completion: (Bool) -> Void
+    var lidOpen = false
+    var resolved = false
+
+    init(background: NSImage, lid: NSImage, tick: NSImage, cross: NSImage,
+         completion: @escaping (Bool) -> Void) {
+        self.background = background; self.lid = lid; self.tick = tick; self.cross = cross
+        self.completion = completion
+        super.init(frame: NSRect(x:0,y:0,width:244,height:206))
+    }
+    required init?(coder: NSCoder) { fatalError("Not used") }
+
+    override func draw(_ dirtyRect: NSRect) {
+        background.draw(in:bounds,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
+        lid.draw(in:NSRect(x:35,y:36,width:66,height:69),from:NSRect(x:lidOpen ? 66 : 0,y:0,width:66,height:69),operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
+        tick.draw(in:NSRect(x:109,y:128,width:52,height:53),from:NSRect(x:0,y:0,width:52,height:53),operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
+        cross.draw(in:NSRect(x:164,y:128,width:52,height:53),from:NSRect(x:0,y:0,width:52,height:53),operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        guard !resolved else { return }
+        let point = convert(event.locationInWindow,from:nil)
+        if NSRect(x:109,y:128,width:52,height:53).contains(point) {
+            // TDeleteDlg_DIBBS_TickClick opens the lid, repaints, waits 250
+            // ms, then returns the affirmative modal result.
+            resolved = true; lidOpen = true; needsDisplay = true
+            DispatchQueue.main.asyncAfter(deadline:.now()+0.25) { [completion] in completion(true) }
+        } else if NSRect(x:164,y:128,width:52,height:53).contains(point) {
+            resolved = true; completion(false)
+        }
+    }
+
+    override func keyDown(with event: NSEvent) {
+        if event.keyCode == 53, !resolved { resolved = true; completion(false) }
+        else { super.keyDown(with:event) }
+    }
+    override var acceptsFirstResponder: Bool { true }
+}
+
 struct LearnerProfile: Codable {
     var id: String
     var name: String
@@ -284,6 +332,36 @@ extension CourseView {
         recordsScrollSerial += 1
     }
 
+    func showOriginalDeleteDialog(for index: Int) {
+        guard learnerProfiles.indices.contains(index), let window else { return }
+        guard let images = forms["TDeleteDlg"]?["imageLists"] as? [String: [[String: Any]]],
+              let entries = images["DIBVIL_Delete"], entries.count == 4,
+              let backgroundFile = entries[0]["file"] as? String,
+              let crossFile = entries[1]["file"] as? String,
+              let tickFile = entries[2]["file"] as? String,
+              let lidFile = entries[3]["file"] as? String,
+              let background = NSImage(contentsOf:resources.appendingPathComponent("assets/"+backgroundFile)),
+              let cross = NSImage(contentsOf:resources.appendingPathComponent("assets/"+crossFile)),
+              let tick = NSImage(contentsOf:resources.appendingPathComponent("assets/"+tickFile)),
+              let lid = NSImage(contentsOf:resources.appendingPathComponent("assets/"+lidFile)) else {
+            return
+        }
+        var dialog: NSPanel?
+        let view = OriginalDeleteDialogView(background:background,lid:lid,tick:tick,cross:cross) { [weak self] confirmed in
+            guard let self, let dialog else { return }
+            dialog.sheetParent?.endSheet(dialog); dialog.orderOut(nil)
+            guard confirmed, self.learnerProfiles.indices.contains(index) else { return }
+            let deleted = self.learnerProfiles.remove(at:index)
+            if self.currentProfileID == deleted.id { self.currentProfileID = self.learnerProfiles.first?.id }
+            self.recordSelectedIndex = max(0,min(self.recordSelectedIndex,self.learnerProfiles.count-1))
+            self.saveLearnerProfiles(); self.configureRecordsScreen()
+        }
+        let panel = NSPanel(contentRect:view.bounds,styleMask:[.borderless],backing:.buffered,defer:false)
+        panel.isReleasedWhenClosed = false; panel.contentView = view; dialog = panel
+        window.beginSheet(panel)
+        window.makeFirstResponder(view)
+    }
+
     func handleRecordsEvent(_ event: String) -> Bool {
         switch event {
         case "DIBI_ListClick":
@@ -303,19 +381,7 @@ extension CourseView {
             if learnerProfiles.indices.contains(recordSelectedIndex) { selectLearner(recordSelectedIndex); show("TForm_Menu") }
             return true
         case "DIBBS_DeleteClick":
-            guard learnerProfiles.indices.contains(recordSelectedIndex), let window = window else { return true }
-            let alert = NSAlert()
-            alert.messageText = "Удалить запись ученика?"
-            alert.informativeText = learnerProfiles[recordSelectedIndex].name
-            alert.addButton(withTitle:"Удалить")
-            alert.addButton(withTitle:"Отмена")
-            alert.beginSheetModal(for:window) { [weak self] answer in
-                guard let self = self, answer == .alertFirstButtonReturn else { return }
-                let deleted = self.learnerProfiles.remove(at:self.recordSelectedIndex)
-                if self.currentProfileID == deleted.id { self.currentProfileID = self.learnerProfiles.first?.id }
-                self.recordSelectedIndex = max(0,min(self.recordSelectedIndex,self.learnerProfiles.count-1))
-                self.saveLearnerProfiles(); self.configureRecordsScreen()
-            }
+            showOriginalDeleteDialog(for:recordSelectedIndex)
             return true
         case "DIBBS_ExitClick": show("TForm_StartNew"); return true
         case "DIBBS_PrintClick": printLearnerRecords(); return true

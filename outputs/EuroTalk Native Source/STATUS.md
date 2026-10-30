@@ -163,3 +163,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — double-click name selection
 - Recovered `TForm_ChooseName__DIBI_ListDblClick` at `0050c92c`: once a list row is enabled, its double-click invokes the same confirmation route as the name button. Native selection now enters the course immediately on a double-click while a single click continues to only select the row.
+
+## 0.6 continuation — learner deletion dialog
+- Replaced the macOS system alert with a native reproduction of `TDeleteDlg` using the original 244×206 background, question-mark bin, lid and Tick/Cross button strips. Confirming opens the supplied lid frame for the original 250 ms interval before deleting the selected learner; Cross and Escape cancel.
