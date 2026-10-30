@@ -115,6 +115,9 @@ shutil.copy2(data/'interface/body/easy/sparkfx.wav',out/'audio/sparkfx.wav')
 (out/'asset-index.json').write_text(json.dumps(assets,ensure_ascii=False,indent=2))
 for src in (data/'targets/target13/sc').glob('*.aif'):shutil.copy2(src,out/'audio'/src.name)
 shutil.copy2(data/'sources/7source/general/aif/7wdone.mp3',out/'audio/7wdone.mp3')
+# TForm_NewUser__DIBBS_HelpClick plays this original Finnish welcome cue
+# before opening help sheet 35 and continuing to the name chooser.
+shutil.copy2(data/'sources/7source/general/aif/7help2.mp3',out/'audio/7help2.mp3')
 
 help_assets={str(n):asset({'DIB.FilePath':f'sources/7source/help/help{n}.png','DIB.Transparent':True,'DIB.TransparentColor':33554431}) for n in range(1,40)}
 (out/'help.json').write_text(json.dumps(help_assets))

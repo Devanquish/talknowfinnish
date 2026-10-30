@@ -70,5 +70,8 @@ extension CourseView {
     @objc func closeOriginalHelp() {
         guard let panel = helpPanel else { return }
         panel.sheetParent?.endSheet(panel); panel.orderOut(nil); helpPanel = nil
+        let continuation = afterHelpClosed
+        afterHelpClosed = nil
+        continuation?()
     }
 }

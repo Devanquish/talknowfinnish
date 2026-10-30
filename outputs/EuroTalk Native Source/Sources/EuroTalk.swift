@@ -134,6 +134,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var practiceCaptureGeneration = 0
     var practiceRecordStarted = 0.0
     var helpPanel: NSPanel?
+    var afterHelpClosed: (() -> Void)?
     var gameFinaleFinished = false
     var easyVoice = "m"
     var easyCollected: [Int] = []
@@ -197,6 +198,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var menuIdleNext = 0.0
     var menuIdleAnimationStarted: Double?
     var menuIdleReturning = false
+    var newUserArrowFrame = 0
+    var newUserArrowNext = 0.0
 
     let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
     var onScreenChanged: ((String) -> Void)?
@@ -227,7 +230,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
             guard let self = self, self.window?.isVisible == true else { return }
             self.advanceMenuIdleAnimation()
-            if self.screen.hasSuffix("Practice") || self.isNativeGame || self.screen == "TForm_Speak" || self.screen == "TForm_Menu" { self.needsDisplay = true }
+            self.advanceNewUserAnimation()
+            if self.screen.hasSuffix("Practice") || self.isNativeGame || self.screen == "TForm_Speak" || self.screen == "TForm_Menu" || self.screen == "TForm_NewUser" { self.needsDisplay = true }
         }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { easyAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("colours-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { coloursEasyAssets = values }
@@ -279,6 +283,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(name) { updateVolumeSlider(courseVolume) }
         if name == "TForm_Records" { configureRecordsScreen() }
         if name == "TForm_ChooseName" { configureNameEntry() }
+        if name == "TForm_NewUser" { configureNewUserScreen() }
         if name == "TForm_FoodPractice" {
             section = "Food"; pageStart = 1; selectedFood = 0; updateFoodPage()
             root.find("EtCM_MaleSpeaker")?.properties["Visible"] = true
@@ -525,6 +530,24 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             menuIdleAnimationStarted = now
         }
     }
+    func configureNewUserScreen() {
+        // TForm_NewUser.Timer1 alternates the two-frame arrow every 500 ms.
+        newUserArrowFrame = 0
+        newUserArrowNext = ProcessInfo.processInfo.systemUptime + 0.5
+        root.find("DIBIS_Arrow")?.properties["ImageIndex"] = newUserArrowFrame
+    }
+    func advanceNewUserAnimation() {
+        guard screen == "TForm_NewUser" else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        guard now >= newUserArrowNext else { return }
+        newUserArrowFrame = 1 - newUserArrowFrame
+        root.find("DIBIS_Arrow")?.properties["ImageIndex"] = newUserArrowFrame
+        newUserArrowNext = now + 0.5
+    }
+    func playStandaloneAudio(_ name: String) {
+        audio?.stop(); audioGeneration += 1; audioQueue = [name]; audioCompletion = nil
+        playNextAudio()
+    }
     override func mouseMoved(with event: NSEvent) {
         if screen == "TForm_Menu" { resetMenuIdleTimer() }
         let new = hit(event)?.name
@@ -578,7 +601,6 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
         if startScreen, event == "DIBBS_StartClick" {
             show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")
-            if learnerProfiles.isEmpty { requestNewLearnerName() }
             return
         }
         if startScreen, event == "DIBBS_InformationClick" { showStartInformation(); return }
@@ -586,6 +608,15 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if startScreen, event == "DIBBS_LicenceClick" { showOriginalDocument("Licence.rtf",title:"Лицензия EuroTalk"); return }
         if startScreen, event == "DIBBS_ReadMeClick" { showOriginalDocument("PCReadMe.rtf",title:"О программе EuroTalk"); return }
         if startScreen, event == "DIBBS_iPodClick" { show("TForm_iPod"); return }
+        if screen == "TForm_NewUser", event == "DIBBS_HelpClick" {
+            // NewUser help (handler 00507f7c) plays 7help2, opens sheet 35,
+            // and continues into the original learner-name route after it is
+            // dismissed.
+            playStandaloneAudio("7help2.mp3")
+            afterHelpClosed = { [weak self] in self?.show("TForm_ChooseName") }
+            showHelp(page:35)
+            return
+        }
         if screen == "TForm_iPod", event == "DIBBS_CancelClick" { show("TForm_StartNew"); return }
         if screen == "TForm_iPod", event == "DIBBS_MP3Click" || event == "DIBBS_iTunesClick" {
             exportCourseAudio(revealInFinder:event == "DIBBS_iTunesClick"); return

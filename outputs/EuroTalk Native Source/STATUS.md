@@ -137,3 +137,8 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 ## 0.6 continuation — original score matrix
 - Recovery of `FUN_00548b68` and `FUN_00548d78` confirmed that the Windows program maintains a 10×7 score matrix and aggregates score types 2, 3, 5 and 6 for every topic. Those cells represent the latest completed Easy, Hard, Quiz Easy and Quiz Hard results; they are not personal bests. Native profile persistence now overwrites the corresponding result after each completed game before recomputing Award/Records totals.
 - The recovered Award flow treats 1800 as the Perfect threshold, rather than a clamp. Scores above it are retained and displayed, then proceed into the original Perfect/applause state.
+
+## 0.6 continuation — New User flow and recovered menu timing
+- Restored `TForm_NewUser` as a real intermediate screen for a first-time learner. The original 500 ms two-frame arrow timer is now reproduced, and `DIBBS_HelpClick` plays the supplied `7help2.mp3`, opens original help page 35 and continues to the recovered learner-name route after dismissal.
+- Restored the `TForm_Menu` idle loop from 0050e6c4/0050e704: five seconds of pointer inactivity flips all ten topic tiles over 500 ms, pauses for one second, returns them, then waits the original randomized one-to-six-second interval. Pointer movement cancels the sequence and returns every tile to its ordinary frame.
+- Recovered `TForm_QuizHard` timed-stage durations from `DAT_0054fcf4`: the original timer is `coverWidth * 1000 / 31`, producing approximately 7.7 through 11.6 seconds for the seven-to-eleven-card rounds, not a fixed 30-second timeout.
