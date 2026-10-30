@@ -11,7 +11,7 @@ struct QuizCard: Hashable {
 // 0050460c–005065c0. The original forms and all card faces come from the CD.
 extension CourseView {
     func startQuiz(hard: Bool) {
-        section = "Quiz"; quizHard = hard; quizSpreadSize = 2
+        section = "Quiz"; quizHard = hard; quizSpreadSize = 2; quizTimedMode = false
         gameQuestion = 0; gameScore = 0; gameBusy = true; quizTimerSerial += 1
         quizCards = []; quizRemaining = []
         let categories = quizCategory == 0 ? Array(1...8) : [quizCategory]
@@ -101,7 +101,12 @@ extension CourseView {
                     self.root.find("DIBI_Pic\(slot)")?.properties["Visible"] = false
                 }
                 self.quizSpreadSize += 1
-                if self.quizHard && self.quizSpreadSize == 7 { self.gameAudio(["dingding.wav"]) { self.startQuizRound() } }
+                // TForm_QuizHard changes from memory to timed play between
+                // the six- and seven-card spreads (ChangeGameEntry).
+                if self.quizHard && self.quizSpreadSize == 7 {
+                    self.quizTimedMode = true
+                    self.gameAudio(["dingding.wav"]) { self.startQuizRound() }
+                }
                 else { self.startQuizRound() }
             }
             return
@@ -117,15 +122,28 @@ extension CourseView {
         gameBusy = true
         gameAudio([quizCards[quizTargetSlot].sound]) {
             self.gameBusy = false
-            if self.quizHard && !self.gameTesting {
+            if self.quizHard && self.quizTimedMode && !self.gameTesting {
                 self.later(30) {
                     guard self.quizTimerSerial == serial, !self.gameBusy, self.quizRemaining.contains(self.quizTargetSlot) else { return }
                     self.quizTimerSerial += 1
                     self.gameBusy = true
-                    self.gameAudio(["gong.wav"]) { self.finishQuiz() }
+                    // Timeout routes through Undeal in the original state
+                    // list: discard this spread and proceed to the next one,
+                    // instead of ending the whole game immediately.
+                    self.gameAudio(["gong.wav"]) { self.timeoutQuizRound() }
                 }
             }
         }
+    }
+
+    func timeoutQuizRound() {
+        for slot in 1...quizCards.count {
+            root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
+            root.find("DIBI_Pic\(slot)")?.properties["Visible"] = false
+        }
+        quizRemaining = []
+        quizSpreadSize += 1
+        later(0.35) { self.startQuizRound() }
     }
 
     func answerQuiz(_ slot: Int) {

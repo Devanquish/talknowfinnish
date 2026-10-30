@@ -161,6 +161,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var quizTargetSlot = 0
     var quizSpreadSize = 2
     var quizHard = false
+    // Quiz Hard starts as a memory game.  The EXE enables its timed phase
+    // only after the six-card spread has been completed.
+    var quizTimedMode = false
     var quizTimerSerial = 0
     var learnerProfiles: [LearnerProfile] = []
     var currentProfileID: String?
