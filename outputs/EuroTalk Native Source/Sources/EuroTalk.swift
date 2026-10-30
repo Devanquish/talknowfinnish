@@ -106,6 +106,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var coloursHardAssets: [String: [String: Any]] = [:]
     var coloursWeights: [Int:Int] = [:]
     var wordsWeights: [Int:Int] = [:]
+    var phraseWeights: [Int:Int] = [:]
     var countriesEasyAssets: [String:[String:Any]] = [:]
     var countryPins: [String:[Int]] = [:]
     var countriesWeights: [Int:Int] = [:]
@@ -126,6 +127,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var practiceIndex = -1
     var practiceStart = 0
     var practiceHour = 1
+    var practiceRecorder: AVAudioRecorder?
+    var practicePlayer: AVAudioPlayer?
+    var practiceCaptureGeneration = 0
+    var practiceRecordStarted = 0.0
     var helpPanel: NSPanel?
     var gameFinaleFinished = false
     var easyVoice = "m"
@@ -223,6 +228,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     func show(_ name: String) {
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
         if screen == "TForm_Speak" { stopSpeakSession() }
+        if screen.hasSuffix("Practice") { stopPracticeSession() }
         audio?.stop(); audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1; gameGeneration += 1
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
@@ -280,6 +286,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         NSRect(x: 0, y: 0, width: 1024, height: 768).clip()
         hitRegions.removeAll()
         if screen == "TForm_Speak" { updateSpeakAnimation() }
+        if screen.hasSuffix("Practice") { updatePracticeRecordingAnimation() }
         render(root, offset: .zero, isRoot: true)
         if screen == "TForm_Records" { renderRecordsNames() }
         if screen == "TForm_Speak" { renderSpeakStrip() }
@@ -291,8 +298,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             for (node, rect) in hitRegions {
                 let child = accessibilityButtons[node.name] ?? CourseButtonAccessibility()
                 child.course = self; child.node = node; child.setAccessibilityRole(.button); child.setAccessibilityEnabled(true)
-                let titles = ["DIBBS_Practice":"Учить слова", "DIBBS_Hard":"Сложная игра", "DIBBS_Easy":"Простая игра", "DIBButton_Quit":"Назад", "DIBButton_Play":"Повторить", "DIBI_Picture":"Произнести слово"]
-                child.setAccessibilityLabel(titles[node.name] ?? node.name)
+                let titles = ["DIBBS_Practice":"Учить слова", "DIBBS_Hard":"Сложная игра", "DIBBS_Easy":"Простая игра", "DIBButton_Quit":"Назад", "DIBButton_Record":"Записать голос", "DIBButton_Play":"Повторить", "DIBI_Picture":"Произнести слово"]
+                let label = node.name == "DIBButton_Play" && screen.hasSuffix("Practice") ? "Прослушать свою запись" : (titles[node.name] ?? node.name)
+                child.setAccessibilityLabel(label)
                 child.setAccessibilityParent(self)
                 let local = NSRect(x: origin.x + rect.minX * canvasScale, y: origin.y + rect.minY * canvasScale, width: rect.width * canvasScale, height: rect.height * canvasScale)
                 child.setAccessibilityFrame(window.convertToScreen(convert(local, to: nil)))
@@ -550,15 +558,17 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if event == "DIBButton_PlayClick" { if !gameBusy && gameQuestion < 10 { sayGameQuestion() }; return }
         }
         if screen == "TForm_FoodPractice" {
+            if event == "DIBButton_RecordClick" { togglePracticeRecording(); return }
+            if event == "DIBButton_PlayClick" { playPracticeRecording(); return }
             if event == "DIBButtonClick" {
-                sequential = false; selectFood(pageStart + Int(node.number("Tag")) - 1); return
+                sequential = false; stopPracticeCapture(); selectFood(pageStart + Int(node.number("Tag")) - 1); return
             }
             if event == "DIBButton_LeftClick" || event == "DIBButton_RightClick" {
                 stopPracticeAudio()
                 pageStart = max(1, min(37, pageStart + (event.contains("Left") ? -18 : 18)))
                 updateFoodPage(); return
             }
-            if event == "DIBI_PictureClick" || event == "DIBButton_PlayClick" { sequential = false; playFood(["m", "f"]); return }
+            if event == "DIBI_PictureClick" { sequential = false; playFood(["m", "f"]); return }
             if event == "EtCM_MaleSpeakerClick" || event == "EtCM_FemaleSpeakerClick" {
                 sequential = false; playFood([event.contains("Female") ? "f" : "m"]); return
             }
@@ -574,11 +584,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         } else if event.contains("PracticeClick") { show("TForm_" + section + "Practice")
         } else if event.contains("SpeakClick") { show("TForm_Speak")
         } else if event.contains("EasyClick") && section == "Food" { show("TForm_FoodEasy")
-        } else if event.contains("EasyClick") && section == "Words" { show("TForm_WordsEasy")
+        } else if event.contains("EasyClick") && ["Words","Phrases"].contains(section) { show("TForm_WordsEasy")
         } else if event.contains("EasyClick") && section == "Colours" { show("TForm_ColoursEasy")
         } else if event.contains("EasyClick") && section == "Countries" { show("TForm_CountriesEasy")
         } else if event.contains("HardClick") && section == "Food" { show("TForm_FoodHard")
-        } else if event.contains("HardClick") && section == "Words" { show("TForm_WordsHard")
+        } else if event.contains("HardClick") && ["Words","Phrases"].contains(section) { show("TForm_WordsHard")
         } else if event.contains("HardClick") && section == "Countries" { show("TForm_CountriesHard")
         } else if event.contains("HardClick") && section == "Colours" { show("TForm_ColoursHard")
         } else if event.contains("HardClick") && section == "Numbers" { show("TForm_NumbersHard")
@@ -623,6 +633,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     }
     func selectFood(_ id: Int, play: Bool = true) {
         guard (1...41).contains(id), let item = food[String(id)] else { return }
+        if selectedFood != id { stopPracticeCapture() }
         selectedFood = id
         let newPage = ((id - 1) / 18) * 18 + 1
         if pageStart != newPage { pageStart = newPage; updateFoodPage() }
@@ -630,6 +641,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if let a = item[key] { replaceAsset(index, a) }
         }
         for name in ["DIBI_Source", "DIBI_Target", "DIBI_Picture"] { root.find(name)?.properties["Visible"] = true }
+        root.find("DIBButton_Record")?.properties["Enabled"] = true
+        root.find("DIBButton_Play")?.properties["Enabled"] = practiceRecordingURL().map { FileManager.default.fileExists(atPath:$0.path) } ?? false
         needsDisplay = true
         if play { playFood(["m", "f"]) }
     }

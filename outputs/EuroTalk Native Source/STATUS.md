@@ -87,7 +87,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - User requested no gameplay tests during this phase. Compiler checking and packaging are allowed as build work; no claim of gameplay validation is made for 0.6. The 0.5 DMG remains the last fully verified release.
 
 ### Work remaining for full parity
-- Reconstruct the Phrases Easy/Hard routes: their menu handlers exist in the recovered executable, but the supplied form set has no corresponding game forms or dedicated game art. The native menus currently show an unfinished-feature message.
+- Compare the generic Phrases Easy/Hard routes against a running original. The Phrases menu routes to screen IDs 33 and 34, but no dedicated phrase game forms or game art exists in the supplied recovery. The native port therefore uses the recovered generic Words game screens with the 30 original phrase pictures and recordings; the exact original screen factory mapping remains to be confirmed.
 - Run systematic gameplay and visual/audio comparison against the original Windows version for every native game; resolve differences in random selection, animations, score effects, and transitions. In particular Quiz Hard timing and category weighting are still approximate.
 - Compare and correct the new Award, printing, language and Start behavior against the Windows program. Verify microphone recording/playback, user profiles and score/award calculations. The single-disc language chooser currently exposes Finnish only.
 - Produce and verify the final DMG from the completed app; test install and launch on the current macOS.
@@ -99,3 +99,11 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 ## 0.6 continuation — section printing
 - Connected the Print buttons in all nine study menus. Native macOS printing now builds multi-page sheets from the original printable page art, section icons, 274 original item pictures and their Russian/Finnish text images. Original Windows print form counts and print picture families determine the item selection; ten items are arranged on each page.
 - Every generated print-catalog image resolves to a prepared asset. Swift typechecking and app packaging succeeded, but print preview/paper output and exact original layout have not been visually compared at the user's request.
+
+## 0.6 continuation — voice recording in practice
+- Restored the Record and Play buttons on every study practice screen, including Food. Record now captures the learner's microphone for up to 7.5 seconds, the duration passed by the recovered Windows Practice handler; Play replays that recording instead of the original word. The source word remains available from its picture/text and actor buttons. The original record, progress-bar and playback artwork is reused.
+- Recordings are saved per learner and per study item in Application Support. Swift typechecking succeeded. Microphone permission, playback and visual timing remain untested at the user's request.
+
+## 0.6 continuation — Phrases games
+- Connected both Phrases game buttons. The recovered Phrases menu uses game routes 33 and 34, while the recovery contains no separate Phrases game class or screen data. The implementation reuses the original generic First Words Easy/Hard screen state machine and renders it with the 30 supplied phrase images, text bitmaps and Finnish recordings. Scores are stored separately from First Words.
+- Swift typechecking succeeded. Gameplay equivalence, including whether the original used the same generic screen factory, has not been tested yet.

@@ -4,20 +4,22 @@ import AppKit
 // TForm_WordsEasy 005003ec–00500c58. The original bitmaps and recordings
 // are supplied by the same resource catalogue as Words Practice.
 extension CourseView {
-    var wordsOrder: [Int] { (practice["Words"]?["order"] as? [Int]) ?? [] }
+    var wordsOrder: [Int] { (practice[section]?["order"] as? [Int]) ?? [] }
     func wordsItem(_ id: Int) -> [String:Any] {
-        (practice["Words"]?["items"] as? [String:[String:Any]])?[String(id)] ?? [:]
+        (practice[section]?["items"] as? [String:[String:Any]])?[String(id)] ?? [:]
     }
+    var wordsPrefix: String { practice[section]?["prefix"] as? String ?? "fw" }
     func weightedWord(_ candidates: [Int]) -> Int {
-        var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (wordsWeights[$1] ?? 100) })
+        let weights = section == "Phrases" ? phraseWeights : wordsWeights
+        var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (weights[$1] ?? 100) })
         for id in candidates {
-            ticket -= wordsWeights[id] ?? 100
+            ticket -= weights[id] ?? 100
             if ticket < 0 { return id }
         }
         return candidates.last!
     }
     func startWordsHard() {
-        section = "Words"; gameQuestion = 0; gameScore = 0; gameAsked = []
+        gameQuestion = 0; gameScore = 0; gameAsked = []
         easyVoice = "m"; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Score", "DIBI_Target", "DIBI_TLIT", "DIBI_Lozenge"] {
             root.find(name)?.properties["Visible"] = false
@@ -51,12 +53,13 @@ extension CourseView {
         guard gameQuestion < 10 else { return }
         gameBusy = true
         easyVoice = voice ?? (screen == "TForm_WordsEasy" ? "m" : (easyVoice == "m" ? "f" : "m"))
-        gameAudio(["\(easyVoice)fw\(gameAnswer).aif"]) { self.gameBusy = false }
+        gameAudio(["\(easyVoice)\(wordsPrefix)\(gameAnswer).aif"]) { self.gameBusy = false }
     }
     func noteWordsAttempt(_ correct: Bool) {
         guard firstAttempt else { return }
-        let weight = wordsWeights[gameAnswer] ?? 100
-        wordsWeights[gameAnswer] = correct ? max(1,weight * 71 / 100) : min(800,weight * 2)
+        let weight = (section == "Phrases" ? phraseWeights : wordsWeights)[gameAnswer] ?? 100
+        if section == "Phrases" { phraseWeights[gameAnswer] = correct ? max(1,weight * 71 / 100) : min(800,weight * 2) }
+        else { wordsWeights[gameAnswer] = correct ? max(1,weight * 71 / 100) : min(800,weight * 2) }
         firstAttempt = false
     }
     func showWordsMark(_ correct: Bool, over choice: Element) -> Element? {
@@ -83,7 +86,7 @@ extension CourseView {
                 }
             }
         } else {
-            gameAudio(["\(easyVoice)fw\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in: 1...4)).aif"]) {
+            gameAudio(["\(easyVoice)\(wordsPrefix)\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in: 1...4)).aif"]) {
                 mark?.properties["Visible"] = false; choice.properties["Visible"] = false
                 self.gameScore = max(0,self.gameScore - 2); self.updateGameScore()
                 self.easyPause { self.sayWordsQuestion() }
@@ -91,7 +94,7 @@ extension CourseView {
         }
     }
     func startWordsEasy() {
-        section = "Words"; gameQuestion = 0; gameScore = 0; gameAsked = []
+        gameQuestion = 0; gameScore = 0; gameAsked = []
         easyVoice = "m"; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Score", "DIBI_Image", "DIBI_Cover"] {
             root.find(name)?.properties["Visible"] = false
@@ -122,7 +125,7 @@ extension CourseView {
         root.find("DIBI_Image")?.properties["Visible"] = true
         // ShowWord uses voice selector 1 (female); SayWord uses 0 (male).
         easyVoice = "f"; needsDisplay = true
-        gameAudio(["ffw\(gameChoices[slot]).aif"]) {
+        gameAudio(["f\(wordsPrefix)\(gameChoices[slot]).aif"]) {
             self.easyPause { self.revealWordsEasy(slot+1) }
         }
     }
@@ -160,7 +163,7 @@ extension CourseView {
                 }
             }
         } else {
-            gameAudio(["\(easyVoice)fw\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in: 1...4)).aif"]) {
+            gameAudio(["\(easyVoice)\(wordsPrefix)\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in: 1...4)).aif"]) {
                 mark?.properties["Visible"] = false
                 self.gameScore = max(0,self.gameScore - 2); self.updateGameScore()
                 self.easyPause { self.sayWordsQuestion() }

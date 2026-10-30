@@ -12,7 +12,8 @@ extension CourseView {
     func configurePractice() {
         practiceIndex = -1; practiceStart = 0; practiceHour = 1
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
-        // Recording/playback of the learner's voice is a separate, unfinished feature.
+        root.find("DIBButton_Record")?.properties["Enabled"] = false
+        root.find("DIBButton_Play")?.properties["Enabled"] = false
         if section == "Words" || section == "Phrases" {
             root.find("DIBI_List")?.properties["Visible"] = false
             root.find("DIBI_Cursor")?.properties["Visible"] = false
@@ -71,6 +72,7 @@ extension CourseView {
     }
     func selectPractice(_ index: Int, play: Bool = true) {
         guard practiceOrder.indices.contains(index) else { return }
+        if practiceIndex != index { stopPracticeCapture() }
         practiceIndex = index
         let id = practiceOrder[index], item = practiceItem(id)
         for (i,key) in [(1,"source"),(2,"target")] { if let a = item[key] { replaceAsset(i,a) } }
@@ -87,6 +89,8 @@ extension CourseView {
             practiceStart = section == "Shopping" ? (index/size)*size : min((index/size)*size,max(0,practiceOrder.count-size)); updatePracticePage()
         }
         updatePracticeCursor()
+        root.find("DIBButton_Record")?.properties["Enabled"] = true
+        root.find("DIBButton_Play")?.properties["Enabled"] = practiceRecordingURL().map { FileManager.default.fileExists(atPath:$0.path) } ?? false
         if section == "Time", let times = practiceTables["time"] {
             if let pair = stride(from:1,to:times.count,by:2).first(where:{ times[$0] == id }) {
                 setPracticeHour(pair/6+1)
@@ -113,6 +117,8 @@ extension CourseView {
     }
     func activatePractice(_ node: Element) -> Bool {
         let event = node.string("OnClick")
+        if event == "DIBButton_RecordClick" { togglePracticeRecording(); return true }
+        if event == "DIBButton_PlayClick" { playPracticeRecording(); return true }
         if event == "PracticeSelect" { stopPracticeAudio(); selectPractice(Int(node.number("Tag"))); return true }
         if ["PracticePrevious","PracticeNext","DIBButton_LeftClick","DIBButton_RightClick"].contains(event) {
             stopPracticeAudio()
@@ -140,7 +146,7 @@ extension CourseView {
             else { sequential = true; selectPractice(practiceIndex >= 0 ? practiceIndex : 0) }
             return true
         }
-        if event.contains("SpeakerClick") || ["DIBButton_PlayClick","DIBI_PictureClick","DIBI_TargetClick","DIBI_ImageClick","DIBI_GlassClick","DIBImageClick"].contains(event) {
+        if event.contains("SpeakerClick") || ["DIBI_PictureClick","DIBI_TargetClick","DIBI_ImageClick","DIBI_GlassClick","DIBImageClick"].contains(event) {
             stopPracticeAudio()
             let voices = event.contains("FemaleSpeaker") ? ["f"] : (event.contains("MaleSpeaker") ? ["m"] : ["m","f"])
             if practiceIndex < 0 { selectPractice(0,play:false) }; playPractice(voices); return true

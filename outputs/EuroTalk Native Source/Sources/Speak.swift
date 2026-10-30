@@ -128,6 +128,9 @@ extension CourseView {
     }
 
     func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder, successfully flag: Bool) {
+        if recorder === practiceRecorder, screen.hasSuffix("Practice") {
+            practiceRecordingFinished(recorder,success:flag); return
+        }
         guard recorder === speakRecorder, screen == "TForm_Speak" else { return }
         speakRecorder = nil
         root.find("DIBI_Mike")?.properties["Visible"] = false

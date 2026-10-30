@@ -82,7 +82,10 @@ extension CourseView {
             currentProfileID = profile.id
         }
         guard let index = learnerProfiles.firstIndex(where:{$0.id == currentProfileID}) else { return }
-        let game = screen.hasPrefix("TForm_Quiz") ? "\(screen)-\(quizCategory)" : screen
+        let game: String
+        if screen.hasPrefix("TForm_Quiz") { game = "\(screen)-\(quizCategory)" }
+        else if ["TForm_WordsEasy","TForm_WordsHard"].contains(screen) { game = "\(screen)-\(section)" }
+        else { game = screen }
         learnerProfiles[index].bestScores[game] = max(gameScore,learnerProfiles[index].bestScores[game] ?? 0)
         learnerProfiles[index].lastUsed = Date()
         saveLearnerProfiles()
