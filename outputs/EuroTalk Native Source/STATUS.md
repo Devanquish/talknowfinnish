@@ -193,3 +193,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Countries globe movie
 - Restored the country-selection movie from `TForm_CountriesPractice`. `prepare_video.py` now decodes the supplied MPEG-1 `Globe.mpg` natively and retains all 24 start/end ranges from `globe.txt`; selecting a new flag plays its original `Cy1`–`Cy24` cue before the supplied magnifier artwork returns. No legacy Windows media component is used.
+
+## 0.6 continuation — Practice speaker selection
+- Corrected the generic Practice word action to use selector 3 from `FUN_004e7b08`/`FUN_004e7ba0`: each item now speaks once with the alternating original speaker, rather than queuing male and female recordings back-to-back. The two on-screen speaker controls continue to select their corresponding single voice directly.

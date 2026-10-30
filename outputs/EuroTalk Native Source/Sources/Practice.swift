@@ -10,7 +10,7 @@ extension CourseView {
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
     }
     func configurePractice() {
-        practiceIndex = -1; practiceStart = 0; practiceHour = 1
+        practiceIndex = -1; practiceStart = 0; practiceHour = 1; easyVoice = "m"
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
         root.find("DIBButton_Record")?.properties["Enabled"] = false
         root.find("DIBButton_Play")?.properties["Enabled"] = false
@@ -130,7 +130,12 @@ extension CourseView {
             }
         }
         needsDisplay = true
-        if play { playPractice(["m","f"]) }
+        // Practice's picture/list path calls FUN_004e7b08 with selector 3.
+        // Selector 3 alternates one speaker; it never queues both voices.
+        if play {
+            easyVoice = easyVoice == "m" ? "f" : "m"
+            playPractice([easyVoice])
+        }
     }
     func startCountryGlobe(for id: Int) {
         guard let cue = globeCues["cy\(id)"], cue.count == 2, cue[1] > cue[0] else { return }
@@ -191,7 +196,10 @@ extension CourseView {
         }
         if event.contains("SpeakerClick") || ["DIBI_PictureClick","DIBI_TargetClick","DIBI_ImageClick","DIBI_GlassClick","DIBImageClick"].contains(event) {
             stopPracticeAudio()
-            let voices = event.contains("FemaleSpeaker") ? ["f"] : (event.contains("MaleSpeaker") ? ["m"] : ["m","f"])
+            let voices: [String]
+            if event.contains("FemaleSpeaker") { voices = ["f"] }
+            else if event.contains("MaleSpeaker") { voices = ["m"] }
+            else { easyVoice = easyVoice == "m" ? "f" : "m"; voices = [easyVoice] }
             if practiceIndex < 0 { selectPractice(0,play:false) }; playPractice(voices); return true
         }
         return false
