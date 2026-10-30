@@ -228,6 +228,34 @@ extension CourseView {
         }
     }
 
+    func scrollRecords(by direction: Int) {
+        recordsOffset = min(max(0, recordsOffset + direction), max(0, learnerProfiles.count - 12))
+        needsDisplay = true
+    }
+
+    func beginRecordsScroll(_ direction: Int) {
+        recordsScrollDirection = direction
+        recordsScrollSerial += 1
+        let serial = recordsScrollSerial
+        scrollRecords(by:direction)
+        // The Windows handlers seed the original repeat timer with 400 ms on
+        // MouseDown.  Continue while the matching arrow remains held.
+        func repeatScroll(after delay: Double) {
+            DispatchQueue.main.asyncAfter(deadline:.now()+delay) { [weak self] in
+                guard let self, self.screen == "TForm_Records", self.recordsScrollSerial == serial,
+                      self.recordsScrollDirection == direction else { return }
+                self.scrollRecords(by:direction)
+                repeatScroll(after:0.10)
+            }
+        }
+        repeatScroll(after:0.40)
+    }
+
+    func endRecordsScroll() {
+        recordsScrollDirection = 0
+        recordsScrollSerial += 1
+    }
+
     func handleRecordsEvent(_ event: String) -> Bool {
         switch event {
         case "DIBI_ListClick":
@@ -236,9 +264,11 @@ extension CourseView {
             if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) { recordSelectedIndex = index; configureRecordsScreen() }
             return true
         case "DIBBS_UpMouseDown":
-            recordsOffset = max(0,recordsOffset-12); needsDisplay = true; return true
+            // 005278e0/00527924 move the twelve-row Records viewport one
+            // row per arrow action (with repeat while held), not one page.
+            scrollRecords(by:-1); return true
         case "DIBBS_DownMouseDown":
-            recordsOffset = min(max(0,learnerProfiles.count-12),recordsOffset+12); needsDisplay = true; return true
+            scrollRecords(by:1); return true
         case "DIBBS_CreateClick":
             requestNewLearnerName(); return true
         case "DIBBS_FlagClick":

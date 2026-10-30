@@ -170,6 +170,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var currentProfileID: String?
     var recordsOffset = 0
     var recordSelectedIndex = 0
+    var recordsScrollDirection = 0
+    var recordsScrollSerial = 0
     var lastClickPoint = NSPoint.zero
     var speakCatalog: [String: [String: Any]] = [:]
     var speakItems: [Int] = []
@@ -557,6 +559,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     override func mouseExited(with event: NSEvent) { hovered = nil; needsDisplay = true }
     override func mouseDown(with event: NSEvent) {
         pressed = hit(event)?.name
+        if screen == "TForm_Records", let direction = pressed == "DIBBS_Up" ? -1 : (pressed == "DIBBS_Down" ? 1 : 0), direction != 0 {
+            beginRecordsScroll(direction)
+            needsDisplay = true
+            return
+        }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(screen), pressed == "DIBI_Slider" {
             volumeSliderDragging = true; updateVolumeSlider(Float((point(event).x - sliderMinimumX) / 150))
         }
@@ -568,6 +575,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     }
     override func mouseUp(with event: NSEvent) {
         lastClickPoint = point(event)
+        if recordsScrollDirection != 0 {
+            endRecordsScroll()
+            pressed = nil; needsDisplay = true
+            return
+        }
         let node = hit(event); let chosen = pressed; pressed = nil; needsDisplay = true
         if volumeSliderDragging { volumeSliderDragging = false; updateVolumeSlider(Float((lastClickPoint.x - sliderMinimumX) / 150)); return }
         if let node = node, chosen == node.name { activate(node) }

@@ -148,3 +148,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — learner-record print form
 - Replaced the custom Records print table with `TForm_RecordsPrint`'s 1097×1474 form canvas and source layout. It now retains the original embedded rules/headings, overlays the localized source/target/title art, renders the original medal icons and uses the recovered 28-record pagination from `FUN_0052677c` rather than truncating the learner list to one native page.
+
+## 0.6 continuation — records viewport
+- Corrected Records-list arrow navigation from page jumps to the original one-row viewport movement. `FUN_005278e0` and `FUN_00527924` update the twelve-name view by one row (with hold-to-repeat in the original UI); the native arrow actions now use that same unit.
