@@ -129,3 +129,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Timeout now follows the original `Timeout → Undeal → UndealCard → StartRound` path: it clears the current spread and continues to the next one rather than ending the whole game.
 - Recovered distinct Quiz finale thresholds from the state handlers: Easy reaches WellDone at 45; Hard uses score speech below 51, applause from 51, and reaches WellDone at 55. The app's visible title and system alert text no longer describe it as a test build, and the development screen-picker was removed from the native menu.
 - Source typechecking and packaging succeeded after these changes. The current `EuroTalk Finnish Native Preview 0.6.dmg` was recreated and its disk-image checksum is valid. Interactive game comparison remains intentionally deferred until the porting stage is complete.
+
+## 0.6 continuation — Award state sequence
+- The native Award screen now follows the recovered original stage sequence rather than showing a static score: it animates through 0–900–1200–1500–1800, reveals Bronze/Silver/Gold at their state boundaries, and uses the original `Scale.wav`, `BADing.wav`, `SADing.wav`, `GADing.wav` and applause recordings. The print button becomes available when the sequence reaches the original award threshold.
+- The port is compiler-checked and packaged only; interactive award/printing comparison remains deferred with the rest of the test stage.

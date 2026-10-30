@@ -186,6 +186,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var nameListOffset = 0
     var nameSelectedIndex: Int?
     var startDocument: NSScrollView?
+    // Award has its own original state list and runs outside a game form.
+    // Keep its sound/animation lifetime separate from spoken course audio.
+    var awardAnimationSerial = 0
+    var awardScalePlayer: AVAudioPlayer?
+    var awardEffectPlayer: AVAudioPlayer?
 
     let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
     var onScreenChanged: ((String) -> Void)?
@@ -242,6 +247,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
         if name != "TForm_ChooseName" { removeNameEntry() }
         if name != "TForm_Start" && name != "TForm_StartNew" { removeStartDocument() }
+        if name != "TForm_Award" {
+            awardAnimationSerial += 1
+            awardScalePlayer?.stop(); awardEffectPlayer?.stop()
+        }
         if screen == "TForm_Speak" { stopSpeakSession() }
         if screen.hasSuffix("Practice") { stopPracticeSession() }
         audio?.stop(); audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1; gameGeneration += 1
