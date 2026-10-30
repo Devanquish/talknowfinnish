@@ -157,3 +157,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — name-list viewport
 - Restored `TForm_ChooseName` arrow handling from `0050c558`–`0050c6bc`: each press moves the twelve-name viewport one row, and a held arrow waits 400 ms then repeats. This is separate from the name field and preserves the existing original list selection route.
+
+## 0.6 continuation — name-screen help
+- Added the original `TForm_ChooseName__DIBBS_HelpClick` route to help sheet 2. The native name-selection screen now opens the supplied original help artwork instead of falling through to a missing generic mapping.
