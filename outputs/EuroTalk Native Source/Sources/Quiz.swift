@@ -70,7 +70,11 @@ extension CourseView {
 
     func dealQuizCard(_ slot: Int) {
         guard slot < quizCards.count else {
-            if quizHard {
+            // Hard begins as a memory exercise: show the cards briefly, then
+            // turn them over.  After ChangeGame (the seven-card spread) the
+            // source state list enters StartSpread directly and cards remain
+            // visible while the answer timer runs.
+            if quizHard && !quizTimedMode {
                 later(Double(quizSpreadSize)) { self.turnQuizCards(0) }
             } else { chooseQuizTarget() }
             return
@@ -150,7 +154,7 @@ extension CourseView {
         guard !gameBusy, quizRemaining.contains(slot), quizCards.indices.contains(slot) else { return }
         quizTimerSerial += 1; gameBusy = true
         let card = quizCards[slot]
-        if quizHard {
+        if quizHard && !quizTimedMode {
             root.find("DIBIS_Card\(slot+1)")?.properties["ImageIndex"] = slot*3+2
             root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = true
         }
@@ -174,7 +178,7 @@ extension CourseView {
             gameAudio([card.sound]) {
                 self.gameScore = max(0,self.gameScore-1); self.updateQuizScore()
                 self.later(0.8) {
-                    if self.quizHard {
+                    if self.quizHard && !self.quizTimedMode {
                         self.root.find("DIBIS_Card\(slot+1)")?.properties["ImageIndex"] = slot*3
                         self.root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = false
                     }
