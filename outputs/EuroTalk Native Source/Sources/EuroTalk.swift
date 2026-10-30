@@ -191,6 +191,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var awardAnimationSerial = 0
     var awardScalePlayer: AVAudioPlayer?
     var awardEffectPlayer: AVAudioPlayer?
+    // TForm_Menu has an unobtrusive idle loop in the original: after five
+    // seconds, all ten section tiles flip through their strip frames, pause,
+    // then return.  It is cancelled as soon as the pointer moves.
+    var menuIdleNext = 0.0
+    var menuIdleAnimationStarted: Double?
+    var menuIdleReturning = false
 
     let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
     var onScreenChanged: ((String) -> Void)?
@@ -220,7 +226,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         chooseActor(voice:"f",number:selectedFemaleActor)
         animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
             guard let self = self, self.window?.isVisible == true else { return }
-            if self.screen.hasSuffix("Practice") || self.isNativeGame || self.screen == "TForm_Speak" { self.needsDisplay = true }
+            self.advanceMenuIdleAnimation()
+            if self.screen.hasSuffix("Practice") || self.isNativeGame || self.screen == "TForm_Speak" || self.screen == "TForm_Menu" { self.needsDisplay = true }
         }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { easyAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("colours-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { coloursEasyAssets = values }
@@ -265,7 +272,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         root = Element(raw)
         lists = raw["imageLists"] as? [String: [Any]] ?? [:]
         hovered = nil; pressed = nil
-        if name == "TForm_Menu" { root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? "Ученик" }
+        if name == "TForm_Menu" {
+            root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? "Ученик"
+            resetMenuIdleTimer()
+        }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(name) { updateVolumeSlider(courseVolume) }
         if name == "TForm_Records" { configureRecordsScreen() }
         if name == "TForm_ChooseName" { configureNameEntry() }
@@ -480,7 +490,43 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         let p = point(event)
         return hitRegions.reversed().first(where: { $0.1.contains(p) })?.0
     }
+    func resetMenuIdleTimer() {
+        guard screen == "TForm_Menu" else { return }
+        menuIdleAnimationStarted = nil
+        menuIdleReturning = false
+        menuIdleNext = ProcessInfo.processInfo.systemUptime + 5
+        for number in 1...10 { root.find("DIBIS_Sect\(number)")?.properties["ImageIndex"] = 0 }
+    }
+    func advanceMenuIdleAnimation() {
+        guard screen == "TForm_Menu" else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        if let started = menuIdleAnimationStarted {
+            let progress = min(1, max(0, (now - started) / 0.5))
+            let frame = menuIdleReturning ? Int((1 - progress) * 8) : Int(progress * 8)
+            for number in 1...10 { root.find("DIBIS_Sect\(number)")?.properties["ImageIndex"] = frame }
+            if progress == 1 {
+                menuIdleAnimationStarted = nil
+                if menuIdleReturning {
+                    menuIdleReturning = false
+                    // Original code waits a random one-to-six seconds before
+                    // the next outward flip.
+                    menuIdleNext = now + 1 + Double.random(in: 0...5)
+                } else {
+                    menuIdleReturning = true
+                    menuIdleNext = now + 1
+                }
+            }
+        } else if now >= menuIdleNext {
+            menuIdleAnimationStarted = now
+        }
+        // The one-second pause between outward and return transitions is
+        // represented by menuIdleNext while menuIdleReturning is set.
+        if menuIdleAnimationStarted == nil, menuIdleReturning, now >= menuIdleNext {
+            menuIdleAnimationStarted = now
+        }
+    }
     override func mouseMoved(with event: NSEvent) {
+        if screen == "TForm_Menu" { resetMenuIdleTimer() }
         let new = hit(event)?.name
         if hovered != new { hovered = new; needsDisplay = true }
         if new != nil { NSCursor.pointingHand.set() } else { NSCursor.arrow.set() }
