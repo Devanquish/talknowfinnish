@@ -10,6 +10,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleIdentifier</key><string>com.eurotalk.talknow.finnish</string>
 <key>CFBundleName</key><string>EuroTalk Finnish</string>
 <key>CFBundleDisplayName</key><string>EuroTalk Finnish — Talk Now</string>
+<key>CFBundleIconFile</key><string>TalkNow.icns</string>
 <key>CFBundleExecutable</key><string>EuroTalk</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
