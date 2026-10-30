@@ -190,3 +190,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — section-menu results
 - Restored the Easy/Hard result labels from the shared `TForm_SubMenu` helper `FUN_004ea1a0`. Each course menu now reveals a result only after that exact game mode has produced one; a genuine zero is retained as a visible result. The shared Words game forms retain independent Words and Phrases values.
+
+## 0.6 continuation — Countries globe movie
+- Restored the country-selection movie from `TForm_CountriesPractice`. `prepare_video.py` now decodes the supplied MPEG-1 `Globe.mpg` natively and retains all 24 start/end ranges from `globe.txt`; selecting a new flag plays its original `Cy1`–`Cy24` cue before the supplied magnifier artwork returns. No legacy Windows media component is used.
