@@ -135,6 +135,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var practiceScrollDirection = 0
     var practiceScrollSerial = 0
     var practiceHour = 1
+    var timePracticeFlashPhase = 0
+    var timePracticeFlashVisible = true
+    var timePracticeFlashNext = 0.0
     var practiceRecorder: AVAudioRecorder?
     var practicePlayer: AVAudioPlayer?
     var practiceCaptureGeneration = 0
@@ -244,6 +247,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             guard let self = self, self.window?.isVisible == true else { return }
             self.advanceMenuIdleAnimation()
             self.advanceNewUserAnimation()
+            self.advanceTimePracticeFlash()
             if self.screen.hasSuffix("Practice") || self.isNativeGame || self.screen == "TForm_Speak" || self.screen == "TForm_Menu" || self.screen == "TForm_NewUser" { self.needsDisplay = true }
         }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("food-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { easyAssets = values }

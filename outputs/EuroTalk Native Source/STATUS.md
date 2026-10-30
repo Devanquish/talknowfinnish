@@ -199,3 +199,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Countries magnifier advance
 - Restored `TForm_CountriesPractice.DIBI_GlassClick`/`005155c8`: the magnifier now advances to the next country (wrapping after 24), follows the original one-step flag viewport rule, and speaks the new country without replaying the globe-movie transition.
+
+## 0.6 continuation — Time Practice flashing prompts
+- Restored `Timer_Flash`'s 500 ms two-stage prompt sequence. Blue hour arrows flash on entry, selecting an hour hides them and flashes the red minute arrows, and selecting a minute stops the timer and hides the prompt pair as in `00519718`, `00519784` and `00519980`.

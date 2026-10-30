@@ -26,7 +26,11 @@ extension CourseView {
             root.find("DIBBS_Forward")?.properties["OnClick"] = "PracticeNext"
         }
         updatePracticePage()
-        if section == "Time" { setPracticeHour(1) }
+        if section == "Time" {
+            setPracticeHour(1)
+            // Timer_Flash starts by alternating the blue hour prompt.
+            setTimePracticeFlash(phase:1)
+        }
     }
     func addPracticeCell(name: String, asset: Any, x: Double, y: Double, width: Double, height: Double, index: Int) {
         root.children.append(Element(["name":name,"className":"TDIBImage","properties":["Left":x,"Top":y,"Width":width,"Height":height,"NativeAsset":asset,"OnClick":"PracticeSelect","Tag":index]]))
@@ -162,6 +166,23 @@ extension CourseView {
         for m in stride(from:0,to:60,by:5) { root.find("DIBBS_Min\(m)")?.properties["Visible"] = minutes.contains(m) }
         needsDisplay = true
     }
+    func setTimePracticeFlash(phase: Int) {
+        timePracticeFlashPhase = phase
+        timePracticeFlashVisible = true
+        timePracticeFlashNext = ProcessInfo.processInfo.systemUptime + 0.5
+        for name in ["DIBI_LeftBlue","DIBI_RightBlue"] { root.find(name)?.properties["Visible"] = phase == 1 }
+        for name in ["DIBI_LeftRed","DIBI_RightRed"] { root.find(name)?.properties["Visible"] = phase == 2 }
+        needsDisplay = true
+    }
+    func advanceTimePracticeFlash() {
+        guard screen == "TForm_TimePractice", timePracticeFlashPhase != 0,
+              ProcessInfo.processInfo.systemUptime >= timePracticeFlashNext else { return }
+        timePracticeFlashVisible.toggle()
+        timePracticeFlashNext = ProcessInfo.processInfo.systemUptime + 0.5
+        let names = timePracticeFlashPhase == 1 ? ["DIBI_LeftBlue","DIBI_RightBlue"] : ["DIBI_LeftRed","DIBI_RightRed"]
+        for name in names { root.find(name)?.properties["Visible"] = timePracticeFlashVisible }
+        needsDisplay = true
+    }
     func playPractice(_ voices: [String]) {
         guard practiceOrder.indices.contains(practiceIndex) else { return }
         audio?.stop(); audioGeneration += 1; audioCompletion = nil
@@ -195,12 +216,18 @@ extension CourseView {
         }
         if event == "DIBBS_HourClick" {
             stopPracticeAudio(); let h = Int(node.number("Tag")); setPracticeHour(h)
+            // 00519718 turns off the flashing blue hour arrows and starts
+            // Timer_Flash on the red minute pair.
+            setTimePracticeFlash(phase:2)
             selectPractice((h-1)*3); return true
         }
         if event == "DIBBS_MinClick", let times = practiceTables["time"] {
             stopPracticeAudio()
             let m = Int(node.number("Tag"))
-            if let p = stride(from:(practiceHour-1)*6,to:practiceHour*6,by:2).first(where:{times[$0]==m}), let i = practiceOrder.firstIndex(of:times[p+1]) { selectPractice(i) }
+            if let p = stride(from:(practiceHour-1)*6,to:practiceHour*6,by:2).first(where:{times[$0]==m}), let i = practiceOrder.firstIndex(of:times[p+1]) {
+                // 00519784 disables Timer_Flash after accepting a minute.
+                setTimePracticeFlash(phase:0); selectPractice(i)
+            }
             return true
         }
         if event == "DIBButton_SeqClick" {
