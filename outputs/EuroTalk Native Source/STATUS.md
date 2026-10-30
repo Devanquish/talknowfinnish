@@ -166,3 +166,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — learner deletion dialog
 - Replaced the macOS system alert with a native reproduction of `TDeleteDlg` using the original 244×206 background, question-mark bin, lid and Tick/Cross button strips. Confirming opens the supplied lid frame for the original 250 ms interval before deleting the selected learner; Cross and Escape cancel.
+
+## 0.6 continuation — duplicate learner names
+- Recovered `FUN_0054718c` called by the original name-confirmation handler. It only appends a typed name not already in the student list; a duplicate beeps and clears the field rather than entering that learner. Native entry now follows this distinction, while list selection and its double-click route remain the way to reopen an existing learner.

@@ -145,8 +145,12 @@ extension CourseView {
             show("TForm_Menu"); return
         }
         guard !entered.isEmpty else { notice("Введите имя или выберите ученика из списка."); return }
-        if let existing=learnerProfiles.firstIndex(where: { $0.name.caseInsensitiveCompare(entered) == .orderedSame }) {
-            selectLearner(existing); show("TForm_Menu"); return
+        if learnerProfiles.contains(where: { $0.name == entered }) {
+            // 0054718c only appends a typed name that is absent from the
+            // student list.  The caller beeps and clears its edit control on
+            // an exact duplicate; selecting that learner remains a list
+            // action rather than silently entering the course.
+            NSSound.beep(); nameEntry?.stringValue = ""; return
         }
         let now=Date()
         let profile=LearnerProfile(id:UUID().uuidString,name:entered,createdAt:now,lastUsed:now,sessions:1,bestScores:[:])
