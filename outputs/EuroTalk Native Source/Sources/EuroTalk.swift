@@ -248,6 +248,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
         }
         if otherPractice { configurePractice() }
+        if ["TForm_FoodEasy","TForm_FoodHard","TForm_WordsEasy","TForm_WordsHard","TForm_ColoursEasy","TForm_ColoursHard","TForm_CountriesEasy","TForm_CountriesHard","TForm_NumbersEasy","TForm_NumbersHard","TForm_TimeEasy","TForm_TimeHard","TForm_BodyEasy","TForm_BodyHard","TForm_ShoppingEasy","TForm_ShoppingHard"].contains(name) {
+            restoreAdaptiveWeights(for:section)
+        }
         if name == "TForm_FoodHard" { startHardGame(sectionName:"Food") }
         if name == "TForm_BodyHard" { startHardGame(sectionName:"Body") }
         if name == "TForm_ShoppingHard" { startHardGame(sectionName:"Shopping") }

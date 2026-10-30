@@ -7,6 +7,7 @@ struct LearnerProfile: Codable {
     var lastUsed: Date
     var sessions: Int
     var bestScores: [String: Int]
+    var adaptiveWeights: [String: [String: Int]]?
     var total: Int { bestScores.values.reduce(0,+) }
 }
 
@@ -87,8 +88,48 @@ extension CourseView {
         else if ["TForm_WordsEasy","TForm_WordsHard"].contains(screen) { game = "\(screen)-\(section)" }
         else { game = screen }
         learnerProfiles[index].bestScores[game] = max(gameScore,learnerProfiles[index].bestScores[game] ?? 0)
+        saveAdaptiveWeights(for:section,at:index)
         learnerProfiles[index].lastUsed = Date()
         saveLearnerProfiles()
+    }
+
+    func restoredAdaptiveWeights(for section:String) -> [Int:Int] {
+        guard let stored=currentLearner?.adaptiveWeights?[section] else { return [:] }
+        return Dictionary(uniqueKeysWithValues: stored.compactMap { key,value in Int(key).map { ($0,value) } })
+    }
+
+    func restoreAdaptiveWeights(for section:String) {
+        let values=restoredAdaptiveWeights(for:section)
+        switch section {
+        case "Food": weights=values
+        case "Words": wordsWeights=values
+        case "Phrases": phraseWeights=values
+        case "Colours": coloursWeights=values
+        case "Body": bodyWeights=values
+        case "Numbers": numberWeights=values
+        case "Time": timeWeights=values
+        case "Shopping": shoppingWeights=values
+        case "Countries": countriesWeights=values
+        default: break
+        }
+    }
+
+    func saveAdaptiveWeights(for section:String,at profileIndex:Int) {
+        let values:[Int:Int]
+        switch section {
+        case "Food": values=weights
+        case "Words": values=wordsWeights
+        case "Phrases": values=phraseWeights
+        case "Colours": values=coloursWeights
+        case "Body": values=bodyWeights
+        case "Numbers": values=numberWeights
+        case "Time": values=timeWeights
+        case "Shopping": values=shoppingWeights
+        case "Countries": values=countriesWeights
+        default: return
+        }
+        learnerProfiles[profileIndex].adaptiveWeights = learnerProfiles[profileIndex].adaptiveWeights ?? [:]
+        learnerProfiles[profileIndex].adaptiveWeights?[section] = Dictionary(uniqueKeysWithValues: values.map { (String($0.key),$0.value) })
     }
 
     func configureRecordsScreen() {
