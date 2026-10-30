@@ -91,9 +91,14 @@ final class EuroTalkRecordsPrintView: NSView {
     let resources: URL
     let images: [String:Any]
     let learners: [LearnerProfile]
+    let pageWidth: CGFloat = 595
+    let pageHeight: CGFloat = 842
+    let originalWidth: CGFloat = 1097
+    let originalHeight: CGFloat = 1474
+    var pageCount: Int { max(1,(learners.count+27)/28) }
     init(resources:URL,images:[String:Any],learners:[LearnerProfile]) {
         self.resources = resources; self.images = images; self.learners = learners
-        super.init(frame:NSRect(x:0,y:0,width:595,height:842))
+        super.init(frame:NSRect(x:0,y:0,width:595,height:CGFloat(max(1,(learners.count+27)/28))*842))
     }
     required init?(coder:NSCoder) { fatalError("Not used") }
     func original(_ index:Int,at rect:NSRect) {
@@ -102,29 +107,42 @@ final class EuroTalkRecordsPrintView: NSView {
               let image = NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)) else { return }
         image.draw(in:rect,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
     }
+    override func knowsPageRange(_ range:NSRangePointer) -> Bool {
+        range.pointee = NSRange(location:1,length:pageCount); return true
+    }
+    override func rectForPage(_ page:Int) -> NSRect {
+        NSRect(x:0,y:CGFloat(page-1)*pageHeight,width:pageWidth,height:pageHeight)
+    }
     override func draw(_ dirtyRect:NSRect) {
-        NSColor.white.setFill(); bounds.fill()
-        NSGraphicsContext.saveGraphicsState()
-        let transform = NSAffineTransform()
-        transform.translateX(by:0,yBy:20);transform.scale(by:0.542);transform.concat()
-        original(4,at:NSRect(x:430,y:4,width:228,height:177))
-        original(8,at:NSRect(x:44,y:206,width:1030,height:50))
-        original(2,at:NSRect(x:457,y:1412,width:169,height:28))
-        NSColor.red.setStroke()
-        for y in [198.0,1367.0] { let line=NSBezierPath();line.move(to:NSPoint(x:41,y:y));line.line(to:NSPoint(x:1053,y:y));line.lineWidth=3;line.stroke() }
-        let headings = [("Имя",47.0),("Последний вход",441.0),("Баллы",667.0),("Награда",865.0)]
-        let headerFont = NSFont(name:"Arial-BoldMT",size:24) ?? NSFont.boldSystemFont(ofSize:24)
-        for (title,x) in headings { title.draw(at:NSPoint(x:x,y:267),withAttributes:[.font:headerFont,.foregroundColor:NSColor.black]) }
-        let rowFont = NSFont(name:"Arial",size:21) ?? NSFont.systemFont(ofSize:21)
+        NSColor.white.setFill(); dirtyRect.fill()
+        let scale=min(pageWidth/originalWidth,pageHeight/originalHeight)
+        let xOffset=(pageWidth-originalWidth*scale)/2
+        let yOffset=(pageHeight-originalHeight*scale)/2
         let date = DateFormatter();date.dateStyle = .short;date.timeStyle = .none
-        for (offset,learner) in learners.prefix(28).enumerated() {
-            let y = CGFloat(317+offset*36)
-            let award = learner.total >= 1500 ? "Золото" : (learner.total >= 1200 ? "Серебро" : (learner.total >= 900 ? "Бронза" : "—"))
-            for (value,x,width) in [(learner.name,47.0,380.0),(date.string(from:learner.lastUsed),441,205),(String(learner.total),667,150),(award,865,180)] {
-                value.draw(in:NSRect(x:x,y:y,width:width,height:28),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
+        let rowFont = NSFont(name:"Arial-ItalicMT",size:24*scale) ?? NSFont.systemFont(ofSize:24*scale)
+        for page in 0..<pageCount {
+            let pageRect=NSRect(x:0,y:CGFloat(page)*pageHeight,width:pageWidth,height:pageHeight)
+            guard dirtyRect.intersects(pageRect) else { continue }
+            func rect(_ x:CGFloat,_ y:CGFloat,_ width:CGFloat,_ height:CGFloat) -> NSRect {
+                NSRect(x:xOffset+x*scale,y:pageRect.minY+yOffset+y*scale,width:width*scale,height:height*scale)
+            }
+            // All fixed rules and headings are embedded in Layout.  The
+            // remaining original controls overlay localized labels and rows.
+            original(0,at:rect(0,0,1097,1474))
+            original(4,at:rect(430,4,228,177))
+            original(7,at:rect(40,141,143,47))
+            original(6,at:rect(909,141,143,47))
+            original(8,at:rect(44,206,1030,50))
+            original(2,at:rect(457,1412,169,28))
+            for (row,learner) in learners.dropFirst(page*28).prefix(28).enumerated() {
+                let y=CGFloat(317+row*36)
+                learner.name.draw(in:rect(47,y,350,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
+                date.string(from:learner.lastUsed).draw(in:rect(441,y,180,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
+                String(learner.total).draw(in:rect(667,y,120,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
+                let medal = learner.total >= 1500 ? 3 : (learner.total >= 1200 ? 5 : (learner.total >= 900 ? 1 : -1))
+                if medal >= 0 { original(medal,at:rect(865,y-4,32,32)) }
             }
         }
-        NSGraphicsContext.restoreGraphicsState()
     }
 }
 

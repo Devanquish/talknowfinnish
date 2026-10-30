@@ -145,3 +145,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — certificate print form
 - Replaced the approximate native certificate composition with the original `TForm_Certificate` print canvas (1177×1519) and its exact component coordinates. Printing now starts from the supplied certificate layout, then overlays the original dynamic medal, score seal, localized labels, award text, learner name and signature/logo controls at their Delphi form positions. The original form uses `poPrintToFit`; the native view preserves that canvas ratio and centers it on the selected macOS paper.
+
+## 0.6 continuation — learner-record print form
+- Replaced the custom Records print table with `TForm_RecordsPrint`'s 1097×1474 form canvas and source layout. It now retains the original embedded rules/headings, overlays the localized source/target/title art, renders the original medal icons and uses the recovered 28-record pagination from `FUN_0052677c` rather than truncating the learner list to one native page.
