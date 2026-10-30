@@ -179,6 +179,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var languageReturnScreen = "TForm_Menu"
     var audioExporting = false
     var audioExportProgress = 0.0
+    var nameEntry: NSTextField?
+    var nameListOffset = 0
+    var nameSelectedIndex: Int?
 
     let sections = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries", "Quiz"]
     var onScreenChanged: ((String) -> Void)?
@@ -231,6 +234,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
+        if name != "TForm_ChooseName" { removeNameEntry() }
         if screen == "TForm_Speak" { stopSpeakSession() }
         if screen.hasSuffix("Practice") { stopPracticeSession() }
         audio?.stop(); audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1; gameGeneration += 1
@@ -244,6 +248,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if name == "TForm_Menu" { root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? "Ученик" }
         if name == "TForm_Menu" { updateVolumeSlider(courseVolume) }
         if name == "TForm_Records" { configureRecordsScreen() }
+        if name == "TForm_ChooseName" { configureNameEntry() }
         if name == "TForm_FoodPractice" {
             section = "Food"; pageStart = 1; selectedFood = 0; updateFoodPage()
             root.find("EtCM_MaleSpeaker")?.properties["Visible"] = true
@@ -285,6 +290,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         let area = NSTrackingArea(rect: bounds, options: [.mouseMoved, .mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect], owner: self, userInfo: nil)
         addTrackingArea(area); tracking = area
     }
+    override func layout() {
+        super.layout()
+        layoutNameEntry()
+    }
     override func draw(_ dirtyRect: NSRect) {
         NSColor.black.setFill(); bounds.fill()
         NSGraphicsContext.saveGraphicsState()
@@ -297,6 +306,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if screen.hasSuffix("Practice") { updatePracticeRecordingAnimation() }
         render(root, offset: .zero, isRoot: true)
         if screen == "TForm_Records" { renderRecordsNames() }
+        if screen == "TForm_ChooseName" { renderChooseNameList() }
         if screen == "TForm_Speak" { renderSpeakStrip() }
         if screen == "TForm_Award" { renderAwardScores() }
         if screen == "TForm_Language" { renderInstalledLanguage() }
@@ -484,6 +494,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if event == "DIBBS_UpMouseDown" || event == "DIBBS_DownMouseDown" { return }
         }
         if screen == "TForm_Records", handleRecordsEvent(event) { return }
+        if screen == "TForm_ChooseName", handleChooseNameEvent(event) { return }
         if screen == "TForm_QuizMenu", event == "DIBBS_EasyClick" || event == "DIBBS_HardClick" {
             quizCategory = Int(node.number("Tag")); show(event == "DIBBS_EasyClick" ? "TForm_QuizEasy" : "TForm_QuizHard"); return
         }

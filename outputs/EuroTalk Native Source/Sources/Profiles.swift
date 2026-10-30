@@ -51,27 +51,83 @@ extension CourseView {
     }
 
     func requestNewLearnerName() {
-        guard let window = window else { return }
-        let alert = NSAlert()
-        alert.messageText = "Новый ученик"
-        alert.informativeText = "Введите имя для сохранения результатов игр."
-        alert.addButton(withTitle:"Создать")
-        alert.addButton(withTitle:"Отмена")
-        let input = NSTextField(frame:NSRect(x:0,y:0,width:280,height:25))
-        input.placeholderString = "Имя"
-        alert.accessoryView = input
-        alert.beginSheetModal(for:window) { [weak self] response in
-            guard let self = self else { return }
-            let name = input.stringValue.trimmingCharacters(in:.whitespacesAndNewlines)
-            if response == .alertFirstButtonReturn && !name.isEmpty {
-                let now = Date()
-                let profile = LearnerProfile(id:UUID().uuidString,name:name,createdAt:now,lastUsed:now,sessions:1,bestScores:[:])
-                self.learnerProfiles.append(profile)
-                self.currentProfileID = profile.id
-                self.recordSelectedIndex = self.learnerProfiles.count-1
-                self.saveLearnerProfiles()
-                self.show("TForm_Menu")
-            } else { self.show(self.learnerProfiles.isEmpty ? "TForm_Start" : "TForm_Records") }
+        show("TForm_ChooseName")
+    }
+
+    func configureNameEntry() {
+        nameListOffset = max(0,min(nameListOffset,max(0,learnerProfiles.count-12)))
+        nameSelectedIndex = nil
+        guard nameEntry == nil else { layoutNameEntry(); return }
+        let field = NSTextField(frame:.zero)
+        field.font = NSFont(name:"Arial",size:18) ?? NSFont.systemFont(ofSize:18)
+        field.placeholderString = "Введите имя"
+        field.isBezeled = true
+        field.isBordered = true
+        field.drawsBackground = true
+        field.backgroundColor = .white
+        field.target = self
+        field.action = #selector(submitNameEntry(_:))
+        nameEntry = field
+        addSubview(field)
+        layoutNameEntry()
+        DispatchQueue.main.async { [weak self] in self?.window?.makeFirstResponder(field) }
+    }
+
+    func layoutNameEntry() {
+        guard let field=nameEntry else { return }
+        let scale=canvasScale
+        field.frame=NSRect(x:origin.x+359*scale,y:origin.y+592*scale,width:306*scale,height:32*scale)
+    }
+
+    func removeNameEntry() {
+        nameEntry?.removeFromSuperview(); nameEntry=nil; nameSelectedIndex=nil
+    }
+
+    @objc func submitNameEntry(_ sender: Any?) { completeNameSelection() }
+
+    func completeNameSelection() {
+        let entered=nameEntry?.stringValue.trimmingCharacters(in:.whitespacesAndNewlines) ?? ""
+        let selected = nameSelectedIndex.flatMap { learnerProfiles.indices.contains($0) ? learnerProfiles[$0] : nil }
+        if entered.isEmpty, let selected=selected {
+            currentProfileID=selected.id
+            selectLearner(learnerProfiles.firstIndex(where:{$0.id == selected.id})!)
+            show("TForm_Menu"); return
+        }
+        guard !entered.isEmpty else { notice("Введите имя или выберите ученика из списка."); return }
+        if let existing=learnerProfiles.firstIndex(where: { $0.name.caseInsensitiveCompare(entered) == .orderedSame }) {
+            selectLearner(existing); show("TForm_Menu"); return
+        }
+        let now=Date()
+        let profile=LearnerProfile(id:UUID().uuidString,name:entered,createdAt:now,lastUsed:now,sessions:1,bestScores:[:])
+        learnerProfiles.append(profile); currentProfileID=profile.id; recordSelectedIndex=learnerProfiles.count-1
+        saveLearnerProfiles(); show("TForm_Menu")
+    }
+
+    func renderChooseNameList() {
+        let font=NSFont(name:"Arial",size:14) ?? NSFont.systemFont(ofSize:14)
+        for (offset,profile) in learnerProfiles.dropFirst(nameListOffset).prefix(12).enumerated() {
+            let index=nameListOffset+offset, rect=NSRect(x:398,y:143+offset*18,width:188,height:18)
+            if index == nameSelectedIndex { NSColor(calibratedRed:0.8,green:0.9,blue:1,alpha:0.7).setFill(); rect.fill() }
+            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:NSColor.black])
+        }
+    }
+
+    func handleChooseNameEvent(_ event:String) -> Bool {
+        switch event {
+        case "DIBI_ListClick":
+            let row=Int((lastClickPoint.y-143)/18), index=nameListOffset+row
+            if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) {
+                nameSelectedIndex=index; nameEntry?.stringValue=""; needsDisplay=true
+            }
+            return true
+        case "DIBBS_UpMouseDown":
+            nameListOffset=max(0,nameListOffset-1); needsDisplay=true; return true
+        case "DIBBS_DownMouseDown":
+            nameListOffset=min(max(0,learnerProfiles.count-12),nameListOffset+1); needsDisplay=true; return true
+        case "DIBBS_ButtonClick": completeNameSelection(); return true
+        case "DIBBS_ExitClick":
+            show(learnerProfiles.isEmpty ? "TForm_StartNew" : "TForm_Records"); return true
+        default: return false
         }
     }
 
@@ -178,7 +234,7 @@ extension CourseView {
         case "DIBBS_DownMouseDown":
             recordsOffset = min(max(0,learnerProfiles.count-12),recordsOffset+12); needsDisplay = true; return true
         case "DIBBS_CreateClick":
-            show("TForm_NewUser"); requestNewLearnerName(); return true
+            requestNewLearnerName(); return true
         case "DIBBS_FlagClick":
             if learnerProfiles.indices.contains(recordSelectedIndex) { selectLearner(recordSelectedIndex); show("TForm_Menu") }
             return true
