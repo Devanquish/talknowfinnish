@@ -949,7 +949,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     }
     func notice(_ message: String) {
         guard let window = window else { pendingNotice = message; return }
-        let alert = NSAlert(); alert.messageText = "EuroTalk — проверочная сборка"; alert.informativeText = message
+        let alert = NSAlert(); alert.messageText = "EuroTalk Finnish — Talk Now"; alert.informativeText = message
         alert.addButton(withTitle: "Понятно"); alert.beginSheetModal(for: window)
     }
     func exportSnapshot(to path: String) throws {
@@ -970,19 +970,13 @@ final class Delegate: NSObject, NSApplicationDelegate {
             guard let resources = Bundle.main.resourceURL else { throw NSError(domain: "EuroTalk", code: 2) }
             course = try CourseView(resources: resources)
             window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1024, height: 768), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            window.title = "EuroTalk Finnish — нативная проверочная сборка"
+            window.title = "EuroTalk Finnish — Talk Now"
             window.contentAspectRatio = NSSize(width: 1024, height: 768)
             window.minSize = NSSize(width: 640, height: 500)
             window.contentView = course; window.center()
             let menu = NSMenu(); let appItem = NSMenuItem(); menu.addItem(appItem)
             let appMenu = NSMenu(); appItem.submenu = appMenu
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-            let screenItem = NSMenuItem(title: "Проверка экранов", action: nil, keyEquivalent: "");menu.addItem(screenItem)
-            let screens = NSMenu();screenItem.submenu = screens
-            for name in course.forms.keys.sorted() {
-                let item = NSMenuItem(title: name.replacingOccurrences(of: "TForm_", with: ""), action: #selector(selectScreen(_:)), keyEquivalent: "")
-                item.target = self; item.representedObject = name;screens.addItem(item)
-            }
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
             if let i = args.firstIndex(of:"--practice-audio-test"), args.count > i+1 { startPracticeAudioCheck(target:URL(fileURLWithPath:args[i+1])); return }
