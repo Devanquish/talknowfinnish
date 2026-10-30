@@ -594,6 +594,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         let node = hit(event); let chosen = pressed; pressed = nil; needsDisplay = true
         if volumeSliderDragging { volumeSliderDragging = false; updateVolumeSlider(Float((lastClickPoint.x - sliderMinimumX) / 150)); return }
+        if screen == "TForm_ChooseName", let node, chosen == node.name,
+           node.name == "DIBI_List", event.clickCount == 2 {
+            // 0050c92c delegates an enabled list double-click to the same
+            // confirmation handler as the name button.
+            _ = handleChooseNameEvent("DIBI_ListClick")
+            completeNameSelection()
+            return
+        }
         if let node = node, chosen == node.name { activate(node) }
     }
     override func keyDown(with event: NSEvent) {

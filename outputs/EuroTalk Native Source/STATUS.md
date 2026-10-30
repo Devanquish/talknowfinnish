@@ -160,3 +160,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — name-screen help
 - Added the original `TForm_ChooseName__DIBBS_HelpClick` route to help sheet 2. The native name-selection screen now opens the supplied original help artwork instead of falling through to a missing generic mapping.
+
+## 0.6 continuation — double-click name selection
+- Recovered `TForm_ChooseName__DIBI_ListDblClick` at `0050c92c`: once a list row is enabled, its double-click invokes the same confirmation route as the name button. Native selection now enters the course immediately on a double-click while a single click continues to only select the row.
