@@ -19,7 +19,7 @@ extension CourseView {
     func helpContent(page: Int? = nil) -> NSImage? {
         // Original help IDs: Menu=4, Submenu=3, FoodPractice=11,
         // FoodEasy=21; FoodHard initializer 005030bc receives 22 at 005460c2.
-        let ids = ["TForm_Start":1,"TForm_Language":36,"TForm_Menu": 4, "TForm_FoodMenu": 3, "TForm_FoodPractice": 11,
+        let ids = ["TForm_Start":1,"TForm_StartNew":1,"TForm_Language":36,"TForm_Menu": 4, "TForm_FoodMenu": 3, "TForm_FoodPractice": 11,
                    "TForm_FoodEasy": 21, "TForm_FoodHard": 22,
                    "TForm_WordsEasy": section == "Phrases" ? 25 : 19,"TForm_WordsHard":section == "Phrases" ? 26 : 20,"TForm_ColoursEasy":23,"TForm_ColoursHard":24,
                    "TForm_CountriesEasy":33,"TForm_CountriesHard":34,

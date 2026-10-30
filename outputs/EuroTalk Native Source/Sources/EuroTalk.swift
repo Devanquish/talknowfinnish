@@ -229,7 +229,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if let words = forms["TForm_WordsPractice"] { forms["TForm_PhrasesPractice"] = words }
         if let base = forms["TForm_FoodHard"] { forms["TForm_BodyHard"] = base; forms["TForm_ShoppingHard"] = base }
         loadLearnerProfiles()
-        show("TForm_Menu")
+        // TForm_Main opens the start screen first; the selected learner enters
+        // the course menu only after the original Start/ChooseName flow.
+        show("TForm_StartNew")
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
