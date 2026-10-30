@@ -184,3 +184,9 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Quiz selection dashboard
 - Restored `TForm_QuizMenu`'s nine stored-result columns: the eight course buttons plus the all-courses button now show their last Easy/Hard result only after that exact route has been played, while the total follows `FUN_0050f0f8`. The original half-screen focus logic from `FUN_0050f644` also switches the supplied Easy/Hard light-off overlays as the pointer crosses the centre line.
+
+## 0.6 continuation — main-menu aggregate
+- Restored `TForm_Menu.FormCreate`'s learner-total label update (`FUN_005499d8`): reopening the main menu now draws the selected learner's current aggregate, rather than the form's static zero.
+
+## 0.6 continuation — section-menu results
+- Restored the Easy/Hard result labels from the shared `TForm_SubMenu` helper `FUN_004ea1a0`. Each course menu now reveals a result only after that exact game mode has produced one; a genuine zero is retained as a visible result. The shared Words game forms retain independent Words and Phrases values.

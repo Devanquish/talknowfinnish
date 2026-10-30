@@ -63,6 +63,24 @@ struct LearnerProfile: Codable {
 }
 
 extension CourseView {
+    func configureSectionMenuScores() {
+        // FUN_004ea1a0 supplies each TForm_SubMenu with the last Easy and
+        // Hard result (matrix columns 2 and 3). Labels stay hidden until a
+        // result exists; zero is still a real result.
+        let menuSection = screen
+            .replacingOccurrences(of:"TForm_",with:"")
+            .replacingOccurrences(of:"Menu",with:"")
+        let sharedWordsGame = ["Words","Phrases"].contains(menuSection)
+        let easyKey = sharedWordsGame ? "TForm_WordsEasy-\(menuSection)" : "TForm_\(menuSection)Easy"
+        let hardKey = sharedWordsGame ? "TForm_WordsHard-\(menuSection)" : "TForm_\(menuSection)Hard"
+        let easy = currentLearner?.bestScores[easyKey]
+        let hard = currentLearner?.bestScores[hardKey]
+        root.find("Label_EasyScore")?.properties["Caption"] = easy.map(String.init) ?? "0"
+        root.find("Label_EasyScore")?.properties["Visible"] = easy != nil
+        root.find("Label_HardScore")?.properties["Caption"] = hard.map(String.init) ?? "0"
+        root.find("Label_HardScore")?.properties["Visible"] = hard != nil
+    }
+
     var currentLearner: LearnerProfile? {
         learnerProfiles.first { $0.id == currentProfileID }
     }

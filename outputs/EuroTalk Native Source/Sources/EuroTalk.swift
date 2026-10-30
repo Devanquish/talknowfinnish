@@ -287,6 +287,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         hovered = nil; pressed = nil
         if name == "TForm_Menu" {
             root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? "Ученик"
+            // TForm_Menu.FormCreate obtains the student's aggregate through
+            // FUN_005499d8 and writes it into Label_Score before the menu is
+            // drawn.  Keep this independent of the Records screen so a
+            // returning learner always sees the current total immediately.
+            root.find("Label_Score")?.properties["Caption"] = String(currentLearner?.total ?? 0)
             resetMenuIdleTimer()
         }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(name) { updateVolumeSlider(courseVolume) }
@@ -294,6 +299,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if name == "TForm_ChooseName" { configureNameEntry() }
         if name == "TForm_NewUser" { configureNewUserScreen() }
         if name == "TForm_QuizMenu" { configureQuizMenu() }
+        if name.hasSuffix("Menu") && name != "TForm_Menu" && name != "TForm_QuizMenu" { configureSectionMenuScores() }
         if name == "TForm_FoodPractice" {
             section = "Food"; pageStart = 1; selectedFood = 0; updateFoodPage()
             root.find("EtCM_MaleSpeaker")?.properties["Visible"] = true
