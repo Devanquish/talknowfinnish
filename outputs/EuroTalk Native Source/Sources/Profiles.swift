@@ -312,7 +312,7 @@ func recordPracticeProgress() {
 
     func restoredAdaptiveWeights(for section:String) -> [Int:Int] {
         guard let stored=currentLearner?.adaptiveWeights?[section] else { return [:] }
-        return Dictionary(uniqueKeysWithValues: stored.compactMap { key,value in Int(key).map { ($0,value) } })
+        return LearnerStore.normalizedWeights(stored)
     }
 
     func restoreAdaptiveWeights(for section:String) {

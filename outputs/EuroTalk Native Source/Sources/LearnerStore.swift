@@ -1,6 +1,14 @@
 import Foundation
 
 enum LearnerStore {
+    static func normalizedWeights(_ stored:[String:Int]) -> [Int:Int] {
+        var result:[Int:Int] = [:]
+        for (key,value) in stored {
+            guard let id = Int(key), id >= 0, String(id) == key else { continue }
+            result[id] = min(800,max(1,value))
+        }
+        return result
+    }
     static func load(_ url:URL) throws -> [LearnerProfile] {
         let data:Data
         do { data = try Data(contentsOf:url) }
@@ -15,6 +23,8 @@ enum LearnerStore {
         try data.write(to:url,options:.atomic)
     }
     static func runChecks(in folder:URL) throws {
+        let weights = normalizedWeights(["1":Int.min,"01":100,"2":Int.max,"-1":50,"bad":100])
+        guard weights == [1:1,2:800] else { throw NSError(domain:"LearnerStoreCheck",code:6) }
         let url = folder.appendingPathComponent("learners.json")
         guard try load(url).isEmpty else { throw NSError(domain:"LearnerStoreCheck",code:1) }
         let now = Date()
