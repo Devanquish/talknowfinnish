@@ -107,6 +107,7 @@ extension CourseView {
         let previousIndex = practiceIndex
         if practiceIndex != index { stopPracticeCapture() }
         practiceIndex = index
+        recordPracticeProgress()
         let id = practiceOrder[index], item = practiceItem(id)
         for (i,key) in [(1,"source"),(2,"target")] { if let a = item[key] { replaceAsset(i,a) } }
         for name in ["DIBI_Source", "DIBI_Target"] { root.find(name)?.properties["Visible"] = true }

@@ -76,10 +76,36 @@ extension CourseView {
             for type in 0..<5 {
                 root.find("DIBIS_Light\(topicIndex * 5 + type + 1)")?.properties["Visible"] = false
             }
-            root.find("DIBIS_Light\(topicIndex * 5 + 3)")?.properties["Visible"] = currentLearner?.bestScores[easyKey] != nil
-            root.find("DIBIS_Light\(topicIndex * 5 + 4)")?.properties["Visible"] = currentLearner?.bestScores[hardKey] != nil
+   let practiceKey = "TForm_\(topic)Practice"
+   let speakKey = "TForm_Speak-\(topic)"
+   let quizKey = "TForm_Quiz-\(topic)"
+   root.find("DIBIS_Light\(topicIndex * 5 + 1)")?.properties["Visible"] = currentLearner?.bestScores[practiceKey] != nil
+   root.find("DIBIS_Light\(topicIndex * 5 + 2)")?.properties["Visible"] = currentLearner?.bestScores[speakKey] != nil
+   root.find("DIBIS_Light\(topicIndex * 5 + 3)")?.properties["Visible"] = currentLearner?.bestScores[easyKey] != nil
+   root.find("DIBIS_Light\(topicIndex * 5 + 4)")?.properties["Visible"] = currentLearner?.bestScores[hardKey] != nil
+   root.find("DIBIS_Light\(topicIndex * 5 + 5)")?.properties["Visible"] = currentLearner?.bestScores[quizKey] != nil
         }
     }
+
+func recordPracticeProgress() {
+    guard practiceIndex >= 0, let profileIndex = learnerProfiles.firstIndex(where: { $0.id == currentProfileID }) else { return }
+    let topic: String
+    if screen.contains("Words") { topic = "Words" }
+    else if screen.contains("Food") { topic = "Food" }
+    else if screen.contains("Colours") { topic = "Colours" }
+    else if screen.contains("Phrases") { topic = "Phrases" }
+    else if screen.contains("Body") { topic = "Body" }
+    else if screen.contains("Numbers") { topic = "Numbers" }
+    else if screen.contains("Time") { topic = "Time" }
+    else if screen.contains("Shopping") { topic = "Shopping" }
+    else if screen.contains("Countries") { topic = "Countries" }
+    else { return }
+    let key = "TForm_\(topic)Practice"
+    if learnerProfiles[profileIndex].bestScores[key] == nil {
+        learnerProfiles[profileIndex].bestScores[key] = 0
+        saveLearnerProfiles()
+    }
+}
 
     func configureSectionMenuScores() {
         // FUN_004ea1a0 supplies each TForm_SubMenu with the last Easy and
