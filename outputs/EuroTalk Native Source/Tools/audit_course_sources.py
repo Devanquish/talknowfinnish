@@ -86,6 +86,34 @@ for section, catalog in sections.items():
             if original is None or not copied.is_file() or digest(original) != digest(copied):
                 errors.append(context + ': recording differs/missing ' + name)
 
-report = {'sections':counts,'items':sum(counts.values()),'uniqueImages':len(checked_images),'recordings':audio_count,'errors':errors,'runtimeParityVerified':False}
+general_audio = 0
+def check_general_audio(name, originals):
+    global general_audio
+    general_audio += 1
+    copied = resources / 'audio' / name
+    if not copied.is_file() or not originals or digest(copied) not in {digest(p) for p in originals}:
+        errors.append('Game feedback recording differs/missing: ' + name)
+
+for voice in ['m','f']:
+    for kind in ['yes','no']:
+        for number in range(1,5):
+            name = f'{voice}{kind}{number}.aif'
+            original = files.get('targets/target13/common/' + name)
+            check_general_audio(name,[original] if original else [])
+    for number in range(51):
+        name = f'{voice}sc{number}.aif'
+        original = files.get('targets/target13/sc/' + name)
+        check_general_audio(name,[original] if original else [])
+for name in ['7help1.mp3','7help2.mp3','7help3.mp3','7wdone.mp3']:
+    original = files.get('sources/7source/general/aif/' + name)
+    check_general_audio(name,[original] if original else [])
+effects = ['spin.wav','click.wav','pop.wav','bing.wav','dingding.wav','gong.wav',
+           'camera.wav','cashtill.wav','sparkfx.wav','applause.wav'] + [f'pot{i}.wav' for i in range(1,7)]
+for name in effects:
+    originals = [path for relative,path in files.items() if relative.startswith('interface/') and relative.rsplit('/',1)[-1] == name]
+    check_general_audio(name,originals)
+
+report = {'sections':counts,'items':sum(counts.values()),'uniqueImages':len(checked_images),'recordings':audio_count,
+          'gameFeedbackRecordings':general_audio,'errors':errors,'runtimeParityVerified':False}
 print(json.dumps(report,ensure_ascii=False,indent=2))
 if errors or report['items'] != 275 or audio_count != 550: raise SystemExit(1)

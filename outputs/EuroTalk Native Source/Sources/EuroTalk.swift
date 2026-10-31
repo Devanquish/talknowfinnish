@@ -474,6 +474,17 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         guard let array = lists[list], array.indices.contains(index) else { return nil }
         return array[index] as? [String: Any]
     }
+    func bringToFront(_ target:Element) {
+        func move(in parent:Element) -> Bool {
+            if let index = parent.children.firstIndex(where:{ $0 === target }) {
+                parent.children.append(parent.children.remove(at:index))
+                return true
+            }
+            for child in parent.children where move(in:child) { return true }
+            return false
+        }
+        _ = move(in:root)
+    }
     func render(_ node: Element, offset: NSPoint, isRoot: Bool = false) {
         guard node.visible else { return }
         var frame = NSRect(x: offset.x + (isRoot ? 0 : node.number("Left")), y: offset.y + (isRoot ? 0 : node.number("Top")), width: node.number("Width", isRoot ? 1024 : 0), height: node.number("Height", isRoot ? 768 : 0))
@@ -1340,6 +1351,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         root.find("Label_EndScore")?.properties["Caption"] = String(gameScore)
         root.find("Label_EndScore")?.properties["Visible"] = false
+        // Original ShowScore 004fb050 calls BringToFront at 004fb0f4.
+        if let score = root.find("DIBI_Score") { bringToFront(score) }
         scoreAnimationStart = gameTesting ? nil : ProcessInfo.processInfo.systemUptime
         if !gameTesting {
             animateScore()
@@ -1419,6 +1432,14 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--quiz-finale-test"), args.count > i+1 {
+                try course.runQuizFinaleChecks(to:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
+            if let i = args.firstIndex(of:"--quiz-round-test"), args.count > i+1 {
+                try course.runQuizRoundChecks(to:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if args.contains("--narration-test") {
                 try course.runNarrationChecks()
                 NSApp.terminate(nil); return

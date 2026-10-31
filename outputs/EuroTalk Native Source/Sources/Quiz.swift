@@ -133,7 +133,11 @@ extension CourseView {
     }
 
     func chooseQuizTarget() {
-        guard let target = quizRemaining.randomElement() else {
+        // NextCardExit (004fd4ec / 005062c8) increments the original 1-based
+        // answer counter and continues only while it is < spread size.
+        // The last card is not asked: spreads 2...10 yield 45 points in
+        // Easy, and spreads 2...11 yield 55 in Hard.
+        guard quizRemaining.count > 1, let target = quizRemaining.randomElement() else {
             later(0.4) {
                 for slot in 1...self.quizCards.count {
                     self.root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
