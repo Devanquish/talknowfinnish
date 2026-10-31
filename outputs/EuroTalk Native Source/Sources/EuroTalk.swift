@@ -98,7 +98,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var sequential = false { didSet { root?.find("DIBButton_Seq")?.properties["IndexMain.DIBIndex"] = sequential ? 5 : 3; needsDisplay = true } }
     var actors: [String: ActorFrames] = [:]
     // Version 0.4 opened the Actor screen on the first male portrait.
-    var selectedMaleActor = 1
+    var selectedMaleActor = 2
     var selectedFemaleActor = 1
     var animationTimer: Timer?
     var speakingVoice: String?
@@ -244,10 +244,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         selectedFemaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedFemaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedFemaleActor")))
         // Migrate preview installs that stored the second male portrait;
         // v0.4's default is the red-cap portrait (male1).
-        if !UserDefaults.standard.bool(forKey: "ActorDefaultV04RedCapApplied") {
-            selectedMaleActor = 1
-            UserDefaults.standard.set(1, forKey: "SelectedMaleActor")
-            UserDefaults.standard.set(true, forKey: "ActorDefaultV04RedCapApplied")
+        if !UserDefaults.standard.bool(forKey: "ActorV04HumanRestored") {
+            selectedMaleActor = 2
+            UserDefaults.standard.set(2, forKey: "SelectedMaleActor")
+            UserDefaults.standard.set(true, forKey: "ActorV04HumanRestored")
         }
         chooseActor(voice:"m",number:selectedMaleActor)
         chooseActor(voice:"f",number:selectedFemaleActor)
@@ -1372,10 +1372,6 @@ final class Delegate: NSObject, NSApplicationDelegate {
         try course.exportSnapshot(to: folder.appendingPathComponent("food-first-word.png").path)
         try require(course.actors["m"] != nil && course.actors["f"] != nil && course.actors.count >= 4,
                     "All original actor movies loaded")
-        let redCap = course.resources.appendingPathComponent("assets/05e147c091e822ec2217.png")
-        let startActor = course.resources.appendingPathComponent("m-actor.png")
-        try require(try Data(contentsOf: redCap) == Data(contentsOf: startActor),
-                    "Start screen uses original red-cap actor")
         for actor in course.actors.values {
             let idleLength = actor.end - actor.start
             try require(actor.frameIndex(elapsed: 0) == actor.frameIndex(elapsed: idleLength * 2), "Idle palindrome returns to start")

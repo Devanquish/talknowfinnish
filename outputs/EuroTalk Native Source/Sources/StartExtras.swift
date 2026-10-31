@@ -12,7 +12,7 @@ extension CourseView {
         root.find("DIBI_Box")?.properties["Visible"] = true
         root.find("DIBI_Box")?.properties["Left"] = 0
         root.find("DIBI_InfoBox")?.properties["Visible"] = true
-        root.find("DIBI_InfoBox")?.properties["Left"] = 688
+        root.find("DIBI_InfoBox")?.properties["Left"] = 350
         root.find("DIBBS_BoxExit")?.properties["Visible"] = true
         root.find("DIBBS_BoxExit")?.properties["Left"] = 976
         needsDisplay = true
@@ -40,7 +40,15 @@ extension CourseView {
     func layoutStartDocument() {
         guard let scroll=startDocument else { return }
         let scale=canvasScale
-        scroll.frame=NSRect(x:origin.x+681*scale,y:origin.y+212*scale,width:341*scale,height:265*scale)
+        scroll.frame=NSRect(x:origin.x+330*scale,y:origin.y+195*scale,width:374*scale,height:280*scale)
+        if let text = scroll.documentView as? NSTextView {
+            text.isVerticallyResizable = true
+            text.isHorizontallyResizable = false
+            text.autoresizingMask = [.width]
+            text.setFrameSize(NSSize(width:scroll.contentSize.width,height:max(text.frame.height,scroll.contentSize.height)))
+            text.textContainer?.containerSize = NSSize(width:scroll.contentSize.width,height:CGFloat.greatestFiniteMagnitude)
+            text.textContainer?.widthTracksTextView = true
+        }
     }
 
     func removeStartDocument() { startDocument?.removeFromSuperview(); startDocument=nil }
