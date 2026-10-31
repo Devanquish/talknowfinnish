@@ -1,6 +1,7 @@
 import AppKit
 
 final class EuroTalkStudyPrintView: NSView {
+    var localize: (([String:Any],NSImage) -> NSImage?)?
     override var isFlipped: Bool { true }
     let resources: URL
     let layout: [[String:Any]]
@@ -40,7 +41,8 @@ final class EuroTalkStudyPrintView: NSView {
     }
     func drawAsset(_ asset:[String:Any],_ rect:NSRect,fit:Bool = false) {
         guard let file=asset["file"] as? String,
-              let image=NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)) else { return }
+              let fallback=NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)),
+              let image=localize?(asset,fallback) ?? fallback as NSImage? else { return }
         var target=rect
         if fit {
             let size=image.size
@@ -87,6 +89,7 @@ final class EuroTalkStudyPrintView: NSView {
 }
 
 final class EuroTalkRecordsPrintView: NSView {
+    var localize: (([String:Any],NSImage) -> NSImage?)?
     override var isFlipped: Bool { true }
     let resources: URL
     let images: [String:Any]
@@ -104,7 +107,8 @@ final class EuroTalkRecordsPrintView: NSView {
     func original(_ index:Int,at rect:NSRect) {
         guard let array = images["DIBVIL_General"] as? [[String:Any]],
               array.indices.contains(index), let file = array[index]["file"] as? String,
-              let image = NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)) else { return }
+              let fallback = NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)),
+              let image = localize?(array[index],fallback) ?? fallback as NSImage? else { return }
         image.draw(in:rect,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
     }
     override func knowsPageRange(_ range:NSRangePointer) -> Bool {
@@ -157,6 +161,7 @@ extension CourseView {
         }
         let general = rawGeneral.compactMap { $0 as? [String:Any] }
         let page=EuroTalkStudyPrintView(resources:resources,layout:general,catalog:catalog,section:section)
+        page.localize = { [weak self] in self?.localizedSourceImage($0,fallback:$1) }
         let info=NSPrintInfo.shared.copy() as! NSPrintInfo
         info.paperSize=NSSize(width:595,height:842)
         info.leftMargin=0;info.rightMargin=0;info.topMargin=0;info.bottomMargin=0
@@ -172,6 +177,7 @@ extension CourseView {
     func printLearnerRecords() {
         let lists = forms["TForm_RecordsPrint"]?["imageLists"] as? [String:Any] ?? [:]
         let page = EuroTalkRecordsPrintView(resources:resources,images:lists,learners:learnerProfiles)
+        page.localize = { [weak self] in self?.localizedSourceImage($0,fallback:$1) }
         let info = NSPrintInfo.shared.copy() as! NSPrintInfo
         info.paperSize = NSSize(width:595,height:842)
         info.leftMargin = 0;info.rightMargin = 0;info.topMargin = 0;info.bottomMargin = 0

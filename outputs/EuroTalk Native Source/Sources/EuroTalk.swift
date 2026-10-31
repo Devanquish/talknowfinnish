@@ -1322,6 +1322,24 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 let target = course.food["1"]?["target"] as? [String:Any] ?? [:]
                 let original = NSImage(contentsOf:resources.appendingPathComponent("assets/" + (target["file"] as? String ?? "")))
                 try require(course.localizedSourceImage(target,fallback:original) === original,"Finnish target artwork is unchanged")
+                func capturePrint(_ view:NSView,_ name:String) throws {
+                    let image = NSImage(size:NSSize(width:595,height:842))
+                    image.lockFocusFlipped(true); view.draw(NSRect(x:0,y:0,width:595,height:842)); image.unlockFocus()
+                    guard let tiff = image.tiffRepresentation,let rep = NSBitmapImageRep(data:tiff),
+                          let png = rep.representation(using:.png,properties:[:]) else { throw NSError(domain:"PrintCheck",code:1) }
+                    try png.write(to:folder.appendingPathComponent(name))
+                }
+                if let catalog = course.safePrintCatalog()["Food"],
+                   let lists = (course.forms["TForm_Print"] ?? course.forms["TForm_FoodPrint"])?["imageLists"] as? [String:Any],
+                   let raw = lists["DIBVIL_General"] as? [Any] {
+                    let page = EuroTalkStudyPrintView(resources:resources,layout:raw.compactMap { $0 as? [String:Any] },catalog:catalog,section:"Food")
+                    page.localize = { self.course.localizedSourceImage($0,fallback:$1) }
+                    try capturePrint(page,"english-food-print.png")
+                } else { throw NSError(domain:"PrintCheck",code:2) }
+                let learner = LearnerProfile(id:"print-check",name:"Print check",createdAt:Date(),lastUsed:Date(),sessions:1,bestScores:["TForm_FoodEasy":950])
+                let certificate = EuroTalkCertificateView(resources:resources,assets:course.awardResources(),learner:learner,medal:"bronze")
+                certificate.localize = { self.course.localizedSourceImage($0,fallback:$1) }
+                try capturePrint(certificate,"english-certificate.png")
                 course.selectSourceLanguage(7); course.show("TForm_Menu")
                 try course.exportSnapshot(to:folder.appendingPathComponent("russian-menu.png").path)
                 print("Language checks passed: English/Russian selection, help and preserved Finnish target.")

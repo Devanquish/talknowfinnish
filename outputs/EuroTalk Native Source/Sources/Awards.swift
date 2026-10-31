@@ -2,6 +2,7 @@ import AppKit
 import AVFoundation
 
 final class EuroTalkCertificateView: NSView {
+    var localize: (([String:Any],NSImage) -> NSImage?)?
     override var isFlipped: Bool { true }
     let resources: URL
     let assets: [String:[String:Any]]
@@ -18,7 +19,8 @@ final class EuroTalkCertificateView: NSView {
     required init?(coder: NSCoder) { fatalError("Not used") }
     func drawAsset(_ key: String, at rect: NSRect) {
         guard let file = assets[key]?["file"] as? String,
-              let picture = NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)) else { return }
+              let fallback = NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)),
+              let picture = localize?(assets[key] ?? [:],fallback) ?? fallback as NSImage? else { return }
         picture.draw(in:rect,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
     }
     override func draw(_ dirtyRect: NSRect) {
@@ -31,6 +33,12 @@ final class EuroTalkCertificateView: NSView {
         // The layout already contains the certificate border and fixed
         // artwork.  Dynamic Delphi controls replace the sample medal/name.
         drawAsset("layout",at:rect(98,125,981,1266))
+        // The disc's layout contains sample text/signatures. Native dynamic
+        // overlays must replace those pixels rather than overprint them.
+        NSColor.white.setFill()
+        rect(130,934,916,281).fill()
+        rect(155,1200,209,155).fill()
+        rect(812,1200,209,155).fill()
         drawAsset(medal,at:rect(393,149,633,603))
         drawAsset("score",at:rect(498,752,192,190))
         let centered = NSMutableParagraphStyle(); centered.alignment = .center
@@ -163,6 +171,7 @@ extension CourseView {
         guard let learner = currentLearner, learner.total >= 900 else { return }
         let medal = learner.total >= 1500 ? "gold" : (learner.total >= 1200 ? "silver" : "bronze")
         let page = EuroTalkCertificateView(resources:resources,assets:awardResources(),learner:learner,medal:medal)
+        page.localize = { [weak self] in self?.localizedSourceImage($0,fallback:$1) }
         let info = NSPrintInfo.shared.copy() as! NSPrintInfo
         info.paperSize = NSSize(width:595,height:842)
         info.leftMargin = 0; info.rightMargin = 0; info.topMargin = 0; info.bottomMargin = 0
