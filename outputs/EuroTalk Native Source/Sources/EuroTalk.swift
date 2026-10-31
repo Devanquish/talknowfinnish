@@ -1332,6 +1332,12 @@ final class Delegate: NSObject, NSApplicationDelegate {
             try require(course.screen == name && course.isNativeGame, "Native game route: \(name)")
         }
         course.show("TForm_Menu")
+        let profile = LearnerProfile(id:"self-test", name:"Self test", createdAt:Date(), lastUsed:Date(), sessions:1,
+                                     bestScores:["TForm_FoodEasy":10, "TForm_FoodPractice":0, "TForm_Speak-Food":0])
+        try require(profile.total == 10, "Practice and Speak markers excluded from total")
+        course.chooseActor(voice:"m", number:1); course.chooseActor(voice:"f", number:2)
+        course.show("TForm_Actor")
+        try require(course.selectedMaleActor == 1 && course.selectedFemaleActor == 2, "Actor selection persists")
         let report: [String: Any] = ["status":"passed", "formsLoaded":course.forms.count, "foodItems":41, "audioFilesDecoded":82, "actorFramesDecoded": course.actors.values.reduce(0) { $0 + $1.count }, "easyGameQuestions":10, "hardGameQuestions":10, "hardGameWrongAndCorrectPaths":true, "architecture":"arm64", "fullCourseParityVerified":false]
         try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]).write(to: folder.appendingPathComponent("checks.json"))
         print("Native checks passed: food practice, both ten-question games, scoring, 668 actor frames.")
