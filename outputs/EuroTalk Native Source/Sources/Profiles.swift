@@ -20,6 +20,10 @@ final class OriginalDeleteDialogView: NSView {
         super.init(frame: NSRect(x:0,y:0,width:244,height:206))
     }
     required init?(coder: NSCoder) { fatalError("Not used") }
+    override func cancelOperation(_ sender:Any?) {
+        guard !resolved else { return }
+        resolved = true; completion(false)
+    }
 
     override func draw(_ dirtyRect: NSRect) {
         background.draw(in:bounds,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
@@ -42,7 +46,7 @@ final class OriginalDeleteDialogView: NSView {
     }
 
     override func keyDown(with event: NSEvent) {
-        if event.keyCode == 53, !resolved { resolved = true; completion(false) }
+        if event.keyCode == 53 { cancelOperation(nil) }
         else { super.keyDown(with:event) }
     }
     override var acceptsFirstResponder: Bool { true }

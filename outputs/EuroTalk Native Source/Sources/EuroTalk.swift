@@ -756,7 +756,17 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if let node = node, chosen == node.name { activate(node) }
     }
     override func keyDown(with event: NSEvent) {
-        if event.keyCode == 53 { show("TForm_Menu") } else { super.keyDown(with: event) }
+        if event.keyCode == 53 { navigateBack() } else { super.keyDown(with: event) }
+    }
+    override func cancelOperation(_ sender:Any?) { navigateBack() }
+    func navigateBack() {
+        if helpPanel != nil { closeOriginalHelp(); return }
+        guard window?.attachedSheet == nil, screen != "TForm_Menu" else { return }
+        for name in ["DIBBS_BoxExit","DIBButton_Quit","DIBBS_Exit","DIBBS_Cancel"] {
+            if let button = root.find(name), canActivate(button) {
+                activate(button); return
+            }
+        }
     }
     func activate(_ node: Element) {
         guard canActivate(node) else { return }

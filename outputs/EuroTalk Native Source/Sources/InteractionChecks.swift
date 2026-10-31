@@ -33,6 +33,23 @@ extension CourseView {
         show("TForm_Menu")
         RunLoop.current.run(until:Date().addingTimeInterval(0.15))
         try require(updates == beforeLeaving && !completed,"Leaving game cancels pending animation")
-        print("Interaction checks passed: disabled/hidden/ancestor/stale buttons, Accessibility and game-animation cancellation.")
+        let escape = NSEvent.keyEvent(with:.keyDown,location:.zero,modifierFlags:[],timestamp:0,windowNumber:0,context:nil,characters:"\u{1b}",charactersIgnoringModifiers:"\u{1b}",isARepeat:false,keyCode:53)!
+        show("TForm_FoodPractice"); keyDown(with:escape)
+        try require(screen == "TForm_FoodMenu","Escape uses practice return route")
+        languageReturnScreen = "TForm_StartNew"; show("TForm_Language"); cancelOperation(nil)
+        try require(screen == "TForm_StartNew","Escape returns to original language caller")
+        let now = Date()
+        learnerProfiles = [LearnerProfile(id:"keyboard-check",name:"Keyboard check",createdAt:now,lastUsed:now,sessions:1,bestScores:[:])]
+        currentProfileID = "keyboard-check"; section = "Food"
+        show("TForm_Speak"); selectSpeakStrip(4); keyDown(with:escape)
+        try require(screen == "TForm_FoodMenu" && currentLearner?.bestScores["TForm_Speak-Food"] == 0,"Escape saves Speak participation")
+        show("TForm_Menu"); keyDown(with:escape)
+        try require(screen == "TForm_Menu","Escape at root menu is inert")
+        var deletion:Bool?
+        let placeholder = NSImage(size:NSSize(width:244,height:206))
+        let dialog = OriginalDeleteDialogView(background:placeholder,lid:placeholder,tick:placeholder,cross:placeholder) { deletion = $0 }
+        dialog.keyDown(with:escape)
+        try require(dialog.resolved && deletion == false,"Escape cancels deletion")
+        print("Interaction checks passed: button guards, animation cancellation, Escape return routes, Speak progress and deletion cancellation.")
     }
 }
