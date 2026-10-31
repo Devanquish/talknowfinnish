@@ -213,6 +213,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.
 
 ## Native verification after porting
+- Extended game smoke coverage to all 18 native game forms: every form must load its initial choices/question pool, not merely render its DFM; this caught and fixed direct Quiz launches with no selected category.
 - Expanded self-test coverage to assert the original shared help page resolves for all eight additional course submenus (Words, Phrases, Colours, Countries, Numbers, Time, Body and Shopping); the rebuilt native self-test remains passing.
 - Re-ran the complete self-test directly from the newly rebuilt DMG mounted read-only after bundling `lame`; all course, game, actor, audio and additional-practice checks passed from packaged resources (`formsLoaded` 77, `actorFramesDecoded` 2060, 468 additional practice recordings).
 - Bundled the arm64 native MP3 encoder inside the application at `Resources/bin/lame`; export now prefers this self-contained encoder before checking system paths, so the DMG does not require Homebrew for the original MP3 action.

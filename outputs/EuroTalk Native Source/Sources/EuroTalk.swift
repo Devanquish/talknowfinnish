@@ -338,8 +338,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if name == "TForm_TimeHard" { startTimeHard() }
         if name == "TForm_BodyEasy" { startBodyEasy() }
         if name == "TForm_ShoppingEasy" { startShoppingEasy() }
-        if name == "TForm_QuizEasy" { startQuiz(hard: false) }
-        if name == "TForm_QuizHard" { startQuiz(hard: true) }
+        if name == "TForm_QuizEasy" { if quizCategory == 0 { quizCategory = 1 }; startQuiz(hard: false) }
+        if name == "TForm_QuizHard" { if quizCategory == 0 { quizCategory = 1 }; startQuiz(hard: true) }
         if name == "TForm_Actor" { configureActorScreen() }
         if name == "TForm_Speak" { startSpeak() }
         if name == "TForm_Award" { configureAwardScreen() }
@@ -1364,6 +1364,13 @@ final class Delegate: NSObject, NSApplicationDelegate {
         for name in allGameForms {
             course.show(name)
             try require(course.screen == name && course.isNativeGame, "Native game route: \(name)")
+            if name.hasPrefix("TForm_Quiz") {
+                try require(!course.quizPool.isEmpty, "Quiz state machine loaded cards: \(name)")
+            } else if name.hasSuffix("Easy") {
+                try require(course.gameChoices.count >= 2 || !course.easyCollected.isEmpty, "Easy state machine loaded choices: \(name)")
+            } else {
+                try require(!course.gameOrder.isEmpty || course.gameChoices.count >= 2, "Hard state machine loaded questions: \(name)")
+            }
         }
         course.show("TForm_Menu")
         let profile = LearnerProfile(id:"self-test", name:"Self test", createdAt:Date(), lastUsed:Date(), sessions:1,
