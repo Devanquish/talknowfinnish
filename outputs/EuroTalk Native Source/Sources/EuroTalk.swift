@@ -281,7 +281,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         // EtStateList1Stop.  Leaving mid-round therefore updates Records and
         // Award too; finalization may write the same value again harmlessly.
         if isNativeGame && name != screen { recordGameResult() }
-        if name != "TForm_ChooseName" { removeNameEntry() }
+        if name != "TForm_ChooseName" && name != "TForm_TypeName" { removeNameEntry() }
         if name != "TForm_Start" && name != "TForm_StartNew" { removeStartDocument() }
         if name != "TForm_Award" {
             awardAnimationSerial += 1
@@ -310,7 +310,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(name) { updateVolumeSlider(courseVolume) }
         if name == "TForm_Records" { configureRecordsScreen() }
-        if name == "TForm_ChooseName" { configureNameEntry() }
+        if name == "TForm_ChooseName" || name == "TForm_TypeName" { configureNameEntry() }
         if name == "TForm_NewUser" { configureNewUserScreen() }
         if name == "TForm_QuizMenu" { configureQuizMenu() }
         if name.hasSuffix("Menu") && name != "TForm_Menu" && name != "TForm_QuizMenu" { configureSectionMenuScores() }
@@ -720,6 +720,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                 if let url = URL(string: "http://www.eurotalk.com") { NSWorkspace.shared.open(url) }
                 return
             }
+            if event == "DIBBS_ExitClick" { show("TForm_StartNew"); return }
+        }
+        if screen == "TForm_TypeName" {
+            if event == "DIBBS_HelpClick" { showHelp(); return }
+            if event == "DIBBS_ButtonClick" { completeNameSelection(); return }
             if event == "DIBBS_ExitClick" { show("TForm_StartNew"); return }
         }
         if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
