@@ -14,7 +14,7 @@ extension CourseView {
         root.find("DIBI_InfoBox")?.properties["Visible"] = true
         root.find("DIBI_InfoBox")?.properties["Left"] = 350
         root.find("DIBBS_BoxExit")?.properties["Visible"] = true
-        root.find("DIBBS_BoxExit")?.properties["Left"] = 976
+        root.find("DIBBS_BoxExit")?.properties["Left"] = 492
         needsDisplay = true
     }
 

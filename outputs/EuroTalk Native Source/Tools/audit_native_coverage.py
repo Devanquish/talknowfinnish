@@ -48,7 +48,8 @@ if args.app:
     if app_disc.exists():
         disc = app_disc
 print(f"forms={len(forms)}")
-print(f"unsupported_visible_forms={len(missing)}")
+print(f"forms_without_source_reference={len(missing)}")
+print("behavioral_parity=unverified")
 if missing:
     print("missing=" + ",".join(missing))
 print(f"course_catalogs={len(catalogs)}")

@@ -1259,7 +1259,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         let image = NSImage(size: NSSize(width: 1024, height: 768))
         let old = frame
         frame = NSRect(x: 0, y: 0, width: 1024, height: 768)
-        image.lockFocusFlipped(true); draw(bounds); image.unlockFocus(); frame = old
+        layoutStartDocument()
+        layoutSubtreeIfNeeded()
+        image.lockFocusFlipped(true)
+        displayIgnoringOpacity(bounds, in: NSGraphicsContext.current!)
+        image.unlockFocus()
+        frame = old
+        layoutStartDocument()
         guard let tiff = image.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff), let data = rep.representation(using: .png, properties: [:]) else { return }
         try data.write(to: URL(fileURLWithPath: path))
     }
@@ -1330,7 +1336,13 @@ final class Delegate: NSObject, NSApplicationDelegate {
                     throw NSError(domain:"EuroTalk.Snapshot", code:2,
                                   userInfo:[NSLocalizedDescriptionKey:"\(name) is modal and requires a parent screen"])
                 }
-                course.show(name);try course.exportSnapshot(to: args[i+2]);NSApp.terminate(nil);return
+                if ["StartInformation", "StartReadMe", "StartLicence"].contains(name) {
+                    course.show("TForm_StartNew")
+                    if name == "StartInformation" { course.showStartInformation() }
+                    else { course.showStartDocument(name == "StartReadMe" ? "PCReadMe.rtf" : "Licence.rtf") }
+                    course.layoutSubtreeIfNeeded()
+                } else { course.show(name) }
+                try course.exportSnapshot(to: args[i+2]);NSApp.terminate(nil);return
             }
             window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps: true)
         } catch {
