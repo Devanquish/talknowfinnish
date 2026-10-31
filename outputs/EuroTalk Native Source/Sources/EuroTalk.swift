@@ -552,18 +552,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             }
         } else if ["TLabel", "TStaticText"].contains(node.kind) {
             let title = node.string("Caption")
-            let styles = node.properties["Font.Style"] as? [String: [String]]
-            let bold = styles?["set"]?.contains("fsBold") ?? false
-            var font = NSFont(name: bold ? "Arial-BoldMT" : "Arial", size: abs(node.number("Font.Height", -13))) ?? NSFont.systemFont(ofSize: 13)
-            if node.name == "Label_EndScore" {
-                while (title.size(withAttributes: [.font: font]).width > frame.width || font.ascender - font.descender > frame.height) && font.pointSize > 12 {
-                    font = NSFont(name: "Arial", size: font.pointSize - 1)!
-                }
-            }
+            let layout = labelLayout(node,in:frame)
+            let font = layout.font
             let paragraph = NSMutableParagraphStyle()
-            paragraph.alignment = (node.string("Alignment") == "taCenter" || node.name == "Label_EndScore") ? .center : .left
+            paragraph.alignment = (node.string("Alignment") == "taCenter" || node.name == "Label_EndScore") ? .center : (node.string("Alignment") == "taRightJustify" ? .right : .left)
+            paragraph.lineBreakMode = .byTruncatingTail
             let color: NSColor = ["clRed": NSColor.red, "clWhite": .white, "clYellow": .yellow][node.string("Font.Color")] ?? .black
-            title.draw(in: frame, withAttributes: [.font: font, .foregroundColor: color, .paragraphStyle: paragraph])
+            title.draw(in: layout.frame, withAttributes: [.font: font, .foregroundColor: color, .paragraphStyle: paragraph])
         } else if node.kind == "TPanel" && screen == "TForm_iPod" {
             NSColor(calibratedWhite:0.95,alpha:1).setFill(); frame.fill()
             NSColor.darkGray.setStroke(); NSBezierPath(rect:frame).stroke()
@@ -622,6 +617,25 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         guard let root else { return false }
         return search(root,true) ?? false
+    }
+    func labelLayout(_ node:Element,in frame:NSRect) -> (font:NSFont,frame:NSRect) {
+        let size = max(1,abs(node.number("Font.Height",-13)))
+        let family = node.string("Font.Name").isEmpty ? "Arial" : node.string("Font.Name")
+        var font = NSFont(name:family,size:size) ?? NSFont.systemFont(ofSize:size)
+        let styles = (node.properties["Font.Style"] as? [String:[String]])?["set"] ?? []
+        if styles.contains("fsBold") { font = NSFontManager.shared.convert(font,toHaveTrait:.boldFontMask) }
+        if styles.contains("fsItalic") { font = NSFontManager.shared.convert(font,toHaveTrait:.italicFontMask) }
+        let title = node.string("Caption")
+        var target = frame
+        if node.name == "Label_EndScore" {
+            while (title.size(withAttributes:[.font:font]).width > target.width || font.ascender-font.descender > target.height) && font.pointSize > 12 {
+                font = NSFontManager.shared.convert(font,toSize:font.pointSize-1)
+            }
+        } else if node.properties["AutoSize"] as? Bool != false {
+            target.size.width = max(target.width,ceil(title.size(withAttributes:[.font:font]).width))
+            target.size.height = max(target.height,ceil(font.ascender-font.descender+font.leading))
+        }
+        return (font,target)
     }
     func resetMenuIdleTimer() {
         guard screen == "TForm_Menu" else { return }
@@ -1370,6 +1384,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--label-test"), args.count > i+1 {
+                try course.runLabelChecks(to:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if args.contains("--interaction-test") {
                 try course.runInteractionChecks()
                 NSApp.terminate(nil); return

@@ -15,6 +15,7 @@
 
 ## Additional verified corrections
 
+- Labels now honor the recovered font family, bold/italic style and AutoSize. Records use a short date including the year; long learner names remain bounded. Snapshot checks cover a long Unicode name, five-digit sessions and six-digit score; the course self-test also passed after this renderer change.
 - Export now includes Food: 275 tracks across all nine sections, including 41 Food tracks. MP3/M4A samples from every section decode. The bundled MP3 encoder resolves its library inside the bundle.
 - Export cancellation requires confirmation and preserves completed files. Staged conversion preserves existing exports on conversion failure/cancellation; replacement export is checked.
 - Printed pages and certificates use the selected source language. Certificate sample text/signatures are cleared before dynamic overlays to avoid doubled printing.

@@ -362,7 +362,7 @@ func recordPracticeProgress() {
             root.find("Label_Name")?.properties["Caption"] = selected.name
             root.find("Label_Score")?.properties["Caption"] = String(selected.total)
             root.find("Label_Sessions")?.properties["Caption"] = String(selected.sessions)
-            let date = DateFormatter(); date.dateStyle = .medium; date.timeStyle = .none
+            let date = DateFormatter(); date.dateStyle = .short; date.timeStyle = .none
             root.find("Label_LastUsed")?.properties["Caption"] = date.string(from:selected.lastUsed)
             // FUN_00527978 swaps the initially embedded gold image for the
             // learner's current medal and hides the control below 900.
@@ -386,6 +386,7 @@ func recordPracticeProgress() {
 
     func renderRecordsNames() {
         let font = NSFont(name:"Arial",size:14) ?? NSFont.systemFont(ofSize:14)
+        let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byTruncatingTail
         let visible = learnerProfiles.dropFirst(recordsOffset).prefix(12)
         for (offset,profile) in visible.enumerated() {
             let index = recordsOffset+offset
@@ -394,7 +395,7 @@ func recordPracticeProgress() {
                 NSColor(calibratedRed:0.8,green:0.9,blue:1,alpha:0.55).setFill()
                 rect.fill()
             }
-            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:NSColor.black])
+            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:NSColor.black,.paragraphStyle:paragraph])
         }
     }
 
