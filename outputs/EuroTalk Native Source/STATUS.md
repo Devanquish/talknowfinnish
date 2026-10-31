@@ -221,3 +221,4 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Snapshot launch sweep passed for all 18 game forms plus 17 Start, Records, Actor, Award, Speak, Practice, Language and iPod screens; every native process exited successfully and produced its PNG.
 - Repeated the full self-test from the freshly built DMG mounted read-only; all checks passed using only the packaged app resources.
 - Timed Food Easy and the complete ten-drop finale were also rerun from the read-only mounted DMG; audio/timer progression, score 50, cauldron and congratulations all passed.
+- Native snapshot sweep also passed for all 12 Certificate, RecordsPrint, Print and section-print forms.
