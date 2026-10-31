@@ -1,6 +1,13 @@
 import AppKit
 import AVFoundation
 
+// Diagnostic launches must never overwrite the learner's actor/profile choices.
+let diagnosticLaunch = CommandLine.arguments.contains { $0 == "--snapshot" || $0.hasSuffix("-test") }
+let diagnosticDirectory = FileManager.default.temporaryDirectory.appendingPathComponent("EuroTalkDiagnostic-" + UUID().uuidString, isDirectory:true)
+let coursePreferences: UserDefaults = diagnosticLaunch
+    ? UserDefaults(suiteName:"EuroTalkDiagnostic." + UUID().uuidString)!
+    : UserDefaults.standard
+
 // Native view model for the original Delphi forms. Coordinates are preserved in
 // the original 1024 × 768 top-left coordinate system. No Windows runtime is used.
 final class Element {
@@ -88,7 +95,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var tracking: NSTrackingArea?
     var section = "Words"
     var pendingNotice: String?
-    var courseVolume: Float = UserDefaults.standard.object(forKey:"EuroTalkVolume") as? Float ?? 1
+    var courseVolume: Float = coursePreferences.object(forKey:"EuroTalkVolume") as? Float ?? 1
     var volumeSliderDragging = false
     var food: [String: [String: Any]] = [:]
     var pageStart = 1
@@ -240,14 +247,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/manifest.json")), let manifest = try? JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] {
             for (voice, metadata) in manifest { actors[voice] = ActorFrames(folder: resources.appendingPathComponent("video/" + voice), metadata: metadata) }
         }
-        selectedMaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedMaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedMaleActor")))
-        selectedFemaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedFemaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedFemaleActor")))
+        selectedMaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedMaleActor") == 0 ? 1 : coursePreferences.integer(forKey:"SelectedMaleActor")))
+        selectedFemaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedFemaleActor") == 0 ? 1 : coursePreferences.integer(forKey:"SelectedFemaleActor")))
         // Migrate preview installs that stored the second male portrait;
         // v0.4's default is the red-cap portrait (male1).
-        if !UserDefaults.standard.bool(forKey: "ActorV04HumanRestored") {
+        if !coursePreferences.bool(forKey: "ActorV04HumanRestored") {
             selectedMaleActor = 2
-            UserDefaults.standard.set(2, forKey: "SelectedMaleActor")
-            UserDefaults.standard.set(true, forKey: "ActorV04HumanRestored")
+            coursePreferences.set(2, forKey: "SelectedMaleActor")
+            coursePreferences.set(true, forKey: "ActorV04HumanRestored")
         }
         chooseActor(voice:"m",number:selectedMaleActor)
         chooseActor(voice:"f",number:selectedFemaleActor)
@@ -626,11 +633,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         playNextAudio()
     }
     func playIntroNarrationIfNeeded() {
-        guard !UserDefaults.standard.bool(forKey: "IntroNarrationPlayed") else { return }
+        guard !coursePreferences.bool(forKey: "IntroNarrationPlayed") else { return }
         let first = resources.appendingPathComponent("audio/7help1.mp3")
         let second = resources.appendingPathComponent("audio/7help3.mp3")
         guard FileManager.default.fileExists(atPath: first.path), FileManager.default.fileExists(atPath: second.path) else { return }
-        UserDefaults.standard.set(true, forKey: "IntroNarrationPlayed")
+        coursePreferences.set(true, forKey: "IntroNarrationPlayed")
         audio?.stop(); audioGeneration += 1
         audioQueue = ["7help1.mp3", "7help3.mp3"]; audioCompletion = nil; playNextAudio()
     }
@@ -1044,7 +1051,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     }
     func updateVolumeSlider(_ requested: Float) {
         courseVolume = min(1,max(0,requested))
-        UserDefaults.standard.set(courseVolume,forKey:"EuroTalkVolume")
+        coursePreferences.set(courseVolume,forKey:"EuroTalkVolume")
         audio?.volume = courseVolume; speakPlayer?.volume = courseVolume; practicePlayer?.volume = courseVolume
         root?.find("DIBI_Slider")?.properties["Left"] = Double(sliderMinimumX + CGFloat(Int(courseVolume * 150)))
         needsDisplay = true

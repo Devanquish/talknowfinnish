@@ -140,7 +140,8 @@ func recordPracticeProgress() {
     }
 
     var learnerStoreURL: URL {
-        FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
+        if diagnosticLaunch { return diagnosticDirectory.appendingPathComponent("learners.json") }
+        return FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
             .appendingPathComponent("EuroTalk Finnish Native",isDirectory:true)
             .appendingPathComponent("learners.json")
     }
@@ -150,7 +151,7 @@ func recordPracticeProgress() {
            let saved = try? JSONDecoder().decode([LearnerProfile].self,from:data) {
             learnerProfiles = saved
         }
-        let selected = UserDefaults.standard.string(forKey:"SelectedLearnerID")
+        let selected = coursePreferences.string(forKey:"SelectedLearnerID")
         currentProfileID = learnerProfiles.contains(where:{$0.id == selected}) ? selected : learnerProfiles.first?.id
     }
 
@@ -159,7 +160,7 @@ func recordPracticeProgress() {
             let folder = learnerStoreURL.deletingLastPathComponent()
             try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
             try JSONEncoder().encode(learnerProfiles).write(to:learnerStoreURL,options:.atomic)
-            UserDefaults.standard.set(currentProfileID,forKey:"SelectedLearnerID")
+            coursePreferences.set(currentProfileID,forKey:"SelectedLearnerID")
         } catch { notice("Не удалось сохранить результаты: \(error.localizedDescription)") }
     }
 

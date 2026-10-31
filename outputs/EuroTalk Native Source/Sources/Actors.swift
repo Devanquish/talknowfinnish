@@ -8,10 +8,10 @@ extension CourseView {
         if let selected = actors["\(voice)\(number)"] { actors[voice] = selected }
         if voice == "m" {
             selectedMaleActor = number
-            UserDefaults.standard.set(number,forKey:"SelectedMaleActor")
+            coursePreferences.set(number,forKey:"SelectedMaleActor")
         } else {
             selectedFemaleActor = number
-            UserDefaults.standard.set(number,forKey:"SelectedFemaleActor")
+            coursePreferences.set(number,forKey:"SelectedFemaleActor")
         }
     }
 
