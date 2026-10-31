@@ -228,3 +228,4 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - macOS AudioToolbox (`afinfo`) decoded all 690 packaged recordings successfully; no unreadable audio file remains.
 - ImageIO (`sips`) decoded all 39 help pages successfully; no corrupt help bitmap remains.
 - ImageIO decoded all 2,250 packaged bitmap assets successfully; no corrupt image resource remains.
+- Native microphone smoke test passed with the current macOS permission: a one-second WAV was recorded and decoded by AudioToolbox (92,296 bytes).
