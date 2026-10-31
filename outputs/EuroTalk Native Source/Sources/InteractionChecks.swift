@@ -50,6 +50,18 @@ extension CourseView {
         let dialog = OriginalDeleteDialogView(background:placeholder,lid:placeholder,tick:placeholder,cross:placeholder) { deletion = $0 }
         dialog.keyDown(with:escape)
         try require(dialog.resolved && deletion == false,"Escape cancels deletion")
+        section = "Food"; show("TForm_FoodPractice"); selectFood(1,play:false)
+        sequential = true; playFood(["m","f"])
+        var audioContinued = false
+        audioCompletion = { audioContinued = true }
+        guard let sequence = root.find("DIBButton_Seq") else { throw NSError(domain:"InteractionCheck",code:3) }
+        activate(sequence)
+        try require(!sequential && audio == nil && audioQueue.isEmpty && audioCompletion == nil &&
+                    speakingVoice == nil && actors["m"]?.mode == "Idle","Sequence stop resets sound and actor")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.1))
+        try require(!audioContinued,"Stopped audio never runs its completion")
+        playFood(["f"]); show("TForm_Menu")
+        try require(audio == nil && speakingVoice == nil && actors["f"]?.mode == "Idle","Navigation resets active voice")
         print("Interaction checks passed: button guards, animation cancellation, Escape return routes, Speak progress and deletion cancellation.")
     }
 }

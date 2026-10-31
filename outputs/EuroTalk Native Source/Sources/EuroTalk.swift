@@ -325,7 +325,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         if screen == "TForm_Speak" { stopSpeakSession() }
         if screen.hasSuffix("Practice") { stopPracticeSession() }
-        audio?.stop(); audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1; gameGeneration += 1
+        stopCourseAudio(); gameGeneration += 1
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
         globeStarted = nil; globeCue = nil
@@ -987,7 +987,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                 sequential = false; playFood([event.contains("Female") ? "f" : "m"]); return
             }
             if event == "DIBButton_SeqClick" {
-                if sequential { sequential = false; audio?.stop(); audioQueue = []; audioGeneration += 1 }
+                if sequential { stopPracticeAudio() }
                 else { sequential = true; selectFood(selectedFood > 0 ? selectedFood : 1) }
                 return
             }
@@ -1073,6 +1073,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         audioQueue = voices.map { "\($0)fd\(selectedFood).aif" }
         playNextAudio()
     }
+    func stopCourseAudio() {
+        audio?.delegate = nil; audio?.stop(); audio = nil
+        audioQueue = []; audioCompletion = nil; sequential = false; audioGeneration += 1
+        speakingVoice = nil
+        for actor in actors.values { actor.set("Idle") }
+    }
+    func failCourseAudio(_ message:String) {
+        stopCourseAudio(); gameBusy = false
+        notice(message)
+    }
     func playNextAudio() {
         guard !audioQueue.isEmpty else {
             if let done = audioCompletion { audioCompletion = nil; done(); return }
@@ -1103,8 +1113,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             let voice = String(name.prefix(1)); speakingVoice = actors[voice] == nil ? nil : voice
             actors[voice]?.set(name.contains("yes") ? "Yes" : (name.contains("no") ? "No" : "Speak"), duration: audio?.duration ?? 0)
             audio?.delegate = self
-            if audio?.play() != true { audioCompletion = nil; gameBusy = false; notice("Не удалось воспроизвести запись.") }
-        } catch { sequential = false; audioCompletion = nil; gameBusy = false; notice("Не удалось прочитать запись: \(error.localizedDescription)") }
+            if audio?.play() != true { failCourseAudio("Не удалось воспроизвести запись.") }
+        } catch { failCourseAudio("Не удалось прочитать запись: \(error.localizedDescription)") }
     }
     func updateVolumeSlider(_ requested: Float) {
         courseVolume = min(1,max(0,requested))
@@ -1118,7 +1128,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var sliderMinimumX: CGFloat { screen == "TForm_Menu" ? 432 : 427 }
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         guard player === audio else { return }
-        guard flag else { sequential = false; audioQueue = []; audioCompletion = nil; gameBusy = false; return }
+        guard flag else { failCourseAudio("Воспроизведение записи прервано ошибкой."); return }
         let generation = audioGeneration
         let actor = speakingVoice.flatMap { actors[$0] }
         let remaining = actor.map { max(0, $0.end - $0.start - (ProcessInfo.processInfo.systemUptime - $0.began)) } ?? 0

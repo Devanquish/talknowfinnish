@@ -6,8 +6,7 @@ extension CourseView {
     var practicePrefix: String { practice[section]?["prefix"] as? String ?? "" }
     func practiceItem(_ id: Int) -> [String:Any] { (practice[section]?["items"] as? [String:[String:Any]])?[String(id)] ?? [:] }
     func stopPracticeAudio() {
-        sequential = false; audio?.stop(); audioQueue = []; audioCompletion = nil; audioGeneration += 1
-        for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
+        stopCourseAudio()
     }
     func configurePractice() {
         practiceIndex = -1; practiceStart = 0; practiceHour = 1; easyVoice = "m"
