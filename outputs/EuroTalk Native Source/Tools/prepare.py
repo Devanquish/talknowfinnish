@@ -25,6 +25,10 @@ def asset(props):
  # and is not present in Finnish source-7. Keep those two original files.
  if not path.startswith('sources/2source/general/ipod'):
   path=re.sub(r'sources/(\d+)source/', lambda m: 'sources/13source/' if m.group(1)=='6' else 'sources/7source/',path)
+ # Some shared forms retain the target-40 path from the larger Talk Now
+ # catalogue.  This single-disc Finnish release ships the same artwork in
+ # target-13; resolve that alias before recording an asset as missing.
+ path=re.sub(r'^targets/target40/', 'targets/target13/', path)
  path=re.sub(r'/learn\d+\.png$', '/learn13.png', path)
  if not path:return None
  src=files.get(path)
