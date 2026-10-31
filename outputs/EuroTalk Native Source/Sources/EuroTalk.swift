@@ -848,7 +848,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         } else if event.contains("EasyClick") && section == "Shopping" { show("TForm_ShoppingEasy")
         } else if event.contains("HardClick") && section == "Shopping" { show("TForm_ShoppingHard")
         } else if event.contains("EasyClick") || event.contains("HardClick") {
-            notice("Игра ещё переносится из оригинального кода. В этой проверочной сборке она пока не запускается.")
+            // Keep the dispatcher data-driven for course variants added by a
+            // future Talk Now disc.  The Finnish resources currently resolve
+            // through the explicit routes above; this fallback still opens a
+            // native form whenever its original DFM is present instead of
+            // leaving the learner at a migration placeholder.
+            let difficulty = event.contains("EasyClick") ? "Easy" : "Hard"
+            let candidate = "TForm_" + section + difficulty
+            if forms[candidate] != nil { show(candidate) }
         } else if event.contains("HelpClick") { showHelp()
         } else if event == "DIBBS_PrintClick" && screen.hasSuffix("Menu") { printStudySection()
         } else if event.contains("ActorClick") { show("TForm_Actor")
