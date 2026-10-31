@@ -732,6 +732,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if event == "PlayMixer1Click" || event == "DIBButton_PlayClick" { playPracticeRecording(); return }
             if event.contains("ExitClick") { show("TForm_StartNew"); return }
         }
+        if screen == "TForm_Debug", event == "Button_ClearClick" {
+            root.find("ListBox1")?.properties["Items"] = []
+            needsDisplay = true
+            return
+        }
         if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
         if startScreen, event == "DIBBS_StartClick" {
             show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")

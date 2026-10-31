@@ -213,6 +213,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.
 
 ## Native verification after porting
+- Added the recovered `TForm_Debug` clear action to the native dispatcher; its debug snapshot still opens successfully.
 - Restored double-click selection in `TForm_Records`: a double-click now selects the learner and enters the native course menu, matching the original records-list interaction.
 - Verified the latest distributed DMG read-only after the MultiStart routing change; mounted self-test passed with the full additional-practice sweep and packaged resources only.
 - Connected inherited `TForm_MultiStart` to the native Start/StartNew action dispatcher; its launch, document, language and exit actions now follow the same macOS route, and its snapshot succeeds.
