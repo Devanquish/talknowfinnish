@@ -322,7 +322,6 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         // TForm_Main opens the start screen first; the selected learner enters
         // the course menu only after the original Start/ChooseName flow.
         show("TForm_StartNew")
-        DispatchQueue.main.async { [weak self] in self?.playIntroNarrationIfNeeded() }
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
@@ -399,6 +398,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
         needsDisplay = true
         onScreenChanged?(name)
+        if ["TForm_Start","TForm_StartNew","TForm_Menu"].contains(name) {
+            DispatchQueue.main.async { [weak self] in self?.playIntroNarrationIfNeeded() }
+        }
     }
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
@@ -703,13 +705,26 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         playNextAudio()
     }
     func playIntroNarrationIfNeeded() {
-        guard !coursePreferences.bool(forKey: "IntroNarrationPlayed") else { return }
-        let first = resources.appendingPathComponent("audio/7help1.mp3")
-        let second = resources.appendingPathComponent("audio/7help3.mp3")
-        guard FileManager.default.fileExists(atPath: first.path), FileManager.default.fileExists(atPath: second.path) else { return }
-        coursePreferences.set(true, forKey: "IntroNarrationPlayed")
-        audio?.stop(); audioGeneration += 1
-        audioQueue = ["7help1.mp3", "7help3.mp3"]; audioCompletion = nil; playNextAudio()
+        guard !diagnosticLaunch || CommandLine.arguments.contains("--narration-test") else { return }
+        let recording:String, preference:String
+        switch screen {
+        case "TForm_Start","TForm_StartNew":
+            recording = "7help1.mp3"; preference = "IntroNarrationPlayed"
+        case "TForm_Menu":
+            // Menu FormCreate 0050de54 plays help3 after the welcome route.
+            recording = "7help3.mp3"; preference = "MenuIntroNarrationPlayedV2"
+        default: return
+        }
+        guard !coursePreferences.bool(forKey:preference), audioCompletion == nil, audio?.isPlaying != true,
+              FileManager.default.fileExists(atPath:sourceInstructionAudio(recording).path) else { return }
+        stopCourseAudio()
+        let generation = audioGeneration
+        audioQueue = [recording]
+        audioCompletion = { [weak self] in
+            guard let self, self.audioGeneration == generation else { return }
+            coursePreferences.set(true,forKey:preference)
+        }
+        playNextAudio()
     }
     override func mouseMoved(with event: NSEvent) {
         if screen == "TForm_Menu" { resetMenuIdleTimer() }
@@ -1404,6 +1419,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--narration-test") {
+                try course.runNarrationChecks()
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--actor-overlay-test"), args.count > i+1 {
                 let folder = URL(fileURLWithPath:args[i+1])
                 try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
