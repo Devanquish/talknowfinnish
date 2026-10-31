@@ -684,6 +684,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         if ["TForm_Actor","TForm_Award"].contains(screen), event.contains("ExitClick") { show("TForm_Menu"); return }
         let startScreen = ["TForm_Start", "TForm_StartNew"].contains(screen)
+        // The recovered executable includes two optional branded landing forms
+        // (CustomStart/CustomEnd).  They are not used by the Finnish disc's
+        // normal launch path, but they can still be reached by an imported
+        // start document.  Preserve their two original actions on macOS:
+        // the artwork's click opens the EuroTalk site, while the close region
+        // returns to the normal native start/menu flow.
+        if ["TForm_CustomStart", "TForm_CustomEnd"].contains(screen), event == "DIBImageContainer1Click" {
+            if let url = URL(string: "http://www.eurotalk.com") { NSWorkspace.shared.open(url) }
+            return
+        }
         if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
         if startScreen, event == "DIBBS_StartClick" {
             show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")
