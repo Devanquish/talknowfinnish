@@ -1206,7 +1206,12 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try runChecks(folder: URL(fileURLWithPath: args[i+1])); try runPracticeChecks(folder: URL(fileURLWithPath: args[i+1])); NSApp.terminate(nil); return
             }
             if let i = args.firstIndex(of: "--snapshot"), args.count > i+2 {
-                course.show(args[i+1]);try course.exportSnapshot(to: args[i+2]);NSApp.terminate(nil);return
+                let name = args[i+1]
+                if ["TForm_HelpDlg", "TDeleteDlg"].contains(name) {
+                    throw NSError(domain:"EuroTalk.Snapshot", code:2,
+                                  userInfo:[NSLocalizedDescriptionKey:"\(name) is modal and requires a parent screen"])
+                }
+                course.show(name);try course.exportSnapshot(to: args[i+2]);NSApp.terminate(nil);return
             }
             window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps: true)
         } catch {
