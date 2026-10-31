@@ -203,6 +203,15 @@ extension CourseView {
         if event == "DIBButton_RecordClick" { togglePracticeRecording(); return true }
         if event == "DIBButton_PlayClick" { playPracticeRecording(); return true }
         if event == "PracticeSelect" { stopPracticeAudio(); selectPractice(Int(node.number("Tag"))); return true }
+        if event == "DIBI_FlagsClick", section == "Countries" {
+            // The original flag strip reports the clicked country through its
+            // tag; keep that direct selection distinct from the magnifier's
+            // one-step advance route below.
+            stopPracticeAudio()
+            let index = Int(node.number("Tag")) - 1
+            if practiceOrder.indices.contains(index) { selectPractice(index, play:true, animateGlobe:false) }
+            return true
+        }
         if event == "DIBI_GlassClick", section == "Countries" {
             // TForm_CountriesPractice.DIBI_GlassClick enters 005155c8: it
             // advances (wrapping after country 24), keeps the magnifier

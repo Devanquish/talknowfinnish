@@ -213,6 +213,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.
 
 ## Native verification after porting
+- Restored the original Countries Practice flag-strip click path (`DIBI_FlagsClick`) with direct tagged selection and preserved double-click selection in the learner-name list; the native self-test remains passing.
 - Ran a complete snapshot sweep over all 69 non-modal forms present in the recovered `forms.json`; every form opened and exported successfully from the native executable. The five skipped entries are modal/system forms that require a parent window (`TDeleteDlg`, `THelpDlg`, `TLoginDialog`, `TPasswordDialog`, `TNetManControlWindow`).
 - Re-ran the final mounted-DMG self-test after the direct-Quiz-category fix; the distributed image reports `status: passed` and completes the 234-item additional-practice sweep from read-only packaged resources.
 - Extended game smoke coverage to all 18 native game forms: every form must load its initial choices/question pool, not merely render its DFM; this caught and fixed direct Quiz launches with no selected category.

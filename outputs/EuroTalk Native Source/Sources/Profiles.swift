@@ -269,7 +269,7 @@ func recordPracticeProgress() {
 
     func handleChooseNameEvent(_ event:String) -> Bool {
         switch event {
-        case "DIBI_ListClick":
+        case "DIBI_ListClick", "DIBI_ListDblClick":
             let row=Int((lastClickPoint.y-143)/18), index=nameListOffset+row
             if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) {
                 nameSelectedIndex=index; nameEntry?.stringValue=""; needsDisplay=true
