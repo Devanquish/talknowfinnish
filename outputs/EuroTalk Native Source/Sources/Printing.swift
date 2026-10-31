@@ -149,10 +149,11 @@ final class EuroTalkRecordsPrintView: NSView {
 extension CourseView {
     func printStudySection() {
         guard let catalog=safePrintCatalog()[section],
-              let layout=forms["TForm_Print"]?["imageLists"] as? [String:[[String:Any]]],
-              let general=layout["DIBVIL_General"] else {
+              let imageLists=forms["TForm_Print"]?["imageLists"] as? [String:Any],
+              let rawGeneral=imageLists["DIBVIL_General"] as? [Any] else {
             notice("Не удалось подготовить страницы для печати этого раздела."); return
         }
+        let general = rawGeneral.compactMap { $0 as? [String:Any] }
         let page=EuroTalkStudyPrintView(resources:resources,layout:general,catalog:catalog,section:section)
         let info=NSPrintInfo.shared.copy() as! NSPrintInfo
         info.paperSize=NSSize(width:595,height:842)
