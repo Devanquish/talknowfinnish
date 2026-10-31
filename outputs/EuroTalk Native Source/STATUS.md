@@ -171,7 +171,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Recovered `FUN_0054718c` called by the original name-confirmation handler. It only appends a typed name not already in the student list; a duplicate beeps and clears the field rather than entering that learner. Native entry now follows this distinction, while list selection and its double-click route remain the way to reopen an existing learner.
 
 ## 0.6 continuation — actual MP3 audio export
-- Restored the semantic split of the original `TForm_iPod` actions. MP3 now writes genuine `.mp3` files through the bundled macOS `afconvert` AudioToolbox encoder and opens the destination folder after conversion, matching the original MP3/Explorer route. The Music/iTunes artwork retains a separate M4A export path for current macOS Music support; neither route uses Wine, Rosetta or a Windows converter.
+- Restored the semantic split of the original `TForm_iPod` actions. MP3 now writes genuine `.mp3` files through a native macOS encoder: Homebrew `lame` is preferred on current macOS, with Apple's `afconvert` retained as a fallback where its MP3 encoder is available. The destination folder opens after conversion, matching the original MP3/Explorer route. The Music/iTunes artwork retains a separate M4A export path for current macOS Music support; neither route uses Wine, Rosetta or a Windows converter.
 
 ## 0.6 continuation — Quiz canvas repeat action
 - Restored `PaintBox1Click` for both Quiz forms. The original sends its mouse-action trigger to the active Quiz state list, which repeats the current target prompt; clicking the native Quiz play field now follows the same repeat route when an answer transition is not in progress.
@@ -229,3 +229,4 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - ImageIO (`sips`) decoded all 39 help pages successfully; no corrupt help bitmap remains.
 - ImageIO decoded all 2,250 packaged bitmap assets successfully; no corrupt image resource remains.
 - Native microphone smoke test passed with the current macOS permission: a one-second WAV was recorded and decoded by AudioToolbox (92,296 bytes).
+- Native MP3 export smoke test passed with `/opt/homebrew/bin/lame`: source AIF converted to a valid 3,239-byte MP3 and decoded by `afinfo`; the rebuilt DMG checksum is valid (277,636,258 bytes).
