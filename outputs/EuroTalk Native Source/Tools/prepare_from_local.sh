@@ -11,5 +11,9 @@ if [[ ! -d "$recovery/forms" || ! -d "$disc" ]]; then
   exit 2
 fi
 
-EUROTALK_RECOVERY="$recovery" EUROTALK_DISC="$disc" python3 "$root/Tools/prepare.py"
+python_bin="${PYTHON_BIN:-python3}"
+if [[ "$python_bin" == "python3" && -x "$HOME/.pyenv/versions/3.11.6/bin/python" ]]; then
+  python_bin="$HOME/.pyenv/versions/3.11.6/bin/python"
+fi
+EUROTALK_RECOVERY="$recovery" EUROTALK_DISC="$disc" "$python_bin" "$root/Tools/prepare.py"
 print "Ресурсы подготовлены. Теперь запустите Tools/build.sh."

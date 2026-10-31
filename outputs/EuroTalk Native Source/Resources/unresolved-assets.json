@@ -6,12 +6,11 @@
   "interface/link/linkstrip.png",
   "interface/start/andrew.png",
   "sources/2source/general/ipodmulti.png",
-  "sources/7source/general/xstartbtn.png",
-  "targets/target40/tlit/cy/cy1.png",
-  "targets/target40/tlit/fd/fd1.png",
-  "targets/target40/tlit/fg/fg1.png",
-  "targets/target40/tlit/fw/fw1.png",
-  "targets/target40/tlit/nu/nu0.png",
-  "targets/target40/tlit/sh/sh1.png",
-  "targets/target40/tlit/t/t1.png"
+  "targets/target13/tlit/cy/cy1.png",
+  "targets/target13/tlit/fd/fd1.png",
+  "targets/target13/tlit/fg/fg1.png",
+  "targets/target13/tlit/fw/fw1.png",
+  "targets/target13/tlit/nu/nu0.png",
+  "targets/target13/tlit/sh/sh1.png",
+  "targets/target13/tlit/t/t1.png"
 ]

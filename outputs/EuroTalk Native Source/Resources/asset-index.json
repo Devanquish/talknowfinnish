@@ -2379,6 +2379,13 @@
     "height": 200,
     "sourceSHA256": "3e61a99a23503b879f87b87820ccc5456834a04975a056c466b09addc79707d3"
   },
+  "sources/5source/general/startbtn.png|False": {
+    "source": "sources/5source/general/startbtn.png",
+    "file": "d90c128b5474994a173f.png",
+    "width": 108,
+    "height": 184,
+    "sourceSHA256": "70dd1bea76f5fe6aabdc4c910ace977f1fa6d2e51c266995db08b7d9759b0001"
+  },
   "interface/food/submenu/foodsubmenu.png|False": {
     "source": "interface/food/submenu/foodsubmenu.png",
     "file": "30b04de7e42cc3c413a8.png",
