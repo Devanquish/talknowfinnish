@@ -15,9 +15,11 @@
 
 ## Additional verified corrections
 
+- Removed the opaque outer white/neutral matte from all 1,312 original actor frames so it no longer paints over the Words Easy speech bubble. Boundary-connected masking preserves enclosed white details; a small closing pass retains the white collar. First-frame RGB pixels for all four actors match fresh decodes of the original movies. Both human performers were rendered over the Words Easy introduction for visual inspection. This corrects the reported overlap; original runtime pixel parity remains unverified.
 - Restored name-confirmation enable/disable transitions from ChooseName Edit_NameChange (0050c888) and list selection (0050c718). Typing clears list selection, blank input disables confirmation and rejected duplicates clear the edit. Added the original 24-character limit, original edit coordinates/font and bounded long names. The shared TypeName edit now uses its own Top=469 instead of ChooseName's Top=592.
 - Native text subviews are included in accessibility children. Standard Edit commands provide Command-A/X/C/V through the macOS responder chain.
 - Verified in the ordinary app window: entering text enables confirmation; Command-A followed by Backspace empties the edit and disables confirmation. The editable field appears in macOS accessibility. Returned to Records without creating a test learner.
+- Enter follows the original enabled-button guard (0050c94c -> 0050c92c and 0050d134); it cannot bypass a disabled confirmation with blank/whitespace input.
 - Corrected the shared four-frame button strips: frame 1 is disabled and frame 2 is pressed. Rendered snapshots cover normal, hover, pressed and disabled states.
 - Body Hard and Shopping Hard now use help page 22, as do all three original calls to initializer 005030bc (Food call 005460d4, Body 0054651f, Shopping 0054690a). The earlier pages 31 and 37 incorrectly described clocks and entering a name.
 - Labels now honor the recovered font family, bold/italic style and AutoSize. Records use a short date including the year; long learner names remain bounded. Snapshot checks cover a long Unicode name, five-digit sessions and six-digit score; the course self-test also passed after this renderer change.

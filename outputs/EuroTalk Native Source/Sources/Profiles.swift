@@ -236,7 +236,10 @@ func recordPracticeProgress() {
         nameEntry?.removeFromSuperview(); nameEntry=nil; nameSelectedIndex=nil
     }
 
-    @objc func submitNameEntry(_ sender: Any?) { completeNameSelection() }
+    @objc func submitNameEntry(_ sender: Any?) {
+        // Both original Enter handlers invoke the button only when enabled.
+        if let confirm = root.find("DIBBS_Button") { activate(confirm) }
+    }
 
     func completeNameSelection() {
         let entered=nameEntry?.stringValue.trimmingCharacters(in:.whitespacesAndNewlines) ?? ""

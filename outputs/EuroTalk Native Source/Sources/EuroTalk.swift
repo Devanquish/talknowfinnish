@@ -1403,6 +1403,22 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--actor-overlay-test"), args.count > i+1 {
+                let folder = URL(fileURLWithPath:args[i+1])
+                try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                course.gameTesting = true; course.section = "Words"
+                course.chooseActor(voice:"m",number:2); course.chooseActor(voice:"f",number:2)
+                course.show("TForm_WordsEasy")
+                course.root.find("DIBI_Cover")?.properties["Visible"] = false
+                course.root.find("DIBI_Image")?.properties["Visible"] = true
+                for row in 1...8 { course.root.find("DIBI_Word\(row)")?.properties["Visible"] = row <= 4 }
+                for voice in ["m","f"] {
+                    course.root.find("EtCM_MaleSpeaker")?.properties["Visible"] = voice == "m"
+                    course.root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = voice == "f"
+                    try course.exportSnapshot(to:folder.appendingPathComponent(voice+"-words-easy.png").path)
+                }
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--name-entry-test"), args.count > i+1 {
                 try course.runNameEntryChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return

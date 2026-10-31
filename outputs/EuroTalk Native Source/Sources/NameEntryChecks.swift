@@ -16,6 +16,8 @@ extension CourseView {
             controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:field))
         }
         try require(!canActivate(confirm),"Empty name disables confirmation")
+        submitNameEntry(nil)
+        try require(screen == "TForm_ChooseName" && currentProfileID == nil,"Enter on an empty name is inert")
         type("   ")
         try require(!canActivate(confirm),"Whitespace disables confirmation")
         lastClickPoint = NSPoint(x:410,y:150)
@@ -23,6 +25,8 @@ extension CourseView {
         try require(canActivate(confirm) && nameSelectedIndex == 0,"List selection enables confirmation")
         type("  ")
         try require(!canActivate(confirm),"Whitespace edit disables confirmation even after list selection")
+        submitNameEntry(nil)
+        try require(screen == "TForm_ChooseName" && currentProfileID == nil,"Enter cannot bypass disabled confirmation")
         type("Новый ученик äö")
         try require(canActivate(confirm) && nameSelectedIndex == nil,"Typing clears list selection and enables confirmation")
         try exportSnapshot(to:folder.appendingPathComponent("choose-name.png").path)
@@ -38,6 +42,10 @@ extension CourseView {
         controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:nextField))
         activate(nextConfirm)
         try require(learnerProfiles.count == count && nextField.stringValue.isEmpty && !canActivate(nextConfirm),"Duplicate name resets disabled confirmation without creating learner")
+        nextField.stringValue = "Keyboard learner"
+        controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:nextField))
+        submitNameEntry(nil)
+        try require(screen == "TForm_Menu" && currentLearner?.name == "Keyboard learner","Enabled Enter opens course")
         show("TForm_TypeName")
         guard let typeField = nameEntry else { throw NSError(domain:"NameEntryCheck",code:4) }
         let expectedY = origin.y + 469*canvasScale

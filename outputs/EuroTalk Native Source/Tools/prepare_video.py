@@ -34,3 +34,5 @@ for line in (data/'interface/countries/practice/globe.txt').read_text().splitlin
     name,start,end=line.strip().split('|');globe_cues[name.lower()]=[tc(start),tc(end)]
 (globe_dest/'manifest.json').write_text(json.dumps({'fps':25,'count':len(list(globe_dest.glob('*.png'))),'cues':globe_cues,'sourceSHA256':hashlib.sha256(globe_source.read_bytes()).hexdigest()}))
 print(manifest)
+from prepare_actor_alpha import prepare_folder
+print("Actor matte:", prepare_folder(root/'Resources'))
