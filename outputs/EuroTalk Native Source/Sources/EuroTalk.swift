@@ -87,7 +87,7 @@ final class CourseButtonAccessibility: NSAccessibilityElement {
     }
 }
 
-final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
+final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, NSTextFieldDelegate {
     override var isFlipped: Bool { true }
     override var acceptsFirstResponder: Bool { true }
     let resources: URL
@@ -457,7 +457,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                 child.setAccessibilityFrame(window.convertToScreen(convert(local, to: nil)))
                 accessibilityButtons[back.name] = child; children.append(child)
             }
-            setAccessibilityChildren(children)
+            var accessibleChildren:[Any] = children
+            accessibleChildren.append(contentsOf:subviews.filter { !$0.isHidden })
+            setAccessibilityChildren(accessibleChildren)
         }
     }
     func asset(_ node: Element) -> [String: Any]? {
@@ -1392,7 +1394,19 @@ final class Delegate: NSObject, NSApplicationDelegate {
             let appMenu = NSMenu(); appItem.submenu = appMenu
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
+            let editItem = NSMenuItem()
+            let editMenu = NSMenu(title:"Правка")
+            editMenu.addItem(withTitle:"Вырезать",action:#selector(NSText.cut(_:)),keyEquivalent:"x")
+            editMenu.addItem(withTitle:"Копировать",action:#selector(NSText.copy(_:)),keyEquivalent:"c")
+            editMenu.addItem(withTitle:"Вставить",action:#selector(NSText.paste(_:)),keyEquivalent:"v")
+            editMenu.addItem(.separator())
+            editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
+            editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--name-entry-test"), args.count > i+1 {
+                try course.runNameEntryChecks(to:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--button-state-test"), args.count > i+1 {
                 try course.captureButtonStates(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return

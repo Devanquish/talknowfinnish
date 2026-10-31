@@ -187,26 +187,49 @@ func recordPracticeProgress() {
     func configureNameEntry() {
         nameListOffset = max(0,min(nameListOffset,max(0,learnerProfiles.count-12)))
         nameSelectedIndex = nil
-        guard nameEntry == nil else { layoutNameEntry(); return }
+        guard nameEntry == nil else {
+            nameEntry?.stringValue = ""; layoutNameEntry(); updateNameConfirmation(); return
+        }
         let field = NSTextField(frame:.zero)
         field.font = NSFont(name:"Arial",size:18) ?? NSFont.systemFont(ofSize:18)
-        field.placeholderString = "Введите имя"
-        field.isBezeled = true
-        field.isBordered = true
+        field.isBezeled = false
+        field.isBordered = false
+        field.focusRingType = .none
         field.drawsBackground = true
         field.backgroundColor = .white
         field.target = self
+        field.delegate = self
         field.action = #selector(submitNameEntry(_:))
         nameEntry = field
         addSubview(field)
         layoutNameEntry()
+        updateNameConfirmation()
         DispatchQueue.main.async { [weak self] in self?.window?.makeFirstResponder(field) }
     }
 
     func layoutNameEntry() {
         guard let field=nameEntry else { return }
         let scale=canvasScale
-        field.frame=NSRect(x:origin.x+359*scale,y:origin.y+592*scale,width:306*scale,height:32*scale)
+        guard let edit = root.find("Edit_Name") else { return }
+        field.font = NSFont(name:edit.string("Font.Name"),size:abs(edit.number("Font.Height",26))*scale)
+        field.frame=NSRect(x:origin.x+edit.number("Left")*scale,y:origin.y+edit.number("Top")*scale,width:edit.number("Width")*scale,height:edit.number("Height")*scale)
+    }
+
+    func controlTextDidChange(_ notification:Notification) {
+        guard let field = notification.object as? NSTextField, field === nameEntry else { return }
+        let maximum = Int(root.find("Edit_Name")?.number("MaxLength",24) ?? 24)
+        if maximum > 0 && field.stringValue.count > maximum {
+            field.stringValue = String(field.stringValue.prefix(maximum))
+        }
+        if !field.stringValue.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty { nameSelectedIndex = nil }
+        updateNameConfirmation(allowSelection:false)
+    }
+
+    func updateNameConfirmation(allowSelection:Bool = true) {
+        let entered = nameEntry?.stringValue.trimmingCharacters(in:.whitespacesAndNewlines) ?? ""
+        let selected = allowSelection && screen == "TForm_ChooseName" && nameSelectedIndex.map { learnerProfiles.indices.contains($0) } == true
+        root.find("DIBBS_Button")?.properties["Enabled"] = !entered.isEmpty || selected
+        needsDisplay = true
     }
 
     func removeNameEntry() {
@@ -229,7 +252,7 @@ func recordPracticeProgress() {
             // student list.  The caller beeps and clears its edit control on
             // an exact duplicate; selecting that learner remains a list
             // action rather than silently entering the course.
-            NSSound.beep(); nameEntry?.stringValue = ""; return
+            NSSound.beep(); nameEntry?.stringValue = ""; updateNameConfirmation(); return
         }
         let now=Date()
         let profile=LearnerProfile(id:UUID().uuidString,name:entered,createdAt:now,lastUsed:now,sessions:1,bestScores:[:])
@@ -239,10 +262,11 @@ func recordPracticeProgress() {
 
     func renderChooseNameList() {
         let font=NSFont(name:"Arial",size:14) ?? NSFont.systemFont(ofSize:14)
+        let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byTruncatingTail
         for (offset,profile) in learnerProfiles.dropFirst(nameListOffset).prefix(12).enumerated() {
             let index=nameListOffset+offset, rect=NSRect(x:398,y:143+offset*18,width:188,height:18)
             if index == nameSelectedIndex { NSColor(calibratedRed:0.8,green:0.9,blue:1,alpha:0.7).setFill(); rect.fill() }
-            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:NSColor.black])
+            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:NSColor.black,.paragraphStyle:paragraph])
         }
     }
 
@@ -279,7 +303,7 @@ func recordPracticeProgress() {
         case "DIBI_ListClick", "DIBI_ListDblClick":
             let row=Int((lastClickPoint.y-143)/18), index=nameListOffset+row
             if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) {
-                nameSelectedIndex=index; nameEntry?.stringValue=""; needsDisplay=true
+                nameSelectedIndex=index; nameEntry?.stringValue=""; updateNameConfirmation()
             }
             return true
         case "DIBBS_UpMouseDown":
