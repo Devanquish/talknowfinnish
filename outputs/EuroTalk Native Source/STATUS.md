@@ -213,6 +213,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.
 
 ## Native verification after porting
+- Routed the original Practice mixer actions (`Recordmixer1Click` and `PlayMixer1Click`) into the native microphone recorder/player; the full self-test remains passing.
 - Self-test now exercises the native `TForm_TypeName` path directly and asserts its macOS text field is created before returning to the menu; the full check remains passing.
 - Connected the recovered `TForm_TypeName` to the native profile flow: it now creates the macOS name field, accepts the original button action, opens help and returns on exit; the form snapshot succeeds.
 - Added the recovered `TForm_Link` action: its original link button opens the EuroTalk URL through `NSWorkspace`, and its exit button returns to the native start screen; the form snapshot succeeds.

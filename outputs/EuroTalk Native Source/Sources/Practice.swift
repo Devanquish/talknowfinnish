@@ -200,8 +200,8 @@ extension CourseView {
     }
     func activatePractice(_ node: Element) -> Bool {
         let event = node.string("OnClick")
-        if event == "DIBButton_RecordClick" { togglePracticeRecording(); return true }
-        if event == "DIBButton_PlayClick" { playPracticeRecording(); return true }
+        if event == "DIBButton_RecordClick" || event == "Recordmixer1Click" { togglePracticeRecording(); return true }
+        if event == "DIBButton_PlayClick" || event == "PlayMixer1Click" { playPracticeRecording(); return true }
         if event == "PracticeSelect" { stopPracticeAudio(); selectPractice(Int(node.number("Tag"))); return true }
         if event == "DIBI_FlagsClick", section == "Countries" {
             // The original flag strip reports the clicked country through its
