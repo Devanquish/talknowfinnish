@@ -59,7 +59,16 @@ struct LearnerProfile: Codable {
     // completed result for each course/mode, not a personal-best table.
     var bestScores: [String: Int]
     var adaptiveWeights: [String: [String: Int]]?
-    var total: Int { bestScores.values.reduce(0,+) }
+    // FUN_00548d78 aggregates only the four scored matrix columns: Easy,
+    // Hard, Quiz Easy and Quiz Hard. Practice/Speak completion markers are
+    // state flags and must not inflate Records or Award totals.
+    var total: Int {
+        bestScores.reduce(0) { sum, entry in
+            let key = entry.key
+            let scored = key.contains("Easy") || key.contains("Hard")
+            return sum + (scored ? entry.value : 0)
+        }
+    }
 }
 
 extension CourseView {
