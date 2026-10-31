@@ -694,6 +694,27 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if let url = URL(string: "http://www.eurotalk.com") { NSWorkspace.shared.open(url) }
             return
         }
+        if screen == "TForm_InsertCD" {
+            switch event {
+            case "BitBtn_BrowseClick":
+                let panel = NSOpenPanel()
+                panel.canChooseFiles = true; panel.canChooseDirectories = true
+                panel.allowsMultipleSelection = false
+                panel.allowedFileTypes = ["iso", "dmg"]
+                if panel.runModal() == .OK, let url = panel.url {
+                    root.find("Edit_Path")?.properties["Text"] = url.path
+                    root.find("Edit_Path")?.properties["Caption"] = url.path
+                }
+                return
+            case "BitBtn_OKClick":
+                // Native resources are already packaged with the application;
+                // accepting a selected image returns to the normal start flow.
+                show("TForm_StartNew"); return
+            case "BitBtn_CancelClick":
+                show("TForm_StartNew"); return
+            default: break
+            }
+        }
         if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
         if startScreen, event == "DIBBS_StartClick" {
             show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")
