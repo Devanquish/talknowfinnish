@@ -466,9 +466,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                     let w = cg.width / nx, h = cg.height / ny
                     let offsetX = min(max(0, Int(node.number("OffsetX"))), max(0,w-1))
                     let offsetY = min(max(0, Int(node.number("OffsetY"))), max(0,h-1))
-                    let source = CGRect(x: (index % nx) * w + offsetX,
+                    var source = CGRect(x: (index % nx) * w + offsetX,
                                         y: min(ny - 1, index / nx) * h + offsetY,
                                         width: w - offsetX, height: h - offsetY)
+                    if node.name == "DIBI_List", screen == "TForm_Language" {
+                        source = CGRect(x:0,y:languageScrollRow*30,width:166,height:213)
+                    }
                     if let crop = cg.cropping(to: source) {
                         let sprite = NSImage(cgImage: crop, size: NSSize(width: w-offsetX, height: h-offsetY))
                         NSGraphicsContext.saveGraphicsState()
@@ -501,7 +504,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                         // The language chooser stores all flags and labels in
                         // one tall strip; clip it to the original viewport.
                         let sourceRect: NSRect
-                        if node.name == "DIBI_List", let rep = sprite.representations.first {
+                        if node.name == "DIBI_List", screen != "TForm_Language", let rep = sprite.representations.first {
                             sprite.size = NSSize(width:rep.pixelsWide,height:rep.pixelsHigh)
                             let h = min(CGFloat(rep.pixelsHigh), frame.height)
                             sourceRect = NSRect(x: 0, y: max(0,CGFloat(rep.pixelsHigh)-h-CGFloat(screen == "TForm_Language" ? languageScrollRow * 30 : 0)),
