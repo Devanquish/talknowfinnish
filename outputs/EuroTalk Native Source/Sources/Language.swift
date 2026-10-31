@@ -1,10 +1,25 @@
 import AppKit
 
-// This single-disc edition contains Finnish as target 13. Keep the original
-// language chooser artwork and its sole installed target in the native view.
 extension CourseView {
+    var installedSourceIDs: [Int] {
+        let path = resources.appendingPathComponent("Original Disc Data/data/sources/sources.TXT")
+        guard let data = try? String(contentsOf:path,encoding:.utf8) else { return [7] }
+        return data.split(whereSeparator: { $0.isWhitespace }).compactMap { Int($0) }
+    }
+    func configureLanguageList() {
+        let selected = installedSourceIDs.firstIndex(of:7) ?? 0
+        root.find("DIBI_Cursor")?.properties["Visible"] = selected >= languageScrollRow && selected < languageScrollRow + 7
+        root.find("DIBI_Cursor")?.properties["Top"] = 392 + (selected-languageScrollRow)*30
+        needsDisplay = true
+    }
     func renderInstalledLanguage() {
-        let font = NSFont(name:"Arial-BoldMT",size:21) ?? NSFont.boldSystemFont(ofSize:21)
-        "Finnish — Suomi".draw(in:NSRect(x:417,y:395,width:165,height:32),withAttributes:[.font:font,.foregroundColor:NSColor.black])
+        // Original flags bitmap includes the language names.
+    }
+    func selectLanguageRow() {
+        let row = languageScrollRow + Int((lastClickPoint.y - 392) / 30)
+        guard installedSourceIDs.indices.contains(row) else { return }
+        if installedSourceIDs[row] != 7 {
+            notice("Переключение языка подсказок ещё не перенесено. Сейчас используется русский.")
+        }
     }
 }

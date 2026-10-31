@@ -88,6 +88,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var screen = "TForm_Menu"
     var lists: [String: [Any]] = [:]
     var images: [String: NSImage] = [:]
+    var languageScrollRow = 0
     var hovered: String?
     var pressed: String?
     var hitRegions: [(Element, NSRect)] = []
@@ -359,7 +360,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if name == "TForm_Actor" { configureActorScreen() }
         if name == "TForm_Speak" { startSpeak() }
         if name == "TForm_Award" { configureAwardScreen() }
-        if name == "TForm_Language" { root.find("DIBI_Cursor")?.properties["Visible"] = true }
+        if name == "TForm_Language" { configureLanguageList() }
         if name == "TForm_FoodEasy" { startEasyGame() }
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
         needsDisplay = true
@@ -501,8 +502,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                         // one tall strip; clip it to the original viewport.
                         let sourceRect: NSRect
                         if node.name == "DIBI_List", let rep = sprite.representations.first {
+                            sprite.size = NSSize(width:rep.pixelsWide,height:rep.pixelsHigh)
                             let h = min(CGFloat(rep.pixelsHigh), frame.height)
-                            sourceRect = NSRect(x: 0, y: CGFloat(rep.pixelsHigh) - h,
+                            sourceRect = NSRect(x: 0, y: max(0,CGFloat(rep.pixelsHigh)-h-CGFloat(screen == "TForm_Language" ? languageScrollRow * 30 : 0)),
                                                 width: CGFloat(rep.pixelsWide), height: h)
                         } else { sourceRect = .zero }
                         sprite.draw(in: spriteFrame, from: sourceRect, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
@@ -720,8 +722,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if screen == "TForm_Speak", handleSpeakEvent(event,tag:Int(node.number("Tag"))) { return }
         if screen == "TForm_Award", event == "DIBBS_PrintClick" { printAward(); return }
         if screen == "TForm_Language" {
-            if event == "DIBI_ListClick" || event == "ListBox_LangClick" || event == "DIBBS_ExitClick" { show(languageReturnScreen); return }
-            if event == "DIBBS_UpMouseDown" || event == "DIBBS_DownMouseDown" { return }
+            if event == "DIBBS_ExitClick" { show(languageReturnScreen); return }
+            if event == "DIBI_ListClick" || event == "ListBox_LangClick" { selectLanguageRow(); return }
+            if event == "DIBBS_UpMouseDown" || event == "DIBBS_DownMouseDown" {
+                languageScrollRow = min(max(0,languageScrollRow + (event == "DIBBS_UpMouseDown" ? -1 : 1)),max(0,installedSourceIDs.count - 7))
+                configureLanguageList(); return
+            }
         }
         if screen == "TForm_Records", handleRecordsEvent(event) { return }
         if screen == "TForm_ChooseName", handleChooseNameEvent(event) { return }
