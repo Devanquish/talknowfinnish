@@ -213,6 +213,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.
 
 ## Native verification after porting
+- Added native handling for the optional `TForm_CustomStart`/`TForm_CustomEnd` branded landing forms recovered from the original executable; their external-link action now uses `NSWorkspace` on macOS instead of Windows `ShellExecuteA`.
 - Corrected the self-test to enter the real course menu before route assertions, cover all four decoded actor sets, and invoke the original-course audio route rather than the learner-recording replay button.
 - Native self-test passed: 77 forms, 1979 actor frames, 82 Food recordings, both ten-question Food games, and all scoring paths.
 - Automatic practice-audio test passed for Words, Phrases, Colours, Body, Numbers, Time, Shopping and Countries; both voices and automatic advance completed in 14.0 seconds.
