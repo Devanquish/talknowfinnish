@@ -148,8 +148,10 @@ final class EuroTalkRecordsPrintView: NSView {
 
 extension CourseView {
     func printStudySection() {
-        guard let catalog=safePrintCatalog()[section],
-              let imageLists=forms["TForm_Print"]?["imageLists"] as? [String:Any],
+        let catalog = safePrintCatalog()[section]
+        let sourceForm = forms["TForm_Print"] ?? forms["TForm_\(section)Print"]
+        guard let catalog,
+              let imageLists=sourceForm?["imageLists"] as? [String:Any],
               let rawGeneral=imageLists["DIBVIL_General"] as? [Any] else {
             notice("Не удалось подготовить страницы для печати этого раздела."); return
         }
