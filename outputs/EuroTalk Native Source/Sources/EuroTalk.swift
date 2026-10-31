@@ -1216,7 +1216,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
             window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps: true)
         } catch {
             fputs("EuroTalk: \(error)\n", stderr)
-            if CommandLine.arguments.contains("--self-test") { exit(1) }
+            if CommandLine.arguments.contains("--self-test") || CommandLine.arguments.contains("--snapshot") { exit(1) }
             NSApp.terminate(nil)
         }
     }
