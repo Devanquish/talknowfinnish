@@ -97,8 +97,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var audioQueue: [String] = []
     var sequential = false { didSet { root?.find("DIBButton_Seq")?.properties["IndexMain.DIBIndex"] = sequential ? 5 : 3; needsDisplay = true } }
     var actors: [String: ActorFrames] = [:]
-    var selectedMaleActor = 2
-    var selectedFemaleActor = 2
+    // Version 0.4 opened the Actor screen on the first male portrait.
+    var selectedMaleActor = 1
+    var selectedFemaleActor = 1
     var animationTimer: Timer?
     var speakingVoice: String?
     var audioGeneration = 0
@@ -239,8 +240,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/manifest.json")), let manifest = try? JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] {
             for (voice, metadata) in manifest { actors[voice] = ActorFrames(folder: resources.appendingPathComponent("video/" + voice), metadata: metadata) }
         }
-        selectedMaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedMaleActor") == 0 ? 2 : UserDefaults.standard.integer(forKey:"SelectedMaleActor")))
-        selectedFemaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedFemaleActor") == 0 ? 2 : UserDefaults.standard.integer(forKey:"SelectedFemaleActor")))
+        selectedMaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedMaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedMaleActor")))
+        selectedFemaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedFemaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedFemaleActor")))
         chooseActor(voice:"m",number:selectedMaleActor)
         chooseActor(voice:"f",number:selectedFemaleActor)
         animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
@@ -273,6 +274,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         // TForm_Main opens the start screen first; the selected learner enters
         // the course menu only after the original Start/ChooseName flow.
         show("TForm_StartNew")
+        DispatchQueue.main.async { [weak self] in self?.playIntroNarrationIfNeeded() }
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
@@ -481,7 +483,15 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                             motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
                             spriteFrame = NSRect(x:frame.midX-62.5,y:frame.midY-65,width:125,height:130)
                         }
-                        sprite.draw(in: spriteFrame, from: .zero, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
+                        // The language chooser stores all flags and labels in
+                        // one tall strip; clip it to the original viewport.
+                        let sourceRect: NSRect
+                        if node.name == "DIBI_List", let rep = sprite.representations.first {
+                            let h = min(CGFloat(rep.pixelsHigh), frame.height)
+                            sourceRect = NSRect(x: 0, y: CGFloat(rep.pixelsHigh) - h,
+                                                width: CGFloat(rep.pixelsWide), height: h)
+                        } else { sourceRect = .zero }
+                        sprite.draw(in: spriteFrame, from: sourceRect, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
                         if node.name == "DIBI_Score" && isNativeGame {
                             let text = String(gameScore)
                             let font = NSFont(name: "Arial", size: 128)!
@@ -607,6 +617,15 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     func playStandaloneAudio(_ name: String) {
         audio?.stop(); audioGeneration += 1; audioQueue = [name]; audioCompletion = nil
         playNextAudio()
+    }
+    func playIntroNarrationIfNeeded() {
+        guard !UserDefaults.standard.bool(forKey: "IntroNarrationPlayed") else { return }
+        let first = resources.appendingPathComponent("audio/7help1.mp3")
+        let second = resources.appendingPathComponent("audio/7help3.mp3")
+        guard FileManager.default.fileExists(atPath: first.path), FileManager.default.fileExists(atPath: second.path) else { return }
+        UserDefaults.standard.set(true, forKey: "IntroNarrationPlayed")
+        audio?.stop(); audioGeneration += 1
+        audioQueue = ["7help1.mp3", "7help3.mp3"]; audioCompletion = nil; playNextAudio()
     }
     override func mouseMoved(with event: NSEvent) {
         if screen == "TForm_Menu" { resetMenuIdleTimer() }
