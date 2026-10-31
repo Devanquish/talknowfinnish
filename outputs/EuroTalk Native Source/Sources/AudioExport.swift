@@ -81,9 +81,17 @@ extension CourseView {
     }
 
     private func exportMP3(_ source: URL, to output: URL) throws {
-        // afconvert is Apple's bundled AudioToolbox converter.  MPG3/.mp3 is
-        // listed by the local system as an encoder, so the button's artwork
-        // and the generated extension now describe the same real format.
+        // Recent macOS builds list MPG3 in afconvert but reject it at runtime.
+        // Prefer a native lame installation when present, retaining afconvert
+        // as a fallback for older systems that still expose the encoder.
+        let lameCandidates = ["/opt/homebrew/bin/lame", "/usr/local/bin/lame"]
+        if let executable = lameCandidates.first(where: { FileManager.default.isExecutableFile(atPath:$0) }) {
+            let process = Process(); process.executableURL = URL(fileURLWithPath:executable)
+            process.arguments = ["--silent", source.path, output.path]
+            let diagnostics = Pipe(); process.standardError = diagnostics
+            try process.run(); process.waitUntilExit()
+            if process.terminationStatus == 0 { return }
+        }
         let process = Process()
         process.executableURL = URL(fileURLWithPath:"/usr/bin/afconvert")
         process.arguments = ["-f","MPG3","-d",".mp3",source.path,output.path]
