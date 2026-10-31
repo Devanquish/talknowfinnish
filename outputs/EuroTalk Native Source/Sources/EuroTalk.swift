@@ -242,9 +242,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         selectedMaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedMaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedMaleActor")))
         selectedFemaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedFemaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedFemaleActor")))
-        if !UserDefaults.standard.bool(forKey: "ActorDefaultV04Applied") {
+        // Migrate preview installs that stored the second male portrait;
+        // v0.4's default is the red-cap portrait (male1).
+        if !UserDefaults.standard.bool(forKey: "ActorDefaultV04RedCapApplied") {
             selectedMaleActor = 1
-            UserDefaults.standard.set(true, forKey: "ActorDefaultV04Applied")
+            UserDefaults.standard.set(1, forKey: "SelectedMaleActor")
+            UserDefaults.standard.set(true, forKey: "ActorDefaultV04RedCapApplied")
         }
         chooseActor(voice:"m",number:selectedMaleActor)
         chooseActor(voice:"f",number:selectedFemaleActor)
