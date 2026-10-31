@@ -390,6 +390,23 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                 child.setAccessibilityFrame(window.convertToScreen(convert(local, to: nil)))
                 accessibilityButtons[node.name] = child; children.append(child)
             }
+            // QuizMenu's original return strip references a shared image-list
+            // frame that is absent on this single-disc edition.  It remains a
+            // live hit target, so expose it to macOS Accessibility even when
+            // the missing artwork prevented it from entering hitRegions.
+            if let back = root.find("DIBButton_Quit"),
+               !children.contains(where: { $0.node?.name == back.name }) {
+                let child = accessibilityButtons[back.name] ?? CourseButtonAccessibility()
+                child.course = self; child.node = back; child.setAccessibilityRole(.button)
+                child.setAccessibilityEnabled(true); child.setAccessibilityLabel("Назад")
+                child.setAccessibilityParent(self)
+                let local = NSRect(x: origin.x + back.number("Left") * canvasScale,
+                                   y: origin.y + back.number("Top") * canvasScale,
+                                   width: back.number("Width") * canvasScale,
+                                   height: back.number("Height") * canvasScale)
+                child.setAccessibilityFrame(window.convertToScreen(convert(local, to: nil)))
+                accessibilityButtons[back.name] = child; children.append(child)
+            }
             setAccessibilityChildren(children)
         }
     }
