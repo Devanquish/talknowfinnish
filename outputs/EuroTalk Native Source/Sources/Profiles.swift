@@ -182,7 +182,9 @@ func recordPracticeProgress() {
 
     func requestNewLearnerName(fromRecords:Bool = false) {
         typeNameFromRecords = fromRecords
-        show(fromRecords ? "TForm_TypeName" : "TForm_ChooseName")
+        // Local Start's original state 2 checks the learner count at
+        // 00545b4a: zero -> TypeName mode 1, otherwise ChooseName.
+        show(fromRecords || learnerProfiles.isEmpty ? "TForm_TypeName" : "TForm_ChooseName")
     }
 
     func configureNameEntry() {
@@ -323,7 +325,8 @@ func recordPracticeProgress() {
             scrollNameList(by:1); return true
         case "DIBBS_ButtonClick": completeNameSelection(); return true
         case "DIBBS_ExitClick":
-            show(learnerProfiles.isEmpty ? "TForm_StartNew" : "TForm_Records"); return true
+            // 0050c514 returns to state 1 (Start), including returning users.
+            show("TForm_StartNew"); return true
         default: return false
         }
     }

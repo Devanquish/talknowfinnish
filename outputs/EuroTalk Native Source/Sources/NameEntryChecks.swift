@@ -6,6 +6,33 @@ extension CourseView {
             if !value { throw NSError(domain:"NameEntryCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
         }
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        learnerProfiles = []; currentProfileID = nil
+        show("TForm_StartNew")
+        guard let start = root.find("DIBBS_Start") else { throw NSError(domain:"NameEntryCheck",code:9) }
+        activate(start)
+        try require(screen == "TForm_TypeName" && !typeNameFromRecords,"First local Start uses TypeName mode 1")
+        try require(helpContent()?.tiffRepresentation == helpContent(page:37)?.tiffRepresentation && helpContent() != nil,"First name entry uses help 37")
+        guard let firstCancel = root.find("DIBBS_Exit") else { throw NSError(domain:"NameEntryCheck",code:13) }
+        activate(firstCancel)
+        try require(screen == "TForm_StartNew" && learnerProfiles.isEmpty,"First-name cancellation returns to Start without creating learner")
+        guard let restart = root.find("DIBBS_Start") else { throw NSError(domain:"NameEntryCheck",code:14) }
+        activate(restart)
+        guard let firstField = nameEntry else { throw NSError(domain:"NameEntryCheck",code:10) }
+        firstField.stringValue = "First learner"
+        controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:firstField))
+        submitNameEntry(nil)
+        try require(screen == "TForm_Menu" && currentLearner?.sessions == 1,"First learner enters course with one session")
+        show("TForm_StartNew")
+        guard let returningStart = root.find("DIBBS_Start") else { throw NSError(domain:"NameEntryCheck",code:11) }
+        activate(returningStart)
+        try require(screen == "TForm_ChooseName","Returning local Start uses ChooseName")
+        guard let returningCancel = root.find("DIBBS_Exit") else { throw NSError(domain:"NameEntryCheck",code:15) }
+        activate(returningCancel)
+        try require(screen == "TForm_StartNew","Returning-name cancellation returns to Start")
+        show("TForm_StartNew")
+        guard let records = root.find("DIBBS_Records") else { throw NSError(domain:"NameEntryCheck",code:12) }
+        activate(records)
+        try require(screen == "TForm_Records","Student Records remains a separate action")
         let now = Date()
         learnerProfiles = [LearnerProfile(id:"name-check",name:String(repeating:"Длинное имя äö ",count:5),createdAt:now,lastUsed:now,sessions:1,bestScores:[:])]
         currentProfileID = nil

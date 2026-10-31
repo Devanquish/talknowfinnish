@@ -896,7 +896,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
         if startScreen, event == "DIBBS_StartClick" {
-            show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")
+            requestNewLearnerName()
             return
         }
         if startScreen, event == "DIBBS_InformationClick" { showStartInformation(); return }
