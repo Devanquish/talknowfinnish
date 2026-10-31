@@ -24,6 +24,7 @@ extension CourseView {
         practiceCaptureGeneration += 1
         practiceRecorder?.delegate = nil
         practiceRecorder?.stop(); practiceRecorder = nil
+        practiceRecordingTransaction?.discard(); practiceRecordingTransaction = nil
         practicePlayer?.stop(); practicePlayer = nil
         for name in ["DIBI_Record","DIBI_Bar","DIBI_Playback"] {
             root?.find(name)?.properties["Visible"] = false
@@ -56,7 +57,9 @@ extension CourseView {
                         AVNumberOfChannelsKey:1,
                         AVLinearPCMBitDepthKey:16,
                         AVLinearPCMIsFloatKey:false]
-                    let recorder=try AVAudioRecorder(url:destination,settings:settings)
+                    let transaction = try RecordingTransaction(destination:destination)
+                    self.practiceRecordingTransaction = transaction
+                    let recorder=try AVAudioRecorder(url:transaction.temporary,settings:settings)
                     self.practiceRecorder=recorder
                     recorder.delegate=self
                     recorder.prepareToRecord()
@@ -71,7 +74,9 @@ extension CourseView {
                     }
                     self.needsDisplay=true
                 } catch {
-                    self.practiceRecorder=nil
+                    self.practiceRecorder?.delegate = nil
+                    self.practiceRecorder?.stop(); self.practiceRecorder=nil
+                    self.practiceRecordingTransaction?.discard(); self.practiceRecordingTransaction=nil
                     self.root.find("DIBI_Record")?.properties["Visible"] = false
                     self.root.find("DIBI_Bar")?.properties["Visible"] = false
                     self.notice("Не удалось начать запись: \(error.localizedDescription)")
@@ -85,9 +90,16 @@ extension CourseView {
         practiceRecorder=nil
         root.find("DIBI_Record")?.properties["Visible"] = false
         root.find("DIBI_Bar")?.properties["Visible"] = false
-        root.find("DIBButton_Play")?.properties["Enabled"] = success
+        var saved = success
+        if success {
+            do { try practiceRecordingTransaction?.commit() }
+            catch { saved = false }
+        }
+        let previous = practiceRecordingTransaction?.destination
+        practiceRecordingTransaction?.discard(); practiceRecordingTransaction=nil
+        root.find("DIBButton_Play")?.properties["Enabled"] = previous.map { FileManager.default.fileExists(atPath:$0.path) } ?? false
         needsDisplay=true
-        if !success { notice("Запись не завершилась.") }
+        if !saved { notice("Запись не завершилась. Предыдущая запись сохранена.") }
     }
 
     func playPracticeRecording() {

@@ -152,6 +152,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var timePracticeFlashVisible = true
     var timePracticeFlashNext = 0.0
     var practiceRecorder: AVAudioRecorder?
+    var practiceRecordingTransaction: RecordingTransaction?
     var practicePlayer: AVAudioPlayer?
     var practiceCaptureGeneration = 0
     var practiceRecordStarted = 0.0
@@ -205,6 +206,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var speakBusy = false
     var speakGeneration = 0
     var speakRecorder: AVAudioRecorder?
+    var speakRecordingTransaction: RecordingTransaction?
     var speakPlayer: AVAudioPlayer?
     var speakAnimationStart = 0.0
     var languageReturnScreen = "TForm_Menu"
@@ -1318,6 +1320,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--recording-test"), args.count > i+1 {
+                try RecordingTransaction.runChecks(in:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--speak-test"), args.count > i+1 {
                 try course.runSpeakChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return

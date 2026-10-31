@@ -18,6 +18,7 @@ extension CourseView {
         speakGeneration += 1
         speakRecorder?.delegate = nil
         speakRecorder?.stop(); speakRecorder = nil
+        speakRecordingTransaction?.discard(); speakRecordingTransaction = nil
         speakPlayer?.stop(); speakPlayer = nil
         speakBusy = false; speakRecordingPass = false
         actors["m"]?.set("Idle"); actors["f"]?.set("Idle")
@@ -141,7 +142,9 @@ extension CourseView {
                         AVLinearPCMBitDepthKey:16,
                         AVLinearPCMIsFloatKey:false
                     ]
-                    let recorder = try AVAudioRecorder(url:output,settings:settings)
+                    let transaction = try RecordingTransaction(destination:output)
+                    self.speakRecordingTransaction = transaction
+                    let recorder = try AVAudioRecorder(url:transaction.temporary,settings:settings)
                     self.speakRecorder = recorder; recorder.delegate = self
                     recorder.prepareToRecord()
                     self.root.find("DIBI_Mike")?.properties["Visible"] = true
@@ -153,6 +156,7 @@ extension CourseView {
                     self.speakBusy = false
                     self.speakRecordingPass = false
                     self.speakRecorder?.delegate = nil; self.speakRecorder = nil
+                    self.speakRecordingTransaction?.discard(); self.speakRecordingTransaction=nil
                     self.root.find("DIBI_Mike")?.properties["Visible"] = false
                     self.root.find("DIBIS_Reels")?.properties["Visible"] = false
                     self.root.find("DIBI_RedLight")?.properties["Visible"] = false
@@ -172,7 +176,13 @@ extension CourseView {
         root.find("DIBI_RedLight")?.properties["Visible"] = false
         root.find("DIBIS_Reels")?.properties["Visible"] = false
         speakBusy = false; needsDisplay = true
-        if flag && speakRecordingPass {
+        var saved = flag
+        if flag {
+            do { try speakRecordingTransaction?.commit() }
+            catch { saved = false }
+        }
+        speakRecordingTransaction?.discard(); speakRecordingTransaction=nil
+        if saved && speakRecordingPass {
             speakIndex += 1
             if speakIndex < speakItems.count { recordSpeakWord() }
             else {

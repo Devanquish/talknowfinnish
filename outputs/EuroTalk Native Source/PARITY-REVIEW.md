@@ -1,0 +1,32 @@
+# Original-program comparison
+
+## Confirmed defects corrected
+
+- Version 0.4 uses the human male performer (male2). Restored its fallback portrait and default animation selection.
+- Start documents and Information were positioned beyond the original Box.png white viewport. Moved them into the viewport and enabled document wrapping.
+- Box return button was at the screen edge. Positioned it in the original artwork's central bottom recess.
+- Snapshot rendering omitted native subviews, hiding the Read Me defect. Capture now includes native text/scroll views.
+- Diagnostic self-tests persisted actor choices into user preferences. Diagnostic launches now use separate preferences and a temporary learner store.
+
+## Confirmed incomplete behavior
+
+- Language chooser now displays the original bitmap rows, supports held-arrow scrolling, preserves selection and switches source-language artwork/help/instruction audio. English/Russian rendering and unchanged Finnish target artwork were checked. Resource presence audit found 106 complete source sets; IDs 77, 106, 108 and 126 lack some referenced original images. The original availability/fallback policy for those four sets still needs verification.
+- Runtime comparison against the original Windows executable has not been performed in the current environment. Form-name references and file counts do not prove parity.
+
+## Additional verified corrections
+
+- Export now includes Food: 275 tracks across all nine sections, including 41 Food tracks. MP3/M4A samples from every section decode. The bundled MP3 encoder resolves its library inside the bundle.
+- Export cancellation requires confirmation and preserves completed files. Staged conversion preserves existing exports on conversion failure/cancellation; replacement export is checked.
+- Printed pages and certificates use the selected source language. Certificate sample text/signatures are cleared before dynamic overlays to avoid doubled printing.
+- Speak Record follows the recovered Record -> Next -> Click cycle; strips survive completion for comparison. 27 strip configurations and a complete four-card playback comparison were checked using fixtures. Live microphone capture is not verified by these tests.
+- Speak/Practice record to staged WAV files. Only successful, decodable audio replaces an existing recording. Cancellation, corrupt audio, valid replacement and temporary-file cleanup were checked with generated audio, without microphone access.
+
+## Verification limits
+
+- Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.
+- Full microphone behavior, all source-language variants and a side-by-side execution of the original are still outstanding.
+
+## Evidence locations
+
+- Original recovered pseudocode: outputs/EuroTalk Source Recovery/Windows/pseudocode/005076ec_TForm_Language__DIBI_ListClick.c and 00506ca8_TForm_Language__FormCreate.c.
+- Version 0.4 reference: work/native/dmg-0.4/EuroTalk Native 0.4.app/Contents/Resources/m-actor.png.
