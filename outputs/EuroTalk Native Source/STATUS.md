@@ -205,3 +205,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Time hour transition
 - Corrected `DIBBS_HourClick`: selecting an hour now moves the supplied clock hands to `hh:00` and reveals minute choices without prematurely selecting or speaking the hour's first vocabulary item. The item is selected only by the original minute-click route.
+
+## 0.6 continuation — Time initial state
+- Corrected `TForm_TimePractice.FormCreate`: the native form now opens at the original hour-selection stage, with minute controls and both clock hands hidden until the learner selects an hour.

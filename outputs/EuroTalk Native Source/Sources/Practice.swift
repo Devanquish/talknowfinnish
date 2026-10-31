@@ -27,8 +27,9 @@ extension CourseView {
         }
         updatePracticePage()
         if section == "Time" {
-            setPracticeHour(1)
-            // Timer_Flash starts by alternating the blue hour prompt.
+            // TForm_TimePractice.FormCreate leaves all minute controls and
+            // both hands hidden. The first hour click opens its three minute
+            // choices; it does not preselect hour one.
             setTimePracticeFlash(phase:1)
         }
     }
