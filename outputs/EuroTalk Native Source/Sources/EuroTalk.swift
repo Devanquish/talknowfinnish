@@ -111,7 +111,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var actors: [String: ActorFrames] = [:]
     // Version 0.4 opened the Actor screen on the first male portrait.
     var selectedMaleActor = 2
-    var selectedFemaleActor = 1
+    var selectedFemaleActor = 2
     var animationTimer: Timer?
     var speakingVoice: String?
     var audioGeneration = 0
@@ -193,6 +193,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var quizTimedMode = false
     var quizTimerSerial = 0
     var learnerProfiles: [LearnerProfile] = []
+    var learnerStoreWritable = true
     var currentProfileID: String?
     var recordsOffset = 0
     var recordSelectedIndex = 0
@@ -258,13 +259,20 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             for (voice, metadata) in manifest { actors[voice] = ActorFrames(folder: resources.appendingPathComponent("video/" + voice), metadata: metadata) }
         }
         selectedMaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedMaleActor") == 0 ? 1 : coursePreferences.integer(forKey:"SelectedMaleActor")))
-        selectedFemaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedFemaleActor") == 0 ? 1 : coursePreferences.integer(forKey:"SelectedFemaleActor")))
+        selectedFemaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedFemaleActor") == 0 ? 2 : coursePreferences.integer(forKey:"SelectedFemaleActor")))
         // Migrate preview installs that stored the second male portrait;
         // v0.4's default is the red-cap portrait (male1).
         if !coursePreferences.bool(forKey: "ActorV04HumanRestored") {
             selectedMaleActor = 2
             coursePreferences.set(2, forKey: "SelectedMaleActor")
             coursePreferences.set(true, forKey: "ActorV04HumanRestored")
+        }
+        // Version 0.4 uses the human female performer (female2).
+        // Repair the previous cartoon default once, then retain manual choices.
+        if !coursePreferences.bool(forKey:"FemaleActorV04HumanRestored") {
+            selectedFemaleActor = 2
+            coursePreferences.set(2,forKey:"SelectedFemaleActor")
+            coursePreferences.set(true,forKey:"FemaleActorV04HumanRestored")
         }
         chooseActor(voice:"m",number:selectedMaleActor)
         chooseActor(voice:"f",number:selectedFemaleActor)
@@ -1320,6 +1328,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--learner-store-test"), args.count > i+1 {
+                try LearnerStore.runChecks(in:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--recording-test"), args.count > i+1 {
                 try RecordingTransaction.runChecks(in:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return
@@ -1443,6 +1455,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.exportSnapshot(to: args[i+2]);NSApp.terminate(nil);return
             }
             window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps: true)
+            if let message = course.pendingNotice {
+                course.pendingNotice = nil
+                DispatchQueue.main.async { self.course.notice(message) }
+            }
         } catch {
             fputs("EuroTalk: \(error)\n", stderr)
             if diagnosticLaunch { exit(1) }

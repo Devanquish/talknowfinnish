@@ -147,9 +147,10 @@ func recordPracticeProgress() {
     }
 
     func loadLearnerProfiles() {
-        if let data = try? Data(contentsOf:learnerStoreURL),
-           let saved = try? JSONDecoder().decode([LearnerProfile].self,from:data) {
-            learnerProfiles = saved
+        do { learnerProfiles = try LearnerStore.load(learnerStoreURL) }
+        catch {
+            learnerStoreWritable = false
+            notice("Не удалось прочитать сохранённые результаты. Файл оставлен без изменений; сохранение отключено до исправления файла и перезапуска приложения.\n" + learnerStoreURL.path)
         }
         let selected = coursePreferences.string(forKey:"SelectedLearnerID")
         currentProfileID = learnerProfiles.contains(where:{$0.id == selected}) ? selected : learnerProfiles.first?.id
@@ -157,9 +158,10 @@ func recordPracticeProgress() {
 
     func saveLearnerProfiles() {
         do {
-            let folder = learnerStoreURL.deletingLastPathComponent()
-            try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
-            try JSONEncoder().encode(learnerProfiles).write(to:learnerStoreURL,options:.atomic)
+            guard learnerStoreWritable else {
+                notice("Сохранение отключено: исходный файл результатов не удалось прочитать. Он оставлен без изменений."); return
+            }
+            try LearnerStore.save(learnerProfiles,to:learnerStoreURL)
             coursePreferences.set(currentProfileID,forKey:"SelectedLearnerID")
         } catch { notice("Не удалось сохранить результаты: \(error.localizedDescription)") }
     }
