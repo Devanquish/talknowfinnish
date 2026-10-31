@@ -126,6 +126,8 @@ final class EuroTalkRecordsPrintView: NSView {
         let yOffset=(pageHeight-originalHeight*scale)/2
         let date = DateFormatter();date.dateStyle = .short;date.timeStyle = .none
         let rowFont = NSFont(name:"Arial-ItalicMT",size:24*scale) ?? NSFont.systemFont(ofSize:24*scale)
+        let rowStyle = NSMutableParagraphStyle()
+        rowStyle.lineBreakMode = .byTruncatingTail
         for page in 0..<pageCount {
             let pageRect=NSRect(x:0,y:CGFloat(page)*pageHeight,width:pageWidth,height:pageHeight)
             guard dirtyRect.intersects(pageRect) else { continue }
@@ -135,6 +137,12 @@ final class EuroTalkRecordsPrintView: NSView {
             // All fixed rules and headings are embedded in Layout.  The
             // remaining original controls overlay localized labels and rows.
             original(0,at:rect(0,0,1097,1474))
+            // Keep original rules, but remove baked-in sample headings/learner.
+            NSColor.white.setFill()
+            rect(0,0,1097,195).fill()
+            rect(40,206,1030,50).fill()
+            rect(0,275,1097,1080).fill()
+            rect(400,1400,300,60).fill()
             original(4,at:rect(430,4,228,177))
             original(7,at:rect(40,141,143,47))
             original(6,at:rect(909,141,143,47))
@@ -142,7 +150,7 @@ final class EuroTalkRecordsPrintView: NSView {
             original(2,at:rect(457,1412,169,28))
             for (row,learner) in learners.dropFirst(page*28).prefix(28).enumerated() {
                 let y=CGFloat(317+row*36)
-                learner.name.draw(in:rect(47,y,350,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
+                learner.name.draw(in:rect(47,y,350,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black,.paragraphStyle:rowStyle])
                 date.string(from:learner.lastUsed).draw(in:rect(441,y,180,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
                 String(learner.total).draw(in:rect(667,y,120,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
                 let medal = learner.total >= 1500 ? 3 : (learner.total >= 1200 ? 5 : (learner.total >= 900 ? 1 : -1))
@@ -177,7 +185,7 @@ extension CourseView {
         return catalog
     }
     func printLearnerRecords() {
-        let lists = forms["TForm_RecordsPrint"]?["imageLists"] as? [String:Any] ?? [:]
+        let lists = learnerRecordsPrintImages()
         let page = EuroTalkRecordsPrintView(resources:resources,images:lists,learners:learnerProfiles)
         page.localize = { [weak self] in self?.localizedSourceImage($0,fallback:$1) }
         let info = NSPrintInfo.shared.copy() as! NSPrintInfo
@@ -186,5 +194,14 @@ extension CourseView {
         let operation = NSPrintOperation(view:page,printInfo:info)
         operation.showsPrintPanel = true
         operation.run()
+    }
+    func learnerRecordsPrintImages() -> [String:Any] {
+        var lists = forms["TForm_RecordsPrint"]?["imageLists"] as? [String:Any] ?? [:]
+        if var general = lists["DIBVIL_General"] as? [[String:Any]],
+           general.indices.contains(6),let target = awardResources()["target"] {
+            general[6] = target
+            lists["DIBVIL_General"] = general
+        }
+        return lists
     }
 }

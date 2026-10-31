@@ -1414,6 +1414,18 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 let certificate = EuroTalkCertificateView(resources:resources,assets:course.awardResources(),learner:learner,medal:"bronze")
                 certificate.localize = { self.course.localizedSourceImage($0,fallback:$1) }
                 try capturePrint(certificate,"english-certificate.png")
+                let thresholds = [899,900,1199,1200,1499,1500]
+                let learners = (0..<29).map { index in
+                    LearnerProfile(id:"records-check-\(index)",name:index == 0 ? String(repeating:"Long learner name ",count:8) : "Learner \(index+1)",createdAt:Date(),lastUsed:Date(),sessions:1,bestScores:["TForm_FoodEasy":thresholds[index % thresholds.count]])
+                }
+                let records = EuroTalkRecordsPrintView(resources:resources,images:course.learnerRecordsPrintImages(),learners:learners)
+                records.localize = { self.course.localizedSourceImage($0,fallback:$1) }
+                try require(records.pageCount == 2,"29 records paginate across two pages")
+                try capturePrint(records,"english-records-first.png")
+                try capturePrint(records,"english-records-last.png",page:1)
+                let emptyRecords = EuroTalkRecordsPrintView(resources:resources,images:course.learnerRecordsPrintImages(),learners:[])
+                emptyRecords.localize = { self.course.localizedSourceImage($0,fallback:$1) }
+                try capturePrint(emptyRecords,"english-records-empty.png")
                 course.selectSourceLanguage(7); course.show("TForm_Menu")
                 try course.exportSnapshot(to:folder.appendingPathComponent("russian-menu.png").path)
                 print("Language checks passed: English/Russian selection, help and preserved Finnish target.")
