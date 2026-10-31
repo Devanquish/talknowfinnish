@@ -220,3 +220,4 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Expanded the self-test to all 18 native game forms (Easy/Hard for eight courses plus Quiz Easy/Hard); every route opens through its native state machine and the full self-test remains passing.
 - Snapshot launch sweep passed for all 18 game forms plus 17 Start, Records, Actor, Award, Speak, Practice, Language and iPod screens; every native process exited successfully and produced its PNG.
 - Repeated the full self-test from the freshly built DMG mounted read-only; all checks passed using only the packaged app resources.
+- Timed Food Easy and the complete ten-drop finale were also rerun from the read-only mounted DMG; audio/timer progression, score 50, cauldron and congratulations all passed.
