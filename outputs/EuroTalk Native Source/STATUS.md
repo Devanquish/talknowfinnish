@@ -208,3 +208,6 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — Time initial state
 - Corrected `TForm_TimePractice.FormCreate`: the native form now opens at the original hour-selection stage, with minute controls and both clock hands hidden until the learner selects an hour.
+
+## 0.6 continuation — main-menu progress lights
+- Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.

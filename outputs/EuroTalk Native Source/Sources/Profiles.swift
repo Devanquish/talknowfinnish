@@ -63,6 +63,24 @@ struct LearnerProfile: Codable {
 }
 
 extension CourseView {
+    func configureMenuProgressLights() {
+        // FUN_0050da54 walks nine topics × five result types. The native
+        // matrix currently has authoritative entries for Easy (2) and Hard
+        // (3); keep the other original lamps off until their corresponding
+        // Practice/Speak/Quiz result is recorded.
+        let topics = ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"]
+        for (topicIndex, topic) in topics.enumerated() {
+            let easySection = ["Words","Phrases"].contains(topic) ? topic : topic
+            let easyKey = ["Words","Phrases"].contains(topic) ? "TForm_WordsEasy-\(easySection)" : "TForm_\(topic)Easy"
+            let hardKey = ["Words","Phrases"].contains(topic) ? "TForm_WordsHard-\(easySection)" : "TForm_\(topic)Hard"
+            for type in 0..<5 {
+                root.find("DIBIS_Light\(topicIndex * 5 + type + 1)")?.properties["Visible"] = false
+            }
+            root.find("DIBIS_Light\(topicIndex * 5 + 3)")?.properties["Visible"] = currentLearner?.bestScores[easyKey] != nil
+            root.find("DIBIS_Light\(topicIndex * 5 + 4)")?.properties["Visible"] = currentLearner?.bestScores[hardKey] != nil
+        }
+    }
+
     func configureSectionMenuScores() {
         // FUN_004ea1a0 supplies each TForm_SubMenu with the last Easy and
         // Hard result (matrix columns 2 and 3). Labels stay hidden until a

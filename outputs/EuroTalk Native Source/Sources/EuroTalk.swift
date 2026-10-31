@@ -305,6 +305,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             // drawn.  Keep this independent of the Records screen so a
             // returning learner always sees the current total immediately.
             root.find("Label_Score")?.properties["Caption"] = String(currentLearner?.total ?? 0)
+            configureMenuProgressLights()
             resetMenuIdleTimer()
         }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(name) { updateVolumeSlider(courseVolume) }
