@@ -742,7 +742,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             panel.nameFieldStringValue = "EuroTalk Debug.txt"
             panel.allowedFileTypes = ["txt"]
             if panel.runModal() == .OK, let url = panel.url {
-                let values = (root.find("ListBox1")?.properties["Items"] as? [Any] ?? []).map(String.init)
+                let values = (root.find("ListBox1")?.properties["Items"] as? [Any] ?? []).map { String(describing: $0) }
                 try? values.joined(separator: "\n").data(using: .utf8)?.write(to: url)
             }
             return
@@ -1407,6 +1407,13 @@ final class Delegate: NSObject, NSApplicationDelegate {
         for name in printableSections {
             try require(printCatalog[name] != nil, "Original print catalog exists: " + name)
         }
+        course.section = "Phrases"
+        course.show("TForm_PhrasesMenu")
+        if let phrasesEasy = course.root.find("DIBBS_Easy") { course.activate(phrasesEasy) }
+        try require(course.screen == "TForm_WordsEasy" && course.wordsOrder.count == 30, "Phrases Easy uses the 30 original phrase cards")
+        course.show("TForm_PhrasesMenu")
+        if let phrasesHard = course.root.find("DIBBS_Hard") { course.activate(phrasesHard) }
+        try require(course.screen == "TForm_WordsHard" && course.wordsOrder.count == 30, "Phrases Hard uses the 30 original phrase cards")
         let allGameForms = [
             "TForm_WordsEasy", "TForm_WordsHard", "TForm_FoodEasy", "TForm_FoodHard",
             "TForm_ColoursEasy", "TForm_ColoursHard", "TForm_CountriesEasy", "TForm_CountriesHard",
