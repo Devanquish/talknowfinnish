@@ -19,7 +19,12 @@ extension CourseView {
     func helpContent(page: Int? = nil) -> NSImage? {
         // Original help IDs: Menu=4, Submenu=3, FoodPractice=11,
         // FoodEasy=21; FoodHard initializer 005030bc receives 22 at 005460c2.
-        let ids = ["TForm_Start":1,"TForm_StartNew":1,"TForm_Language":36,"TForm_Menu": 4, "TForm_FoodMenu": 3, "TForm_FoodPractice": 11,
+        let ids = ["TForm_Start":1,"TForm_StartNew":1,"TForm_Language":36,"TForm_Menu": 4,
+                   // Every course submenu uses the original shared help page
+                   // rendered by TForm_SubMenu, not only Food.
+                   "TForm_WordsMenu":3,"TForm_PhrasesMenu":3,"TForm_ColoursMenu":3,"TForm_FoodMenu":3,
+                   "TForm_CountriesMenu":3,"TForm_NumbersMenu":3,"TForm_TimeMenu":3,"TForm_BodyMenu":3,"TForm_ShoppingMenu":3,
+                   "TForm_FoodPractice": 11,
                    "TForm_FoodEasy": 21, "TForm_FoodHard": 22,
                    "TForm_WordsEasy": section == "Phrases" ? 25 : 19,"TForm_WordsHard":section == "Phrases" ? 26 : 20,"TForm_ColoursEasy":23,"TForm_ColoursHard":24,
                    "TForm_CountriesEasy":33,"TForm_CountriesHard":34,
@@ -29,7 +34,7 @@ extension CourseView {
                    "TForm_ShoppingEasy":32,"TForm_ShoppingHard":37,
                    "TForm_QuizMenu":7,"TForm_QuizEasy":8,"TForm_QuizHard":9,
                    "TForm_NewUser":35,"TForm_ChooseName":2,"TForm_Records":39,
-                   "TForm_Speak":6,
+                   "TForm_Speak":6,"TForm_Actor":5,"TForm_Award":38,
                    "TForm_WordsPractice":10,"TForm_PhrasesPractice":13,"TForm_ColoursPractice":12,
                    "TForm_BodyPractice":14,"TForm_NumbersPractice":15,"TForm_TimePractice":16,
                    "TForm_ShoppingPractice":17,"TForm_CountriesPractice":18]
