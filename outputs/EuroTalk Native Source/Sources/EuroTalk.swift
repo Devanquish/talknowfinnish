@@ -89,6 +89,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var lists: [String: [Any]] = [:]
     var images: [String: NSImage] = [:]
     var languageScrollRow = 0
+    var languageScrollDirection = 0
+    var languageScrollSerial = 0
     var selectedSourceLanguage = coursePreferences.integer(forKey:"SourceLanguageID") == 0 ? 7 : coursePreferences.integer(forKey:"SourceLanguageID")
     var sourceLanguageFiles: [String:URL] = [:]
     var hovered: String?
@@ -300,6 +302,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         // EtStateList1Stop.  Leaving mid-round therefore updates Records and
         // Award too; finalization may write the same value again harmlessly.
         if isNativeGame && name != screen { recordGameResult() }
+        endLanguageScroll()
         if name != "TForm_ChooseName" && name != "TForm_TypeName" { removeNameEntry() }
         if name != "TForm_Start" && name != "TForm_StartNew" { removeStartDocument() }
         if name != "TForm_Award" {
@@ -362,7 +365,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if name == "TForm_Actor" { configureActorScreen() }
         if name == "TForm_Speak" { startSpeak() }
         if name == "TForm_Award" { configureAwardScreen() }
-        if name == "TForm_Language" { configureLanguageList() }
+        if name == "TForm_Language" { revealSelectedLanguage() }
         if name == "TForm_FoodEasy" { startEasyGame() }
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
         needsDisplay = true
@@ -658,6 +661,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     override func mouseExited(with event: NSEvent) { hovered = nil; needsDisplay = true }
     override func mouseDown(with event: NSEvent) {
         pressed = hit(event)?.name
+        if screen == "TForm_Language", let direction = pressed == "DIBBS_Up" ? -1 : (pressed == "DIBBS_Down" ? 1 : 0), direction != 0 {
+            beginLanguageScroll(direction)
+            needsDisplay = true; return
+        }
         if screen == "TForm_Records", let direction = pressed == "DIBBS_Up" ? -1 : (pressed == "DIBBS_Down" ? 1 : 0), direction != 0 {
             beginRecordsScroll(direction)
             needsDisplay = true
@@ -692,6 +699,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     }
     override func mouseUp(with event: NSEvent) {
         lastClickPoint = point(event)
+        if languageScrollDirection != 0 {
+            endLanguageScroll(); pressed = nil; needsDisplay = true; return
+        }
         if recordsScrollDirection != 0 {
             endRecordsScroll()
             pressed = nil; needsDisplay = true
@@ -730,8 +740,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if event == "DIBBS_ExitClick" { show(languageReturnScreen); return }
             if event == "DIBI_ListClick" || event == "ListBox_LangClick" { selectLanguageRow(); return }
             if event == "DIBBS_UpMouseDown" || event == "DIBBS_DownMouseDown" {
-                languageScrollRow = min(max(0,languageScrollRow + (event == "DIBBS_UpMouseDown" ? -1 : 1)),max(0,installedSourceIDs.count - 7))
-                configureLanguageList(); return
+                scrollLanguages(by:event == "DIBBS_UpMouseDown" ? -1 : 1); return
             }
         }
         if screen == "TForm_Records", handleRecordsEvent(event) { return }
@@ -1314,6 +1323,21 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
                 course.selectSourceLanguage(2)
                 try require(course.selectedSourceLanguage == 2,"English source language selected")
+                course.show("TForm_Language"); course.languageScrollRow = 0
+                course.beginLanguageScroll(1)
+                try require(course.languageScrollRow == 1,"Arrow steps immediately")
+                RunLoop.current.run(until:Date().addingTimeInterval(0.46))
+                try require(course.languageScrollRow >= 2,"Held arrow repeats")
+                course.endLanguageScroll()
+                let stoppedRow = course.languageScrollRow
+                RunLoop.current.run(until:Date().addingTimeInterval(0.16))
+                try require(course.languageScrollRow == stoppedRow,"Released arrow stops")
+                course.scrollLanguages(by:10000)
+                try require(course.languageScrollRow == course.installedSourceIDs.count-7,"Language bottom boundary")
+                course.scrollLanguages(by:-10000)
+                try require(course.languageScrollRow == 0,"Language top boundary")
+                course.beginLanguageScroll(1); course.show("TForm_Menu")
+                try require(course.languageScrollDirection == 0,"Navigation cancels held arrow")
                 course.show("TForm_Menu")
                 try course.exportSnapshot(to:folder.appendingPathComponent("english-menu.png").path)
                 try require(course.helpContent() != nil,"English menu help loaded")

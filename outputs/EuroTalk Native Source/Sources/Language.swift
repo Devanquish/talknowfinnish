@@ -12,6 +12,34 @@ extension CourseView {
         root.find("DIBI_Cursor")?.properties["Top"] = 392 + (selected-languageScrollRow)*30
         needsDisplay = true
     }
+    func revealSelectedLanguage() {
+        let selected = installedSourceIDs.firstIndex(of:selectedSourceLanguage) ?? 0
+        if selected < languageScrollRow || selected >= languageScrollRow+7 {
+            languageScrollRow = min(selected,max(0,installedSourceIDs.count-7))
+        }
+        configureLanguageList()
+    }
+    func scrollLanguages(by direction:Int) {
+        languageScrollRow = min(max(0,languageScrollRow+direction),max(0,installedSourceIDs.count-7))
+        configureLanguageList()
+    }
+    func beginLanguageScroll(_ direction:Int) {
+        languageScrollDirection = direction; languageScrollSerial += 1
+        let serial = languageScrollSerial
+        scrollLanguages(by:direction)
+        func repeatScroll(after delay:Double) {
+            DispatchQueue.main.asyncAfter(deadline:.now()+delay) { [weak self] in
+                guard let self, self.screen == "TForm_Language",
+                      self.languageScrollSerial == serial, self.languageScrollDirection == direction else { return }
+                self.scrollLanguages(by:direction)
+                repeatScroll(after:0.10)
+            }
+        }
+        repeatScroll(after:0.40)
+    }
+    func endLanguageScroll() {
+        languageScrollDirection = 0; languageScrollSerial += 1
+    }
     func renderInstalledLanguage() {
         // Original flags bitmap includes the language names.
     }
@@ -25,11 +53,13 @@ extension CourseView {
         return FileManager.default.fileExists(atPath:path.path) ? path : resources.appendingPathComponent("audio/" + name)
     }
     func selectLanguageRow() {
+        guard lastClickPoint.y >= 392, lastClickPoint.y < 605 else { return }
         let row = languageScrollRow + Int((lastClickPoint.y - 392) / 30)
         guard installedSourceIDs.indices.contains(row) else { return }
         selectSourceLanguage(installedSourceIDs[row])
     }
     func selectSourceLanguage(_ id:Int) {
+        guard id != selectedSourceLanguage else { return }
         let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(id)source")
         guard FileManager.default.fileExists(atPath:folder.path) else {
             notice("Sorry, this language is not available in this version."); return
