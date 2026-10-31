@@ -24,7 +24,13 @@ extension CourseView {
     func handleSpeakEvent(_ event: String, tag: Int) -> Bool {
         if event == "EtCM_MaleSpeakerClick" { speakVoice = "m"; return true }
         if event == "EtCM_FemaleSpeakerClick" { speakVoice = "f"; return true }
-        if event == "DIBButton_QuitClick" { show("TForm_\(section)Menu"); return true }
+        if event == "DIBButton_QuitClick" {
+            // The original stop handler writes the type-1 matrix cell only
+            // when the Speak state has actually been entered, not when the
+            // form is merely opened.
+            if !speakItems.isEmpty { recordSpeakProgress() }
+            show("TForm_\(section)Menu"); return true
+        }
         guard event == "ButtonClick" else { return false }
         if (1...3).contains(tag) {
             selectSpeakStrip([4,8,10][tag-1]); return true
@@ -46,7 +52,6 @@ extension CourseView {
         }
         speakItems = Array(order.shuffled().prefix(count))
         speakIndex = 0
-        recordSpeakProgress()
         for name in ["DIBBS_Listen","DIBBS_Record","DIBBS_Play"] { root.find(name)?.properties["Visible"] = true }
         root.find("DIBI_Mike")?.properties["Visible"] = false
         root.find("DIBI_RedLight")?.properties["Visible"] = false
