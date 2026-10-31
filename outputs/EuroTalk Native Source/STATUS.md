@@ -218,3 +218,4 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Automatic practice-audio test passed for Words, Phrases, Colours, Body, Numbers, Time, Shopping and Countries; both voices and automatic advance completed in 14.0 seconds.
 - Timed Food Easy test passed at question 1 / score 5, and the ten-drop finale passed at score 50 with the original cauldron and congratulations sequence.
 - Expanded the self-test to all 18 native game forms (Easy/Hard for eight courses plus Quiz Easy/Hard); every route opens through its native state machine and the full self-test remains passing.
+- Snapshot launch sweep passed for all 18 game forms plus 17 Start, Records, Actor, Award, Speak, Practice, Language and iPod screens; every native process exited successfully and produced its PNG.
