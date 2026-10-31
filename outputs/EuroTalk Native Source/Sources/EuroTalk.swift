@@ -683,7 +683,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if event == "DIBI_RThumbClick" { chooseActor(voice:"f",number:Int(node.number("Tag"))); configureActorScreen(); return }
         }
         if ["TForm_Actor","TForm_Award"].contains(screen), event.contains("ExitClick") { show("TForm_Menu"); return }
-        let startScreen = ["TForm_Start", "TForm_StartNew"].contains(screen)
+        let startScreen = ["TForm_Start", "TForm_StartNew", "TForm_MultiStart"].contains(screen)
         // The recovered executable includes two optional branded landing forms
         // (CustomStart/CustomEnd).  They are not used by the Finnish disc's
         // normal launch path, but they can still be reached by an imported
@@ -903,7 +903,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         } else if event.contains("StartClick") { show("TForm_NewUser"); requestNewLearnerName()
         } else if event.contains("QuitClick") || event.contains("ExitClick") {
             if screen == "TForm_Menu" { show("TForm_StartNew") }
-            else if screen.hasSuffix("Menu") || ["TForm_Start", "TForm_StartNew"].contains(screen) { show("TForm_Menu") }
+            else if screen.hasSuffix("Menu") || ["TForm_Start", "TForm_StartNew", "TForm_MultiStart"].contains(screen) { show("TForm_Menu") }
             else { show("TForm_" + section + "Menu") }
         } else { notice("Эта функция оригинала ещё не подключена в проверочной сборке.") }
     }
