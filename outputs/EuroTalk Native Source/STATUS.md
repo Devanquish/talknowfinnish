@@ -213,6 +213,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.
 
 ## Native verification after porting
+- Final regression snapshot sweep after all current service-form changes: all 69 non-modal original forms opened successfully; zero failures.
 - Added the native `TForm_Debug` Save action using an `NSSavePanel` and UTF-8 text export, alongside the existing Clear action; the debug form still builds and snapshots successfully.
 - Re-ran the full self-test from the read-only DMG after the debug-form change; packaged course, game, actor and practice checks remain passing.
 - Added the recovered `TForm_Debug` clear action to the native dispatcher; its debug snapshot still opens successfully.
