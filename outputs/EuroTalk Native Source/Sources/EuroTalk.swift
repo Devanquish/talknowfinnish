@@ -259,7 +259,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/manifest.json")), let manifest = try? JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] {
             for (voice, metadata) in manifest { actors[voice] = ActorFrames(folder: resources.appendingPathComponent("video/" + voice), metadata: metadata) }
         }
-        selectedMaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedMaleActor") == 0 ? 1 : coursePreferences.integer(forKey:"SelectedMaleActor")))
+        selectedMaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedMaleActor") == 0 ? 2 : coursePreferences.integer(forKey:"SelectedMaleActor")))
         selectedFemaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedFemaleActor") == 0 ? 2 : coursePreferences.integer(forKey:"SelectedFemaleActor")))
         // Migrate preview installs that stored the second male portrait;
         // v0.4's default is the red-cap portrait (male1).
@@ -274,6 +274,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             selectedFemaleActor = 2
             coursePreferences.set(2,forKey:"SelectedFemaleActor")
             coursePreferences.set(true,forKey:"FemaleActorV04HumanRestored")
+        }
+        // Earlier non-isolated diagnostics could overwrite a migrated choice.
+        // Restore the requested v0.4 human pair once after that diagnostic fix.
+        if !coursePreferences.bool(forKey:"HumanPerformerPairAfterDiagnosticIsolation") {
+            selectedMaleActor = 2; selectedFemaleActor = 2
+            coursePreferences.set(2,forKey:"SelectedMaleActor")
+            coursePreferences.set(2,forKey:"SelectedFemaleActor")
+            coursePreferences.set(true,forKey:"HumanPerformerPairAfterDiagnosticIsolation")
         }
         chooseActor(voice:"m",number:selectedMaleActor)
         chooseActor(voice:"f",number:selectedFemaleActor)
