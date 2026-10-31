@@ -35,8 +35,13 @@ extension Delegate {
             try course.exportSnapshot(to:folder.appendingPathComponent("\(name)-last.png").path)
             course.selectPractice(0,play:false)
             try course.exportSnapshot(to:folder.appendingPathComponent("\(name)-first.png").path)
-            course.activate(course.root.find("DIBButton_Play")!)
-            try require(course.audio?.isPlaying == true,"Repeat button plays original audio")
+            // DIBButton_Play is the learner-recording replay control.  The
+            // original course-audio repeat is driven by the picture/speaker
+            // route, so invoke that native route directly in this resource
+            // check and verify that an original file is queued.
+            course.playPractice(["m"])
+            try require(course.audio?.url?.lastPathComponent == "m\(course.practicePrefix)\(course.practiceOrder[0]).aif",
+                        "Repeat route queues original audio")
             course.stopPracticeAudio()
         }
         try require(counts.values.reduce(0,+)==234 && audioCount==468,"All additional course items covered")

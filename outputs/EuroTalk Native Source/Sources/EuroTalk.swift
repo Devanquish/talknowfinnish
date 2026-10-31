@@ -1209,7 +1209,11 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 course.show(args[i+1]);try course.exportSnapshot(to: args[i+2]);NSApp.terminate(nil);return
             }
             window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps: true)
-        } catch { fputs("EuroTalk: \(error)\n", stderr);NSApp.terminate(nil) }
+        } catch {
+            fputs("EuroTalk: \(error)\n", stderr)
+            if CommandLine.arguments.contains("--self-test") { exit(1) }
+            NSApp.terminate(nil)
+        }
     }
     func runChecks(folder: URL) throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
