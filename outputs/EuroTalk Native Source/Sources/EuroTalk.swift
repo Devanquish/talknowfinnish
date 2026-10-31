@@ -24,6 +24,7 @@ final class Element {
     func number(_ key: String, _ fallback: Double = 0) -> Double { (properties[key] as? NSNumber)?.doubleValue ?? fallback }
     func string(_ key: String) -> String { properties[key] as? String ?? "" }
     var visible: Bool { properties["Visible"] as? Bool ?? true }
+    var enabled: Bool { properties["Enabled"] as? Bool ?? true }
     func find(_ target: String) -> Element? {
         if name == target { return self }
         for child in children { if let found = child.find(target) { return found } }
@@ -74,7 +75,7 @@ final class CourseButtonAccessibility: NSAccessibilityElement {
     weak var course: CourseView?
     var node: Element!
     override func accessibilityPerformPress() -> Bool {
-        guard let course = course else { return false }
+        guard let course = course, let node = node, course.canActivate(node) else { return false }
         course.activate(node); return true
     }
 }
@@ -416,7 +417,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             var children: [CourseButtonAccessibility] = []
             for (node, rect) in hitRegions {
                 let child = accessibilityButtons[node.name] ?? CourseButtonAccessibility()
-                child.course = self; child.node = node; child.setAccessibilityRole(.button); child.setAccessibilityEnabled(true)
+                child.course = self; child.node = node; child.setAccessibilityRole(.button); child.setAccessibilityEnabled(canActivate(node))
                 let titles = ["DIBBS_Practice":"Учить слова", "DIBBS_Hard":"Сложная игра", "DIBBS_Easy":"Простая игра", "DIBButton_Quit":"Назад", "DIBButton_Record":"Записать голос", "DIBButton_Play":"Повторить", "DIBI_Picture":"Произнести слово"]
                 let label = node.name == "DIBButton_Play" && screen.hasSuffix("Practice") ? "Прослушать свою запись" : (titles[node.name] ?? node.name)
                 child.setAccessibilityLabel(label)
@@ -429,7 +430,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             // frame that is absent on this single-disc edition.  It remains a
             // live hit target, so expose it to macOS Accessibility even when
             // the missing artwork prevented it from entering hitRegions.
-            if let back = root.find("DIBButton_Quit"),
+            if let back = root.find("DIBButton_Quit"), canActivate(back),
                !children.contains(where: { $0.node?.name == back.name }) {
                 let child = accessibilityButtons[back.name] ?? CourseButtonAccessibility()
                 child.course = self; child.node = back; child.setAccessibilityRole(.button)
@@ -477,7 +478,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                 let ny = max(1, Int(node.number("NumImagesY", 1)))
                 if node.kind == "TDIBButtonStrip" { nx = 4 }
                 var index = Int(node.number("ImageIndex", 0))
-                if node.kind == "TDIBButtonStrip" { index = pressed == node.name ? 1 : (hovered == node.name ? 3 : 0) }
+                if node.kind == "TDIBButtonStrip" { index = !canActivate(node) ? 2 : (pressed == node.name ? 1 : (hovered == node.name ? 3 : 0)) }
                 // The original SectMouseEnter/SectClick handlers set frame 9.
                 if node.string("OnMouseEnter") == "SectMouseEnter" && hovered == node.name { index = 9 }
                 if let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) {
@@ -600,7 +601,19 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     }
     func hit(_ event: NSEvent) -> Element? {
         let p = point(event)
-        return hitRegions.reversed().first(where: { $0.1.contains(p) })?.0
+        return hitRegions.reversed().first(where: { $0.1.contains(p) && canActivate($0.0) })?.0
+    }
+    func canActivate(_ node:Element) -> Bool {
+        func search(_ item:Element,_ ancestorsEnabled:Bool) -> Bool? {
+            let available = ancestorsEnabled && item.visible && item.enabled
+            if item === node { return available }
+            for child in item.children {
+                if let found = search(child,available) { return found }
+            }
+            return nil
+        }
+        guard let root else { return false }
+        return search(root,true) ?? false
     }
     func resetMenuIdleTimer() {
         guard screen == "TForm_Menu" else { return }
@@ -746,6 +759,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         if event.keyCode == 53 { show("TForm_Menu") } else { super.keyDown(with: event) }
     }
     func activate(_ node: Element) {
+        guard canActivate(node) else { return }
         let event = node.string("OnClick").isEmpty ? node.string("OnMouseDown") : node.string("OnClick")
         if screen == "TForm_Speak", handleSpeakEvent(event,tag:Int(node.number("Tag"))) { return }
         if screen == "TForm_Award", event == "DIBBS_PrintClick" { printAward(); return }
@@ -1328,6 +1342,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
+            if args.contains("--interaction-test") {
+                try course.runInteractionChecks()
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--learner-store-test"), args.count > i+1 {
                 try LearnerStore.runChecks(in:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return
