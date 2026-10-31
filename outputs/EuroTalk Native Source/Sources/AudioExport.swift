@@ -84,7 +84,8 @@ extension CourseView {
         // Recent macOS builds list MPG3 in afconvert but reject it at runtime.
         // Prefer a native lame installation when present, retaining afconvert
         // as a fallback for older systems that still expose the encoder.
-        let lameCandidates = ["/opt/homebrew/bin/lame", "/usr/local/bin/lame"]
+        let bundled = Bundle.main.resourceURL?.appendingPathComponent("bin/lame").path
+        let lameCandidates = [bundled, "/opt/homebrew/bin/lame", "/usr/local/bin/lame"].compactMap { $0 }
         if let executable = lameCandidates.first(where: { FileManager.default.isExecutableFile(atPath:$0) }) {
             let process = Process(); process.executableURL = URL(fileURLWithPath:executable)
             process.arguments = ["--silent", source.path, output.path]
