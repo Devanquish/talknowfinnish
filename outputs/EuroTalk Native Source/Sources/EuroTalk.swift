@@ -1242,7 +1242,8 @@ final class Delegate: NSObject, NSApplicationDelegate {
         try course.exportSnapshot(to: folder.appendingPathComponent("food-last-page.png").path)
         course.selectFood(1, play: false)
         try course.exportSnapshot(to: folder.appendingPathComponent("food-first-word.png").path)
-        try require(course.actors.count == 2, "Both original actor movies loaded")
+        try require(course.actors["m"] != nil && course.actors["f"] != nil && course.actors.count >= 4,
+                    "All original actor movies loaded")
         for actor in course.actors.values {
             let idleLength = actor.end - actor.start
             try require(actor.frameIndex(elapsed: 0) == actor.frameIndex(elapsed: idleLength * 2), "Idle palindrome returns to start")
