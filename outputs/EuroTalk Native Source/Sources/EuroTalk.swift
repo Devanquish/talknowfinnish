@@ -1436,6 +1436,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
         let profile = LearnerProfile(id:"self-test", name:"Self test", createdAt:Date(), lastUsed:Date(), sessions:1,
                                      bestScores:["TForm_FoodEasy":10, "TForm_FoodPractice":0, "TForm_Speak-Food":0])
         try require(profile.total == 10, "Practice and Speak markers excluded from total")
+        let profileData = try JSONEncoder().encode(profile)
+        let restoredProfile = try JSONDecoder().decode(LearnerProfile.self, from: profileData)
+        try require(restoredProfile.id == profile.id && restoredProfile.name == profile.name && restoredProfile.total == profile.total,
+                    "Learner profile survives native persistence encoding")
         course.chooseActor(voice:"m", number:1); course.chooseActor(voice:"f", number:2)
         course.show("TForm_Actor")
         try require(course.selectedMaleActor == 1 && course.selectedFemaleActor == 2, "Actor selection persists")
