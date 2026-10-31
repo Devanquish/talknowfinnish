@@ -1320,6 +1320,18 @@ final class Delegate: NSObject, NSApplicationDelegate {
             course.closeOriginalHelp()
             try require(course.helpPanel == nil && course.screen == name && course.gameQuestion == question && course.gameScore == score, "Help closes without resetting course")
         }
+        let allGameForms = [
+            "TForm_WordsEasy", "TForm_WordsHard", "TForm_FoodEasy", "TForm_FoodHard",
+            "TForm_ColoursEasy", "TForm_ColoursHard", "TForm_CountriesEasy", "TForm_CountriesHard",
+            "TForm_NumbersEasy", "TForm_NumbersHard", "TForm_TimeEasy", "TForm_TimeHard",
+            "TForm_BodyEasy", "TForm_BodyHard", "TForm_ShoppingEasy", "TForm_ShoppingHard",
+            "TForm_QuizEasy", "TForm_QuizHard"
+        ]
+        for name in allGameForms {
+            course.show(name)
+            try require(course.screen == name && course.isNativeGame, "Native game route: \(name)")
+        }
+        course.show("TForm_Menu")
         let report: [String: Any] = ["status":"passed", "formsLoaded":course.forms.count, "foodItems":41, "audioFilesDecoded":82, "actorFramesDecoded": course.actors.values.reduce(0) { $0 + $1.count }, "easyGameQuestions":10, "hardGameQuestions":10, "hardGameWrongAndCorrectPaths":true, "architecture":"arm64", "fullCourseParityVerified":false]
         try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]).write(to: folder.appendingPathComponent("checks.json"))
         print("Native checks passed: food practice, both ten-question games, scoring, 668 actor frames.")
