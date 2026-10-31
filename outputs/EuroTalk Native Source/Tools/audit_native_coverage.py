@@ -6,10 +6,14 @@ original forms which need special treatment and verifies that every Finnish
 course catalog has data and recordings before packaging a release.
 """
 import json
+import argparse
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 resources = root / "Resources"
+parser = argparse.ArgumentParser()
+parser.add_argument("--app", type=Path, help="built .app bundle to audit")
+args = parser.parse_args()
 forms = json.loads((resources / "forms.json").read_text())
 swift = "\n".join(p.read_text(errors="ignore") for p in (root / "Sources").glob("*.swift"))
 
@@ -39,6 +43,10 @@ for section, filename in catalogs.items():
         raise SystemExit(f"missing catalog: {section} -> {filename}")
 
 disc = root / "Resources" / "Original Disc Data"
+if args.app:
+    app_disc = args.app / "Contents" / "Resources" / "Original Disc Data"
+    if app_disc.exists():
+        disc = app_disc
 print(f"forms={len(forms)}")
 print(f"unsupported_visible_forms={len(missing)}")
 if missing:
