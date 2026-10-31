@@ -1372,6 +1372,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
         try course.exportSnapshot(to: folder.appendingPathComponent("food-first-word.png").path)
         try require(course.actors["m"] != nil && course.actors["f"] != nil && course.actors.count >= 4,
                     "All original actor movies loaded")
+        let redCap = course.resources.appendingPathComponent("assets/05e147c091e822ec2217.png")
+        let startActor = course.resources.appendingPathComponent("m-actor.png")
+        try require(try Data(contentsOf: redCap) == Data(contentsOf: startActor),
+                    "Start screen uses original red-cap actor")
         for actor in course.actors.values {
             let idleLength = actor.end - actor.start
             try require(actor.frameIndex(elapsed: 0) == actor.frameIndex(elapsed: idleLength * 2), "Idle palindrome returns to start")
