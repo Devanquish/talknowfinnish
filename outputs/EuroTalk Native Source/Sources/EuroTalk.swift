@@ -1393,9 +1393,11 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 let target = course.food["1"]?["target"] as? [String:Any] ?? [:]
                 let original = NSImage(contentsOf:resources.appendingPathComponent("assets/" + (target["file"] as? String ?? "")))
                 try require(course.localizedSourceImage(target,fallback:original) === original,"Finnish target artwork is unchanged")
-                func capturePrint(_ view:NSView,_ name:String) throws {
+                func capturePrint(_ view:NSView,_ name:String,page:Int = 0) throws {
                     let image = NSImage(size:NSSize(width:595,height:842))
-                    image.lockFocusFlipped(true); view.draw(NSRect(x:0,y:0,width:595,height:842)); image.unlockFocus()
+                    image.lockFocusFlipped(true)
+                    let offset = NSAffineTransform(); offset.translateX(by:0,yBy:-CGFloat(page)*842); offset.concat()
+                    view.draw(NSRect(x:0,y:CGFloat(page)*842,width:595,height:842)); image.unlockFocus()
                     guard let tiff = image.tiffRepresentation,let rep = NSBitmapImageRep(data:tiff),
                           let png = rep.representation(using:.png,properties:[:]) else { throw NSError(domain:"PrintCheck",code:1) }
                     try png.write(to:folder.appendingPathComponent(name))
@@ -1406,6 +1408,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
                     let page = EuroTalkStudyPrintView(resources:resources,layout:raw.compactMap { $0 as? [String:Any] },catalog:catalog,section:"Food")
                     page.localize = { self.course.localizedSourceImage($0,fallback:$1) }
                     try capturePrint(page,"english-food-print.png")
+                    try capturePrint(page,"english-food-last.png",page:page.pageCount-1)
                 } else { throw NSError(domain:"PrintCheck",code:2) }
                 let learner = LearnerProfile(id:"print-check",name:"Print check",createdAt:Date(),lastUsed:Date(),sessions:1,bestScores:["TForm_FoodEasy":950])
                 let certificate = EuroTalkCertificateView(resources:resources,assets:course.awardResources(),learner:learner,medal:"bronze")

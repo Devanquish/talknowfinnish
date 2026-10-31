@@ -61,7 +61,9 @@ final class EuroTalkStudyPrintView: NSView {
             func draw(_ art:[String:Any],_ rect:NSRect,fit:Bool=false) {
                 drawAsset(art,NSRect(x:rect.minX*scale,y:pageRect.minY+rect.minY*scale,width:rect.width*scale,height:rect.height*scale),fit:fit)
             }
-            if layout.indices.contains(0) { draw(layout[0],NSRect(x:0,y:0,width:1107,height:1570)) }
+            // Entry zero is the Delphi designer's sample sheet, with food,
+            // a sample title/page number and transliteration fields baked in.
+            // Build the actual page from its independent original components.
             if layout.indices.contains(1) { draw(layout[1],NSRect(x:0,y:0,width:1107,height:139)) }
             if layout.indices.contains(2) { draw(layout[2],NSRect(x:0,y:1506,width:1107,height:64)) }
             draw(icon,NSRect(x:39,y:32,width:57,height:57))
