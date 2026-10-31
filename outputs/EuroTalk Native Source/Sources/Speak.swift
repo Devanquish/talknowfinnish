@@ -16,9 +16,11 @@ extension CourseView {
 
     func stopSpeakSession() {
         speakGeneration += 1
+        speakRecorder?.delegate = nil
         speakRecorder?.stop(); speakRecorder = nil
         speakPlayer?.stop(); speakPlayer = nil
-        speakBusy = false
+        speakBusy = false; speakRecordingPass = false
+        actors["m"]?.set("Idle"); actors["f"]?.set("Idle")
     }
 
     func handleSpeakEvent(_ event: String, tag: Int) -> Bool {
@@ -37,9 +39,13 @@ extension CourseView {
         }
         guard !speakBusy, speakItems.indices.contains(speakIndex) else { return true }
         switch tag {
-        case 4: listenSpeakWord()
-        case 5: recordSpeakWord()
-        case 6: playSpeakComparison()
+        case 4: speakIndex = 0; listenSpeakWord()
+        case 5:
+            speakIndex = 0; speakRecordingPass = true; speakHasRecordingPass = false
+            root.find("DIBBS_Play")?.properties["Visible"] = false
+            recordSpeakWord()
+        case 6:
+            if speakHasRecordingPass { speakIndex = 0; playSpeakComparison() }
         default: break
         }
         return true
@@ -52,7 +58,9 @@ extension CourseView {
         }
         speakItems = Array(order.shuffled().prefix(count))
         speakIndex = 0
+        speakHasRecordingPass = false
         for name in ["DIBBS_Listen","DIBBS_Record","DIBBS_Play"] { root.find(name)?.properties["Visible"] = true }
+        root.find("DIBBS_Play")?.properties["Visible"] = false
         root.find("DIBI_Mike")?.properties["Visible"] = false
         root.find("DIBI_RedLight")?.properties["Visible"] = false
         speakAnimationStart = ProcessInfo.processInfo.systemUptime
@@ -96,7 +104,11 @@ extension CourseView {
                 self.speakPlayer = nil
                 then()
             }
-        } catch { speakBusy = false; notice("Не удалось открыть запись: \(error.localizedDescription)") }
+        } catch {
+            speakBusy = false
+            root.find("DIBIS_Reels")?.properties["Visible"] = false
+            notice("Не удалось открыть запись: \(error.localizedDescription)")
+        }
     }
 
     func listenSpeakWord() {
@@ -118,7 +130,7 @@ extension CourseView {
         AVCaptureDevice.requestAccess(for:.audio) { [weak self] granted in
             DispatchQueue.main.async {
                 guard let self = self, self.screen == "TForm_Speak", self.speakGeneration == generation else { return }
-                guard granted else { self.speakBusy = false; self.notice("Разрешите доступ к микрофону в настройках macOS."); return }
+                guard granted else { self.speakBusy = false; self.speakRecordingPass = false; self.notice("Разрешите доступ к микрофону в настройках macOS."); return }
                 do {
                     try FileManager.default.createDirectory(at:output.deletingLastPathComponent(),withIntermediateDirectories:true)
                     let originalDuration = (try? AVAudioPlayer(contentsOf:source).duration) ?? 2
@@ -139,6 +151,10 @@ extension CourseView {
                     guard recorder.record(forDuration:originalDuration*1.5+1) else { throw NSError(domain:"EuroTalk",code:2) }
                 } catch {
                     self.speakBusy = false
+                    self.speakRecordingPass = false
+                    self.speakRecorder?.delegate = nil; self.speakRecorder = nil
+                    self.root.find("DIBI_Mike")?.properties["Visible"] = false
+                    self.root.find("DIBIS_Reels")?.properties["Visible"] = false
                     self.root.find("DIBI_RedLight")?.properties["Visible"] = false
                     self.notice("Не удалось начать запись: \(error.localizedDescription)")
                 }
@@ -156,8 +172,14 @@ extension CourseView {
         root.find("DIBI_RedLight")?.properties["Visible"] = false
         root.find("DIBIS_Reels")?.properties["Visible"] = false
         speakBusy = false; needsDisplay = true
-        if flag { playSpeakComparison() }
-        else { notice("Запись не завершилась.") }
+        if flag && speakRecordingPass {
+            speakIndex += 1
+            if speakIndex < speakItems.count { recordSpeakWord() }
+            else {
+                speakIndex = 0; speakRecordingPass = false; speakHasRecordingPass = true
+                root.find("DIBBS_Play")?.properties["Visible"] = true
+            }
+        } else { speakRecordingPass = false; notice("Запись не завершилась.") }
     }
 
     func playSpeakComparison() {
@@ -171,6 +193,7 @@ extension CourseView {
                     self.root.find("DIBIS_Reels")?.properties["Visible"] = false
                     self.speakBusy = false
                     self.advanceSpeakCard()
+                    if self.speakIndex != 0 { self.playSpeakComparison() }
                 }
             } else {
                 self.root.find("DIBIS_Reels")?.properties["Visible"] = false
@@ -184,8 +207,7 @@ extension CourseView {
         guard !speakItems.isEmpty else { return }
         speakIndex += 1
         if speakIndex >= speakItems.count {
-            speakItems = []; speakIndex = 0
-            for name in ["DIBBS_Listen","DIBBS_Record","DIBBS_Play"] { root.find(name)?.properties["Visible"] = false }
+            speakIndex = 0
         }
         needsDisplay = true
     }
@@ -214,5 +236,43 @@ extension CourseView {
             picture?.draw(in:NSRect(x:448+displacement*125,y:259,width:125,height:125),from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
         }
         NSGraphicsContext.restoreGraphicsState()
+    }
+
+    func runSpeakChecks(to folder:URL) throws {
+        func require(_ condition:Bool,_ message:String) throws {
+            if !condition { throw NSError(domain:"SpeakCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
+        }
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        for name in ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"] {
+            section = name; show("TForm_Speak")
+            for count in [4,8,10] {
+                selectSpeakStrip(count)
+                try require(speakItems.count == count && !speakHasRecordingPass,"Fresh strip")
+                try require(root.find("DIBBS_Play")?.visible == false,"Comparison hidden until recording pass")
+                let retained = speakItems
+                speakIndex = count-1; advanceSpeakCard()
+                try require(speakIndex == 0 && speakItems == retained,"Completed strip remains available")
+            }
+        }
+        section = "Words"; show("TForm_Speak"); selectSpeakStrip(4)
+        // Prerecorded fixtures exercise the complete comparison pass without
+        // requesting microphone access or touching the real learner's files.
+        for index in speakItems.indices {
+            speakIndex = index
+            guard let source = speakSourceURL(), let output = speakRecordingURL() else { throw NSError(domain:"SpeakCheck",code:2) }
+            try FileManager.default.createDirectory(at:output.deletingLastPathComponent(),withIntermediateDirectories:true)
+            try FileManager.default.copyItem(at:source,to:output)
+        }
+        speakIndex = 0; speakHasRecordingPass = true
+        let retained = speakItems
+        playSpeakComparison()
+        let deadline = Date().addingTimeInterval(45)
+        while speakBusy && Date() < deadline { RunLoop.current.run(until:Date().addingTimeInterval(0.02)) }
+        try require(!speakBusy && speakIndex == 0 && speakItems == retained,"Full comparison pass finishes and retains strip")
+        actors["m"]?.set("Speak",duration:1)
+        stopSpeakSession()
+        try require(actors["m"]?.mode == "Idle" && speakRecorder == nil && speakPlayer == nil,"Stop resets actor and audio")
+        try exportSnapshot(to:folder.appendingPathComponent("speak-retained-strip.png").path)
+        print("Speak checks passed: 27 strip selections, retained cards, full 4-card comparison pass and stop cleanup. Microphone not used.")
     }
 }

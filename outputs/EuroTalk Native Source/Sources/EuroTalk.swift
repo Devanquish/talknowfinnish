@@ -210,6 +210,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var languageReturnScreen = "TForm_Menu"
     var audioExporting = false
     var audioExportProgress = 0.0
+    var speakRecordingPass = false
+    var speakHasRecordingPass = false
     var audioExportCancellation: AudioExportCancellation?
     var nameEntry: NSTextField?
     var nameListOffset = 0
@@ -1316,6 +1318,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--speak-test"), args.count > i+1 {
+                try course.runSpeakChecks(to:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--export-test"), args.count > i+1 {
                 try course.runAudioExportChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return
