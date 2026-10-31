@@ -79,11 +79,13 @@ extension CourseView {
    let practiceKey = "TForm_\(topic)Practice"
    let speakKey = "TForm_Speak-\(topic)"
    let quizKey = "TForm_Quiz-\(topic)"
+   let quizCategory = ["Words":1,"Food":2,"Colours":3,"Phrases":4,"Body":5,"Time":6,"Shopping":7,"Countries":8][topic]
+   let quizCompleted = quizCategory.map { currentLearner?.bestScores["TForm_QuizEasy-\($0)"] != nil || currentLearner?.bestScores["TForm_QuizHard-\($0)"] != nil } ?? false
    root.find("DIBIS_Light\(topicIndex * 5 + 1)")?.properties["Visible"] = currentLearner?.bestScores[practiceKey] != nil
    root.find("DIBIS_Light\(topicIndex * 5 + 2)")?.properties["Visible"] = currentLearner?.bestScores[speakKey] != nil
    root.find("DIBIS_Light\(topicIndex * 5 + 3)")?.properties["Visible"] = currentLearner?.bestScores[easyKey] != nil
    root.find("DIBIS_Light\(topicIndex * 5 + 4)")?.properties["Visible"] = currentLearner?.bestScores[hardKey] != nil
-   root.find("DIBIS_Light\(topicIndex * 5 + 5)")?.properties["Visible"] = currentLearner?.bestScores[quizKey] != nil
+   root.find("DIBIS_Light\(topicIndex * 5 + 5)")?.properties["Visible"] = currentLearner?.bestScores[quizKey] != nil || quizCompleted
         }
     }
 

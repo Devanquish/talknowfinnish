@@ -46,11 +46,21 @@ extension CourseView {
         }
         speakItems = Array(order.shuffled().prefix(count))
         speakIndex = 0
+        recordSpeakProgress()
         for name in ["DIBBS_Listen","DIBBS_Record","DIBBS_Play"] { root.find(name)?.properties["Visible"] = true }
         root.find("DIBI_Mike")?.properties["Visible"] = false
         root.find("DIBI_RedLight")?.properties["Visible"] = false
         speakAnimationStart = ProcessInfo.processInfo.systemUptime
         needsDisplay = true
+    }
+
+    func recordSpeakProgress() {
+        guard let profileIndex = learnerProfiles.firstIndex(where: { $0.id == currentProfileID }) else { return }
+        let key = "TForm_Speak-\(section)"
+        if learnerProfiles[profileIndex].bestScores[key] == nil {
+            learnerProfiles[profileIndex].bestScores[key] = 0
+            saveLearnerProfiles()
+        }
     }
 
     func speakSourceURL() -> URL? {
