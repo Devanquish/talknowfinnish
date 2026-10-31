@@ -737,6 +737,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             needsDisplay = true
             return
         }
+        if screen == "TForm_Debug", event == "Button_SaveClick" {
+            let panel = NSSavePanel()
+            panel.nameFieldStringValue = "EuroTalk Debug.txt"
+            panel.allowedFileTypes = ["txt"]
+            if panel.runModal() == .OK, let url = panel.url {
+                let values = (root.find("ListBox1")?.properties["Items"] as? [Any] ?? []).map(String.init)
+                try? values.joined(separator: "\n").data(using: .utf8)?.write(to: url)
+            }
+            return
+        }
         if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
         if startScreen, event == "DIBBS_StartClick" {
             show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")
