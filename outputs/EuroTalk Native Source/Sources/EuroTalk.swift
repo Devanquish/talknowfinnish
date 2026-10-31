@@ -413,7 +413,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             }
             let image: NSImage?
             if let cached = images[file] { image = cached }
-            else { image = NSImage(contentsOf: resources.appendingPathComponent("assets/" + file)); images[file] = image }
+            else {
+                image = NSImage(contentsOf: resources.appendingPathComponent("assets/" + file))
+                    ?? (a["source"] as? String).flatMap { source in
+                        NSImage(contentsOf: resources.appendingPathComponent("Original Disc Data").appendingPathComponent(source))
+                    }
+                images[file] = image
+            }
             if let image = image {
                 var nx = max(1, Int(node.number("NumImagesX", 1)))
                 let ny = max(1, Int(node.number("NumImagesY", 1)))
