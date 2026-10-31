@@ -211,3 +211,9 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — main-menu progress lights
 - Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.
+
+## Native verification after porting
+- Corrected the self-test to enter the real course menu before route assertions, cover all four decoded actor sets, and invoke the original-course audio route rather than the learner-recording replay button.
+- Native self-test passed: 77 forms, 1979 actor frames, 82 Food recordings, both ten-question Food games, and all scoring paths.
+- Automatic practice-audio test passed for Words, Phrases, Colours, Body, Numbers, Time, Shopping and Countries; both voices and automatic advance completed in 14.0 seconds.
+- Timed Food Easy test passed at question 1 / score 5, and the ten-drop finale passed at score 50 with the original cauldron and congratulations sequence.
