@@ -710,7 +710,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             exportCourseAudio(asMP3:event == "DIBBS_MP3Click",revealInFinder:true); return
         }
         if screen == "TForm_Menu", event == "DIBBS_WWWClick" {
-            if let url = URL(string:"https://www.eurotalk.com") { NSWorkspace.shared.open(url) }
+            // The Windows handler builds the configured host with an explicit
+            // "http://" prefix before ShellExecuteA; preserve that original
+            // destination semantics on macOS.
+            if let url = URL(string:"http://www.eurotalk.com") { NSWorkspace.shared.open(url) }
             return
         }
         if otherPractice && activatePractice(node) { return }
