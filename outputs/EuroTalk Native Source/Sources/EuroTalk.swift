@@ -1349,6 +1349,11 @@ final class Delegate: NSObject, NSApplicationDelegate {
             course.show(name)
             try require(course.helpContent() != nil, "Original submenu help image decodes: " + name)
         }
+        let printableSections = ["Words", "Phrases", "Colours", "Food", "Countries", "Numbers", "Time", "Body", "Shopping"]
+        let printCatalog = course.safePrintCatalog()
+        for name in printableSections {
+            try require(printCatalog[name] != nil, "Original print catalog exists: " + name)
+        }
         let allGameForms = [
             "TForm_WordsEasy", "TForm_WordsHard", "TForm_FoodEasy", "TForm_FoodHard",
             "TForm_ColoursEasy", "TForm_ColoursHard", "TForm_CountriesEasy", "TForm_CountriesHard",
