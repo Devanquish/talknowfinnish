@@ -242,6 +242,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         selectedMaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedMaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedMaleActor")))
         selectedFemaleActor = max(1,min(2,UserDefaults.standard.integer(forKey:"SelectedFemaleActor") == 0 ? 1 : UserDefaults.standard.integer(forKey:"SelectedFemaleActor")))
+        if !UserDefaults.standard.bool(forKey: "ActorDefaultV04Applied") {
+            selectedMaleActor = 1
+            UserDefaults.standard.set(true, forKey: "ActorDefaultV04Applied")
+        }
         chooseActor(voice:"m",number:selectedMaleActor)
         chooseActor(voice:"f",number:selectedFemaleActor)
         animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
