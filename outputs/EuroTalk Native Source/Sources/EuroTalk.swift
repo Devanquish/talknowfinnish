@@ -210,6 +210,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var languageReturnScreen = "TForm_Menu"
     var audioExporting = false
     var audioExportProgress = 0.0
+    var audioExportCancellation: AudioExportCancellation?
     var nameEntry: NSTextField?
     var nameListOffset = 0
     var nameSelectedIndex: Int?
@@ -842,7 +843,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             showHelp(page:35)
             return
         }
-        if screen == "TForm_iPod", event == "DIBBS_CancelClick" { show("TForm_StartNew"); return }
+        if screen == "TForm_iPod", event == "DIBBS_CancelClick" { requestAudioExportCancellation(); return }
         if screen == "TForm_iPod", event == "DIBBS_MP3Click" || event == "DIBBS_iTunesClick" {
             // The original MP3 route opens its destination in Explorer after
             // conversion.  Keep iTunes' Music-friendly M4A route separate.

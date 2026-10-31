@@ -1,6 +1,16 @@
 import AppKit
 import AVFoundation
 
+final class AudioExportCancellation {
+    private let lock = NSLock()
+    private var cancelled = false
+    func cancel() { lock.lock(); cancelled = true; lock.unlock() }
+    func check() throws {
+        lock.lock(); let stopped = cancelled; lock.unlock()
+        if stopped { throw NSError(domain:"EuroTalk.ExportCancelled",code:1) }
+    }
+}
+
 extension CourseView {
     // TForm_iPod in the original wrote a male target-language recording for every
     // lesson item.  Its MP3 button produces actual MPEG Layer 3 files; the
@@ -15,6 +25,8 @@ extension CourseView {
         catch { notice(error.localizedDescription); return }
         guard !tracks.isEmpty else { notice("Не найдены записи курса для экспорта."); return }
         audioExporting = true
+        let cancellation = AudioExportCancellation()
+        audioExportCancellation = cancellation
         audioExportProgress = 0
         root.find("DIBBS_MP3")?.properties["Enabled"] = false
         root.find("DIBBS_iTunes")?.properties["Enabled"] = false
@@ -26,9 +38,7 @@ extension CourseView {
                 for (index,track) in tracks.enumerated() {
                     let file = String(format:"%03d %@ %02d.%@",index+1,track.section,track.id,asMP3 ? "mp3" : "m4a")
                     let output = destination.appendingPathComponent(file)
-                    try? FileManager.default.removeItem(at:output)
-                    if asMP3 { try self.exportMP3(track.source,to:output) }
-                    else { try self.exportM4A(track.source,to:output) }
+                    try self.exportRecording(track.source,to:output,asMP3:asMP3,cancellation:cancellation)
                     DispatchQueue.main.async {
                         self.audioExportProgress = Double(index+1) / Double(tracks.count)
                         self.needsDisplay = true
@@ -36,6 +46,7 @@ extension CourseView {
                 }
                 DispatchQueue.main.async {
                     self.audioExporting = false
+                    self.audioExportCancellation = nil
                     self.audioExportProgress = 1
                     self.root.find("DIBBS_MP3")?.properties["Enabled"] = true
                     self.root.find("DIBBS_iTunes")?.properties["Enabled"] = true
@@ -47,13 +58,42 @@ extension CourseView {
             } catch {
                 DispatchQueue.main.async {
                     self.audioExporting = false
+                    self.audioExportCancellation = nil
                     self.root.find("DIBBS_MP3")?.properties["Enabled"] = true
                     self.root.find("DIBBS_iTunes")?.properties["Enabled"] = true
                     self.needsDisplay = true
-                    self.notice("Не удалось экспортировать записи: \(error.localizedDescription)")
+                    if (error as NSError).domain == "EuroTalk.ExportCancelled" {
+                        self.notice("Экспорт остановлен. Готовые записи сохранены.")
+                    } else { self.notice("Не удалось экспортировать записи: \(error.localizedDescription)") }
                 }
             }
         }
+    }
+
+    func requestAudioExportCancellation() {
+        guard audioExporting, let window else { show("TForm_StartNew"); return }
+        let token = audioExportCancellation
+        let alert = NSAlert()
+        alert.messageText = "Остановить экспорт?"
+        alert.informativeText = "Уже готовые записи останутся в папке экспорта."
+        alert.addButton(withTitle:"Продолжить экспорт")
+        alert.addButton(withTitle:"Остановить")
+        alert.beginSheetModal(for:window) { response in
+            if response == .alertSecondButtonReturn { token?.cancel() }
+        }
+    }
+
+    func exportRecording(_ source:URL,to output:URL,asMP3:Bool,cancellation:AudioExportCancellation) throws {
+        try cancellation.check()
+        // Convert beside the destination, publishing only a completed file.
+        let staging = output.deletingLastPathComponent().appendingPathComponent(".EuroTalk-" + UUID().uuidString + "." + output.pathExtension)
+        defer { try? FileManager.default.removeItem(at:staging) }
+        if asMP3 { try exportMP3(source,to:staging) }
+        else { try exportM4A(source,to:staging) }
+        try cancellation.check()
+        if FileManager.default.fileExists(atPath:output.path) {
+            _ = try FileManager.default.replaceItemAt(output,withItemAt:staging)
+        } else { try FileManager.default.moveItem(at:staging,to:output) }
     }
 
     func exportTracks() throws -> [(section:String,id:Int,source:URL)] {
@@ -88,14 +128,27 @@ extension CourseView {
             let track = tracks.first { $0.section == section }!
             for format in ["mp3","m4a"] {
                 let output = folder.appendingPathComponent(section + "." + format)
-                if FileManager.default.fileExists(atPath:output.path) { try FileManager.default.removeItem(at:output) }
-                if format == "mp3" { try exportMP3(track.source,to:output) }
-                else { try exportM4A(track.source,to:output) }
+                try exportRecording(track.source,to:output,asMP3:format == "mp3",cancellation:AudioExportCancellation())
                 let player = try AVAudioPlayer(contentsOf:output)
                 guard player.duration > 0 else { throw NSError(domain:"EuroTalk.ExportCheck",code:2) }
             }
         }
-        print("Export checks passed: 275 tracks, 41 Food items, 9 sections; 18 MP3/M4A samples decoded.")
+        let existing = folder.appendingPathComponent("Food.m4a")
+        let before = try Data(contentsOf:existing)
+        let cancelled = AudioExportCancellation(); cancelled.cancel()
+        do {
+            try exportRecording(tracks[0].source,to:existing,asMP3:false,cancellation:cancelled)
+            throw NSError(domain:"EuroTalk.ExportCheck",code:3)
+        } catch where (error as NSError).domain == "EuroTalk.ExportCancelled" { }
+        do {
+            try exportRecording(folder.appendingPathComponent("missing.aif"),to:existing,asMP3:false,cancellation:AudioExportCancellation())
+            throw NSError(domain:"EuroTalk.ExportCheck",code:4)
+        } catch where (error as NSError).domain != "EuroTalk.ExportCheck" { }
+        guard try Data(contentsOf:existing) == before,
+              !(try FileManager.default.contentsOfDirectory(atPath:folder.path)).contains(where: { $0.hasPrefix(".EuroTalk-") }) else {
+            throw NSError(domain:"EuroTalk.ExportCheck",code:5)
+        }
+        print("Export checks passed: 275 tracks, 18 MP3/M4A samples decoded; cancellation and failed conversion preserve existing files.")
     }
 
     private func exportM4A(_ source:URL,to output:URL) throws {
