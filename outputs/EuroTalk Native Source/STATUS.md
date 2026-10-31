@@ -217,3 +217,4 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Native self-test passed: 77 forms, 1979 actor frames, 82 Food recordings, both ten-question Food games, and all scoring paths.
 - Automatic practice-audio test passed for Words, Phrases, Colours, Body, Numbers, Time, Shopping and Countries; both voices and automatic advance completed in 14.0 seconds.
 - Timed Food Easy test passed at question 1 / score 5, and the ten-drop finale passed at score 50 with the original cauldron and congratulations sequence.
+- Expanded the self-test to all 18 native game forms (Easy/Hard for eight courses plus Quiz Easy/Hard); every route opens through its native state machine and the full self-test remains passing.
