@@ -715,6 +715,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             default: break
             }
         }
+        if screen == "TForm_Link" {
+            if event == "DIBBS_ButtonClick" {
+                if let url = URL(string: "http://www.eurotalk.com") { NSWorkspace.shared.open(url) }
+                return
+            }
+            if event == "DIBBS_ExitClick" { show("TForm_StartNew"); return }
+        }
         if startScreen, event == "DIBBS_QuitClick" { NSApp.terminate(nil); return }
         if startScreen, event == "DIBBS_StartClick" {
             show(learnerProfiles.isEmpty ? "TForm_NewUser" : "TForm_Records")
