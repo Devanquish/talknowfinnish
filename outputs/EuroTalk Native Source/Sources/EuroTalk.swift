@@ -1216,6 +1216,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
         func require(_ condition: Bool, _ message: String) throws {
             if !condition { throw NSError(domain: "EuroTalk.Test", code: 1, userInfo: [NSLocalizedDescriptionKey: message]) }
         }
+        // CourseView opens through the real StartNew flow.  The regression
+        // suite starts from the first course-menu route explicitly so its
+        // menu assertions do not depend on that interactive prerequisite.
+        course.show("TForm_Menu")
         try course.exportSnapshot(to: folder.appendingPathComponent("menu.png").path)
         guard let section = course.root.find("DIBIS_Sect2") else { throw NSError(domain: "Test", code: 2) }
         course.activate(section); try require(course.screen == "TForm_FoodMenu", "Food menu navigation")
