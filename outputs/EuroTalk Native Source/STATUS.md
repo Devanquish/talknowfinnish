@@ -226,3 +226,4 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Full asset-index audit passed: all 2,222 indexed packaged assets resolve to files in `Resources/assets`.
 - Audio bundle audit passed: 690 non-empty original recordings are packaged (668 AIF, 20 WAV and 2 MP3); no packaged audio file is zero-byte.
 - macOS AudioToolbox (`afinfo`) decoded all 690 packaged recordings successfully; no unreadable audio file remains.
+- ImageIO (`sips`) decoded all 39 help pages successfully; no corrupt help bitmap remains.
