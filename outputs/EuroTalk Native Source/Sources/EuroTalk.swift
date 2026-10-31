@@ -1342,6 +1342,13 @@ final class Delegate: NSObject, NSApplicationDelegate {
             course.closeOriginalHelp()
             try require(course.helpPanel == nil && course.screen == name && course.gameQuestion == question && course.gameScore == score, "Help closes without resetting course")
         }
+        // Every course submenu uses the shared original TForm_SubMenu help
+        // page.  Keep this explicit so a newly added section cannot silently
+        // fall back to the old "help not transferred" notice.
+        for name in ["TForm_WordsMenu", "TForm_PhrasesMenu", "TForm_ColoursMenu", "TForm_CountriesMenu", "TForm_NumbersMenu", "TForm_TimeMenu", "TForm_BodyMenu", "TForm_ShoppingMenu"] {
+            course.show(name)
+            try require(course.helpContent() != nil, "Original submenu help image decodes: " + name)
+        }
         let allGameForms = [
             "TForm_WordsEasy", "TForm_WordsHard", "TForm_FoodEasy", "TForm_FoodHard",
             "TForm_ColoursEasy", "TForm_ColoursHard", "TForm_CountriesEasy", "TForm_CountriesHard",
