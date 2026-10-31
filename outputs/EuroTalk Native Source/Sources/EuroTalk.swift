@@ -727,7 +727,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
             if event == "DIBBS_ButtonClick" { completeNameSelection(); return }
             if event == "DIBBS_ExitClick" { show("TForm_StartNew"); return }
         }
-        if screen == "TForm_Screen" {
+        if screen == "TForm_Screen" || screen == "TForm_Practice" {
             if event == "Recordmixer1Click" || event == "DIBButton_RecordClick" { togglePracticeRecording(); return }
             if event == "PlayMixer1Click" || event == "DIBButton_PlayClick" { playPracticeRecording(); return }
             if event.contains("ExitClick") { show("TForm_StartNew"); return }
