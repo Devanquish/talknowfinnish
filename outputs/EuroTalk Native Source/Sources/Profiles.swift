@@ -451,10 +451,14 @@ func recordPracticeProgress() {
 
     func handleRecordsEvent(_ event: String) -> Bool {
         switch event {
-        case "DIBI_ListClick":
+        case "DIBI_ListClick", "DIBI_ListDblClick":
             let row = Int((lastClickPoint.y-253)/18)
             let index = recordsOffset+row
-            if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) { recordSelectedIndex = index; configureRecordsScreen() }
+            if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) {
+                recordSelectedIndex = index
+                if event == "DIBI_ListDblClick" { selectLearner(index); show("TForm_Menu") }
+                else { configureRecordsScreen() }
+            }
             return true
         case "DIBBS_UpMouseDown":
             // 005278e0/00527924 move the twelve-row Records viewport one
