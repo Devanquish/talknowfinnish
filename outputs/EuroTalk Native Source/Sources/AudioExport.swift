@@ -10,7 +10,9 @@ extension CourseView {
         let music = FileManager.default.urls(for:.musicDirectory,in:.userDomainMask).first
             ?? FileManager.default.urls(for:.desktopDirectory,in:.userDomainMask).first!
         let destination = music.appendingPathComponent("EuroTalk Finnish Audio",isDirectory:true)
-        let tracks = exportTracks()
+        let tracks: [(section:String,id:Int,source:URL)]
+        do { tracks = try exportTracks() }
+        catch { notice(error.localizedDescription); return }
         guard !tracks.isEmpty else { notice("Не найдены записи курса для экспорта."); return }
         audioExporting = true
         audioExportProgress = 0
@@ -54,16 +56,46 @@ extension CourseView {
         }
     }
 
-    private func exportTracks() -> [(section:String,id:Int,source:URL)] {
+    func exportTracks() throws -> [(section:String,id:Int,source:URL)] {
         let ordered = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries"]
-        return ordered.flatMap { section in
-            guard let values = practice[section], let prefix = values["prefix"] as? String,
-                  let order = values["order"] as? [Int] else { return [(section:String,id:Int,source:URL)]() }
-            return order.compactMap { id in
+        return try ordered.flatMap { section in
+            let prefix:String
+            let order:[Int]
+            if section == "Food" { prefix = "fd"; order = food.keys.compactMap(Int.init).sorted() }
+            else if let values = practice[section], let p = values["prefix"] as? String, let ids = values["order"] as? [Int] {
+                prefix = p; order = ids
+            } else {
+                throw NSError(domain:"EuroTalk.Export",code:1,userInfo:[NSLocalizedDescriptionKey:"Missing course section: " + section])
+            }
+            return try order.map { id in
                 let source = resources.appendingPathComponent("audio/m\(prefix)\(id).aif")
-                return FileManager.default.fileExists(atPath:source.path) ? (section,id,source) : nil
+                guard FileManager.default.fileExists(atPath:source.path) else {
+                    throw NSError(domain:"EuroTalk.Export",code:2,userInfo:[NSLocalizedDescriptionKey:"Missing recording: " + source.lastPathComponent])
+                }
+                return (section,id,source)
             }
         }
+    }
+
+    func runAudioExportChecks(to folder:URL) throws {
+        let tracks = try exportTracks()
+        guard tracks.count == 275, tracks.filter({ $0.section == "Food" }).count == 41,
+              Set(tracks.map { $0.section }).count == 9, Set(tracks.map { $0.source }).count == tracks.count else {
+            throw NSError(domain:"EuroTalk.ExportCheck",code:1)
+        }
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        for section in ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"] {
+            let track = tracks.first { $0.section == section }!
+            for format in ["mp3","m4a"] {
+                let output = folder.appendingPathComponent(section + "." + format)
+                if FileManager.default.fileExists(atPath:output.path) { try FileManager.default.removeItem(at:output) }
+                if format == "mp3" { try exportMP3(track.source,to:output) }
+                else { try exportM4A(track.source,to:output) }
+                let player = try AVAudioPlayer(contentsOf:output)
+                guard player.duration > 0 else { throw NSError(domain:"EuroTalk.ExportCheck",code:2) }
+            }
+        }
+        print("Export checks passed: 275 tracks, 41 Food items, 9 sections; 18 MP3/M4A samples decoded.")
     }
 
     private func exportM4A(_ source:URL,to output:URL) throws {

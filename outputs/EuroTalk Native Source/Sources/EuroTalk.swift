@@ -1315,6 +1315,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--export-test"), args.count > i+1 {
+                try course.runAudioExportChecks(to:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--language-test"), args.count > i+1 {
                 func require(_ value:Bool,_ message:String) throws {
                     if !value { throw NSError(domain:"LanguageCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
@@ -1428,7 +1432,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
             window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps: true)
         } catch {
             fputs("EuroTalk: \(error)\n", stderr)
-            if CommandLine.arguments.contains("--self-test") || CommandLine.arguments.contains("--snapshot") { exit(1) }
+            if diagnosticLaunch { exit(1) }
             NSApp.terminate(nil)
         }
     }
