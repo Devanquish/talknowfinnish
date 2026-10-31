@@ -30,8 +30,10 @@ extension CourseView {
                    "TForm_CountriesEasy":33,"TForm_CountriesHard":34,
                    "TForm_NumbersEasy":28,"TForm_NumbersHard":29,
                    "TForm_TimeEasy":30,"TForm_TimeHard":30,
-                   "TForm_BodyEasy":27,"TForm_BodyHard":31,
-                   "TForm_ShoppingEasy":32,"TForm_ShoppingHard":37,
+                   // All three picture-hard variants call 005030bc with help
+                   // 22: Food 005460c2, Body 0054650d, Shopping 005468f8.
+                   "TForm_BodyEasy":27,"TForm_BodyHard":22,
+                   "TForm_ShoppingEasy":32,"TForm_ShoppingHard":22,
                    "TForm_QuizMenu":7,"TForm_QuizEasy":8,"TForm_QuizHard":9,
                    "TForm_NewUser":35,"TForm_ChooseName":2,"TForm_Records":39,
                    "TForm_Speak":6,"TForm_Actor":5,"TForm_Award":38,

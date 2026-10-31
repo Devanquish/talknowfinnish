@@ -1,6 +1,13 @@
 import AppKit
 import AVFoundation
 
+// Original four-frame strips: normal, disabled, pressed, mouse-over.
+enum OriginalButtonStrip {
+    static func frame(enabled:Bool, pressed:Bool, hovered:Bool) -> Int {
+        !enabled ? 1 : (pressed ? 2 : (hovered ? 3 : 0))
+    }
+}
+
 // Diagnostic launches must never overwrite the learner's actor/profile choices.
 let diagnosticLaunch = CommandLine.arguments.contains { $0 == "--snapshot" || $0.hasSuffix("-test") }
 let diagnosticDirectory = FileManager.default.temporaryDirectory.appendingPathComponent("EuroTalkDiagnostic-" + UUID().uuidString, isDirectory:true)
@@ -110,7 +117,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var audioQueue: [String] = []
     var sequential = false { didSet { root?.find("DIBButton_Seq")?.properties["IndexMain.DIBIndex"] = sequential ? 5 : 3; needsDisplay = true } }
     var actors: [String: ActorFrames] = [:]
-    // Version 0.4 opened the Actor screen on the first male portrait.
+    // Version 0.4 used the human performer (male2).
     var selectedMaleActor = 2
     var selectedFemaleActor = 2
     var animationTimer: Timer?
@@ -261,8 +268,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         selectedMaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedMaleActor") == 0 ? 2 : coursePreferences.integer(forKey:"SelectedMaleActor")))
         selectedFemaleActor = max(1,min(2,coursePreferences.integer(forKey:"SelectedFemaleActor") == 0 ? 2 : coursePreferences.integer(forKey:"SelectedFemaleActor")))
-        // Migrate preview installs that stored the second male portrait;
-        // v0.4's default is the red-cap portrait (male1).
+        // Restore the v0.4 human performer once for older preview installs.
         if !coursePreferences.bool(forKey: "ActorV04HumanRestored") {
             selectedMaleActor = 2
             coursePreferences.set(2, forKey: "SelectedMaleActor")
@@ -486,7 +492,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                 let ny = max(1, Int(node.number("NumImagesY", 1)))
                 if node.kind == "TDIBButtonStrip" { nx = 4 }
                 var index = Int(node.number("ImageIndex", 0))
-                if node.kind == "TDIBButtonStrip" { index = !canActivate(node) ? 2 : (pressed == node.name ? 1 : (hovered == node.name ? 3 : 0)) }
+                if node.kind == "TDIBButtonStrip" { index = OriginalButtonStrip.frame(enabled:canActivate(node),pressed:pressed == node.name,hovered:hovered == node.name) }
                 // The original SectMouseEnter/SectClick handlers set frame 9.
                 if node.string("OnMouseEnter") == "SectMouseEnter" && hovered == node.name { index = 9 }
                 if let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) {
@@ -529,7 +535,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                             spriteFrame = NSRect(x:frame.midX-62.5,y:frame.midY-65,width:125,height:130)
                         }
                         // The language chooser stores all flags and labels in
-                        // one tall strip; clip it to the original viewport.
+                        // one tall strip.  The Windows control clips that
+                        // strip to its 166x213 viewport; drawing the entire
+                        // bitmap into the frame compresses every row into
+                        // horizontal noise on macOS.
                         let sourceRect: NSRect
                         if node.name == "DIBI_List", screen != "TForm_Language", let rep = sprite.representations.first {
                             sprite.size = NSSize(width:rep.pixelsWide,height:rep.pixelsHigh)
@@ -1384,6 +1393,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--button-state-test"), args.count > i+1 {
+                try course.captureButtonStates(to:URL(fileURLWithPath:args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--label-test"), args.count > i+1 {
                 try course.runLabelChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return

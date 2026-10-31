@@ -115,7 +115,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Swift typechecking succeeded. Gameplay equivalence, including whether the original used the same generic screen factory, has not been tested yet.
 
 ## 0.6 continuation — complete help artwork catalogue
-- Prepared all 39 numbered Russian help sheets from the supplied disc. The Phrases generic games now open sheets 25/26, Body Hard opens 31 and Shopping Hard opens 37; all referenced images resolve in the native resource bundle. Exact page mapping still awaits original-side comparison.
+- Prepared all 39 numbered Russian help sheets from the supplied disc. Phrases generic games use sheets 25/26. Body Hard and Shopping Hard use the shared picture-hard sheet 22, verified from original initializer calls at 0054651f and 0054690a; earlier mappings to 31/37 were incorrect. Other page mappings still need complete original-side comparison.
 
 ## 0.6 continuation — main-menu utilities
 - Restored the original main-menu web button and volume-slider interaction. The web button opens EuroTalk's site in the default macOS browser; volume follows the original slider range, applies to course, game and learner-recording playback, and is retained in user preferences. Swift typechecking succeeded; UI comparison remains deferred.

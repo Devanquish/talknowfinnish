@@ -1,6 +1,19 @@
 import AppKit
 
 extension CourseView {
+    func captureButtonStates(to folder:URL) throws {
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        section = "Food"; show("TForm_FoodPractice"); selectFood(1,play:false)
+        guard let record = root.find("DIBButton_Record") else { throw NSError(domain:"ButtonStateCheck",code:1) }
+        for state in ["normal","hover","pressed","disabled"] {
+            record.properties["Enabled"] = state != "disabled"
+            hovered = state == "hover" || state == "disabled" ? record.name : nil
+            pressed = state == "pressed" || state == "disabled" ? record.name : nil
+            try exportSnapshot(to:folder.appendingPathComponent(state+".png").path)
+        }
+        hovered = nil; pressed = nil
+        print("Captured actual renderer output for four original button-strip states.")
+    }
     func runInteractionChecks() throws {
         func require(_ value:Bool,_ message:String) throws {
             if !value { throw NSError(domain:"InteractionCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
@@ -62,6 +75,15 @@ extension CourseView {
         try require(!audioContinued,"Stopped audio never runs its completion")
         playFood(["f"]); show("TForm_Menu")
         try require(audio == nil && speakingVoice == nil && actors["f"]?.mode == "Idle","Navigation resets active voice")
-        print("Interaction checks passed: button guards, animation cancellation, Escape return routes, Speak progress and deletion cancellation.")
+        gameTesting = true
+        section = "Food"; show("TForm_FoodHard")
+        let pictureHardHelp = helpContent()?.tiffRepresentation
+        try require(pictureHardHelp != nil,"Original picture-hard help exists")
+        section = "Body"; show("TForm_BodyHard")
+        try require(helpContent()?.tiffRepresentation == pictureHardHelp,"Body Hard uses shared picture-hard instructions")
+        section = "Shopping"; show("TForm_ShoppingHard")
+        try require(helpContent()?.tiffRepresentation == pictureHardHelp,"Shopping Hard uses shared picture-hard instructions")
+        gameTesting = false
+        print("Interaction checks passed: button guards, animation cancellation, Escape return routes, Speak progress, deletion cancellation and shared picture-hard help.")
     }
 }

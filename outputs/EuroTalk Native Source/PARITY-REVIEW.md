@@ -15,6 +15,8 @@
 
 ## Additional verified corrections
 
+- Corrected the shared four-frame button strips: frame 1 is disabled and frame 2 is pressed. Rendered snapshots cover normal, hover, pressed and disabled states.
+- Body Hard and Shopping Hard now use help page 22, as do all three original calls to initializer 005030bc (Food call 005460d4, Body 0054651f, Shopping 0054690a). The earlier pages 31 and 37 incorrectly described clocks and entering a name.
 - Labels now honor the recovered font family, bold/italic style and AutoSize. Records use a short date including the year; long learner names remain bounded. Snapshot checks cover a long Unicode name, five-digit sessions and six-digit score; the course self-test also passed after this renderer change.
 - Export now includes Food: 275 tracks across all nine sections, including 41 Food tracks. MP3/M4A samples from every section decode. The bundled MP3 encoder resolves its library inside the bundle.
 - Export cancellation requires confirmation and preserves completed files. Staged conversion preserves existing exports on conversion failure/cancellation; replacement export is checked.
