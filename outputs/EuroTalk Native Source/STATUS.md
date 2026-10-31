@@ -222,3 +222,4 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Repeated the full self-test from the freshly built DMG mounted read-only; all checks passed using only the packaged app resources.
 - Timed Food Easy and the complete ten-drop finale were also rerun from the read-only mounted DMG; audio/timer progression, score 50, cauldron and congratulations all passed.
 - Native snapshot sweep also passed for all 12 Certificate, RecordsPrint, Print and section-print forms.
+- Resource audit found all 39 numbered original help pages present in the native asset bundle; no help image is missing.
