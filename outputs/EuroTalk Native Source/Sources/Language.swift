@@ -7,7 +7,7 @@ extension CourseView {
         return data.split(whereSeparator: { $0.isWhitespace }).compactMap { Int($0) }
     }
     func configureLanguageList() {
-        let selected = installedSourceIDs.firstIndex(of:7) ?? 0
+        let selected = installedSourceIDs.firstIndex(of:selectedSourceLanguage) ?? 0
         root.find("DIBI_Cursor")?.properties["Visible"] = selected >= languageScrollRow && selected < languageScrollRow + 7
         root.find("DIBI_Cursor")?.properties["Top"] = 392 + (selected-languageScrollRow)*30
         needsDisplay = true
@@ -15,11 +15,69 @@ extension CourseView {
     func renderInstalledLanguage() {
         // Original flags bitmap includes the language names.
     }
+    func sourceInstructionAudio(_ name:String) -> URL {
+        guard selectedSourceLanguage != 7, name.hasPrefix("7") else {
+            return resources.appendingPathComponent("audio/" + name)
+        }
+        let localized = String(selectedSourceLanguage) + name.dropFirst()
+        let base = resources.appendingPathComponent("Original Disc Data/data/sources/\(selectedSourceLanguage)source/general/aif")
+        let path = base.appendingPathComponent(localized)
+        return FileManager.default.fileExists(atPath:path.path) ? path : resources.appendingPathComponent("audio/" + name)
+    }
     func selectLanguageRow() {
         let row = languageScrollRow + Int((lastClickPoint.y - 392) / 30)
         guard installedSourceIDs.indices.contains(row) else { return }
-        if installedSourceIDs[row] != 7 {
-            notice("Переключение языка подсказок ещё не перенесено. Сейчас используется русский.")
+        selectSourceLanguage(installedSourceIDs[row])
+    }
+    func selectSourceLanguage(_ id:Int) {
+        let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(id)source")
+        guard FileManager.default.fileExists(atPath:folder.path) else {
+            notice("Sorry, this language is not available in this version."); return
         }
+        stopPracticeAudio()
+        selectedSourceLanguage = id
+        coursePreferences.set(id,forKey:"SourceLanguageID")
+        sourceLanguageFiles.removeAll()
+        images = images.filter { !$0.key.hasPrefix("localized:") }
+        configureLanguageList()
+    }
+    func localizedSourceImage(_ asset:[String:Any], fallback:NSImage?) -> NSImage? {
+        guard selectedSourceLanguage != 7, let source = asset["source"] as? String,
+              source.hasPrefix("sources/7source/") else { return fallback }
+        let relative = String(source.dropFirst("sources/7source/".count)).lowercased()
+        let key = "localized:\(selectedSourceLanguage):" + (asset["file"] as? String ?? source)
+        if let cached = images[key] { return cached }
+        if sourceLanguageFiles.isEmpty {
+            let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(selectedSourceLanguage)source")
+            if let files = FileManager.default.enumerator(at:folder,includingPropertiesForKeys:nil) {
+                for case let url as URL in files {
+                    sourceLanguageFiles[String(url.path.dropFirst(folder.path.count+1)).lowercased()] = url
+                }
+            }
+        }
+        guard let url = sourceLanguageFiles[relative], let image = NSImage(contentsOf:url),
+              let cg = image.cgImage(forProposedRect:nil,context:nil,hints:nil) else { return fallback }
+        func rgba(_ cg:CGImage) -> NSBitmapImageRep {
+            let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:cg.width,pixelsHigh:cg.height,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:cg.width*4,bitsPerPixel:32)!
+            let context = CGContext(data:rep.bitmapData,width:cg.width,height:cg.height,bitsPerComponent:8,bytesPerRow:cg.width*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
+            context.draw(cg,in:CGRect(x:0,y:0,width:cg.width,height:cg.height))
+            return rep
+        }
+        let bitmap = rgba(cg)
+        // Preserve the prepared asset's original colour-key transparency.
+        if let original = fallback?.cgImage(forProposedRect:nil,context:nil,hints:nil) {
+            let template = rgba(original)
+            if template.colorAt(x:0,y:template.pixelsHigh-1)?.alphaComponent == 0,
+               let mask = bitmap.colorAt(x:0,y:bitmap.pixelsHigh-1) {
+                for y in 0..<bitmap.pixelsHigh {
+                    for x in 0..<bitmap.pixelsWide where bitmap.colorAt(x:x,y:y) == mask {
+                        bitmap.setColor(NSColor(deviceRed:0,green:0,blue:0,alpha:0),atX:x,y:y)
+                    }
+                }
+            }
+        }
+        let result = NSImage(size:NSSize(width:cg.width,height:cg.height))
+        result.addRepresentation(bitmap); images[key] = result
+        return result
     }
 }

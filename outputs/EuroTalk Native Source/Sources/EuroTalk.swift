@@ -89,6 +89,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
     var lists: [String: [Any]] = [:]
     var images: [String: NSImage] = [:]
     var languageScrollRow = 0
+    var selectedSourceLanguage = coursePreferences.integer(forKey:"SourceLanguageID") == 0 ? 7 : coursePreferences.integer(forKey:"SourceLanguageID")
+    var sourceLanguageFiles: [String:URL] = [:]
     var hovered: String?
     var pressed: String?
     var hitRegions: [(Element, NSRect)] = []
@@ -454,7 +456,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
                     }
                 images[file] = image
             }
-            if let image = image {
+            if let image = localizedSourceImage(a, fallback:image) {
                 var nx = max(1, Int(node.number("NumImagesX", 1)))
                 let ny = max(1, Int(node.number("NumImagesY", 1)))
                 if node.kind == "TDIBButtonStrip" { nx = 4 }
@@ -1049,7 +1051,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate {
         }
         do {
             let name = audioQueue.removeFirst()
-            audio = try AVAudioPlayer(contentsOf: resources.appendingPathComponent("audio/" + name))
+            audio = try AVAudioPlayer(contentsOf: sourceInstructionAudio(name))
             audio?.volume = courseVolume
             if let previous = speakingVoice { actors[previous]?.set("Idle") }
             let voice = String(name.prefix(1)); speakingVoice = actors[voice] == nil ? nil : voice
@@ -1304,6 +1306,27 @@ final class Delegate: NSObject, NSApplicationDelegate {
             appMenu.addItem(withTitle: "Завершить EuroTalk", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
             NSApp.mainMenu = menu
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of:"--language-test"), args.count > i+1 {
+                func require(_ value:Bool,_ message:String) throws {
+                    if !value { throw NSError(domain:"LanguageCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
+                }
+                let folder = URL(fileURLWithPath:args[i+1])
+                try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                course.selectSourceLanguage(2)
+                try require(course.selectedSourceLanguage == 2,"English source language selected")
+                course.show("TForm_Menu")
+                try course.exportSnapshot(to:folder.appendingPathComponent("english-menu.png").path)
+                try require(course.helpContent() != nil,"English menu help loaded")
+                course.section = "Food"; course.show("TForm_FoodPractice"); course.selectFood(1,play:false)
+                try course.exportSnapshot(to:folder.appendingPathComponent("english-food.png").path)
+                let target = course.food["1"]?["target"] as? [String:Any] ?? [:]
+                let original = NSImage(contentsOf:resources.appendingPathComponent("assets/" + (target["file"] as? String ?? "")))
+                try require(course.localizedSourceImage(target,fallback:original) === original,"Finnish target artwork is unchanged")
+                course.selectSourceLanguage(7); course.show("TForm_Menu")
+                try course.exportSnapshot(to:folder.appendingPathComponent("russian-menu.png").path)
+                print("Language checks passed: English/Russian selection, help and preserved Finnish target.")
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--practice-audio-test"), args.count > i+1 { startPracticeAudioCheck(target:URL(fileURLWithPath:args[i+1])); return }
             if let i = args.firstIndex(of:"--finale-test"), args.count > i+1 {
                 let target = URL(fileURLWithPath:args[i+1]); course.gameTesting = true

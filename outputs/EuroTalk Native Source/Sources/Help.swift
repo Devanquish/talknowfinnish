@@ -42,7 +42,7 @@ extension CourseView {
               let data = try? Data(contentsOf: resources.appendingPathComponent("help.json")),
               let assets = try? JSONSerialization.jsonObject(with: data) as? [String: [String: Any]],
               let file = assets[String(id)]?["file"] as? String else { return nil }
-        return NSImage(contentsOf: resources.appendingPathComponent("assets/" + file))
+        return localizedSourceImage(assets[String(id)] ?? [:], fallback:NSImage(contentsOf: resources.appendingPathComponent("assets/" + file)))
     }
     func showHelp(page: Int? = nil) {
         guard helpPanel == nil, let window = window else { return }
