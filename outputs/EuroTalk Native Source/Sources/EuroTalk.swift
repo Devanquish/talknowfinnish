@@ -1412,6 +1412,9 @@ final class Delegate: NSObject, NSApplicationDelegate {
         course.chooseActor(voice:"m", number:1); course.chooseActor(voice:"f", number:2)
         course.show("TForm_Actor")
         try require(course.selectedMaleActor == 1 && course.selectedFemaleActor == 2, "Actor selection persists")
+        course.show("TForm_TypeName")
+        try require(course.nameEntry != nil, "TypeName native entry field created")
+        course.show("TForm_Menu")
         let report: [String: Any] = ["status":"passed", "formsLoaded":course.forms.count, "foodItems":41, "audioFilesDecoded":82, "actorFramesDecoded": course.actors.values.reduce(0) { $0 + $1.count }, "easyGameQuestions":10, "hardGameQuestions":10, "hardGameWrongAndCorrectPaths":true, "architecture":"arm64", "fullCourseParityVerified":false]
         try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]).write(to: folder.appendingPathComponent("checks.json"))
         print("Native checks passed: food practice, both ten-question games, scoring, 668 actor frames.")
