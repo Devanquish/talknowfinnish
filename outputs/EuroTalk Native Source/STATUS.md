@@ -1,5 +1,11 @@
 # EuroTalk Finnish native reconstruction — development log
 
+## Current implementation state — 2026-10-31
+- The current source and DMG contain all recovered course sections, 18 native game routes, Quiz Easy/Hard, profiles and persisted scores, actor selection, Speak and learner recording, original help, printing, awards, language/volume screens, start/document/link dialogs, and native MP3/M4A export.
+- The package is Apple Silicon native and self-contained: no Wine, Rosetta, Windows executable or emulator is used; the MP3 encoder is bundled under `Resources/bin`.
+- Current evidence: all 69 non-modal forms snapshot successfully; the full native self-test passes from the read-only DMG, including 77 loaded forms, 2060 actor frames and 234 additional practice entries.
+- The remaining parity work is comparative rather than missing-screen work: run side-by-side against the original Windows installation for exact animation timing, random/category weighting, Phrases generic-game mapping, Quiz Hard timeout behavior, print layout, award aggregation and language-screen behavior. The supplied single-language Finnish disc can only expose Finnish in its language chooser.
+
 This is an incomplete native Apple Silicon reconstruction, not a finished 1:1 port.
 No Wine, Windows executable, Rosetta, or emulator is used by the native application.
 
