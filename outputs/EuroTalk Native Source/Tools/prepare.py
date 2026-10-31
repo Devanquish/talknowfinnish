@@ -1,9 +1,11 @@
 from pathlib import Path
 import json,copy,re,hashlib,shutil,os
 from PIL import Image
+from prepare_name_entry import prepare_name_entry
 ROOT=Path(__file__).resolve().parents[1]; WORK=ROOT.parents[1]
 recovery=Path(os.environ.get('EUROTALK_RECOVERY', WORK/'outputs/EuroTalk Source Recovery/Windows'))
 data=Path(os.environ.get('EUROTALK_DISC', WORK/'outputs/EuroTalk Data/Disc/data'))
+prepare_name_entry(ROOT,data)
 out=ROOT/'Resources';out.mkdir(exist_ok=True);(out/'assets').mkdir(exist_ok=True)
 forms={o['className'].lower():o for f in (recovery/'forms').glob('*.json') for o in [json.loads(f.read_text())]}
 classes={o['name'].lower():o for o in json.loads((recovery/'classes.json').read_text())}

@@ -180,11 +180,18 @@ func recordPracticeProgress() {
         configureRecordsScreen()
     }
 
-    func requestNewLearnerName() {
-        show("TForm_ChooseName")
+    func requestNewLearnerName(fromRecords:Bool = false) {
+        typeNameFromRecords = fromRecords
+        show(fromRecords ? "TForm_TypeName" : "TForm_ChooseName")
     }
 
     func configureNameEntry() {
+        if screen == "TForm_TypeName", typeNameFromRecords,
+           let data = try? Data(contentsOf:resources.appendingPathComponent("name-entry.json")),
+           let assets = try? JSONSerialization.jsonObject(with:data) as? [String:[String:Any]],
+           let instructions = assets["records"] {
+            root.find("DIBI_Help")?.properties["NativeAsset"] = instructions
+        }
         nameListOffset = max(0,min(nameListOffset,max(0,learnerProfiles.count-12)))
         nameSelectedIndex = nil
         guard nameEntry == nil else {
@@ -258,9 +265,10 @@ func recordPracticeProgress() {
             NSSound.beep(); nameEntry?.stringValue = ""; updateNameConfirmation(); return
         }
         let now=Date()
-        let profile=LearnerProfile(id:UUID().uuidString,name:entered,createdAt:now,lastUsed:now,sessions:1,bestScores:[:])
+        let returnToRecords = screen == "TForm_TypeName" && typeNameFromRecords
+        let profile=LearnerProfile(id:UUID().uuidString,name:entered,createdAt:now,lastUsed:now,sessions:returnToRecords ? 0 : 1,bestScores:[:])
         learnerProfiles.append(profile); currentProfileID=profile.id; recordSelectedIndex=learnerProfiles.count-1
-        saveLearnerProfiles(); show("TForm_Menu")
+        saveLearnerProfiles(); show(returnToRecords ? "TForm_Records" : "TForm_Menu")
     }
 
     func renderChooseNameList() {
@@ -502,7 +510,7 @@ func recordPracticeProgress() {
         case "DIBBS_DownMouseDown":
             scrollRecords(by:1); return true
         case "DIBBS_CreateClick":
-            requestNewLearnerName(); return true
+            requestNewLearnerName(fromRecords:true); return true
         case "DIBBS_FlagClick":
             if learnerProfiles.indices.contains(recordSelectedIndex) { selectLearner(recordSelectedIndex); show("TForm_Menu") }
             return true

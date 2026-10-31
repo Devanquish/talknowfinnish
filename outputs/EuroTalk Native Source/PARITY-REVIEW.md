@@ -15,6 +15,7 @@
 
 ## Additional verified corrections
 
+- Records Create now opens TypeName mode 4, matching 00527dc0 -> state 6 and initializer call 00545a87. It uses newstur.png and help page 38 (0050cfb4). Confirmation returns to Records (0050cfdc) instead of entering the course; cancellation also returns there (0050cf90). A new record has zero sessions until entering the course. Isolated checks cover create, cancel, help, artwork and the first session increment.
 - Removed the opaque outer white/neutral matte from all 1,312 original actor frames so it no longer paints over the Words Easy speech bubble. Boundary-connected masking preserves enclosed white details; a small closing pass retains the white collar. First-frame RGB pixels for all four actors match fresh decodes of the original movies. Both human performers were rendered over the Words Easy introduction for visual inspection. This corrects the reported overlap; original runtime pixel parity remains unverified.
 - Restored name-confirmation enable/disable transitions from ChooseName Edit_NameChange (0050c888) and list selection (0050c718). Typing clears list selection, blank input disables confirmation and rejected duplicates clear the edit. Added the original 24-character limit, original edit coordinates/font and bounded long names. The shared TypeName edit now uses its own Top=469 instead of ChooseName's Top=592.
 - Native text subviews are included in accessibility children. Standard Edit commands provide Command-A/X/C/V through the macOS responder chain.

@@ -53,6 +53,25 @@ extension CourseView {
         typeField.stringValue = "Тест äö"
         controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:typeField))
         try exportSnapshot(to:folder.appendingPathComponent("type-name.png").path)
+        show("TForm_Records")
+        guard let create = root.find("DIBBS_Create") else { throw NSError(domain:"NameEntryCheck",code:5) }
+        activate(create)
+        try require(screen == "TForm_TypeName" && typeNameFromRecords,"Records Create uses TypeName mode 4")
+        try require(helpContent()?.tiffRepresentation == helpContent(page:38)?.tiffRepresentation && helpContent() != nil,"Records name entry uses original help 38")
+        guard let recordsField = nameEntry else { throw NSError(domain:"NameEntryCheck",code:6) }
+        recordsField.stringValue = "Record without session"
+        controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:recordsField))
+        try exportSnapshot(to:folder.appendingPathComponent("records-create-name.png").path)
+        submitNameEntry(nil)
+        try require(screen == "TForm_Records" && currentLearner?.name == "Record without session" && currentLearner?.sessions == 0,"Records creation returns to Records without starting a session")
+        let afterCreate = learnerProfiles.count
+        requestNewLearnerName(fromRecords:true)
+        guard let cancel = root.find("DIBBS_Exit") else { throw NSError(domain:"NameEntryCheck",code:7) }
+        activate(cancel)
+        try require(screen == "TForm_Records" && learnerProfiles.count == afterCreate,"Records name cancellation returns without creating learner")
+        guard let flag = root.find("DIBBS_Flag") else { throw NSError(domain:"NameEntryCheck",code:8) }
+        activate(flag)
+        try require(screen == "TForm_Menu" && currentLearner?.sessions == 1,"Session starts only when the new learner enters course")
         print("Name-entry checks passed: empty/whitespace, selection, typing, length limit, mouse submission, duplicate handling and original TypeName position.")
     }
 }

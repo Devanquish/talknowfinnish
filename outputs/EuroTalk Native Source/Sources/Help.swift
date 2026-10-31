@@ -35,7 +35,7 @@ extension CourseView {
                    "TForm_BodyEasy":27,"TForm_BodyHard":22,
                    "TForm_ShoppingEasy":32,"TForm_ShoppingHard":22,
                    "TForm_QuizMenu":7,"TForm_QuizEasy":8,"TForm_QuizHard":9,
-                   "TForm_NewUser":35,"TForm_ChooseName":2,"TForm_Records":39,
+                   "TForm_NewUser":35,"TForm_ChooseName":2,"TForm_TypeName":typeNameFromRecords ? 38 : 37,"TForm_Records":39,
                    "TForm_Speak":6,"TForm_Actor":5,"TForm_Award":38,
                    "TForm_WordsPractice":10,"TForm_PhrasesPractice":13,"TForm_ColoursPractice":12,
                    "TForm_BodyPractice":14,"TForm_NumbersPractice":15,"TForm_TimePractice":16,

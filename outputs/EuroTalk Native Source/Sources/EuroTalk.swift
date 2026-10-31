@@ -227,6 +227,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var nameEntry: NSTextField?
     var nameListOffset = 0
     var nameSelectedIndex: Int?
+    var typeNameFromRecords = false
     var nameListScrollDirection = 0
     var nameListScrollSerial = 0
     var startDocument: NSScrollView?
@@ -871,7 +872,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if screen == "TForm_TypeName" {
             if event == "DIBBS_HelpClick" { showHelp(); return }
             if event == "DIBBS_ButtonClick" { completeNameSelection(); return }
-            if event == "DIBBS_ExitClick" { show("TForm_StartNew"); return }
+            if event == "DIBBS_ExitClick" { show(typeNameFromRecords ? "TForm_Records" : "TForm_StartNew"); return }
         }
         if screen == "TForm_Screen" || screen == "TForm_Practice" {
             if event == "Recordmixer1Click" || event == "DIBButton_RecordClick" { togglePracticeRecording(); return }
