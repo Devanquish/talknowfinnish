@@ -213,6 +213,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Restored the Easy/Hard branches of `FUN_0050da54`: the nine topic groups on the main menu now illuminate their original result lamps when the selected learner has a corresponding completed result, while untouched result types remain hidden.
 
 ## Native verification after porting
+- Re-ran the complete self-test directly from the newly rebuilt DMG mounted read-only after bundling `lame`; all course, game, actor, audio and additional-practice checks passed from packaged resources (`formsLoaded` 77, `actorFramesDecoded` 2060, 468 additional practice recordings).
 - Bundled the arm64 native MP3 encoder inside the application at `Resources/bin/lame`; export now prefers this self-contained encoder before checking system paths, so the DMG does not require Homebrew for the original MP3 action.
 - Replaced the remaining generic Easy/Hard migration notice with a resource-backed native dispatcher: if a course form exists in the recovered DFM/resource set, the corresponding difficulty action now opens that form directly.
 - Added native handling for the optional `TForm_CustomStart`/`TForm_CustomEnd` branded landing forms recovered from the original executable; their external-link action now uses `NSWorkspace` on macOS instead of Windows `ShellExecuteA`.
