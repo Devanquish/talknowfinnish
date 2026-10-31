@@ -66,7 +66,7 @@ struct LearnerProfile: Codable {
         bestScores.reduce(0) { sum, entry in
             let key = entry.key
             let scored = key.contains("Easy") || key.contains("Hard")
-            return sum + (scored ? entry.value : 0)
+            return sum + (scored ? max(0, entry.value) : 0)
         }
     }
 }
