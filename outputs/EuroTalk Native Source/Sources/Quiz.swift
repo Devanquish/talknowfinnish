@@ -148,10 +148,9 @@ extension CourseView {
     func turnQuizCards(_ slot: Int) {
         if slot == 0 { quizPreviewCounting = false; quizCoverAngle = 0 }
         guard slot < quizCards.count else { chooseQuizTarget(); return }
-        root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = false
-        root.find("DIBIS_Card\(slot+1)")?.properties["ImageIndex"] = slot*3
-        needsDisplay = true
-        later(0.1) { self.turnQuizCards(slot+1) }
+        flipQuizCard(slot, faceUp: false, duration: 0.1, click: false) {
+            self.turnQuizCards(slot+1)
+        }
     }
 
     func chooseQuizTarget() {
@@ -201,41 +200,11 @@ extension CourseView {
         guard !gameBusy, quizRemaining.contains(slot), quizCards.indices.contains(slot) else { return }
         quizAnswerClock.pause()
         quizTimerSerial += 1; gameBusy = true
-        let card = quizCards[slot]
         if quizHard && !quizTimedMode {
-            root.find("DIBIS_Card\(slot+1)")?.properties["ImageIndex"] = slot*3+2
-            root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = true
-        }
-        let right = slot == quizTargetSlot
-        root.find("DIBIS_Head")?.properties["ImageIndex"] = right ? 10 : 8
-        root.find(right ? "DIBI_Tick" : "DIBI_Cross")?.properties["Visible"] = true
-        needsDisplay = true
-        if right {
-            gameAudio(["bing.wav"]) {
-                self.gameScore += 1; self.updateQuizScore()
-                self.quizRemaining.remove(slot)
-                self.later(0.7) {
-                    self.root.find("DIBIS_Card\(slot+1)")?.properties["Visible"] = false
-                    self.root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = false
-                    self.root.find("DIBI_Tick")?.properties["Visible"] = false
-                    self.root.find("DIBIS_Head")?.properties["ImageIndex"] = 0
-                    self.chooseQuizTarget()
-                }
+            flipQuizCard(slot, faceUp: true, duration: 0.3, click: true) {
+                self.reactToQuizAnswer(slot)
             }
-        } else {
-            gameAudio([card.sound]) {
-                self.gameScore = max(0,self.gameScore-1); self.updateQuizScore()
-                self.later(0.8) {
-                    if self.quizHard && !self.quizTimedMode {
-                        self.root.find("DIBIS_Card\(slot+1)")?.properties["ImageIndex"] = slot*3
-                        self.root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = false
-                    }
-                    self.root.find("DIBI_Cross")?.properties["Visible"] = false
-                    self.root.find("DIBIS_Head")?.properties["ImageIndex"] = 0
-                    self.sayQuizTarget()
-                }
-            }
-        }
+        } else { reactToQuizAnswer(slot) }
     }
 
     func updateQuizScore() {

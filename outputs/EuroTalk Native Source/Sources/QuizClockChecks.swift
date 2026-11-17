@@ -59,7 +59,7 @@ extension CourseView {
             let paused = quizAnswerClock.remaining()
             wait(0.2)
             try require(quizAnswerClock.remaining() == paused, "Feedback consumed answer time")
-            wait(correct ? 0.6 : 0.7)
+            wait(1.1)
             try require(!gameBusy && quizAnswerClock.remaining() < beforeAnswer,
                         "Answer must resume the existing budget")
             try require(gameScore == (correct ? 3 : 1), "Answer score changed incorrectly")
@@ -93,5 +93,6 @@ extension CourseView {
         }
         print("Quiz clock checks passed: repeat, correct/wrong feedback, shared budget, timeout and stale callbacks.")
         print("Quiz undeal checks passed: original arm pose, ordered removal, number counter and Easy cover.")
+        try runQuizFeedbackChecks()
     }
 }

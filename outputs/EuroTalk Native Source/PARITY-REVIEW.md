@@ -42,6 +42,8 @@
 
 - Restored the Easy Quiz cover using the same verified angle table (0054fc1c) and transparent-sector routine 004fc6f0. Dealing now uses the original 300 ms card reveal; Easy then enters SayWord (004fcdac/004fcdb8), while Hard uses silent 300 ms Deal2 (005056a8). Both games apply original per-slot arm sides/poses from 0054fbc0/0054fbec and 0054fc98/0054fcc4. Undeal now removes cards and number markers sequentially; Easy updates its cover after each removal (004fd5ac), Hard preserves its remaining angle (00506388). The native undeal currently splits Duration=100/ExtraTime=100 into two 100 ms phases; exact original ExtraTime scheduling is still unverified.
 
+- Quiz answer reactions now use the original eight-frame 800 ms nod/shake sequences (004fd2b4/004fd214, 0050606c/00505e3c), with Tick/Cross centered on the selected card by the geometry of 004de83c. Score changes follow the reaction rather than preceding it. Answered cards remain on the table: Easy and timed Hard turn successful cards face down (004fd418/005061d0), while memory Hard keeps them face up until Undeal. Memory mistakes turn back down after feedback (00505ed0); selection reveal and answer flips use the original 300 ms duration and arm poses. Initial memory-card turns use 100 ms (0050575c). Full Windows runtime equivalence is not established by these source-driven corrections.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.
