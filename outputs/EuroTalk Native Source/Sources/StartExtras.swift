@@ -6,15 +6,18 @@ extension CourseView {
     func showStartInformation() {
         guard screen == "TForm_Start" || screen == "TForm_StartNew" else { return }
         removeStartDocument()
-        for name in ["DIBBS_Start", "DIBBS_Records", "DIBBS_Licence", "DIBBS_Information", "DIBBS_ReadMe", "DIBBS_ChangeLang", "DIBBS_iPodUpper", "DIBBS_iPodLower", "DIBBS_iPodMulti"] {
+        for name in ["DIBBS_Start", "DIBBS_Records", "DIBBS_Licence", "DIBBS_Information", "DIBBS_ReadMe", "DIBBS_ChangeLang", "DIBI_iPodUpper", "DIBI_iPodLower", "DIBI_iPodMulti", "DIBBS_iPodUpper", "DIBBS_iPodLower", "DIBBS_iPodMulti"] {
             root.find(name)?.properties["Visible"] = false
         }
         root.find("DIBI_Box")?.properties["Visible"] = true
         root.find("DIBI_Box")?.properties["Left"] = 0
         root.find("DIBI_InfoBox")?.properties["Visible"] = true
-        root.find("DIBI_InfoBox")?.properties["Left"] = 350
+        // FormCreate 0050ab78: InfoBox x=0x159; RichEdit1/2 x=0x156.
+        root.find("DIBI_InfoBox")?.properties["Left"] = 345
         root.find("DIBBS_BoxExit")?.properties["Visible"] = true
-        root.find("DIBBS_BoxExit")?.properties["Left"] = 492
+        // StartNew overrides the inherited exit position in 005422a8.
+        root.find("DIBBS_BoxExit")?.properties["Left"] = screen == "TForm_StartNew" ? 494 : 489
+        root.find("DIBBS_BoxExit")?.properties["Top"] = screen == "TForm_StartNew" ? 481 : 484
         needsDisplay = true
     }
 
@@ -40,7 +43,8 @@ extension CourseView {
     func layoutStartDocument() {
         guard let scroll=startDocument else { return }
         let scale=canvasScale
-        scroll.frame=NSRect(x:origin.x+330*scale,y:origin.y+195*scale,width:374*scale,height:280*scale)
+        // Original RichEdit bounds: runtime Left=342; DFM Top/Width/Height.
+        scroll.frame=NSRect(x:origin.x+342*scale,y:origin.y+212*scale,width:341*scale,height:265*scale)
         if let text = scroll.documentView as? NSTextView {
             text.isVerticallyResizable = true
             text.isHorizontallyResizable = false

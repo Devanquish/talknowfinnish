@@ -55,6 +55,8 @@
 
 - Restored the language-selection greeting from 005073ac: morning before local 12:00, afternoon until 18:00, evening thereafter. Confirmed the EXE Single constants 0.5/0.75 and suffixes m/a/e directly. A changed chooser row uses that language’s original general/aif recording, preferring .aif then .mp3; absent greetings remain silent rather than playing Russian. Selecting the same row does not restart playback, and navigation stops the greeting through the shared audio lifecycle.
 
+- Corrected Start Information/Licence/ReadMe geometry from 0050ab78 and 005422a8, with EXE field-table confirmation: InfoBox x=345; RichEdit x=342, y=212, 341x265; StartNew return button (494,481), inherited Start (489,484). Hide both export images and their buttons while these panels are open, as in 00542210. Previously export artwork remained visible and document bounds were enlarged/shifted.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.
