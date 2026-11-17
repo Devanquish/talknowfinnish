@@ -49,6 +49,7 @@ extension CourseView {
         section = "Quiz"; quizHard = hard; quizSpreadSize = 2; quizTimedMode = false
         gameQuestion = 0; gameScore = 0; gameBusy = true; quizTimerSerial += 1
         quizCards = []; quizRemaining = []
+        quizAnswerClock.reset(seconds: 0)
         let categories = quizCategory == 0 ? Array(1...8) : [quizCategory]
         quizPool = categories.flatMap { category in
             (quizCatalog[String(category)] ?? [:]).keys.compactMap { key -> QuizCard? in
@@ -79,6 +80,10 @@ extension CourseView {
         guard quizSpreadSize <= (quizHard ? 11 : 10) else { finishQuiz() ; return }
         if quizPool.count < quizSpreadSize { quizPool = quizCatalogForCurrentCategory().shuffled() }
         guard quizPool.count >= quizSpreadSize else { finishQuiz(); return }
+        // Original DAT_0054fcf4 supplies the initial angle; WaitUserEntry
+        // converts the remaining angle to milliseconds at 31 degrees/sec.
+        let coverAngles = [0, 42, 73, 99, 127, 162, 203, 238, 265, 290, 320, 359]
+        quizAnswerClock.reset(seconds: Double(coverAngles[quizSpreadSize] * 1000 / 31) / 1000)
         quizCards = Array(quizPool.prefix(quizSpreadSize))
         quizPool.removeFirst(quizSpreadSize)
         quizRemaining = Set(0..<quizSpreadSize)
@@ -160,22 +165,19 @@ extension CourseView {
 
     func sayQuizTarget() {
         guard quizCards.indices.contains(quizTargetSlot), quizRemaining.contains(quizTargetSlot) else { return }
+        quizAnswerClock.pause()
         quizTimerSerial += 1
         let serial = quizTimerSerial
         gameBusy = true
         gameAudio([quizCards[quizTargetSlot].sound]) {
             self.gameBusy = false
-            if self.quizHard && self.quizTimedMode && !self.gameTesting {
-                // TForm_QuizHard__WaitUserEntry uses
-                // DAT_0054fcf4[spread] * 1000 / 31.  These are the original
-                // table values for the 0...11-card layouts, rather than a
-                // single arbitrary timeout.
-                let coverWidths = [0, 42, 73, 99, 127, 162, 203, 238, 265, 290, 320, 359]
-                let width = coverWidths[min(self.quizSpreadSize, coverWidths.count - 1)]
-                let timeout = Double(width) / 31
+            if self.quizHard && self.quizTimedMode && (!self.gameTesting || self.quizClockTesting) {
+                self.quizAnswerClock.resume()
+                let timeout = self.quizAnswerClock.remaining()
                 self.later(timeout) {
                     guard self.quizTimerSerial == serial, !self.gameBusy, self.quizRemaining.contains(self.quizTargetSlot) else { return }
                     self.quizTimerSerial += 1
+                    self.quizAnswerClock.pause()
                     self.gameBusy = true
                     // Timeout routes through Undeal in the original state
                     // list: discard this spread and proceed to the next one,
@@ -187,6 +189,8 @@ extension CourseView {
     }
 
     func timeoutQuizRound() {
+        quizAnswerClock.pause()
+        quizTimerSerial += 1
         for slot in 1...quizCards.count {
             root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
             root.find("DIBI_Pic\(slot)")?.properties["Visible"] = false
@@ -198,6 +202,7 @@ extension CourseView {
 
     func answerQuiz(_ slot: Int) {
         guard !gameBusy, quizRemaining.contains(slot), quizCards.indices.contains(slot) else { return }
+        quizAnswerClock.pause()
         quizTimerSerial += 1; gameBusy = true
         let card = quizCards[slot]
         if quizHard && !quizTimedMode {
@@ -248,6 +253,7 @@ extension CourseView {
     }
 
     func finishQuiz() {
+        quizAnswerClock.pause()
         quizTimerSerial += 1
         for slot in 1...11 {
             root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false

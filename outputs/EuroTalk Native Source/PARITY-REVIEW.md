@@ -36,6 +36,8 @@
 - Speak Record follows the recovered Record -> Next -> Click cycle; strips survive completion for comparison. 27 strip configurations and a complete four-card playback comparison were checked using fixtures. Live microphone capture is not verified by these tests.
 - Speak/Practice record to staged WAV files. Only successful, decodable audio replaces an existing recording. Cancellation, corrupt audio, valid replacement and temporary-file cleanup were checked with generated audio, without microphone access.
 
+- Hard Quiz now preserves the remaining answer time across repeated prompts and correct/wrong-answer feedback. Recovered WaitUserEntry 005058a0 resumes the current cover angle (+0x554), and WaitUserExit 00505b58 stops its animator; only a new spread restores the budget. The native port previously restarted the full spread timeout on each prompt. The clock uses monotonic uptime and excludes narration/feedback. Original clock artwork animation and exact integer-angle timing remain outstanding.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

@@ -200,6 +200,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     // only after the six-card spread has been completed.
     var quizTimedMode = false
     var quizTimerSerial = 0
+    var quizAnswerClock = QuizAnswerClock()
+    var quizClockTesting = false
     var learnerProfiles: [LearnerProfile] = []
     var learnerStoreWritable = true
     var currentProfileID: String?
@@ -1432,6 +1434,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--quiz-clock-test") {
+                try course.runQuizClockChecks()
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of:"--quiz-finale-test"), args.count > i+1 {
                 try course.runQuizFinaleChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return
