@@ -202,6 +202,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var quizTimerSerial = 0
     var quizAnswerClock = QuizAnswerClock()
     var quizClockTesting = false
+    var quizAdaptiveWeights: [Int: [Int: Int]] = [:]
+    var quizAttemptRecorded = false
     var quizCoverAngle: Double = 0
     var quizPreviewClock = QuizAnswerClock()
     var quizPreviewCounting = false
@@ -1442,6 +1444,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--quiz-learning-test") {
+                try course.runQuizLearningChecks()
+                NSApp.terminate(nil); return
+            }
             if args.contains("--quiz-clock-test") {
                 try course.runQuizClockChecks()
                 NSApp.terminate(nil); return

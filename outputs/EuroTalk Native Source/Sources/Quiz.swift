@@ -51,6 +51,9 @@ extension CourseView {
         quizCards = []; quizRemaining = []
         quizAnswerClock.reset(seconds: 0)
         quizCoverAngle = 0; quizPreviewCounting = false; quizClockHasStarted = false
+        quizAdaptiveWeights = Dictionary(uniqueKeysWithValues: (1...8).map {
+            ($0, restoredAdaptiveWeights(for: Self.quizTopics[$0]))
+        })
         let categories = quizCategory == 0 ? Array(1...8) : [quizCategory]
         quizPool = categories.flatMap { category in
             (quizCatalog[String(category)] ?? [:]).keys.compactMap { key -> QuizCard? in
@@ -79,14 +82,20 @@ extension CourseView {
 
     func startQuizRound() {
         guard quizSpreadSize <= (quizHard ? 11 : 10) else { finishQuiz() ; return }
-        if quizPool.count < quizSpreadSize { quizPool = quizCatalogForCurrentCategory().shuffled() }
+        // StartRoundExit copies the complete catalog anew; QuizChop then
+        // draws by learner weight without replacement within this spread.
+        quizPool = quizCatalogForCurrentCategory()
         guard quizPool.count >= quizSpreadSize else { finishQuiz(); return }
         // Original DAT_0054fcf4 supplies the initial angle; WaitUserEntry
         // converts the remaining angle to milliseconds at 31 degrees/sec.
         quizAnswerClock.reset(seconds: Double(Int(Self.quizCoverAngles[quizSpreadSize]) * 1000 / 31) / 1000)
         quizCoverAngle = 0; quizPreviewCounting = false; quizClockHasStarted = false
-        quizCards = Array(quizPool.prefix(quizSpreadSize))
-        quizPool.removeFirst(quizSpreadSize)
+        quizCards = []
+        for _ in 0..<quizSpreadSize {
+            let weights = quizPool.map { quizWeight($0) }
+            let ticket = Int.random(in: 0..<weights.reduce(0, +))
+            quizCards.append(quizPool.remove(at: Self.quizWeightedIndex(weights, ticket: ticket)))
+        }
         quizRemaining = Set(0..<quizSpreadSize)
         gameQuestion = quizSpreadSize - 1
         for slot in 1...11 {
@@ -163,6 +172,7 @@ extension CourseView {
             return
         }
         quizTargetSlot = target
+        quizAttemptRecorded = false
         sayQuizTarget()
     }
 

@@ -91,7 +91,7 @@ extension CourseView {
             }
    let practiceKey = "TForm_\(topic)Practice"
    let speakKey = "TForm_Speak-\(topic)"
-   let quizCategory = ["Words":1,"Food":2,"Colours":3,"Phrases":4,"Body":5,"Time":6,"Shopping":7,"Countries":8][topic]
+   let quizCategory = Self.quizTopics.firstIndex(of: topic)
    let quizCompleted = quizCategory.map { currentLearner?.bestScores["TForm_QuizEasy-\($0)"] != nil || currentLearner?.bestScores["TForm_QuizHard-\($0)"] != nil } ?? false
    root.find("DIBIS_Light\(topicIndex * 5 + 1)")?.properties["Visible"] = currentLearner?.bestScores[practiceKey] != nil
    root.find("DIBIS_Light\(topicIndex * 5 + 2)")?.properties["Visible"] = currentLearner?.bestScores[speakKey] != nil
@@ -348,6 +348,9 @@ func recordPracticeProgress() {
         // compare against an earlier high score.
         learnerProfiles[index].bestScores[game] = gameScore
         saveAdaptiveWeights(for:section,at:index)
+        if screen == "TForm_QuizEasy" || screen == "TForm_QuizHard" {
+            saveQuizAdaptiveWeights(at: index)
+        }
         learnerProfiles[index].lastUsed = Date()
         saveLearnerProfiles()
     }

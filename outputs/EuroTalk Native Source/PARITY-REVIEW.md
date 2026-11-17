@@ -44,6 +44,8 @@
 
 - Quiz answer reactions now use the original eight-frame 800 ms nod/shake sequences (004fd2b4/004fd214, 0050606c/00505e3c), with Tick/Cross centered on the selected card by the geometry of 004de83c. Score changes follow the reaction rather than preceding it. Answered cards remain on the table: Easy and timed Hard turn successful cards face down (004fd418/005061d0), while memory Hard keeps them face up until Undeal. Memory mistakes turn back down after feedback (00505ed0); selection reveal and answer flips use the original 300 ms duration and arm poses. Initial memory-card turns use 100 ms (0050575c). Full Windows runtime equivalence is not established by these source-driven corrections.
 
+- Quiz now uses learner-weighted draws without replacement within each spread (QuizChop 004fc528; Hard equivalent), resetting its candidate catalog at every StartRoundExit (00505440). Previously it consumed one uniformly shuffled queue across rounds. The first response to each selected target updates that target weight once (+0x539 guard; 00549384/005493c8), using the same bounded learning factors as the lesson games. The original category tables 0054fb74/0054fc4c map category 4 to Body and 5 to Numbers, skipping Phrases. Corrected the main-menu Quiz completion lamps to use that mapping as well. Quiz weights persist under their original lesson categories when the game stops or finishes, so ordinary lessons and Quiz share learning history.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

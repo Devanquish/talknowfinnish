@@ -45,6 +45,7 @@ extension CourseView {
     }
 
     func reactToQuizAnswer(_ slot: Int) {
+        recordQuizAttempt(correct: slot == quizTargetSlot)
         if slot == quizTargetSlot {
             animateQuizReaction(slot, correct: true) {
                 self.gameScore += 1; self.updateQuizScore()
