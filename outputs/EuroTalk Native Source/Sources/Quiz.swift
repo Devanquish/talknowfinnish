@@ -74,7 +74,7 @@ extension CourseView {
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = false }
         root.find("DIBIS_Head")?.properties["ImageIndex"] = 0
         updateQuizScore()
-        later(0.35) { self.startQuizRound() }
+        later(0.5) { self.startQuizRound() }
     }
 
     func startQuizRound() {
@@ -125,15 +125,23 @@ extension CourseView {
         let card = quizCards[slot]
         if let face = quizCatalog[String(card.category)]?[String(card.id)] { replaceAsset(slot+8, face) }
         let back = root.find("DIBIS_Card\(slot+1)")
-        back?.properties["ImageIndex"] = slot*3+2
+        back?.properties["ImageIndex"] = slot*3
         back?.properties["Visible"] = true
-        root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = true
+        root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = false
+        setQuizArm(slot, extended: true)
         needsDisplay = true
-        gameAudio([card.sound]) {
+        // DealCardEntry animates the three card frames over 300 ms.
+        later(0.15) { back?.properties["ImageIndex"] = slot*3+1; self.needsDisplay = true }
+        later(0.3) {
+            back?.properties["ImageIndex"] = slot*3+2
+            self.root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = true
+            self.setQuizArm(slot, extended: false)
             self.quizCoverAngle = Self.quizCoverAngles[slot+1]
             self.root.find("DIBIS_Num\(slot+1)")?.properties["Visible"] = true
             self.needsDisplay = true
-            self.later(0.25) { self.dealQuizCard(slot+1) }
+            // Easy enters SayWord; Hard enters a silent 300 ms Deal2.
+            if self.quizHard { self.later(0.3) { self.dealQuizCard(slot+1) } }
+            else { self.gameAudio([card.sound]) { self.dealQuizCard(slot+1) } }
         }
     }
 
@@ -152,20 +160,7 @@ extension CourseView {
         // The last card is not asked: spreads 2...10 yield 45 points in
         // Easy, and spreads 2...11 yield 55 in Hard.
         guard quizRemaining.count > 1, let target = quizRemaining.randomElement() else {
-            later(0.4) {
-                for slot in 1...self.quizCards.count {
-                    self.root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
-                    self.root.find("DIBI_Pic\(slot)")?.properties["Visible"] = false
-                }
-                self.quizSpreadSize += 1
-                // TForm_QuizHard changes from memory to timed play between
-                // the six- and seven-card spreads (ChangeGameEntry).
-                if self.quizHard && self.quizSpreadSize == 7 {
-                    self.quizTimedMode = true
-                    self.gameAudio(["dingding.wav"]) { self.startQuizRound() }
-                }
-                else { self.startQuizRound() }
-            }
+            beginQuizUndeal()
             return
         }
         quizTargetSlot = target
@@ -199,15 +194,7 @@ extension CourseView {
     }
 
     func timeoutQuizRound() {
-        quizAnswerClock.pause()
-        quizTimerSerial += 1
-        for slot in 1...quizCards.count {
-            root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
-            root.find("DIBI_Pic\(slot)")?.properties["Visible"] = false
-        }
-        quizRemaining = []
-        quizSpreadSize += 1
-        later(0.35) { self.startQuizRound() }
+        beginQuizUndeal()
     }
 
     func answerQuiz(_ slot: Int) {

@@ -44,7 +44,7 @@ extension CourseView {
         let beforeRepeat = quizAnswerClock.remaining()
         sayQuizTarget()
         try require(quizAnswerClock.remaining() <= beforeRepeat, "Repeat replenished the timer")
-        wait(0.25)
+        wait(0.9)
         try require(quizSpreadSize == 8 && quizRemaining.isEmpty, "Timeout must advance exactly one spread")
         gameGeneration += 1 // Cancel scheduled next deal.
         wait(0.1)
@@ -65,6 +65,33 @@ extension CourseView {
             try require(gameScore == (correct ? 3 : 1), "Answer score changed incorrectly")
             quizAnswerClock.pause(); quizTimerSerial += 1
         }
+        for hard in [false, true] {
+            show(hard ? "TForm_QuizHard" : "TForm_QuizEasy")
+            gameGeneration += 1
+            quizSpreadSize = 3; quizCards = Array(quizPool.prefix(3))
+            quizCoverAngle = Self.quizCoverAngles[3]
+            for slot in 1...3 {
+                root.find("DIBIS_Card\(slot)")?.properties["Visible"] = true
+                root.find("DIBI_Pic\(slot)")?.properties["Visible"] = true
+                root.find("DIBIS_Num\(slot)")?.properties["Visible"] = true
+            }
+            beginQuizUndeal()
+            try require(root.find("DIBIS_RArm")?.number("ImageIndex") == 1,
+                        "First card uses original right-arm pose")
+            wait(0.12)
+            try require(root.find("DIBIS_Card1")?.visible == false && root.find("DIBIS_Card2")?.visible == true,
+                        "Cards must be removed sequentially")
+            try require(root.find("DIBIS_Num3")?.visible == false && root.find("DIBIS_Num2")?.visible == true,
+                        "Dealt-card counter must decrease sequentially")
+            try require(quizCoverAngle == Self.quizCoverAngles[hard ? 3 : 2],
+                        "Only Easy cover follows the decreasing dealt count")
+            wait(0.52)
+            try require(quizSpreadSize == 4 && root.find("DIBIS_Num1")?.visible == false,
+                        "Undeal must finish before starting the next spread")
+            try exportSnapshot(to: folder.appendingPathComponent(hard ? "hard-undealt.png" : "easy-undealt.png").path)
+            gameGeneration += 1
+        }
         print("Quiz clock checks passed: repeat, correct/wrong feedback, shared budget, timeout and stale callbacks.")
+        print("Quiz undeal checks passed: original arm pose, ordered removal, number counter and Easy cover.")
     }
 }

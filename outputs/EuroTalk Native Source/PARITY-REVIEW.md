@@ -40,6 +40,8 @@
 
 - Restored the Hard Quiz cover display using the original Cover bitmap with a transparent elliptical sector from 00504fbc. The exposed sector grows after each dealt card (00505638), shrinks over spread-size seconds in the memory phase (00505710), and follows the shared answer budget in the timed phase. Number markers now appear after each card rather than all at round start; both Easy 004fcd3c/004fca70 and Hard 00505638/00505354 use this progression. The original routine overwrites the design-time PartCover bitmap and clears the sector to its white transparency key, exposing the scene underneath. This does not establish original Windows pixel parity.
 
+- Restored the Easy Quiz cover using the same verified angle table (0054fc1c) and transparent-sector routine 004fc6f0. Dealing now uses the original 300 ms card reveal; Easy then enters SayWord (004fcdac/004fcdb8), while Hard uses silent 300 ms Deal2 (005056a8). Both games apply original per-slot arm sides/poses from 0054fbc0/0054fbec and 0054fc98/0054fcc4. Undeal now removes cards and number markers sequentially; Easy updates its cover after each removal (004fd5ac), Hard preserves its remaining angle (00506388). The native undeal currently splits Duration=100/ExtraTime=100 into two 100 ms phases; exact original ExtraTime scheduling is still unverified.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

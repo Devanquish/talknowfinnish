@@ -568,7 +568,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                             sourceRect = NSRect(x: 0, y: max(0,CGFloat(rep.pixelsHigh)-h-CGFloat(screen == "TForm_Language" ? languageScrollRow * 30 : 0)),
                                                 width: CGFloat(rep.pixelsWide), height: h)
                         } else { sourceRect = .zero }
-                        if node.name == "DIBI_Cover", screen == "TForm_QuizHard" {
+                        if node.name == "DIBI_Cover", ["TForm_QuizHard", "TForm_QuizEasy"].contains(screen) {
                             drawQuizClock(frame: spriteFrame)
                         } else {
                             sprite.draw(in: spriteFrame, from: sourceRect, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
