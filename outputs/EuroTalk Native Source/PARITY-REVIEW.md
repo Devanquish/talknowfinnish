@@ -50,6 +50,9 @@
 
 - Help and Delete dialogs now use native buttons backed by the original four-frame strips, including hover and disabled artwork. Delete previously reacted to any mouse-up inside the drawn rectangle; it now uses normal press/release tracking and exposes named native controls to Accessibility. Escape cancellation, the original 250 ms lid delay and duplicate-action guard are retained. Static review of the 30 constant-valued original HelpClick handlers found no help-page mismatch; both Time levels intentionally request page 30.
 
+- Restored the reachable StartNew export launcher: FUN_0054224c shows the upper promotion/button when the language list is hidden and the lower pair when it is visible. Export now retains the Start backdrop and draws its 403x119 popup at (282,514), matching 00542344, rather than rendering it at the upper-left of a black full-screen canvas. The backdrop is darkened by the original BlackMask opacity 153/255 and excluded from hit testing. A focused route/snapshot check verified launch, three popup hit targets, placement and return.
+- Cross-section diagnostic review loaded 77 forms and checked 275 study items with 550 decoded recordings; representative first/last lesson screens were inspected. This provides route/content evidence, not proof of original runtime parity.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

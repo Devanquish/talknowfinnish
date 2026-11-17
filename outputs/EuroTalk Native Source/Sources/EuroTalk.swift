@@ -232,6 +232,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var speakRecordingPass = false
     var speakHasRecordingPass = false
     var audioExportCancellation: AudioExportCancellation?
+    var audioExportBackdrop: Element?
+    var audioExportBackdropLists: [String: [Any]] = [:]
     var nameEntry: NSTextField?
     var nameListOffset = 0
     var nameSelectedIndex: Int?
@@ -334,6 +336,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
+        if name == "TForm_iPod" { captureAudioExportBackdrop() }
+        else { audioExportBackdrop = nil; audioExportBackdropLists = [:] }
         // Every original game form writes its current score from
         // EtStateList1Stop.  Leaving mid-round therefore updates Records and
         // Award too; finalization may write the same value again harmlessly.
@@ -355,6 +359,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if name.hasSuffix("Practice") { section = name.replacingOccurrences(of:"TForm_",with:"").replacingOccurrences(of:"Practice",with:"") }
         root = Element(raw)
         lists = raw["imageLists"] as? [String: [Any]] ?? [:]
+        if name == "TForm_StartNew" { configureStartExportControls(root) }
+        if name == "TForm_iPod" {
+            // StartNew DIBBS_iPodClick places the original 403x119 popup at
+            // parent-client coordinates (0x11a, 0x202).
+            root.find("DIBImageContainer1")?.properties["Left"] = 282
+            root.find("DIBImageContainer1")?.properties["Top"] = 514
+        }
         hovered = nil; pressed = nil
         if name == "TForm_Menu" {
             root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? "Ученик"
@@ -429,6 +440,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         transform.scale(by: canvasScale); transform.concat()
         NSRect(x: 0, y: 0, width: 1024, height: 768).clip()
         hitRegions.removeAll()
+        if screen == "TForm_iPod" { renderAudioExportBackdrop() }
         if screen == "TForm_Speak" { updateSpeakAnimation() }
         if screen.hasSuffix("Practice") { updatePracticeRecordingAnimation() }
         render(root, offset: .zero, isRoot: true)
@@ -1444,6 +1456,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of: "--export-layout-test"), args.count > i+1 {
+                try course.runExportLayoutChecks(to: URL(fileURLWithPath: args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if args.contains("--modal-button-test") {
                 try course.runModalButtonChecks()
                 NSApp.terminate(nil); return
