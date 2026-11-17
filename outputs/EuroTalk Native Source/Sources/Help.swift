@@ -53,19 +53,11 @@ extension CourseView {
               let entries = imageLists["DIBVIL_Help"], entries.count >= 2,
               let bg = entries[0]["file"] as? String, let exit = entries[1]["file"] as? String,
               let background = NSImage(contentsOf: resources.appendingPathComponent("assets/" + bg)),
-              let strip = NSImage(contentsOf: resources.appendingPathComponent("assets/" + exit)),
-              let cg = strip.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
+              let strip = NSImage(contentsOf: resources.appendingPathComponent("assets/" + exit)) else {
             notice("Оригинальная справка для этого раздела ещё не перенесена."); return
         }
         let view = OriginalHelpView(background: background, content: content)
-        let button = NSButton(frame: NSRect(x: 205, y: 326, width: 48, height: 50))
-        button.isBordered = false; button.title = ""; button.setButtonType(.momentaryChange)
-        if let crop = cg.cropping(to: CGRect(x: 0, y: 0, width: 48, height: 50)) {
-            button.image = NSImage(cgImage: crop, size: NSSize(width: 48, height: 50))
-        }
-        if let crop = cg.cropping(to: CGRect(x: 96, y: 0, width: 48, height: 50)) {
-            button.alternateImage = NSImage(cgImage: crop, size: NSSize(width: 48, height: 50))
-        }
+        let button = OriginalStripButton(frame: NSRect(x: 205, y: 326, width: 48, height: 50), strip: strip)
         button.setAccessibilityLabel("Закрыть справку")
         button.target = self; button.action = #selector(closeOriginalHelp)
         button.keyEquivalent = "\u{1b}"

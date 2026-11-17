@@ -48,6 +48,8 @@
 
 - Removed the screen-entry rewrite of Quiz category 0 to category 1. Original QuizMenu handlers 0050f594/0050f5d4 pass the button Tag unchanged; the ninth button has default Tag 0 and uses the all-topics icon. The mixed route now includes all eight Quiz topics and stores/displays results under category 0 rather than overwriting First Words results.
 
+- Help and Delete dialogs now use native buttons backed by the original four-frame strips, including hover and disabled artwork. Delete previously reacted to any mouse-up inside the drawn rectangle; it now uses normal press/release tracking and exposes named native controls to Accessibility. Escape cancellation, the original 250 ms lid delay and duplicate-action guard are retained. Static review of the 30 constant-valued original HelpClick handlers found no help-page mismatch; both Time levels intentionally request page 30.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

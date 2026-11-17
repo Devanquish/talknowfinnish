@@ -18,6 +18,15 @@ final class OriginalDeleteDialogView: NSView {
         self.background = background; self.lid = lid; self.tick = tick; self.cross = cross
         self.completion = completion
         super.init(frame: NSRect(x:0,y:0,width:244,height:206))
+        let confirm = OriginalStripButton(frame: NSRect(x:109,y:128,width:52,height:53), strip: tick)
+        confirm.setAccessibilityLabel("Удалить ученика")
+        confirm.target = self; confirm.action = #selector(confirmDeletion)
+        addSubview(confirm)
+        let cancel = OriginalStripButton(frame: NSRect(x:164,y:128,width:52,height:53), strip: cross)
+        cancel.setAccessibilityLabel("Отмена удаления")
+        cancel.target = self; cancel.action = #selector(cancelDeletion)
+        cancel.keyEquivalent = "\u{1b}"
+        addSubview(cancel)
     }
     required init?(coder: NSCoder) { fatalError("Not used") }
     override func cancelOperation(_ sender:Any?) {
@@ -28,22 +37,17 @@ final class OriginalDeleteDialogView: NSView {
     override func draw(_ dirtyRect: NSRect) {
         background.draw(in:bounds,from:.zero,operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
         lid.draw(in:NSRect(x:35,y:36,width:66,height:69),from:NSRect(x:lidOpen ? 66 : 0,y:0,width:66,height:69),operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
-        tick.draw(in:NSRect(x:109,y:128,width:52,height:53),from:NSRect(x:0,y:0,width:52,height:53),operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
-        cross.draw(in:NSRect(x:164,y:128,width:52,height:53),from:NSRect(x:0,y:0,width:52,height:53),operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
     }
 
-    override func mouseUp(with event: NSEvent) {
+    @objc func confirmDeletion() {
         guard !resolved else { return }
-        let point = convert(event.locationInWindow,from:nil)
-        if NSRect(x:109,y:128,width:52,height:53).contains(point) {
             // TDeleteDlg_DIBBS_TickClick opens the lid, repaints, waits 250
             // ms, then returns the affirmative modal result.
             resolved = true; lidOpen = true; needsDisplay = true
+            for button in subviews.compactMap({ $0 as? NSButton }) { button.isEnabled = false }
             DispatchQueue.main.asyncAfter(deadline:.now()+0.25) { [completion] in completion(true) }
-        } else if NSRect(x:164,y:128,width:52,height:53).contains(point) {
-            resolved = true; completion(false)
-        }
     }
+    @objc func cancelDeletion() { cancelOperation(nil) }
 
     override func keyDown(with event: NSEvent) {
         if event.keyCode == 53 { cancelOperation(nil) }
