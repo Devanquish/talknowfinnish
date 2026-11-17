@@ -1456,6 +1456,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--language-greeting-test") {
+                try course.runLanguageGreetingChecks()
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of: "--export-layout-test"), args.count > i+1 {
                 try course.runExportLayoutChecks(to: URL(fileURLWithPath: args[i+1]))
                 NSApp.terminate(nil); return

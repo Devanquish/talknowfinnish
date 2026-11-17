@@ -10,7 +10,7 @@
 
 ## Confirmed incomplete behavior
 
-- Language chooser now displays the original bitmap rows, supports held-arrow scrolling, preserves selection and switches source-language artwork/help/instruction audio. English/Russian rendering and unchanged Finnish target artwork were checked. Resource presence audit found 106 complete source sets; IDs 77, 106, 108 and 126 lack some referenced original images. The original availability/fallback policy for those four sets still needs verification.
+- Language chooser now displays the original bitmap rows, supports held-arrow scrolling, preserves selection and switches source-language artwork/help/instruction audio. English/Russian rendering and unchanged Finnish target artwork were checked. Resource presence audit found 106 complete source sets; IDs 77, 106, 108 and 126 lack some referenced original images. The original chooser availability check (00548000 -> 004de01c) checks the source folder, so those four partial sets remain selectable. Original per-file image fallback behavior still needs verification.
 - Runtime comparison against the original Windows executable has not been performed in the current environment. Form-name references and file counts do not prove parity.
 
 ## Additional verified corrections
@@ -52,6 +52,8 @@
 
 - Restored the reachable StartNew export launcher: FUN_0054224c shows the upper promotion/button when the language list is hidden and the lower pair when it is visible. Export now retains the Start backdrop and draws its 403x119 popup at (282,514), matching 00542344, rather than rendering it at the upper-left of a black full-screen canvas. The backdrop is darkened by the original BlackMask opacity 153/255 and excluded from hit testing. A focused route/snapshot check verified launch, three popup hit targets, placement and return.
 - Cross-section diagnostic review loaded 77 forms and checked 275 study items with 550 decoded recordings; representative first/last lesson screens were inspected. This provides route/content evidence, not proof of original runtime parity.
+
+- Restored the language-selection greeting from 005073ac: morning before local 12:00, afternoon until 18:00, evening thereafter. Confirmed the EXE Single constants 0.5/0.75 and suffixes m/a/e directly. A changed chooser row uses that language’s original general/aif recording, preferring .aif then .mp3; absent greetings remain silent rather than playing Russian. Selecting the same row does not restart playback, and navigation stops the greeting through the shared audio lifecycle.
 
 ## Verification limits
 

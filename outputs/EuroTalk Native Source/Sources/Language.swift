@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 
 extension CourseView {
     var installedSourceIDs: [Int] {
@@ -56,7 +57,29 @@ extension CourseView {
         guard lastClickPoint.y >= 392, lastClickPoint.y < 605 else { return }
         let row = languageScrollRow + Int((lastClickPoint.y - 392) / 30)
         guard installedSourceIDs.indices.contains(row) else { return }
+        let previous = selectedSourceLanguage
         selectSourceLanguage(installedSourceIDs[row])
+        if selectedSourceLanguage != previous { playLanguageGreeting() }
+    }
+    static func greetingSuffix(secondsSinceMidnight: Int) -> String {
+        // FUN_005073ac compares local Time with Single constants 0.5/0.75.
+        secondsSinceMidnight < 12*3600 ? "m" : (secondsSinceMidnight < 18*3600 ? "a" : "e")
+    }
+    func sourceGreetingURL(for id: Int, at date: Date = Date()) -> URL? {
+        let parts = Calendar.current.dateComponents([.hour, .minute, .second], from: date)
+        let seconds = (parts.hour ?? 0)*3600 + (parts.minute ?? 0)*60 + (parts.second ?? 0)
+        let stem = "\(id)g" + Self.greetingSuffix(secondsSinceMidnight: seconds)
+        let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(id)source/general/aif")
+        // Original prefers AIFF, then MP3, and stays silent if neither exists.
+        return ["aif", "mp3"].map { folder.appendingPathComponent(stem + "." + $0) }
+            .first { FileManager.default.fileExists(atPath: $0.path) }
+    }
+    func playLanguageGreeting() {
+        stopCourseAudio()
+        guard let url = sourceGreetingURL(for: selectedSourceLanguage),
+              let player = try? AVAudioPlayer(contentsOf: url) else { return }
+        audio = player; player.volume = courseVolume; player.delegate = self
+        if !diagnosticLaunch { _ = player.play() }
     }
     func selectSourceLanguage(_ id:Int) {
         guard id != selectedSourceLanguage else { return }
