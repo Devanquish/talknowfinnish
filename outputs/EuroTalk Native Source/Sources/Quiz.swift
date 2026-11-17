@@ -50,6 +50,7 @@ extension CourseView {
         gameQuestion = 0; gameScore = 0; gameBusy = true; quizTimerSerial += 1
         quizCards = []; quizRemaining = []
         quizAnswerClock.reset(seconds: 0)
+        quizCoverAngle = 0; quizPreviewCounting = false; quizClockHasStarted = false
         let categories = quizCategory == 0 ? Array(1...8) : [quizCategory]
         quizPool = categories.flatMap { category in
             (quizCatalog[String(category)] ?? [:]).keys.compactMap { key -> QuizCard? in
@@ -82,8 +83,8 @@ extension CourseView {
         guard quizPool.count >= quizSpreadSize else { finishQuiz(); return }
         // Original DAT_0054fcf4 supplies the initial angle; WaitUserEntry
         // converts the remaining angle to milliseconds at 31 degrees/sec.
-        let coverAngles = [0, 42, 73, 99, 127, 162, 203, 238, 265, 290, 320, 359]
-        quizAnswerClock.reset(seconds: Double(coverAngles[quizSpreadSize] * 1000 / 31) / 1000)
+        quizAnswerClock.reset(seconds: Double(Int(Self.quizCoverAngles[quizSpreadSize]) * 1000 / 31) / 1000)
+        quizCoverAngle = 0; quizPreviewCounting = false; quizClockHasStarted = false
         quizCards = Array(quizPool.prefix(quizSpreadSize))
         quizPool.removeFirst(quizSpreadSize)
         quizRemaining = Set(0..<quizSpreadSize)
@@ -91,7 +92,7 @@ extension CourseView {
         for slot in 1...11 {
             root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
             root.find("DIBI_Pic\(slot)")?.properties["Visible"] = false
-            root.find("DIBIS_Num\(slot)")?.properties["Visible"] = slot <= quizSpreadSize
+            root.find("DIBIS_Num\(slot)")?.properties["Visible"] = false
             root.find("DIBIS_Num\(slot)")?.properties["ImageIndex"] = slot - 1
         }
         gameBusy = true; needsDisplay = true
@@ -115,6 +116,8 @@ extension CourseView {
             // source state list enters StartSpread directly and cards remain
             // visible while the answer timer runs.
             if quizHard && !quizTimedMode {
+                quizPreviewClock.reset(seconds: Double(quizSpreadSize))
+                quizPreviewClock.resume(); quizPreviewCounting = true
                 later(Double(quizSpreadSize)) { self.turnQuizCards(0) }
             } else { chooseQuizTarget() }
             return
@@ -126,10 +129,16 @@ extension CourseView {
         back?.properties["Visible"] = true
         root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = true
         needsDisplay = true
-        gameAudio([card.sound]) { self.later(0.25) { self.dealQuizCard(slot+1) } }
+        gameAudio([card.sound]) {
+            self.quizCoverAngle = Self.quizCoverAngles[slot+1]
+            self.root.find("DIBIS_Num\(slot+1)")?.properties["Visible"] = true
+            self.needsDisplay = true
+            self.later(0.25) { self.dealQuizCard(slot+1) }
+        }
     }
 
     func turnQuizCards(_ slot: Int) {
+        if slot == 0 { quizPreviewCounting = false; quizCoverAngle = 0 }
         guard slot < quizCards.count else { chooseQuizTarget(); return }
         root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = false
         root.find("DIBIS_Card\(slot+1)")?.properties["ImageIndex"] = slot*3
@@ -173,6 +182,7 @@ extension CourseView {
             self.gameBusy = false
             if self.quizHard && self.quizTimedMode && (!self.gameTesting || self.quizClockTesting) {
                 self.quizAnswerClock.resume()
+                self.quizClockHasStarted = true
                 let timeout = self.quizAnswerClock.remaining()
                 self.later(timeout) {
                     guard self.quizTimerSerial == serial, !self.gameBusy, self.quizRemaining.contains(self.quizTargetSlot) else { return }

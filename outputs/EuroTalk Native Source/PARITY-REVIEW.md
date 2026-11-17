@@ -36,7 +36,9 @@
 - Speak Record follows the recovered Record -> Next -> Click cycle; strips survive completion for comparison. 27 strip configurations and a complete four-card playback comparison were checked using fixtures. Live microphone capture is not verified by these tests.
 - Speak/Practice record to staged WAV files. Only successful, decodable audio replaces an existing recording. Cancellation, corrupt audio, valid replacement and temporary-file cleanup were checked with generated audio, without microphone access.
 
-- Hard Quiz now preserves the remaining answer time across repeated prompts and correct/wrong-answer feedback. Recovered WaitUserEntry 005058a0 resumes the current cover angle (+0x554), and WaitUserExit 00505b58 stops its animator; only a new spread restores the budget. The native port previously restarted the full spread timeout on each prompt. The clock uses monotonic uptime and excludes narration/feedback. Original clock artwork animation and exact integer-angle timing remain outstanding.
+- Hard Quiz now preserves the remaining answer time across repeated prompts and correct/wrong-answer feedback. Recovered WaitUserEntry 005058a0 resumes the current cover angle (+0x554), and WaitUserExit 00505b58 stops its animator; only a new spread restores the budget. The native port previously restarted the full spread timeout on each prompt. The clock uses monotonic uptime and excludes narration/feedback. Exact integer-angle timing remains unverified.
+
+- Restored the Hard Quiz cover display using the original Cover bitmap with a transparent elliptical sector from 00504fbc. The exposed sector grows after each dealt card (00505638), shrinks over spread-size seconds in the memory phase (00505710), and follows the shared answer budget in the timed phase. Number markers now appear after each card rather than all at round start; both Easy 004fcd3c/004fca70 and Hard 00505638/00505354 use this progression. The original routine overwrites the design-time PartCover bitmap and clears the sector to its white transparency key, exposing the scene underneath. This does not establish original Windows pixel parity.
 
 ## Verification limits
 

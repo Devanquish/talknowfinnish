@@ -24,6 +24,18 @@ extension CourseView {
         show("TForm_QuizHard")
         gameGeneration += 1 // Cancel the automatic initial deal.
         defer { gameGeneration += 1; quizClockTesting = false; gameTesting = false }
+        let folder = URL(fileURLWithPath: "/tmp/eurotalk-clock-art")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for angle in [0.0, 90, 180, 359] {
+            quizCoverAngle = angle
+            try exportSnapshot(to: folder.appendingPathComponent("angle-\(Int(angle)).png").path)
+        }
+        quizSpreadSize = 4; quizCoverAngle = Self.quizCoverAngles[4]
+        quizPreviewClock.reset(seconds: 4); quizPreviewCounting = true
+        try require(displayedQuizCoverAngle == 127, "Memory preview begins at the dealt-card angle")
+        quizPreviewClock.reset(seconds: 2)
+        try require(displayedQuizCoverAngle == 63.5, "Memory preview uses the full spread duration")
+        quizPreviewCounting = false
         quizTimedMode = true; quizSpreadSize = 7
         quizCards = Array(quizPool.prefix(3)); quizRemaining = [0, 1, 2]
         quizTargetSlot = 0; quizAnswerClock.reset(seconds: 0.3)

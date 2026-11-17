@@ -202,6 +202,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var quizTimerSerial = 0
     var quizAnswerClock = QuizAnswerClock()
     var quizClockTesting = false
+    var quizCoverAngle: Double = 0
+    var quizPreviewClock = QuizAnswerClock()
+    var quizPreviewCounting = false
+    var quizClockHasStarted = false
     var learnerProfiles: [LearnerProfile] = []
     var learnerStoreWritable = true
     var currentProfileID: String?
@@ -564,7 +568,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                             sourceRect = NSRect(x: 0, y: max(0,CGFloat(rep.pixelsHigh)-h-CGFloat(screen == "TForm_Language" ? languageScrollRow * 30 : 0)),
                                                 width: CGFloat(rep.pixelsWide), height: h)
                         } else { sourceRect = .zero }
-                        sprite.draw(in: spriteFrame, from: sourceRect, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
+                        if node.name == "DIBI_Cover", screen == "TForm_QuizHard" {
+                            drawQuizClock(frame: spriteFrame)
+                        } else {
+                            sprite.draw(in: spriteFrame, from: sourceRect, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
+                        }
                         if node.name == "DIBI_Score" && isNativeGame {
                             let text = String(gameScore)
                             let font = NSFont(name: "Arial", size: 128)!
