@@ -396,8 +396,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if name == "TForm_TimeHard" { startTimeHard() }
         if name == "TForm_BodyEasy" { startBodyEasy() }
         if name == "TForm_ShoppingEasy" { startShoppingEasy() }
-        if name == "TForm_QuizEasy" { if quizCategory == 0 { quizCategory = 1 }; startQuiz(hard: false) }
-        if name == "TForm_QuizHard" { if quizCategory == 0 { quizCategory = 1 }; startQuiz(hard: true) }
+        if name == "TForm_QuizEasy" { startQuiz(hard: false) }
+        if name == "TForm_QuizHard" { startQuiz(hard: true) }
         if name == "TForm_Actor" { configureActorScreen() }
         if name == "TForm_Speak" { startSpeak() }
         if name == "TForm_Award" { configureAwardScreen() }
@@ -1444,6 +1444,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--quiz-menu-test") {
+                try course.runQuizMenuChecks()
+                NSApp.terminate(nil); return
+            }
             if args.contains("--quiz-learning-test") {
                 try course.runQuizLearningChecks()
                 NSApp.terminate(nil); return

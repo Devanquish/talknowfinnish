@@ -46,6 +46,8 @@
 
 - Quiz now uses learner-weighted draws without replacement within each spread (QuizChop 004fc528; Hard equivalent), resetting its candidate catalog at every StartRoundExit (00505440). Previously it consumed one uniformly shuffled queue across rounds. The first response to each selected target updates that target weight once (+0x539 guard; 00549384/005493c8), using the same bounded learning factors as the lesson games. The original category tables 0054fb74/0054fc4c map category 4 to Body and 5 to Numbers, skipping Phrases. Corrected the main-menu Quiz completion lamps to use that mapping as well. Quiz weights persist under their original lesson categories when the game stops or finishes, so ordinary lessons and Quiz share learning history.
 
+- Removed the screen-entry rewrite of Quiz category 0 to category 1. Original QuizMenu handlers 0050f594/0050f5d4 pass the button Tag unchanged; the ninth button has default Tag 0 and uses the all-topics icon. The mixed route now includes all eight Quiz topics and stores/displays results under category 0 rather than overwriting First Words results.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.
