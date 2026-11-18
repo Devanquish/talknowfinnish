@@ -44,14 +44,16 @@ extension CourseView {
     func renderInstalledLanguage() {
         // Original flags bitmap includes the language names.
     }
-    func sourceInstructionAudio(_ name:String) -> URL {
-        guard selectedSourceLanguage != 7, name.hasPrefix("7") else {
+    func sourceInstructionAudio(_ name:String) -> URL? {
+        guard name.hasPrefix("7") else {
             return resources.appendingPathComponent("audio/" + name)
         }
         let localized = String(selectedSourceLanguage) + name.dropFirst()
         let base = resources.appendingPathComponent("Original Disc Data/data/sources/\(selectedSourceLanguage)source/general/aif")
-        let path = base.appendingPathComponent(localized)
-        return FileManager.default.fileExists(atPath:path.path) ? path : resources.appendingPathComponent("audio/" + name)
+        let stem = (localized as NSString).deletingPathExtension
+        // 0050daa8 / 00507d9c: prefer AIFF, then MP3, otherwise silence.
+        return ["aif","mp3"].map { base.appendingPathComponent(stem + "." + $0) }
+            .first { FileManager.default.fileExists(atPath:$0.path) }
     }
     func selectLanguageRow() {
         guard lastClickPoint.y >= 392, lastClickPoint.y < 605 else { return }

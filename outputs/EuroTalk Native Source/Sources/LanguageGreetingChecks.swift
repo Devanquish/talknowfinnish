@@ -34,6 +34,32 @@ extension CourseView {
         try require(audio === firstPlayer, "Repeated selection must not restart greeting")
         show("TForm_Menu")
         try require(audio == nil, "Leaving the chooser stops its greeting")
+        for id in [2,7] {
+            selectSourceLanguage(id)
+            for number in 1...3 {
+                guard let url = sourceInstructionAudio("7help\(number).mp3") else {
+                    throw NSError(domain:"LanguageGreetingCheck",code:3)
+                }
+                try require(url.lastPathComponent == "\(id)help\(number).mp3", "Instruction belongs to selected language")
+                let player = try AVAudioPlayer(contentsOf:url)
+                try require(player.duration > 0,"Original instruction decodes")
+            }
+        }
+        selectSourceLanguage(60)
+        for number in 1...3 {
+            try require(sourceInstructionAudio("7help\(number).mp3") == nil,"Missing instructions must not use Russian")
+        }
+        stopCourseAudio()
+        var continued = false
+        audioQueue = ["7help1.mp3","7help2.mp3"]
+        audioCompletion = { continued = true }
+        playNextAudio()
+        try require(audio == nil && audioQueue.isEmpty && continued,"Silent missing instructions still complete their queue")
+        selectSourceLanguage(153)
+        try require(sourceInstructionAudio("7help2.mp3") == nil && sourceInstructionAudio("7help3.mp3") != nil,
+                    "Missing instruction does not suppress other available recordings")
+        selectSourceLanguage(7)
+        print("Instruction checks passed: six original recordings decoded; absent language 60 and partial language 153 remain silent without Russian fallback.")
         print("Language greeting checks passed: noon/evening boundaries, six original recordings, selection, repeat guard, missing-file silence and navigation cancellation. Physical playback was not exercised.")
     }
 }

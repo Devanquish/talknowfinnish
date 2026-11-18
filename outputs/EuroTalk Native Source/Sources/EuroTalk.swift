@@ -753,7 +753,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         default: return
         }
         guard !coursePreferences.bool(forKey:preference), audioCompletion == nil, audio?.isPlaying != true,
-              FileManager.default.fileExists(atPath:sourceInstructionAudio(recording).path) else { return }
+              let recordingURL = sourceInstructionAudio(recording),
+              FileManager.default.fileExists(atPath:recordingURL.path) else { return }
         stopCourseAudio()
         let generation = audioGeneration
         audioQueue = [recording]
@@ -1193,7 +1194,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         do {
             let name = audioQueue.removeFirst()
-            audio = try AVAudioPlayer(contentsOf: sourceInstructionAudio(name))
+            guard let url = sourceInstructionAudio(name) else {
+                // A missing source-language instruction is silent in the
+                // original. Continue the queue without substituting Russian.
+                playNextAudio(); return
+            }
+            audio = try AVAudioPlayer(contentsOf: url)
             audio?.volume = courseVolume
             if let previous = speakingVoice { actors[previous]?.set("Idle") }
             let voice = String(name.prefix(1)); speakingVoice = actors[voice] == nil ? nil : voice

@@ -61,6 +61,9 @@
 
 - Shared game-exit review passed all 20 section/difficulty menu-entry and quit routes, score-key persistence, audio cleanup and cancellation of stale callbacks. See GAME-EXIT-REVIEW.md for the 16 original Stop handlers and the outstanding original exit timing/interrupt-policy question.
 
+- Removed Russian fallback for missing source-language instruction recordings. Original helpers 0050daa8 and 00507d9c check AIFF then MP3 and do nothing when both are absent. The disc lacks all three help recordings in source 60 and help2 in source 153. Native playback now preserves silence and continues pending audio completion.
+- Image-import exception evidence: the handler at 00499d84 raises `Import of %s failed. %s` (string at 00499ea8), rather than loading a Russian substitute. Caller-level recovery and preservation of previously loaded artwork still require verification before changing image fallback behavior.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.
