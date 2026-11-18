@@ -65,6 +65,7 @@ extension CourseView {
     }
     func answerColoursEasy(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot) else { return }
+        gameHasAnswered = true
         gameBusy = true
         let chosen = gameChoices[slot], correct = chosen == gameAnswer
         if firstAttempt {

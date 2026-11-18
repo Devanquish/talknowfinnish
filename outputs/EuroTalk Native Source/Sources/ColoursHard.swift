@@ -39,6 +39,7 @@ extension CourseView {
     func answerColoursHard(_ choice: Int) {
         guard !gameBusy, gameQuestion < gameOrder.count, (1...12).contains(choice),
               let button = root.find("DIBButton\(choice)") else { return }
+        gameHasAnswered = true
         gameBusy = true
         let correct = choice == gameAnswer
         if firstAttempt {

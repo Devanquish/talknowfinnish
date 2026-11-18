@@ -76,6 +76,7 @@ extension CourseView {
     func answerCountriesEasy(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot),
               let choice = root.find("DIBI_Flag\(slot+1)") else { return }
+        gameHasAnswered = true
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         if firstAttempt {

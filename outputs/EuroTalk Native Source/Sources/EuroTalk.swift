@@ -204,7 +204,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var quizClockTesting = false
     var quizAdaptiveWeights: [Int: [Int: Int]] = [:]
     var quizAttemptRecorded = false
-    var quizHasAnswered = false
+    var gameHasAnswered = false
     var quizCoverAngle: Double = 0
     var quizPreviewClock = QuizAnswerClock()
     var quizPreviewCounting = false
@@ -359,6 +359,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
         globeStarted = nil; globeCue = nil
         screen = name
+        gameHasAnswered = false
         if name.hasSuffix("Practice") { section = name.replacingOccurrences(of:"TForm_",with:"").replacingOccurrences(of:"Practice",with:"") }
         root = Element(raw)
         lists = raw["imageLists"] as? [String: [Any]] ?? [:]
@@ -1303,6 +1304,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     }
     func answerHardGame(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot) else { return }
+        gameHasAnswered = true
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         if firstAttempt {
@@ -1465,6 +1467,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--game-result-test") {
+                try course.runGameResultChecks()
+                NSApp.terminate(nil); return
+            }
             if args.contains("--quiz-save-test") {
                 try course.runQuizResultChecks()
                 NSApp.terminate(nil); return

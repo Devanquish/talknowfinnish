@@ -49,6 +49,7 @@ extension CourseView {
         guard !gameBusy, gameQuestion < 10, (1...20).contains(chosen),
               let cell = root.find("PaintBox\(chosen)"),
               let prize = root.find("DIBI_Prize\(gameQuestion+1)") else { return }
+        gameHasAnswered = true
         gameBusy = true
         let correct = chosen == gameAnswer
         if firstAttempt {

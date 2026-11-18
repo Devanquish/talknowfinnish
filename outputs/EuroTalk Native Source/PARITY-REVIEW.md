@@ -70,6 +70,8 @@
 
 - Fixed Quiz persistence on untouched exit. Both original Stop handlers (004fcacc/005053b0) save only when field +0x538 is set by a real card answer in WaitUserExit (004fd0c8/00505b58). Native entry now clears a separate answered flag; accepted card clicks set it; repeat, quit and timeout do not. Exiting before any answer preserves prior score/weights and does not create a guest learner. A played game with zero points still replaces the previous result. Exit animation/deferral policy remains separately outstanding.
 
+- Extended untouched-result protection to every native game. Original non-quiz SayWordExit/SpeakExit handlers process mouse-action parameters: quit/repeat/voice-change branches return before setting their per-form played flag. Despite the handler name, merely completing narration is not sufficient. A shared gameHasAnswered flag is now reset on form entry and set only after each answer handler validates its choice. Stop persistence preserves old scores/weights when no answer was accepted.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

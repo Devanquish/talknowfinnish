@@ -74,6 +74,7 @@ extension CourseView {
     func answerWordsHard(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot),
               let choice = root.find("DIBImage\(slot+1)") else { return }
+        gameHasAnswered = true
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         noteWordsAttempt(correct)
@@ -151,6 +152,7 @@ extension CourseView {
     func answerWordsEasy(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot),
               let choice = root.find("DIBI_Word\(slot+5)") else { return }
+        gameHasAnswered = true
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         noteWordsAttempt(correct)

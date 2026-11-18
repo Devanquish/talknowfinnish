@@ -23,7 +23,7 @@ extension CourseView {
                 let scoreKey = topic == "Quiz" ? "\(game)-0" :
                     (["Words","Phrases"].contains(topic) ? "\(game)-\(topic)" : game)
                 gameScore = 3
-                if topic == "Quiz" { quizHasAnswered = true } // Fixture represents an already answered game.
+                gameHasAnswered = true // Fixture represents an already answered game.
                 var staleCallbackRan = false
                 later(0) { staleCallbackRan = true }
                 audioQueue = ["pending-question"]
