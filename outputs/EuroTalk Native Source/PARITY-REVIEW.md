@@ -64,10 +64,12 @@
 - Removed Russian fallback for missing source-language instruction recordings. Original helpers 0050daa8 and 00507d9c check AIFF then MP3 and do nothing when both are absent. The disc lacks all three help recordings in source 60 and help2 in source 153. Native playback now preserves silence and continues pending audio completion.
 - Image-import exception evidence: the handler at 00499d84 raises `Import of %s failed. %s` (string at 00499ea8), rather than loading a Russian substitute. Caller-level recovery and preservation of previously loaded artwork still require verification before changing image fallback behavior.
 
+- Live microphone verification: macOS authorization was already granted. Native Practice and Speak captured decodable approximately one-second WAVs (44.1 kHz, mono, 16-bit PCM) with nonzero samples in isolated diagnostic storage. UI recording additionally completed a four-word Speak strip, exposed the comparison button, and returned to FoodMenu. Original durations were checked at 004e8b90 (7500 ms) and 004fa6c0 (150% of source duration plus 1000 ms). Audible speech quality and complete original-runtime equivalence remain unverified. Diagnostic capture now deletes its temporary microphone audio on completion and exits explicitly after nested launch-time run loops.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.
-- Full microphone behavior, all source-language variants and a side-by-side execution of the original are still outstanding.
+- Audible microphone comparison/speech quality, all source-language variants and a side-by-side execution of the original are still outstanding.
 
 - Original execution attempt (2026-11-18): an isolated Wine 8.0.1 / KegworksCX 23.7.1-3 prefix initialized successfully after resolving its missing libinotify search path. The recovered TalkNow.exe ran with an isolated cloned disc mapped as a CD-ROM. Computer-use tools could not expose its window; no original screen or gameplay comparison was obtained. Only that reference prefix was stopped afterward. This is diagnostic progress, not runtime parity evidence.
 

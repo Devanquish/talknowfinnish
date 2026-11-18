@@ -1464,6 +1464,18 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--microphone-capture-test") {
+                try course.runMicrophoneChecks()
+                // Capture callbacks ran a nested run loop during launch.
+                // Once cleanup completes, end this diagnostic deterministically.
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--microphone-status-test") {
+                let status = AVCaptureDevice.authorizationStatus(for:.audio)
+                let labels: [AVAuthorizationStatus:String] = [.notDetermined:"notDetermined",.restricted:"restricted",.denied:"denied",.authorized:"authorized"]
+                print("Microphone authorization: \(labels[status] ?? "unknown"). No permission requested and no audio captured.")
+                NSApp.terminate(nil); return
+            }
             if args.contains("--game-exit-test") {
                 try course.runGameExitChecks()
                 NSApp.terminate(nil); return
