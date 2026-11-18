@@ -68,6 +68,8 @@
 
 - Completed the referenced source-image existence inventory across all 110 selectable languages: 106 complete sets; exactly 10 missing references in four sets. Sources 77/106 lack general/learn13.png, source 108 lacks help/help10.png through help/help16.png, source 126 lacks nu/nu0.png. See Reports/source-language-image-availability.json. This bounds the known fallback problem; it does not verify translation correctness or original exception recovery.
 
+- Fixed Quiz persistence on untouched exit. Both original Stop handlers (004fcacc/005053b0) save only when field +0x538 is set by a real card answer in WaitUserExit (004fd0c8/00505b58). Native entry now clears a separate answered flag; accepted card clicks set it; repeat, quit and timeout do not. Exiting before any answer preserves prior score/weights and does not create a guest learner. A played game with zero points still replaces the previous result. Exit animation/deferral policy remains separately outstanding.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

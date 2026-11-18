@@ -204,6 +204,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var quizClockTesting = false
     var quizAdaptiveWeights: [Int: [Int: Int]] = [:]
     var quizAttemptRecorded = false
+    var quizHasAnswered = false
     var quizCoverAngle: Double = 0
     var quizPreviewClock = QuizAnswerClock()
     var quizPreviewCounting = false
@@ -1464,6 +1465,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--quiz-save-test") {
+                try course.runQuizResultChecks()
+                NSApp.terminate(nil); return
+            }
             if args.contains("--microphone-capture-test") {
                 try course.runMicrophoneChecks()
                 // Capture callbacks ran a nested run loop during launch.

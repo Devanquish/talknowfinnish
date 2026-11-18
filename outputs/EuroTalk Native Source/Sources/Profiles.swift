@@ -336,6 +336,9 @@ func recordPracticeProgress() {
     }
 
     func recordGameResult() {
+        // Quiz Stop (004fcacc / 005053b0) leaves previous results and
+        // adaptive weights untouched until WaitUserExit accepts an answer.
+        if ["TForm_QuizEasy","TForm_QuizHard"].contains(screen), !quizHasAnswered { return }
         if currentProfileID == nil {
             let now = Date()
             let profile = LearnerProfile(id:UUID().uuidString,name:"Ученик",createdAt:now,lastUsed:now,sessions:1,bestScores:[:])

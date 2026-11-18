@@ -46,6 +46,7 @@ extension CourseView {
     }
 
     func startQuiz(hard: Bool) {
+        quizHasAnswered = false
         section = "Quiz"; quizHard = hard; quizSpreadSize = 2; quizTimedMode = false
         gameQuestion = 0; gameScore = 0; gameBusy = true; quizTimerSerial += 1
         quizCards = []; quizRemaining = []
@@ -208,6 +209,9 @@ extension CourseView {
 
     func answerQuiz(_ slot: Int) {
         guard !gameBusy, quizRemaining.contains(slot), quizCards.indices.contains(slot) else { return }
+        // Original WaitUserExit sets +0x538 only for an actual card answer.
+        // Repeat, timeout and quit do not make a new result eligible to save.
+        quizHasAnswered = true
         quizAnswerClock.pause()
         quizTimerSerial += 1; gameBusy = true
         if quizHard && !quizTimedMode {

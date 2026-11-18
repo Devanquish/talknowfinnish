@@ -32,6 +32,7 @@ extension CourseView {
                 let expectedIcon = quizCatalog[String(category)]?["icon"]?["file"] as? String
                 try require(selectedIcon == expectedIcon && selectedIcon != nil, "Original selected-topic icon")
                 gameScore = category == 0 ? 17 : 3
+                quizHasAnswered = true // The supplied score represents an answered game.
                 recordGameResult()
                 try require(currentLearner?.bestScores["TForm_Quiz\(mode)-\(category)"] == gameScore,
                             "Result must be recorded under the selected category")
