@@ -1458,6 +1458,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--game-exit-test") {
+                try course.runGameExitChecks()
+                NSApp.terminate(nil); return
+            }
             if let i = args.firstIndex(of: "--document-layout-test"), args.count > i+1 {
                 try course.runDocumentLayoutChecks(to: URL(fileURLWithPath: args[i+1]))
                 NSApp.terminate(nil); return

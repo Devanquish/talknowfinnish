@@ -59,10 +59,14 @@
 
 - Document overlays now scale their RTF content with the course canvas and retain fixed logical text width, including fractional window sizes. Native clip-view pixel rounding no longer changes wrapping. Rebuilding a start screen now removes its prior document overlay; previously BoxExit reconstructed the start form while leaving the RTF on top.
 
+- Shared game-exit review passed all 20 section/difficulty menu-entry and quit routes, score-key persistence, audio cleanup and cancellation of stale callbacks. See GAME-EXIT-REVIEW.md for the 16 original Stop handlers and the outstanding original exit timing/interrupt-policy question.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.
 - Full microphone behavior, all source-language variants and a side-by-side execution of the original are still outstanding.
+
+- Original execution attempt (2026-11-18): an isolated Wine 8.0.1 / KegworksCX 23.7.1-3 prefix initialized successfully after resolving its missing libinotify search path. The recovered TalkNow.exe ran with an isolated cloned disc mapped as a CD-ROM. Computer-use tools could not expose its window; no original screen or gameplay comparison was obtained. Only that reference prefix was stopped afterward. This is diagnostic progress, not runtime parity evidence.
 
 ## Evidence locations
 

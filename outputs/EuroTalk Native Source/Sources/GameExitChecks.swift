@@ -1,0 +1,42 @@
+import AppKit
+
+extension CourseView {
+    func runGameExitChecks() throws {
+        func require(_ value: Bool, _ message: String) throws {
+            if !value { throw NSError(domain:"GameExitCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
+        }
+        gameTesting = true
+        defer { gameGeneration += 1; gameTesting = false }
+        var checked = 0
+        for topic in sections {
+            for mode in ["Easy","Hard"] {
+                section = topic
+                show("TForm_\(topic)Menu")
+                if topic == "Quiz" { selectQuizMenuSide(mode == "Hard" ? 1 : 0) }
+                let buttonName = topic == "Quiz" ? "DIBBS_\(mode)9" : "DIBBS_\(mode)"
+                guard let enter = root.find(buttonName) else {
+                    throw NSError(domain:"GameExitCheck",code:2,userInfo:[NSLocalizedDescriptionKey:buttonName+" in "+screen])
+                }
+                activate(enter)
+                try require(isNativeGame,"Menu enters a game: \(topic) \(mode)")
+                let game = screen
+                let scoreKey = topic == "Quiz" ? "\(game)-0" :
+                    (["Words","Phrases"].contains(topic) ? "\(game)-\(topic)" : game)
+                gameScore = 3
+                var staleCallbackRan = false
+                later(0) { staleCallbackRan = true }
+                audioQueue = ["pending-question"]
+                audioCompletion = { staleCallbackRan = true }
+                guard let quit = root.find("DIBButton_Quit") else { throw NSError(domain:"GameExitCheck",code:3) }
+                activate(quit)
+                try require(screen == "TForm_\(topic)Menu","Original stop destination: \(game)")
+                try require(currentLearner?.bestScores[scoreKey] == 3,"Result saved in the correct topic/mode: \(game)")
+                try require(audio == nil && audioQueue.isEmpty && audioCompletion == nil,"Exit clears old narration")
+                RunLoop.current.run(until:Date(timeIntervalSinceNow:0.01))
+                try require(!staleCallbackRan,"Exited game cannot advance later")
+                checked += 1
+            }
+        }
+        print("Game exit checks passed: \(checked) menu/game/return routes, score destinations, narration cleanup and stale callback cancellation. Original transition timing remains unverified.")
+    }
+}
