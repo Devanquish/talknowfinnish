@@ -57,6 +57,8 @@
 
 - Corrected Start Information/Licence/ReadMe geometry from 0050ab78 and 005422a8, with EXE field-table confirmation: InfoBox x=345; RichEdit x=342, y=212, 341x265; StartNew return button (494,481), inherited Start (489,484). Hide both export images and their buttons while these panels are open, as in 00542210. Previously export artwork remained visible and document bounds were enlarged/shifted.
 
+- Document overlays now scale their RTF content with the course canvas and retain fixed logical text width, including fractional window sizes. Native clip-view pixel rounding no longer changes wrapping. Rebuilding a start screen now removes its prior document overlay; previously BoxExit reconstructed the start form while leaving the RTF on top.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

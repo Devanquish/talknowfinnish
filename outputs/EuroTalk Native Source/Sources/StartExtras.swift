@@ -45,13 +45,19 @@ extension CourseView {
         let scale=canvasScale
         // Original RichEdit bounds: runtime Left=342; DFM Top/Width/Height.
         scroll.frame=NSRect(x:origin.x+342*scale,y:origin.y+212*scale,width:341*scale,height:265*scale)
+        // Keep RTF layout in original canvas units. Scaling only the frame
+        // changes wrapping and leaves fonts smaller than the surrounding UI.
+        scroll.setBoundsSize(NSSize(width:341,height:265))
         if let text = scroll.documentView as? NSTextView {
             text.isVerticallyResizable = true
             text.isHorizontallyResizable = false
-            text.autoresizingMask = [.width]
-            text.setFrameSize(NSSize(width:scroll.contentSize.width,height:max(text.frame.height,scroll.contentSize.height)))
-            text.textContainer?.containerSize = NSSize(width:scroll.contentSize.width,height:CGFloat.greatestFiniteMagnitude)
-            text.textContainer?.widthTracksTextView = true
+            // AppKit pixel-aligns the clip view at fractional scales. Keep
+            // that rounding out of text layout so lines do not jump on resize.
+            text.autoresizingMask = []
+            let textWidth: CGFloat = 341 - (scroll.scrollerStyle == .legacy ? NSScroller.scrollerWidth(for:.regular,scrollerStyle:.legacy) : 0)
+            text.setFrameSize(NSSize(width:textWidth,height:max(text.frame.height,265)))
+            text.textContainer?.widthTracksTextView = false
+            text.textContainer?.containerSize = NSSize(width:textWidth-2*text.textContainerInset.width,height:CGFloat.greatestFiniteMagnitude)
         }
     }
 

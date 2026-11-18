@@ -344,7 +344,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if isNativeGame && name != screen { recordGameResult() }
         endLanguageScroll()
         if name != "TForm_ChooseName" && name != "TForm_TypeName" { removeNameEntry() }
-        if name != "TForm_Start" && name != "TForm_StartNew" { removeStartDocument() }
+        // Every show rebuilds the form, including BoxExit returning to Start.
+        // Its previous native document overlay must not survive that rebuild.
+        removeStartDocument()
         if name != "TForm_Award" {
             awardAnimationSerial += 1
             awardScalePlayer?.stop(); awardEffectPlayer?.stop()
@@ -1456,6 +1458,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if let i = args.firstIndex(of: "--document-layout-test"), args.count > i+1 {
+                try course.runDocumentLayoutChecks(to: URL(fileURLWithPath: args[i+1]))
+                NSApp.terminate(nil); return
+            }
             if args.contains("--language-greeting-test") {
                 try course.runLanguageGreetingChecks()
                 NSApp.terminate(nil); return
