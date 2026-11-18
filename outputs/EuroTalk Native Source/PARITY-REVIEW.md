@@ -66,6 +66,8 @@
 
 - Live microphone verification: macOS authorization was already granted. Native Practice and Speak captured decodable approximately one-second WAVs (44.1 kHz, mono, 16-bit PCM) with nonzero samples in isolated diagnostic storage. UI recording additionally completed a four-word Speak strip, exposed the comparison button, and returned to FoodMenu. Original durations were checked at 004e8b90 (7500 ms) and 004fa6c0 (150% of source duration plus 1000 ms). Audible speech quality and complete original-runtime equivalence remain unverified. Diagnostic capture now deletes its temporary microphone audio on completion and exits explicitly after nested launch-time run loops.
 
+- Completed the referenced source-image existence inventory across all 110 selectable languages: 106 complete sets; exactly 10 missing references in four sets. Sources 77/106 lack general/learn13.png, source 108 lacks help/help10.png through help/help16.png, source 126 lacks nu/nu0.png. See Reports/source-language-image-availability.json. This bounds the known fallback problem; it does not verify translation correctness or original exception recovery.
+
 ## Verification limits
 
 - Automatic tests exercise specific paths and cannot establish every interaction, exact animation timing or pixel parity.

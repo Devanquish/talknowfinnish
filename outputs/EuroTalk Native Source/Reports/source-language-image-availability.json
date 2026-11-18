@@ -1,0 +1,39 @@
+{
+  "scope": "Existence of all referenced source-language image paths; not image content, translation quality, runtime behavior or original failure recovery",
+  "referencedImagePaths": 334,
+  "languages": 110,
+  "completeSets": 106,
+  "missingReferences": 10,
+  "incompleteSets": [
+    {
+      "languageID": 77,
+      "missingImages": [
+        "general/learn13.png"
+      ]
+    },
+    {
+      "languageID": 106,
+      "missingImages": [
+        "general/learn13.png"
+      ]
+    },
+    {
+      "languageID": 108,
+      "missingImages": [
+        "help/help10.png",
+        "help/help11.png",
+        "help/help12.png",
+        "help/help13.png",
+        "help/help14.png",
+        "help/help15.png",
+        "help/help16.png"
+      ]
+    },
+    {
+      "languageID": 126,
+      "missingImages": [
+        "nu/nu0.png"
+      ]
+    }
+  ]
+}
