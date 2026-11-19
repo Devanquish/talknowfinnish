@@ -4,7 +4,8 @@ extension CourseView {
     var isNativeGame: Bool { ["TForm_FoodHard", "TForm_BodyHard", "TForm_ShoppingHard", "TForm_FoodEasy", "TForm_ColoursEasy", "TForm_ColoursHard", "TForm_WordsHard", "TForm_WordsEasy", "TForm_CountriesEasy", "TForm_CountriesHard", "TForm_NumbersEasy", "TForm_NumbersHard", "TForm_TimeEasy", "TForm_TimeHard", "TForm_BodyEasy", "TForm_ShoppingEasy", "TForm_QuizEasy", "TForm_QuizHard"].contains(screen) }
     func startEasyGame() {
         section = "Food"; gameQuestion = 0; gameScore = 0; gameAsked = []
-        easyCollected = []; easyVoice = "m"; nextEasyQuestion()
+        easyCollected = []; easyVoice = "m"; gameBusy = true
+        easyPause { self.nextEasyQuestion() }
     }
     func weightedFood(_ candidates: [Int]) -> Int {
         var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (weights[$1] ?? 100) })
@@ -73,15 +74,30 @@ extension CourseView {
         }
         let mark = root.find(correct ? "DIBI_Tick" : "DIBI_Cross")!
         let item = root.find("DIBI_Item\(slot+1)")!
-        mark.properties["Left"] = item.number("Left") + 32; mark.properties["Top"] = item.number("Top") + 30
+        mark.properties["Left"] = item.number("Left") + (item.number("Width")-mark.number("Width"))/2
+        mark.properties["Top"] = item.number("Top") + (item.number("Height")-mark.number("Height"))/2
         mark.properties["Visible"] = true; needsDisplay = true
-        let spoken = correct ? ["\(easyVoice)yes\(Int.random(in:1...4)).aif"] : ["\(easyVoice)fd\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in:1...4)).aif"]
-        gameAudio(spoken) {
-            mark.properties["Visible"] = false
-            if correct { self.easyPause { self.storeEasyAnswer(slot) } }
-            else { self.gameScore = max(0,self.gameScore-2); self.updateGameScore(); self.easyPause { self.sayEasyQuestion() } }
+        if correct {
+            gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {
+                // Right's 500 ms ExtraTime precedes RightExit hiding the tick.
+                self.easyPause {
+                    mark.properties["Visible"] = false
+                    self.storeEasyAnswer(slot)
+                }
+            }
+        } else {
+            gameAudio(["\(easyVoice)fd\(gameChoices[slot]).aif"]) {
+                // WrongExit hides the cross, then NoEntry speaks and deducts
+                // two points. No has its own 500 ms ExtraTime before SayWord.
+                mark.properties["Visible"] = false
+                self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
+                self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
+                    self.easyPause { self.sayEasyQuestion() }
+                }
+            }
         }
     }
+
     func easyPause(_ done: @escaping () -> Void) { if gameTesting { done() } else { later(0.5,done) } }
     func easyDoors(open: Bool, done: @escaping () -> Void) {
         animateNative(0.5, update: { t in
