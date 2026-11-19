@@ -1410,8 +1410,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                     : (isQuizHard ? self.gameScore >= 55 : self.gameScore >= 50)
                 self.gameAudio([scoreRecording]) {
                     let complete = {
-                        if isQuizEasy || isQuizHard { self.completeQuizFinale() }
-                        else { self.gameFinaleFinished = true }
+                        self.completeGameFinale()
                     }
                     let congratulate = {
                         if shouldWellDone { self.gameAudio(["7wdone.mp3"], then: complete) }
@@ -1425,6 +1424,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         needsDisplay = true
     }
+    func completeGameFinale() {
+        guard isNativeGame else { return }
+        let destination = "TForm_" + section + "Menu"
+        show(destination)
+        // Retain a completion signal for the asynchronous audio diagnostic.
+        gameFinaleFinished = true
+    }
+
     func animateScore() {
         needsDisplay = true
         if let start = scoreAnimationStart, ProcessInfo.processInfo.systemUptime - start < 1 {
@@ -1664,12 +1671,13 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 course.show("TForm_FoodEasy"); course.gameTesting = false
                 course.easyCollected = Array(1...10); course.gameQuestion = 10; course.gameScore = 50
                 course.showEasyPot()
+                let finalScore = course.gameScore
                 let started = ProcessInfo.processInfo.systemUptime
                 Timer.scheduledTimer(withTimeInterval:0.05,repeats:true) { timer in
                     let elapsed = ProcessInfo.processInfo.systemUptime-started
                     if self.course.gameFinaleFinished || elapsed > 90 {
                         timer.invalidate()
-                        let result: [String:Any] = ["status":self.course.gameFinaleFinished ? "passed" : "failed", "elapsedSeconds":elapsed,"score":self.course.gameScore,"realCauldronScoreAndCongratulations":true]
+                        let result: [String:Any] = ["status":self.course.gameFinaleFinished ? "passed" : "failed", "elapsedSeconds":elapsed,"score":finalScore,"returnScreen":self.course.screen,"realCauldronScoreAndCongratulations":true]
                         if let data = try? JSONSerialization.data(withJSONObject:result,options:.prettyPrinted) { try? data.write(to:target) }
                         NSApp.terminate(nil)
                     }

@@ -40,6 +40,16 @@ extension CourseView {
                 try require(audio == nil && audioQueue.isEmpty && audioCompletion == nil,"Exit clears old narration")
                 RunLoop.current.run(until:Date(timeIntervalSinceNow:0.01))
                 try require(!staleCallbackRan,"Exited game cannot advance later")
+                // Normal completion also routes automatically, including shared
+                // Words/Phrases and Food/Body/Shopping forms.
+                activate(root.find(buttonName)!)
+                gameGeneration += 1
+                gameHasAnswered = true; gameScore = 4
+                finishHardGame()
+                try require(screen == game,"Result is presented before completion")
+                completeGameFinale()
+                try require(screen == "TForm_\(topic)Menu" && gameFinaleFinished,"Finale returns to its own menu")
+                try require(currentLearner?.bestScores[scoreKey] == 4,"Finale preserves its completed result")
                 checked += 1
             }
         }

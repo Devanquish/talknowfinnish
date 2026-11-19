@@ -246,7 +246,7 @@ extension CourseView {
         guard quizShowingResult,
               screen == "TForm_QuizEasy" || screen == "TForm_QuizHard" else { return }
         // Finished has no blocking trigger; OnStop routes to QuizMenu.
-        show("TForm_QuizMenu")
+        completeGameFinale()
     }
 
     func finishQuiz() {
