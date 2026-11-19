@@ -33,11 +33,38 @@ extension CourseView {
                 try require(currentLearner?.bestScores[key] == 0,"An answered zero-score game replaces the old result")
             }
         }
+        // Exercise pending exit during actual asynchronous right/wrong feedback.
+        // Diagnostic audio completes synchronously, but card/actor animations run.
+        for hard in [false,true] {
+            for correct in [false,true] {
+                let form = "TForm_Quiz" + (hard ? "Hard" : "Easy")
+                quizCategory = 0; show(form); gameGeneration += 1
+                quizCards = Array(quizPool.prefix(3)); quizRemaining = [0,1,2]
+                quizTargetSlot = 0; gameBusy = false
+                answerQuiz(correct ? 0 : 1)
+                guard let quit = root.find("DIBButton_Quit") else { throw NSError(domain:"QuizResultCheck",code:3) }
+                activate(quit)
+                try require(quizQuitRequested && screen == form && !quizShowingResult,
+                            "Exit waits for the active answer feedback")
+                let deadline = Date().addingTimeInterval(4)
+                while !quizShowingResult && Date() < deadline {
+                    RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+                }
+                try require(quizShowingResult && screen == form,"Deferred exit reaches score presentation")
+                try require(gameScore == (correct ? 1 : 0),"Accepted answer finishes before the result")
+                let generation = gameGeneration
+                activate(quit)
+                try require(screen == form && gameGeneration == generation,"Repeated quit does not interrupt finale")
+                completeQuizFinale()
+                try require(screen == "TForm_QuizMenu","Finished routes back to Quiz menu")
+                try require(currentLearner?.bestScores["\(form)-0"] == (correct ? 1 : 0),"Deferred result persisted")
+            }
+        }
         show("TForm_QuizMenu")
         learnerProfiles = []; currentProfileID = nil
         show("TForm_QuizEasy"); gameGeneration += 1
         show("TForm_QuizMenu")
         try require(learnerProfiles.isEmpty,"An untouched quiz must not create a learner record")
-        print("Quiz result checks passed: all 18 category/difficulty routes preserve old scores on untouched exit; actual wrong answers save zero; repeat/invalid clicks do not count.")
+        print("Quiz result checks passed: all 18 category/difficulty routes preserve old scores on untouched exit; actual wrong answers save zero; repeat/invalid clicks do not count; right/wrong feedback defers exit through the finale in both games.")
     }
 }

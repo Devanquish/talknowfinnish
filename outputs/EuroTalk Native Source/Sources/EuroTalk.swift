@@ -195,6 +195,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var quizRemaining = Set<Int>()
     var quizTargetSlot = 0
     var quizSpreadSize = 2
+    var quizQuitRequested = false
+    var quizShowingResult = false
     var quizHard = false
     // Quiz Hard starts as a memory game.  The EXE enables its timed phase
     // only after the six-card spread has been completed.
@@ -1119,6 +1121,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         } else if event.contains("RecordsClick") { show("TForm_Records")
         } else if event.contains("StartClick") { show("TForm_NewUser"); requestNewLearnerName()
         } else if event.contains("QuitClick") || event.contains("ExitClick") {
+            if screen == "TForm_QuizEasy" || screen == "TForm_QuizHard" { requestQuizExit(); return }
             if screen == "TForm_Menu" { show("TForm_StartNew") }
             else if screen.hasSuffix("Menu") || ["TForm_Start", "TForm_StartNew", "TForm_MultiStart"].contains(screen) { show("TForm_Menu") }
             else { show("TForm_" + section + "Menu") }
@@ -1406,10 +1409,17 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                 let shouldWellDone = isQuizEasy ? self.gameScore >= 45
                     : (isQuizHard ? self.gameScore >= 55 : self.gameScore >= 50)
                 self.gameAudio([scoreRecording]) {
-                    self.later(1) {
-                        if shouldWellDone { self.gameAudio(["7wdone.mp3"]) { self.gameFinaleFinished = true } }
+                    let complete = {
+                        if isQuizEasy || isQuizHard { self.completeQuizFinale() }
                         else { self.gameFinaleFinished = true }
                     }
+                    let congratulate = {
+                        if shouldWellDone { self.gameAudio(["7wdone.mp3"], then: complete) }
+                        else { complete() }
+                    }
+                    // Quiz SayScoreExit enters Finished without an extra timer.
+                    if isQuizEasy || isQuizHard { congratulate() }
+                    else { self.later(1, congratulate) }
                 }
             }
         }

@@ -47,6 +47,7 @@ extension CourseView {
 
     func startQuiz(hard: Bool) {
         gameHasAnswered = false
+        quizQuitRequested = false; quizShowingResult = false
         section = "Quiz"; quizHard = hard; quizSpreadSize = 2; quizTimedMode = false
         gameQuestion = 0; gameScore = 0; gameBusy = true; quizTimerSerial += 1
         quizCards = []; quizRemaining = []
@@ -184,6 +185,7 @@ extension CourseView {
         let serial = quizTimerSerial
         gameBusy = true
         gameAudio([quizCards[quizTargetSlot].sound]) {
+            if self.quizQuitRequested { self.finishQuiz(); return }
             self.gameBusy = false
             if self.quizHard && self.quizTimedMode && (!self.gameTesting || self.quizClockTesting) {
                 self.quizAnswerClock.resume()
@@ -232,7 +234,24 @@ extension CourseView {
         needsDisplay = true
     }
 
+    // Original Quit defers through WaitUser while narration/feedback is active.
+    func requestQuizExit() {
+        quizQuitRequested = true
+        if !gameHasAnswered { show("TForm_QuizMenu"); return }
+        guard !quizShowingResult else { return }
+        if !gameBusy { finishQuiz() }
+    }
+
+    func completeQuizFinale() {
+        guard quizShowingResult,
+              screen == "TForm_QuizEasy" || screen == "TForm_QuizHard" else { return }
+        // Finished has no blocking trigger; OnStop routes to QuizMenu.
+        show("TForm_QuizMenu")
+    }
+
     func finishQuiz() {
+        guard !quizShowingResult else { return }
+        quizShowingResult = true
         quizAnswerClock.pause()
         quizTimerSerial += 1
         for slot in 1...11 {

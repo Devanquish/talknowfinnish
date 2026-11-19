@@ -83,3 +83,5 @@
 
 - Original recovered pseudocode: outputs/EuroTalk Source Recovery/Windows/pseudocode/005076ec_TForm_Language__DIBI_ListClick.c and 00506ca8_TForm_Language__FormCreate.c.
 - Version 0.4 reference: work/native/dmg-0.4/EuroTalk Native 0.4.app/Contents/Resources/m-actor.png.
+
+- Quiz exit now respects the original pending-exit flag: untouched games leave immediately, answered games wait until WaitUser and present the score, and repeated quit clicks do not interrupt the finale. Quiz playback completion returns to QuizMenu with no extra one-second post-score delay. Executable trigger-mask constants and the state dispatcher were checked; the 18-route result diagnostic plus asynchronous correct/wrong feedback in both modes and the 20-route exit diagnostic passed. This establishes the exercised native transitions, not side-by-side timing parity. See GAME-EXIT-REVIEW.md.

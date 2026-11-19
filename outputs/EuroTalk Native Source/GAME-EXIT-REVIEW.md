@@ -21,7 +21,7 @@ Original Stop handlers write the current score/weights only after an accepted an
 | ShoppingEasy | `00521428` | `0x32,2` |
 | NumbersEasy | `00522ac8` | `0x28,2` |
 
-`--game-exit-test` exercises the real menu and quit controls for all 20 section/difficulty combinations, checks the score key, audio cleanup, and rejection of queued callbacks after leaving. It does not establish exact original exit-animation timing. The original Quiz quit handlers signal the state machine when active; native exit is immediate. The original timing/interrupt policy still requires closer state-machine or runtime verification.
+`--game-exit-test` exercises the real menu and quit controls for all 20 section/difficulty combinations, checks the score key, audio cleanup, and rejection of queued callbacks after leaving. It does not establish exact original exit-animation timing. Quiz now defers an answered-game exit through the result presentation. The diagnostic completes its finale explicitly because it suppresses physical audio; real playback timing still requires runtime comparison.
 
 ## Quiz deferred exit: source trace (2026-11-19)
 
@@ -33,6 +33,6 @@ This is a confirmed native behavior gap, not merely a possible animation differe
 4. The recovered forms define ShowScore -> SayScore -> WellDone -> Finished. SayScore exit (`004fd704` / `005065c0`) skips WellDone below the respective 45/55 perfect-score threshold. Finished has no explicit triggers or handler.
 5. State dispatcher `004f956c` advances through states without a blocking trigger, and calls `004f97cc(..., 0)` when the next-state index is negative. `004f97cc` clears active state and invokes OnStop; `004f9818` invokes the same stop helper with parameter 1. Quiz OnStop saves eligible results and routes to QuizMenu (`0x3c,2`).
 
-Native `activate` currently routes Quit straight to the menu, while `finishHardGame` sets `gameFinaleFinished` and leaves the result screen displayed. Before changing this shared finale, verify the final-state defaults/trigger constants in the executable, including WellDone, and isolate Quiz behavior from the other games. The existing exit diagnostic assumes immediate navigation and must change with the product behavior; passing it as written cannot prove original exit parity.
+The native Quiz now keeps a pending exit while busy and consumes it on reaching WaitUser after the question recording. A waiting Quiz enters its result immediately; a repeated quit during the finale does not interrupt it. Quiz completion returns to QuizMenu after score/congratulation playback, without the previous extra one-second delay. Other games retain their current finale policy. Executable bytes at 004f9718, 004f9814 and 004fce94 are all zero: the dispatcher no-trigger sentinel, stopped mask, and pending-quit WaitUser override agree. Full original runtime timing remains unverified.
 
 Required scenarios: untouched immediate exit; exit while waiting after an answer; exit during narration/feedback/dealing; repeated exit clicks during finale; normal perfect/non-perfect completion; result saved once and to the same selected category. The pending request must survive until the original state's transition point rather than cancel all animations at click time.
