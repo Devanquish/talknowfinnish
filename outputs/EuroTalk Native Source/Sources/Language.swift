@@ -110,8 +110,16 @@ extension CourseView {
                 }
             }
         }
-        guard let url = sourceLanguageFiles[relative], let image = NSImage(contentsOf:url),
-              let cg = image.cgImage(forProposedRect:nil,context:nil,hints:nil) else { return allowMissingFallback ? fallback : nil }
+        // Original 00548f00: missing localized learn13 uses default13 from
+        // the target-text directory (00548094). This Finnish disc has no
+        // targets/target13/TEXT directory, so its target text is 13source.
+        let isCourseLabel = relative == "general/learn13.png"
+        let url = sourceLanguageFiles[relative] ?? (isCourseLabel
+            ? resources.appendingPathComponent("Original Disc Data/data/sources/13source/general/default13.png") : nil)
+        guard let url = url, let image = NSImage(contentsOf:url),
+              let cg = image.cgImage(forProposedRect:nil,context:nil,hints:nil) else {
+            return allowMissingFallback && !isCourseLabel ? fallback : nil
+        }
         func rgba(_ cg:CGImage) -> NSBitmapImageRep {
             let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:cg.width,pixelsHigh:cg.height,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:cg.width*4,bitsPerPixel:32)!
             let context = CGContext(data:rep.bitmapData,width:cg.width,height:cg.height,bitsPerComponent:8,bytesPerRow:cg.width*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
