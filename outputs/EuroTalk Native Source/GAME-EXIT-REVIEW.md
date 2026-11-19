@@ -1,6 +1,6 @@
 # Game exit review
 
-Original Stop handlers write the current score/weights before calling the shared form router. Shared Words forms receive the Words/Phrases destination during initialization; FoodHard receives Food/Body/Shopping. Native routes preserve the active section and save its result before rebuilding the menu.
+Original Stop handlers write the current score/weights only after an accepted answer, then call the shared form router. Shared Words forms receive the Words/Phrases destination during initialization; FoodHard receives Food/Body/Shopping. Native routes preserve the active section and save its result before rebuilding the menu.
 
 | Original form | Stop address | Router arguments |
 | --- | --- | --- |
@@ -22,3 +22,17 @@ Original Stop handlers write the current score/weights before calling the shared
 | NumbersEasy | `00522ac8` | `0x28,2` |
 
 `--game-exit-test` exercises the real menu and quit controls for all 20 section/difficulty combinations, checks the score key, audio cleanup, and rejection of queued callbacks after leaving. It does not establish exact original exit-animation timing. The original Quiz quit handlers signal the state machine when active; native exit is immediate. The original timing/interrupt policy still requires closer state-machine or runtime verification.
+
+## Quiz deferred exit: source trace (2026-11-19)
+
+This is a confirmed native behavior gap, not merely a possible animation difference.
+
+1. Quit (`004fc830` Easy / `005050fc` Hard) sets the pending-exit flag. With no accepted answer it stops immediately through `004f9818`; otherwise it submits mouse action -1 through `004f954c`.
+2. `004f954c` only dispatches when the current trigger mask contains bit 0x10 (mouse action). A quit during narration/dealing therefore leaves the pending flag set and allows that phase to finish.
+3. WaitUser entry (`004fce50` Easy / `005058a0` Hard) observes the pending flag and bypasses waiting. WaitUser exit (`004fd0c8` / `00505b58`) chooses ShowScore for pending exit or action -1. It does not jump directly to the menu.
+4. The recovered forms define ShowScore -> SayScore -> WellDone -> Finished. SayScore exit (`004fd704` / `005065c0`) skips WellDone below the respective 45/55 perfect-score threshold. Finished has no explicit triggers or handler.
+5. State dispatcher `004f956c` advances through states without a blocking trigger, and calls `004f97cc(..., 0)` when the next-state index is negative. `004f97cc` clears active state and invokes OnStop; `004f9818` invokes the same stop helper with parameter 1. Quiz OnStop saves eligible results and routes to QuizMenu (`0x3c,2`).
+
+Native `activate` currently routes Quit straight to the menu, while `finishHardGame` sets `gameFinaleFinished` and leaves the result screen displayed. Before changing this shared finale, verify the final-state defaults/trigger constants in the executable, including WellDone, and isolate Quiz behavior from the other games. The existing exit diagnostic assumes immediate navigation and must change with the product behavior; passing it as written cannot prove original exit parity.
+
+Required scenarios: untouched immediate exit; exit while waiting after an answer; exit during narration/feedback/dealing; repeated exit clicks during finale; normal perfect/non-perfect completion; result saved once and to the same selected category. The pending request must survive until the original state's transition point rather than cancel all animations at click time.
