@@ -96,7 +96,7 @@ extension CourseView {
         images = images.filter { !$0.key.hasPrefix("localized:") }
         configureLanguageList()
     }
-    func localizedSourceImage(_ asset:[String:Any], fallback:NSImage?) -> NSImage? {
+    func localizedSourceImage(_ asset:[String:Any], fallback:NSImage?, allowMissingFallback: Bool = true) -> NSImage? {
         guard selectedSourceLanguage != 7, let source = asset["source"] as? String,
               source.hasPrefix("sources/7source/") else { return fallback }
         let relative = String(source.dropFirst("sources/7source/".count)).lowercased()
@@ -111,7 +111,7 @@ extension CourseView {
             }
         }
         guard let url = sourceLanguageFiles[relative], let image = NSImage(contentsOf:url),
-              let cg = image.cgImage(forProposedRect:nil,context:nil,hints:nil) else { return fallback }
+              let cg = image.cgImage(forProposedRect:nil,context:nil,hints:nil) else { return allowMissingFallback ? fallback : nil }
         func rgba(_ cg:CGImage) -> NSBitmapImageRep {
             let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:cg.width,pixelsHigh:cg.height,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:cg.width*4,bitsPerPixel:32)!
             let context = CGContext(data:rep.bitmapData,width:cg.width,height:cg.height,bitsPerComponent:8,bytesPerRow:cg.width*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!

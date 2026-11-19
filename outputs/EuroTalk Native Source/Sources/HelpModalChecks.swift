@@ -4,6 +4,17 @@ extension CourseView {
     func runHelpModalChecks() throws {
         gameTesting = true
         defer { gameGeneration += 1; gameTesting = false; closeOriginalHelp() }
+        let originalSource = selectedSourceLanguage
+        defer { selectedSourceLanguage = originalSource; sourceLanguageFiles.removeAll() }
+        selectedSourceLanguage = 108; sourceLanguageFiles.removeAll()
+        for page in 10...16 {
+            guard helpContent(page:page) == nil else {
+                throw NSError(domain:"HelpModalCheck",code:3,userInfo:[NSLocalizedDescriptionKey:"Missing source108 page \(page) must not become Russian"])
+            }
+        }
+        guard helpContent(page:17) != nil else { throw NSError(domain:"HelpModalCheck",code:4) }
+        selectedSourceLanguage = 7; sourceLanguageFiles.removeAll()
+        guard helpContent(page:10) != nil else { throw NSError(domain:"HelpModalCheck",code:5) }
         show("TForm_FoodEasy")
         gameGeneration += 1
         let question = gameQuestion, score = gameScore
@@ -36,6 +47,6 @@ extension CourseView {
               gameQuestion == question, gameScore == score, self.screen == "TForm_FoodEasy" else {
             throw NSError(domain:"HelpModalCheck",code:2,userInfo:[NSLocalizedDescriptionKey:error ?? "Help close changed game or left modality active"])
         }
-        print("Help modal checks passed: actual modal loop, original screen-centred geometry, close button and preserved course state.")
+        print("Help modal checks passed: actual modal loop, original screen-centred geometry, close button preserved course state, and no Russian substitution for seven missing source108 help pages.")
     }
 }

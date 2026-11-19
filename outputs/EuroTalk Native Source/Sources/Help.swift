@@ -16,7 +16,7 @@ final class OriginalHelpView: NSView {
 }
 
 extension CourseView {
-    func helpContent(page: Int? = nil) -> NSImage? {
+    func helpAsset(page: Int? = nil) -> [String:Any]? {
         // Original help IDs: Menu=4, Submenu=3, FoodPractice=11,
         // FoodEasy=21; FoodHard initializer 005030bc receives 22 at 005460c2.
         let ids = ["TForm_Start":1,"TForm_StartNew":1,"TForm_Language":36,"TForm_Menu": 4,
@@ -42,14 +42,24 @@ extension CourseView {
                    "TForm_ShoppingPractice":17,"TForm_CountriesPractice":18]
         guard let id = page ?? ids[screen],
               let data = try? Data(contentsOf: resources.appendingPathComponent("help.json")),
-              let assets = try? JSONSerialization.jsonObject(with: data) as? [String: [String: Any]],
-              let file = assets[String(id)]?["file"] as? String else { return nil }
-        return localizedSourceImage(assets[String(id)] ?? [:], fallback:NSImage(contentsOf: resources.appendingPathComponent("assets/" + file)))
+              let assets = try? JSONSerialization.jsonObject(with: data) as? [String: [String: Any]] else { return nil }
+        return assets[String(id)]
+    }
+    func helpContent(page: Int? = nil) -> NSImage? {
+        guard let asset = helpAsset(page:page), let file = asset["file"] as? String else { return nil }
+        // 004e909c imports before showing the modal form. Import failure
+        // raises an error; it never substitutes the bundled Russian page.
+        return localizedSourceImage(asset, fallback:NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)), allowMissingFallback:false)
     }
     func showHelp(page: Int? = nil) {
         guard helpPanel == nil, let window = window else { return }
-        guard let content = helpContent(page:page),
-              let imageLists = forms["THelpDlg"]?["imageLists"] as? [String: [[String: Any]]],
+        guard let content = helpContent(page:page) else {
+            let source = (helpAsset(page:page)?["source"] as? String ?? "help image")
+                .replacingOccurrences(of:"sources/7source/",with:"sources/\(selectedSourceLanguage)source/")
+            notice("Import of \(source) failed.")
+            return
+        }
+        guard let imageLists = forms["THelpDlg"]?["imageLists"] as? [String: [[String: Any]]],
               let entries = imageLists["DIBVIL_Help"], entries.count >= 2,
               let bg = entries[0]["file"] as? String, let exit = entries[1]["file"] as? String,
               let background = NSImage(contentsOf: resources.appendingPathComponent("assets/" + bg)),
