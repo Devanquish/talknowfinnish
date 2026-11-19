@@ -43,13 +43,14 @@ extension CourseView {
         guard gameQuestion < 10 else { return }
         gameBusy = true
         easyVoice = voice ?? (easyVoice == "m" ? "f" : "m")
-        gameAudio(["\(easyVoice)nu\(gameAnswer).aif"]) { self.gameBusy = false }
+        playNativeGameQuestion(["\(easyVoice)nu\(gameAnswer).aif"])
     }
     func answerNumbersHard(_ chosen: Int) {
         guard !gameBusy, gameQuestion < 10, (1...20).contains(chosen),
               let cell = root.find("PaintBox\(chosen)"),
               let prize = root.find("DIBI_Prize\(gameQuestion+1)") else { return }
         gameHasAnswered = true
+        stopCourseAudio()
         gameBusy = true
         let correct = chosen == gameAnswer
         if firstAttempt {

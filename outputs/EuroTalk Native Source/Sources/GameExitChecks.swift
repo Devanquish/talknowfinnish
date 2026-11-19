@@ -29,12 +29,10 @@ extension CourseView {
                 audioQueue = ["pending-question"]
                 audioCompletion = { staleCallbackRan = true }
                 guard let quit = root.find("DIBButton_Quit") else { throw NSError(domain:"GameExitCheck",code:3) }
-                if topic == "Quiz" { gameBusy = false }
+                gameBusy = false // Fixture is at the original input state.
                 activate(quit)
-                if topic == "Quiz" {
-                    try require(screen == game && quizShowingResult,"Answered Quiz exits through its result")
-                    completeQuizFinale()
-                }
+                try require(screen == game && gameShowingResult,"Answered game exits through its result")
+                completeGameFinale()
                 try require(screen == "TForm_\(topic)Menu","Original stop destination: \(game)")
                 try require(currentLearner?.bestScores[scoreKey] == 3,"Result saved in the correct topic/mode: \(game)")
                 try require(audio == nil && audioQueue.isEmpty && audioCompletion == nil,"Exit clears old narration")

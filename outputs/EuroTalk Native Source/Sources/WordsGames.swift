@@ -53,7 +53,7 @@ extension CourseView {
         guard gameQuestion < 10 else { return }
         gameBusy = true
         easyVoice = voice ?? (screen == "TForm_WordsEasy" ? "m" : (easyVoice == "m" ? "f" : "m"))
-        gameAudio(["\(easyVoice)\(wordsPrefix)\(gameAnswer).aif"]) { self.gameBusy = false }
+        playNativeGameQuestion(["\(easyVoice)\(wordsPrefix)\(gameAnswer).aif"])
     }
     func noteWordsAttempt(_ correct: Bool) {
         guard firstAttempt else { return }
@@ -75,6 +75,7 @@ extension CourseView {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot),
               let choice = root.find("DIBImage\(slot+1)") else { return }
         gameHasAnswered = true
+        stopCourseAudio()
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         noteWordsAttempt(correct)
@@ -153,6 +154,7 @@ extension CourseView {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot),
               let choice = root.find("DIBI_Word\(slot+5)") else { return }
         gameHasAnswered = true
+        stopCourseAudio()
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         noteWordsAttempt(correct)

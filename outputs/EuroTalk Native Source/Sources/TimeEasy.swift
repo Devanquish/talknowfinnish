@@ -49,12 +49,13 @@ extension CourseView {
     func sayTimeEasyQuestion() {
         guard gameQuestion < 10 else { return }
         gameBusy = true
-        gameAudio(["ft\(gameAnswer).aif"]) { self.gameBusy = false }
+        playNativeGameQuestion(["ft\(gameAnswer).aif"])
     }
     func answerTimeEasy(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot),
               let hand = root.find("DIBIS_Hands\(slot+1)") else { return }
         gameHasAnswered = true
+        stopCourseAudio()
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         if firstAttempt {

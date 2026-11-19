@@ -61,11 +61,12 @@ extension CourseView {
         guard gameQuestion < 10 else { return }
         gameBusy = true
         easyVoice = voice ?? (easyVoice == "m" ? "f" : "m")
-        gameAudio(["\(easyVoice)co\(gameAnswer).aif"]) { self.gameBusy = false }
+        playNativeGameQuestion(["\(easyVoice)co\(gameAnswer).aif"])
     }
     func answerColoursEasy(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot) else { return }
         gameHasAnswered = true
+        stopCourseAudio()
         gameBusy = true
         let chosen = gameChoices[slot], correct = chosen == gameAnswer
         if firstAttempt {

@@ -34,12 +34,13 @@ extension CourseView {
     func sayColoursHardQuestion() {
         guard gameQuestion < gameOrder.count else { return }
         gameBusy = true
-        gameAudio(["fco\(gameAnswer).aif"]) { self.gameBusy = false }
+        playNativeGameQuestion(["fco\(gameAnswer).aif"])
     }
     func answerColoursHard(_ choice: Int) {
         guard !gameBusy, gameQuestion < gameOrder.count, (1...12).contains(choice),
               let button = root.find("DIBButton\(choice)") else { return }
         gameHasAnswered = true
+        stopCourseAudio()
         gameBusy = true
         let correct = choice == gameAnswer
         if firstAttempt {

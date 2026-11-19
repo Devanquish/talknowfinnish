@@ -26,7 +26,13 @@ extension CourseView {
                 guard let quit = root.find("DIBButton_Quit") else { throw NSError(domain:"GameResultCheck",code:3) }
                 activate(quit)
                 try require(currentLearner?.bestScores[key] == 7,"Untouched exit preserves prior score: \(form)")
-                try enter(); gameBusy = false
+                try enter()
+                // Exercise the real AVAudioPlayer prompt, then use silent
+                // feedback so this 18-route check does not play 18 reactions.
+                gameTesting = false
+                playNativeGameQuestion(["msc0.aif"])
+                try require(!gameBusy && audio?.isPlaying == true,"Answers available during real prompt audio: \(form)")
+                gameTesting = true
                 let slot = gameChoices.firstIndex(where: { $0 != gameAnswer }) ?? 0
                 switch form {
                 case "TForm_WordsEasy": answerWordsEasy(slot)
@@ -46,11 +52,36 @@ extension CourseView {
                 default: throw NSError(domain:"GameResultCheck",code:4)
                 }
                 try require(gameHasAnswered,"Accepted answer enables result saving: \(form)")
-                gameGeneration += 1
-                show("TForm_\(topic)Menu")
+                try require(audio == nil && audioCompletion == nil,"Answer cancels prompt and its callback: \(form)")
+                guard let answeredQuit = root.find("DIBButton_Quit") else { throw NSError(domain:"GameResultCheck",code:5) }
+                activate(answeredQuit)
+                let deadline = Date().addingTimeInterval(8)
+                while !gameShowingResult && Date() < deadline {
+                    RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+                }
+                try require(gameShowingResult && screen == form,"Answered exit reaches result: \(form)")
+                activate(answeredQuit)
+                try require(screen == form,"Repeated exit preserves finale: \(form)")
+                completeGameFinale()
+                try require(screen == "TForm_\(topic)Menu","Finale returns to selected section")
                 try require(currentLearner?.bestScores[key] == 0,"An answered zero replaces the old score: \(form)")
             }
         }
-        print("Game result checks passed: all 18 non-quiz routes preserve old scores after narration-only exits and save zero after an actual wrong answer.")
+        // Real question/reaction audio keeps the pending exit until SayWord.
+        section = "Food"; show("TForm_FoodEasy"); gameGeneration += 1
+        gameTesting = false
+        sayEasyQuestion()
+        let wrongSlot = gameChoices.firstIndex(where: { $0 != gameAnswer })!
+        answerEasyGame(wrongSlot)
+        requestNativeGameExit()
+        try require(gameQuitRequested && gameBusy && !gameShowingResult,"Exit waits through actual spoken feedback")
+        let deadline = Date().addingTimeInterval(15)
+        while !gameShowingResult && Date() < deadline {
+            RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+        }
+        try require(gameShowingResult && screen == "TForm_FoodEasy","Actual feedback reaches pending-exit result")
+        stopCourseAudio(); gameGeneration += 1
+        completeGameFinale(); gameTesting = true
+        print("Game result checks passed: all 18 non-quiz routes preserve old scores after narration-only exits and save zero after an actual wrong answer; all accept answers during real prompt playback; Food exit waits for actual spoken feedback.")
     }
 }

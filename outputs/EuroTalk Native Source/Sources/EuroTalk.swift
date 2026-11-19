@@ -179,6 +179,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var gameChoices: [Int] = []
     var gameAnswer = 0
     var gameAsked = Set<Int>()
+    var gameQuitRequested = false
+    var gameShowingResult = false
     var gameBusy = false
     var gameGeneration = 0
     var gameTesting = false
@@ -362,6 +364,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         globeStarted = nil; globeCue = nil
         screen = name
         gameHasAnswered = false
+        gameQuitRequested = false; gameShowingResult = false
         if name.hasSuffix("Practice") { section = name.replacingOccurrences(of:"TForm_",with:"").replacingOccurrences(of:"Practice",with:"") }
         root = Element(raw)
         lists = raw["imageLists"] as? [String: [Any]] ?? [:]
@@ -1122,6 +1125,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         } else if event.contains("StartClick") { show("TForm_NewUser"); requestNewLearnerName()
         } else if event.contains("QuitClick") || event.contains("ExitClick") {
             if screen == "TForm_QuizEasy" || screen == "TForm_QuizHard" { requestQuizExit(); return }
+            if isNativeGame { requestNativeGameExit(); return }
             if screen == "TForm_Menu" { show("TForm_StartNew") }
             else if screen.hasSuffix("Menu") || ["TForm_Start", "TForm_StartNew", "TForm_MultiStart"].contains(screen) { show("TForm_Menu") }
             else { show("TForm_" + section + "Menu") }
@@ -1280,11 +1284,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             draw -= hardWeight(id)
             if draw < 0 { gameAnswer = id; break }
         }
-        gameAsked.insert(gameAnswer); firstAttempt = true; gameBusy = false
+        gameAsked.insert(gameAnswer); firstAttempt = true; gameBusy = true
         for n in ["DIBI_Tick", "DIBI_Cross", "DIBI_Score", "Label_EndScore"] { root.find(n)?.properties["Visible"] = false }
         root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
         updateGameScore(); needsDisplay = true
-        if !gameTesting { later(0.5) { self.sayGameQuestion() } }
+        if gameTesting { sayGameQuestion() }
+        else { later(0.5) { self.sayGameQuestion() } }
     }
     func later(_ delay: Double, _ action: @escaping () -> Void) {
         let generation = gameGeneration
@@ -1300,7 +1305,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     func sayGameQuestion() {
         guard gameQuestion < 10 else { return }
         gameBusy = true
-        gameAudio(["f\(hardPrefix)\(gameAnswer).aif"]) { self.gameBusy = false }
+        playNativeGameQuestion(["f\(hardPrefix)\(gameAnswer).aif"])
     }
     func updateGameScore() {
         root.find("Label_Score")?.properties["Caption"] = String(gameScore); needsDisplay = true
@@ -1308,6 +1313,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     func answerHardGame(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot) else { return }
         gameHasAnswered = true
+        stopCourseAudio()
         gameBusy = true
         let correct = gameChoices[slot] == gameAnswer
         if firstAttempt {
@@ -1336,6 +1342,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
     }
     func finishHardGame() {
+        guard !gameShowingResult else { return }
+        gameShowingResult = true
+        stopCourseAudio()
         gameBusy = true
         recordGameResult()
         for i in 1...8 { root.find("DIBBS_\(i)")?.properties["Visible"] = false }
