@@ -82,20 +82,16 @@ extension CourseView {
         }
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
-            // Paint1/Paint2/Paint3: load brush and matching car, then move the
-            // brush onto the car over 500 ms before the five score increments.
-            gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.easyPause { self.paintColour(choice:choice) }
+            playRightFeedback(voice:easyVoice,mark:mark) {
+                self.paintColour(choice:choice)
             }
         } else {
-            gameAudio(["\(easyVoice)co\(chosen).aif", "\(easyVoice)no\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                self.easyPause { self.sayColoursQuestion() }
+            playWrongFeedback(word:"\(easyVoice)co\(chosen).aif",voice:easyVoice,mark:mark) {
+                self.sayColoursQuestion()
             }
         }
     }
+
     func paintColour(choice: Element) {
         guard let brush = root.find("DIBI_Brush"), let car = root.find("DIBI_Picture") else { return }
         if let image = coloursEasyAssets[String(gameAnswer)]?["brush"] { replaceAsset(8,image) }

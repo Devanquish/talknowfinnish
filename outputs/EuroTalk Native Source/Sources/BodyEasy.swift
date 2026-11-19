@@ -77,23 +77,19 @@ extension CourseView {
         mark?.properties["Top"] = jar.number("Top") + (jar.number("Height")-(mark?.number("Height") ?? 0))/2
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
-            gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
+            playRightFeedback(voice:easyVoice,mark:mark) {
                 jar.properties["Visible"] = false
                 self.root.find("DIBI_Part\(self.gameAnswer)")?.properties["Visible"] = true
                 if self.gameAnswer == 2 { self.root.find("DIBI_Trunk")?.properties["Visible"] = true }
-                self.incrementGamePoints(5) {
-                    self.gameQuestion += 1; self.nextBodyEasyQuestion()
-                }
+                self.incrementGamePoints(5) { self.gameQuestion += 1; self.nextBodyEasyQuestion() }
             }
         } else {
-            gameAudio(["\(easyVoice)fg\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                self.easyPause { self.sayBodyEasyQuestion() }
+            playWrongFeedback(word:"\(easyVoice)fg\(gameChoices[slot]).aif",voice:easyVoice,mark:mark) {
+                self.sayBodyEasyQuestion()
             }
         }
     }
+
     func finishBodyEasy() {
         gameBusy = true
         guard let spark = root.find("DIBIS_Spark"), let frank = root.find("EtCM_Frank") else {

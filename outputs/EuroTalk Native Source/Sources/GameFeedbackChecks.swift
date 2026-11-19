@@ -1,0 +1,48 @@
+import AppKit
+
+extension CourseView {
+    func runGameFeedbackChecks() throws {
+        func require(_ ok: Bool,_ message: String) throws {
+            if !ok { throw NSError(domain:"GameFeedbackCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
+        }
+        defer { stopCourseAudio(); gameGeneration += 1; gameTesting = false }
+        let routes = [("Words","Easy"),("Words","Hard"),("Phrases","Easy"),("Phrases","Hard"),("Body","Easy"),("Shopping","Easy"),("Colours","Easy"),("Countries","Easy")]
+        func endRecording() throws {
+            guard let player = audio else { throw NSError(domain:"GameFeedbackCheck",code:2) }
+            player.stop(); audioPlayerDidFinishPlaying(player,successfully:true)
+            let deadline = Date().addingTimeInterval(8)
+            while audio === player && audioCompletion != nil && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            try require(audio !== player || audioCompletion == nil,"Movie/audio completion advances state")
+        }
+        for (topic,mode) in routes {
+            func enter() {
+                gameTesting = true; section = topic; show("TForm_\(topic)Menu")
+                activate(root.find("DIBBS_\(mode)")!)
+                gameGeneration += 1; gameBusy = false; gameScore = 3; gameTesting = false
+            }
+            func answer(_ correct: Bool) {
+                let slot = gameChoices.firstIndex(where:{ ($0 == gameAnswer) == correct })!
+                switch topic {
+                case "Words","Phrases": if mode == "Hard" { answerWordsHard(slot) } else { answerWordsEasy(slot) }
+                case "Body": answerBodyEasy(slot)
+                case "Shopping": answerShoppingEasy(slot)
+                case "Colours": answerColoursEasy(slot)
+                default: answerCountriesEasy(slot)
+                }
+            }
+            enter(); answer(false)
+            try require(gameScore == 3 && root.find("DIBI_Cross")?.visible == true,"Wrong phase: \(topic) \(mode)")
+            try endRecording()
+            try require(gameScore == 1 && root.find("DIBI_Cross")?.visible == false && audio?.url?.lastPathComponent.contains("no") == true,"No-entry boundary: \(topic) \(mode)")
+            enter(); answer(true); try endRecording()
+            try require(root.find("DIBI_Tick")?.visible == true && gameScore == 3,"Right ExtraTime begins with tick and no points")
+            RunLoop.current.run(until:Date().addingTimeInterval(0.2))
+            try require(root.find("DIBI_Tick")?.visible == true,"Right tick survives first 200ms")
+            RunLoop.current.run(until:Date().addingTimeInterval(0.4))
+            try require(root.find("DIBI_Tick")?.visible == false,"Right tick ends after 500ms")
+        }
+        print("Game feedback checks passed: eight source-derived routes, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
+    }
+}

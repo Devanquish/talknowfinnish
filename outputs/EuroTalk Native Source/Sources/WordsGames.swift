@@ -81,20 +81,16 @@ extension CourseView {
         noteWordsAttempt(correct)
         let mark = showWordsMark(correct, over: choice)
         if correct {
-            gameAudio(["\(easyVoice)yes\(Int.random(in: 1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.incrementGamePoints(5) {
-                    self.easyPause { self.gameQuestion += 1; self.nextWordsHardQuestion() }
-                }
+            playRightFeedback(voice:easyVoice,mark:mark) {
+                self.incrementGamePoints(5) { self.gameQuestion += 1; self.nextWordsHardQuestion() }
             }
         } else {
-            gameAudio(["\(easyVoice)\(wordsPrefix)\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in: 1...4)).aif"]) {
-                mark?.properties["Visible"] = false; choice.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore - 2); self.updateGameScore()
-                self.easyPause { self.sayWordsQuestion() }
+            playWrongFeedback(word:"\(easyVoice)\(wordsPrefix)\(gameChoices[slot]).aif",voice:easyVoice,mark:mark) {
+                choice.properties["Visible"] = false; self.sayWordsQuestion()
             }
         }
     }
+
     func startWordsEasy() {
         gameQuestion = 0; gameScore = 0; gameAsked = []
         easyVoice = "m"; gameBusy = true
@@ -160,18 +156,14 @@ extension CourseView {
         noteWordsAttempt(correct)
         let mark = showWordsMark(correct, over: choice)
         if correct {
-            gameAudio(["\(easyVoice)yes\(Int.random(in: 1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.incrementGamePoints(5) {
-                    self.easyPause { self.gameQuestion += 1; self.nextWordsEasyQuestion() }
-                }
+            playRightFeedback(voice:easyVoice,mark:mark) {
+                self.incrementGamePoints(5) { self.easyPause { self.gameQuestion += 1; self.nextWordsEasyQuestion() } }
             }
         } else {
-            gameAudio(["\(easyVoice)\(wordsPrefix)\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in: 1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore - 2); self.updateGameScore()
-                self.easyPause { self.sayWordsQuestion() }
+            playWrongFeedback(word:"\(easyVoice)\(wordsPrefix)\(gameChoices[slot]).aif",voice:easyVoice,mark:mark) {
+                self.sayWordsQuestion()
             }
         }
     }
+
 }

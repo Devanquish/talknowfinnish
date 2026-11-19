@@ -93,20 +93,16 @@ extension CourseView {
         }
         needsDisplay = true
         if correct {
-            gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.incrementGamePoints(5) {
-                    self.easyPause { self.raiseCountryScreen() }
-                }
+            playRightFeedback(voice:easyVoice,mark:mark) {
+                self.incrementGamePoints(5) { self.raiseCountryScreen() }
             }
         } else {
-            gameAudio(["\(easyVoice)cy\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                self.easyPause { self.sayCountryQuestion() }
+            playWrongFeedback(word:"\(easyVoice)cy\(gameChoices[slot]).aif",voice:easyVoice,mark:mark) {
+                self.sayCountryQuestion()
             }
         }
     }
+
     func raiseCountryScreen() {
         guard let screen = root.find("DIBI_Screen") else { return }
         for slot in 1...4 { root.find("DIBI_Flag\(slot)")?.properties["Visible"] = false }
