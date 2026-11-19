@@ -1493,6 +1493,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--help-modal-test") {
+                try course.runHelpModalChecks()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--game-result-test") {
                 try course.runGameResultChecks()
                 NSApp.terminate(nil); return

@@ -64,10 +64,25 @@ extension CourseView {
         view.addSubview(button)
         let panel = NSPanel(contentRect: view.bounds, styleMask: [.borderless], backing: .buffered, defer: false)
         panel.isReleasedWhenClosed = false; panel.title = "Справка EuroTalk"; panel.contentView = view
-        helpPanel = panel; window.beginSheet(panel)
+        // THelpDlg: bsNone, poScreenCenter, 455x381; virtual slot +0xec
+        // resolves to the original modal loop 0047e2ec, not an attached sheet.
+        if let screen = window.screen ?? NSScreen.main {
+            panel.setFrameOrigin(NSPoint(x: screen.frame.midX - panel.frame.width / 2,
+                                         y: screen.frame.midY - panel.frame.height / 2))
+        } else { panel.center() }
+        helpPanel = panel
+        panel.makeKeyAndOrderFront(nil)
+        // Enter from a run-loop timer: nesting runModal inside a main-queue
+        // block would prevent the game's queued animation callbacks running.
+        let enterModal = Timer(timeInterval: 0, repeats: false) { [weak self, weak panel] _ in
+            guard let self = self, let panel = panel, self.helpPanel === panel else { return }
+            NSApp.runModal(for: panel)
+        }
+        RunLoop.main.add(enterModal, forMode: .common)
     }
     @objc func closeOriginalHelp() {
         guard let panel = helpPanel else { return }
+        if NSApp.modalWindow === panel { NSApp.stopModal() }
         panel.sheetParent?.endSheet(panel); panel.orderOut(nil); helpPanel = nil
         let continuation = afterHelpClosed
         afterHelpClosed = nil
