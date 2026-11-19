@@ -108,6 +108,30 @@ extension CourseView {
         practiceIndex = index
         recordPracticeProgress()
         let id = practiceOrder[index], item = practiceItem(id)
+        if section == "Numbers" {
+            // 005178d0 skips imports when the selected number is unchanged,
+            // including a repeat after an earlier failed source-label import.
+            if previousIndex == index {
+                if play {
+                    easyVoice = easyVoice == "m" ? "f" : "m"
+                    playPractice([easyVoice])
+                }
+                return
+            }
+            // 005175c4 imports target, then source, then picture. A source
+            // failure retains the old source/picture and their visibility.
+            if let target = item["target"] { replaceAsset(2,target) }
+            if let source = item["source"] as? [String:Any], let file = source["file"] as? String {
+                let prepared = NSImage(contentsOf:resources.appendingPathComponent("assets/"+file))
+                if localizedSourceImage(source,fallback:prepared,allowMissingFallback:false) == nil {
+                    let path = (source["source"] as? String ?? "number label")
+                        .replacingOccurrences(of:"sources/7source/",with:"sources/\(selectedSourceLanguage)source/")
+                    needsDisplay = true
+                    notice("Import of \(path) failed.")
+                    return
+                }
+            }
+        }
         for (i,key) in [(1,"source"),(2,"target")] { if let a = item[key] { replaceAsset(i,a) } }
         for name in ["DIBI_Source", "DIBI_Target"] { root.find(name)?.properties["Visible"] = true }
         if let a = item["picture"] {
