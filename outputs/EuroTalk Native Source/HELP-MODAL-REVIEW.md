@@ -11,3 +11,7 @@ This source trace verifies geometry and modality, not every original audio/timer
 ## Missing localized help images
 
 004e909c calls import helper 004e1de0 before invoking ShowModal. Import helper 00499d00 creates a temporary picture and loads it via 0042db8c before changing the destination bitmap; its exception path raises `Import of %s failed. %s`. Thus a failed help import does not reach the modal-show call. Native help now disables the generic Russian fallback and reports the failed source path without displaying a substitute page. The test uses all seven actually missing pages 10...16 in source108, verifies page17 still loads, then verifies Russian page10 and the working modal close path. Exact platform-specific exception suffix and application error-dialog appearance remain unverified. Generic non-help missing-image recovery is still outstanding.
+
+## Practice help sequencing
+
+All eight recovered Practice help handlers (Words is shared with Phrases) call 004e8dbc(form,0) before opening help: Food004e9d00, Words004fe3b4, Body0051452c, Countries0051559c, Colours00517088, Numbers00517980, Time005196b4, Shopping00520824. Helper004e8dbc changes the sequential flag and repeat-button image index (3 off / 5 on), without calling the audio-stop helper004e8358. Native showHelp now turns off sequential advance on Practice screens while leaving current audio untouched.

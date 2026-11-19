@@ -13,3 +13,7 @@ See HELP-MODAL-REVIEW.md. Source108 lacks pages10...16. Original import raises b
 ## Number zero: pending
 
 Source126 lacks nu/nu0.png. Used by Numbers Practice. The destination image import loads a temporary image before modifying the existing bitmap, but the caller can already have updated other image slots. Exact partial-update/error recovery still needs inspection; the course-title fallback rule must not be applied to this path.
+
+### Number-zero caller trace
+
+NumbersPractice DIBButtonClick 005178d0 first disables sequencing via 004e8dbc, assigns the selected number at +0x440, then calls 005175c4 only when the number changed. 005175c4 imports target label (slot2), source label (slot1), then picture (slot3), and only after those imports enables their visibility. Therefore missing source126/nu/nu0.png raises after target-label replacement, retaining the old source/picture and their existing visibility; the subsequent audio call in DIBButtonClick is not reached. A second click on the same number bypasses the import and reaches audio playback. Native selectPractice currently updates all assets on every selection and substitutes Russian for the missing label. An exact correction must cover this partial state and repeated-click behavior together.

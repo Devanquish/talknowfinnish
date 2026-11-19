@@ -47,6 +47,20 @@ extension CourseView {
               gameQuestion == question, gameScore == score, self.screen == "TForm_FoodEasy" else {
             throw NSError(domain:"HelpModalCheck",code:2,userInfo:[NSLocalizedDescriptionKey:error ?? "Help close changed game or left modality active"])
         }
-        print("Help modal checks passed: actual modal loop, original screen-centred geometry, close button preserved course state, and no Russian substitution for seven missing source108 help pages.")
+        for topic in sections where topic != "Quiz" {
+            section = topic; show("TForm_\(topic)Practice")
+            if topic == "Food" { selectFood(1) }
+            else { selectPractice(0) }
+            sequential = true
+            let playing = audio, generation = audioGeneration
+            guard playing?.isPlaying == true else { throw NSError(domain:"HelpModalCheck",code:6) }
+            showHelp()
+            guard !sequential, helpPanel != nil, audio === playing,
+                  audioGeneration == generation, audio?.isPlaying == true else {
+                throw NSError(domain:"HelpModalCheck",code:7,userInfo:[NSLocalizedDescriptionKey:"Practice help stops sequence without interrupting audio: \(topic)"])
+            }
+            closeOriginalHelp(); stopCourseAudio()
+        }
+        print("Help modal checks passed: actual modal loop, original screen-centred geometry, close button preserved course state, and no Russian substitution for seven missing source108 help pages; nine practice sections stop auto-advance while preserving live audio.")
     }
 }

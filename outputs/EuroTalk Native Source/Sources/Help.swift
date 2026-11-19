@@ -52,6 +52,9 @@ extension CourseView {
         return localizedSourceImage(asset, fallback:NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)), allowMissingFallback:false)
     }
     func showHelp(page: Int? = nil) {
+        // Every original Practice HelpClick calls 004e8dbc(...,0): stop
+        // automatic advancement, but do not stop the current audio player.
+        if screen.hasSuffix("Practice") { sequential = false }
         guard helpPanel == nil, let window = window else { return }
         guard let content = helpContent(page:page) else {
             let source = (helpAsset(page:page)?["source"] as? String ?? "help image")
