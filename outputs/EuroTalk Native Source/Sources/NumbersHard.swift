@@ -15,7 +15,7 @@ extension CourseView {
         }
         for number in 1...10 { root.find("DIBI_Prize\(number)")?.properties["Visible"] = false }
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
-        nextNumbersHardQuestion()
+        easyPause { self.nextNumbersHardQuestion() }
     }
     func nextNumbersHardQuestion() {
         guard gameQuestion < 10 else { finishNumbersHard() ; return }
@@ -69,8 +69,7 @@ extension CourseView {
                 mark?.properties["Left"] = cell.number("Left")
                 mark?.properties["Top"] = cell.number("Top") - 40
                 mark?.properties["Visible"] = true
-                self.gameAudio(["\(self.easyVoice)yes\(Int.random(in:1...4)).aif"]) {
-                    mark?.properties["Visible"] = false
+                self.playRightFeedback(voice: self.easyVoice, mark: mark) {
                     self.animateNative(0.5, update: { progress in
                         prize.properties["Left"] = cellX+(homeX-cellX)*progress
                         prize.properties["Top"] = cellY+(homeY-cellY)*progress
@@ -85,12 +84,18 @@ extension CourseView {
                 mark?.properties["Left"] = cell.number("Left")
                 mark?.properties["Top"] = cell.number("Top") - 40
                 mark?.properties["Visible"] = true
-                self.gameAudio(["\(self.easyVoice)nu\(chosen).aif", "\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
-                    mark?.properties["Visible"] = false
-                    prize.properties["Visible"] = false
-                    prize.properties["Left"] = homeX; prize.properties["Top"] = homeY
+                self.gameAudio(["\(self.easyVoice)nu\(chosen).aif"]) {
+                    // NoEntry (00518998) applies the penalty before its audio ends.
                     self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                    self.easyPause { self.sayNumbersHardQuestion() }
+                    self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
+                        self.easyPause {
+                            // NoExit (005189b8) hides the prize after ExtraTime500.
+                            mark?.properties["Visible"] = false
+                            prize.properties["Visible"] = false
+                            prize.properties["Left"] = homeX; prize.properties["Top"] = homeY
+                            self.sayNumbersHardQuestion()
+                        }
+                    }
                 }
             }
         }
