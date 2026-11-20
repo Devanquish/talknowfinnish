@@ -127,3 +127,5 @@
 - Implemented the previously missing Numbers Easy safe blends using before/after whole-scene images: 500 ms reveal, 1400 ms 14-frame sequence, 2000 ms chip removal/frame6 blend, 500 ms safe removal, then result. Transition snapshots preserve overlap and are cleared on screen changes. Durations/order derive from005234fc/005235f0/0052365c and TBlendTransition metadata; exact Windows blending arithmetic and visual equivalence remain unverified.
 
 - Numbers Hard PopEntry00518b48: restored the independent 250 ms upward cork movement, retained the bottle after pop audio, hid Prize10 (field0x3d4) and showed Spin (field0x428). Field names confirmed in PE published-field records at00517d76/00517ece. Source waits for audio rather than cork animation; full final-screen visual parity remains outstanding.
+
+- Time Easy finale: corrected ThumbsUp/ThumbsDown to the original 400 ms timers (previously300). NextExit0051d748 initializes three up phases; ThumbsUpExit0051d7a4 routes the third directly to ShowScore, retaining the visible thumb. Removed the invented final down phase and generic-result hiding of the thumb. ShowScore helper004fb050 only introduces the score display.

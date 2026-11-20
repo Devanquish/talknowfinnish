@@ -151,6 +151,18 @@ extension CourseView {
         try require(root.find("DIBI_Bottle")?.visible == true && root.find("DIBI_Prize10")?.visible == false && root.find("DIBIS_Spin")?.visible == true,"Numbers Pop replaces final prize and shows spinner")
         RunLoop.current.run(until:Date().addingTimeInterval(0.3))
         try require(cork.number("Top") == -cork.number("Height") && root.find("DIBI_Bottle")?.visible == true,"Numbers cork leaves screen in 250ms and bottle remains")
+        gameTesting = true; section = "Time"; show("TForm_TimeMenu")
+        activate(root.find("DIBBS_Easy")!)
+        stopCourseAudio(); gameGeneration += 1; gameTesting = false
+        finishTimeEasy()
+        let thumb = root.find("DIBI_ThumbUp")!
+        let thumbStart = Date()
+        for (time,visible) in [(0.2,true),(0.6,false),(1.0,true),(1.4,false),(1.8,true)] {
+            RunLoop.current.run(until:thumbStart.addingTimeInterval(time))
+            try require(thumb.visible == visible && !gameShowingResult,"Time thumb phase at \(time)")
+        }
+        RunLoop.current.run(until:thumbStart.addingTimeInterval(2.2))
+        try require(thumb.visible && gameShowingResult,"Time third thumbs-up remains visible at ShowScore")
         print("Game feedback checks passed: fourteen source-derived routes plus Numbers reward and safe-blend boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }

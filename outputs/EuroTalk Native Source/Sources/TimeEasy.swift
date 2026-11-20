@@ -90,11 +90,12 @@ extension CourseView {
         gameBusy = true
         guard let thumb = root.find("DIBI_ThumbUp") else { finishHardGame(); return }
         func blink(_ count: Int) {
-            if count == 0 { thumb.properties["Visible"] = false; self.finishHardGame(); return }
             thumb.properties["Visible"] = true; self.needsDisplay = true
-            self.later(0.3) {
+            self.later(0.4) {
+                // Third ThumbsUp exits directly to ShowScore, without ThumbsDown.
+                if count == 1 { self.finishHardGame(); return }
                 thumb.properties["Visible"] = false; self.needsDisplay = true
-                self.later(0.3) { blink(count-1) }
+                self.later(0.4) { blink(count-1) }
             }
         }
         blink(3)

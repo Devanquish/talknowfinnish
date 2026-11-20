@@ -1359,9 +1359,6 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             for i in 1...4 { root.find("DIBI_Item\(i)")?.properties["Visible"] = false }
             for chip in numberChips { chip.properties["Visible"] = false }
         }
-        if screen == "TForm_TimeEasy" {
-            root.find("DIBI_ThumbUp")?.properties["Visible"] = false
-        }
         if screen == "TForm_BodyEasy" {
             for i in 1...4 { root.find("DIBI_Item\(i)")?.properties["Visible"] = false }
             root.find("EtCM_Frank")?.properties["Visible"] = false
