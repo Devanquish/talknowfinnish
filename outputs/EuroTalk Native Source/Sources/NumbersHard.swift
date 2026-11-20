@@ -65,32 +65,23 @@ extension CourseView {
         prize.properties["Visible"] = true; needsDisplay = true
         gameAudio(["click.wav"]) {
             if correct {
-                let mark = self.root.find("DIBI_Tick")
-                mark?.properties["Left"] = cell.number("Left")
-                mark?.properties["Top"] = cell.number("Top") - 40
-                mark?.properties["Visible"] = true
-                self.playRightFeedback(voice: self.easyVoice, mark: mark) {
+                self.playRightFeedback(voice: self.easyVoice, mark: nil) {
                     self.animateNative(0.5, update: { progress in
                         prize.properties["Left"] = cellX+(homeX-cellX)*progress
                         prize.properties["Top"] = cellY+(homeY-cellY)*progress
-                    }, done: {
-                        self.incrementGamePoints(5) {
-                            self.gameQuestion += 1; self.nextNumbersHardQuestion()
-                        }
-                    })
+                    }, done: {})
+                    // IncScore starts while the 500 ms prize movement is running.
+                    self.incrementGamePoints(5) {
+                        self.gameQuestion += 1; self.nextNumbersHardQuestion()
+                    }
                 }
             } else {
-                let mark = self.root.find("DIBI_Cross")
-                mark?.properties["Left"] = cell.number("Left")
-                mark?.properties["Top"] = cell.number("Top") - 40
-                mark?.properties["Visible"] = true
                 self.gameAudio(["\(self.easyVoice)nu\(chosen).aif"]) {
                     // NoEntry (00518998) applies the penalty before its audio ends.
                     self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
                     self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
                         self.easyPause {
                             // NoExit (005189b8) hides the prize after ExtraTime500.
-                            mark?.properties["Visible"] = false
                             prize.properties["Visible"] = false
                             prize.properties["Left"] = homeX; prize.properties["Top"] = homeY
                             self.sayNumbersHardQuestion()

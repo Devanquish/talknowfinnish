@@ -85,6 +85,17 @@ extension CourseView {
         try require(root.find("DIBI_Tick")?.visible == true && gameScore == 3,"Numbers Right ExtraTime preserves tick and score")
         RunLoop.current.run(until:Date().addingTimeInterval(0.4))
         try require(root.find("DIBI_Tick")?.visible == false,"Numbers tick hides at RightExit")
+        gameTesting = true; section = "Numbers"; show("TForm_NumbersMenu")
+        activate(root.find("DIBBS_Hard")!)
+        gameGeneration += 1; gameBusy = false; gameScore = 3; gameTesting = false
+        answerNumbersHard(gameAnswer)
+        try endRecording() // placement click -> praise
+        try require(root.find("DIBI_Tick")?.visible != true && gameScore == 3,"Numbers Hard has no invented tick")
+        try endRecording() // praise -> Right ExtraTime
+        RunLoop.current.run(until:Date().addingTimeInterval(0.6))
+        let prize = root.find("DIBI_Prize1")!
+        let home = numberPrizeHomes[0]
+        try require(gameScore > 3 && (abs(prize.number("Left")-home[0]) > 1 || abs(prize.number("Top")-home[1]) > 1),"Numbers Hard points begin before prize movement completes")
         // Colours Hard: animation -> shutter -> praise -> ExtraTime500 -> points.
         gameTesting = true; section = "Colours"; show("TForm_ColoursMenu")
         activate(root.find("DIBBS_Hard")!)
@@ -100,6 +111,6 @@ extension CourseView {
         try require(root.find("DIBI_Camera")?.visible == true && gameScore == 3,"Colours Yes ExtraTime")
         RunLoop.current.run(until:Date().addingTimeInterval(0.4))
         try require(root.find("DIBI_Camera")?.visible == false && gameScore > 3,"Colours points follow Yes delay")
-        print("Game feedback checks passed: fourteen source-derived routes plus Numbers Easy chip boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
+        print("Game feedback checks passed: fourteen source-derived routes plus both Numbers reward boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }
