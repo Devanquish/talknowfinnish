@@ -142,6 +142,15 @@ extension CourseView {
         }
         try require(Date().timeIntervalSince(safe2Start) >= 1.8,"Safe2 retains its two-second blend")
         try waitForSafe("Safe transitions finish before result") { gameBlendImage == nil && gameShowingResult }
+        gameTesting = true; section = "Numbers"; show("TForm_NumbersMenu")
+        activate(root.find("DIBBS_Hard")!)
+        stopCourseAudio(); gameGeneration += 1; gameTesting = false
+        root.find("DIBI_Prize10")?.properties["Visible"] = true
+        finishNumbersHard()
+        let cork = root.find("DIBI_Cork")!
+        try require(root.find("DIBI_Bottle")?.visible == true && root.find("DIBI_Prize10")?.visible == false && root.find("DIBIS_Spin")?.visible == true,"Numbers Pop replaces final prize and shows spinner")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.3))
+        try require(cork.number("Top") == -cork.number("Height") && root.find("DIBI_Bottle")?.visible == true,"Numbers cork leaves screen in 250ms and bottle remains")
         print("Game feedback checks passed: fourteen source-derived routes plus Numbers reward and safe-blend boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }

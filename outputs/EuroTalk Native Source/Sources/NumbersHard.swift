@@ -94,11 +94,16 @@ extension CourseView {
     func finishNumbersHard() {
         gameBusy = true
         root.find("DIBI_Bottle")?.properties["Visible"] = true
-        root.find("DIBI_Cork")?.properties["Visible"] = true
-        gameAudio(["pop.wav"]) {
-            self.root.find("DIBI_Bottle")?.properties["Visible"] = false
-            self.root.find("DIBI_Cork")?.properties["Visible"] = false
-            self.finishHardGame()
+        root.find("DIBI_Prize10")?.properties["Visible"] = false
+        root.find("DIBIS_Spin")?.properties["Visible"] = true
+        if let cork = root.find("DIBI_Cork") {
+            cork.properties["Visible"] = true
+            let startY = cork.number("Top"), endY = -cork.number("Height")
+            animateNative(0.25,update: { progress in
+                cork.properties["Top"] = startY+(endY-startY)*progress
+            },done: {})
         }
+        // Pop waits for its sound, not the independently scheduled cork motion.
+        gameAudio(["pop.wav"]) { self.finishHardGame() }
     }
 }
