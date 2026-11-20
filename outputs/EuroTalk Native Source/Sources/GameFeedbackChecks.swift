@@ -16,6 +16,15 @@ extension CourseView {
             }
             try require(audio !== player || audioCompletion == nil,"Movie/audio completion advances state")
         }
+        for (topic,mode) in routes where topic != "Time" && !(topic == "Countries" && mode == "Hard") {
+            gameTesting = false; section = topic; show("TForm_\(topic)Menu")
+            activate(root.find("DIBBS_\(mode)")!)
+            try require(gameAsked.isEmpty && gameBusy,"\(topic) \(mode) starts with PauseAtStart")
+            RunLoop.current.run(until:Date().addingTimeInterval(0.2))
+            try require(gameAsked.isEmpty,"\(topic) \(mode) does not set a question during first 200ms")
+            RunLoop.current.run(until:Date().addingTimeInterval(0.4))
+            try require(!gameAsked.isEmpty,"\(topic) \(mode) begins after 500ms")
+        }
         for (topic,mode) in routes {
             func enter() {
                 gameTesting = true; section = topic; show("TForm_\(topic)Menu")

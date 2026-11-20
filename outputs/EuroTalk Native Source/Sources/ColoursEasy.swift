@@ -10,7 +10,7 @@ extension CourseView {
             root.find(name)?.properties["Visible"] = false
         }
         for voice in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(voice)?.properties["Visible"] = true }
-        nextColoursQuestion()
+        easyPause { self.nextColoursQuestion() }
     }
     func weightedColour(_ candidates: [Int]) -> Int {
         var ticket = Int.random(in:0..<candidates.reduce(0) { $0+(coloursWeights[$1] ?? 100) })

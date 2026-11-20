@@ -11,7 +11,7 @@ extension CourseView {
         }
         for i in 1...10 { root.find("DIBI_Part\(i)")?.properties["Visible"] = false }
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
-        nextBodyEasyQuestion()
+        easyPause { self.nextBodyEasyQuestion() }
     }
     func weightedBody(_ candidates: [Int]) -> Int {
         var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (bodyWeights[$1] ?? 100) })

@@ -129,3 +129,5 @@
 - Numbers Hard PopEntry00518b48: restored the independent 250 ms upward cork movement, retained the bottle after pop audio, hid Prize10 (field0x3d4) and showed Spin (field0x428). Field names confirmed in PE published-field records at00517d76/00517ece. Source waits for audio rather than cork animation; full final-screen visual parity remains outstanding.
 
 - Time Easy finale: corrected ThumbsUp/ThumbsDown to the original 400 ms timers (previously300). NextExit0051d748 initializes three up phases; ThumbsUpExit0051d7a4 routes the third directly to ShowScore, retaining the visible thumb. Removed the invented final down phase and generic-result hiding of the thumb. ShowScore helper004fb050 only introduces the score display.
+
+- Completed the remaining source-defined PauseAtStart500 routes: Words/Phrases Easy+Hard and Body/Shopping/Colours/Countries Easy now defer the first question by500 ms. All six original form state lists explicitly specify ettTimer/Duration500. This is startup-only; later question/reveal cadence remains a separate audit.

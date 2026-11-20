@@ -25,7 +25,7 @@ extension CourseView {
             root.find(name)?.properties["Visible"] = false
         }
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
-        nextWordsHardQuestion()
+        easyPause { self.nextWordsHardQuestion() }
     }
     func nextWordsHardQuestion() {
         guard gameQuestion < 10 else { finishHardGame(); return }
@@ -99,7 +99,7 @@ extension CourseView {
         }
         for i in 1...8 { root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
-        nextWordsEasyQuestion()
+        easyPause { self.nextWordsEasyQuestion() }
     }
     func nextWordsEasyQuestion() {
         guard gameQuestion < 10 else { finishHardGame(); return }

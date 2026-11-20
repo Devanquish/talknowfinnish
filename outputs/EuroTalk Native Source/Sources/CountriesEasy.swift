@@ -11,7 +11,7 @@ extension CourseView {
         }
         root.find("DIBI_Screen")?.properties["OffsetY"] = 235
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
-        nextCountriesEasyQuestion()
+        easyPause { self.nextCountriesEasyQuestion() }
     }
     func weightedCountry(_ candidates: [Int]) -> Int {
         var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (countriesWeights[$1] ?? 100) })
