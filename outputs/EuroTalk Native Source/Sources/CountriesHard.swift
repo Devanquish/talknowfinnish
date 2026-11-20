@@ -10,7 +10,7 @@ extension CourseView {
             root.find(name)?.properties["Visible"] = false
         }
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
-        nextCountriesHardQuestion()
+        easyPause { self.nextCountriesHardQuestion() }
     }
     func nextCountriesHardQuestion() {
         guard gameQuestion < 10 else { finishHardGame(); return }
@@ -51,15 +51,12 @@ extension CourseView {
         }
         needsDisplay = true
         if correct {
-            gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
+            playRightFeedback(voice: easyVoice, mark: mark) {
                 self.animateCountryPin()
             }
         } else {
-            gameAudio(["\(easyVoice)cy\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                self.easyPause { self.sayCountryHardQuestion() }
+            playWrongFeedback(word: "\(easyVoice)cy\(gameChoices[slot]).aif", voice: easyVoice, mark: mark) {
+                self.sayCountryHardQuestion()
             }
         }
     }

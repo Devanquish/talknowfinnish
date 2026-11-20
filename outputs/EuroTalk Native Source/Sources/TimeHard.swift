@@ -12,7 +12,7 @@ extension CourseView {
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Score"] { root.find(name)?.properties["Visible"] = false }
         for i in 1...10 { root.find("DIBI_Clock\(i)")?.properties["Visible"] = false }
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
-        nextTimeHardQuestion()
+        easyPause { self.nextTimeHardQuestion() }
     }
     func nextTimeHardQuestion() {
         guard gameQuestion < 10 else { finishHardGame(); return }
@@ -58,15 +58,12 @@ extension CourseView {
         mark?.properties["Top"] = hand.number("Top") + (hand.number("Height")-(mark?.number("Height") ?? 0))/2
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
-            gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
+            playRightFeedback(voice: easyVoice, mark: mark) {
                 self.collectTimeClock(from: hand)
             }
         } else {
-            gameAudio(["\(easyVoice)t\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                self.easyPause { self.sayTimeHardQuestion() }
+            playWrongFeedback(word: "\(easyVoice)t\(gameChoices[slot]).aif", voice: easyVoice, mark: mark) {
+                self.sayTimeHardQuestion()
             }
         }
     }

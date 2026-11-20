@@ -12,7 +12,7 @@ extension CourseView {
         }
         root.find("DIBI_BigArm")?.properties["NativeClipWidth"] = 0.0
         root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
-        nextTimeEasyQuestion()
+        easyPause { self.nextTimeEasyQuestion() }
     }
     func nextTimeEasyQuestion() {
         guard gameQuestion < 10 else { finishTimeEasy(); return }
@@ -68,8 +68,7 @@ extension CourseView {
         mark?.properties["Top"] = hand.number("Top") + (hand.number("Height")-(mark?.number("Height") ?? 0))/2
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
-            gameAudio(["fyes\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
+            playRightFeedback(voice: "f", mark: mark) {
                 guard let arm = self.root.find("DIBI_BigArm") else { return }
                 let start = arm.number("NativeClipWidth")
                 let end = self.watchRevealWidths[self.gameQuestion]
@@ -82,10 +81,8 @@ extension CourseView {
                 })
             }
         } else {
-            gameAudio(["ft\(gameChoices[slot]).aif", "fno\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                self.easyPause { self.sayTimeEasyQuestion() }
+            playWrongFeedback(word: "ft\(gameChoices[slot]).aif", voice: "f", mark: mark) {
+                self.sayTimeEasyQuestion()
             }
         }
     }

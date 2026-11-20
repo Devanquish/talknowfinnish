@@ -6,7 +6,7 @@ extension CourseView {
             if !ok { throw NSError(domain:"GameFeedbackCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
         }
         defer { stopCourseAudio(); gameGeneration += 1; gameTesting = false }
-        let routes = [("Words","Easy"),("Words","Hard"),("Phrases","Easy"),("Phrases","Hard"),("Body","Easy"),("Shopping","Easy"),("Colours","Easy"),("Countries","Easy")]
+        let routes = [("Words","Easy"),("Words","Hard"),("Phrases","Easy"),("Phrases","Hard"),("Body","Easy"),("Shopping","Easy"),("Colours","Easy"),("Countries","Easy"),("Time","Easy"),("Time","Hard"),("Countries","Hard")]
         func endRecording() throws {
             guard let player = audio else { throw NSError(domain:"GameFeedbackCheck",code:2) }
             player.stop(); audioPlayerDidFinishPlaying(player,successfully:true)
@@ -29,7 +29,8 @@ extension CourseView {
                 case "Body": answerBodyEasy(slot)
                 case "Shopping": answerShoppingEasy(slot)
                 case "Colours": answerColoursEasy(slot)
-                default: answerCountriesEasy(slot)
+                case "Time": if mode == "Hard" { answerTimeHard(slot) } else { answerTimeEasy(slot) }
+                default: if mode == "Hard" { answerCountriesHard(slot) } else { answerCountriesEasy(slot) }
                 }
             }
             enter(); answer(false)
@@ -43,6 +44,6 @@ extension CourseView {
             RunLoop.current.run(until:Date().addingTimeInterval(0.4))
             try require(root.find("DIBI_Tick")?.visible == false,"Right tick ends after 500ms")
         }
-        print("Game feedback checks passed: eight source-derived routes, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
+        print("Game feedback checks passed: eleven source-derived routes, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }
