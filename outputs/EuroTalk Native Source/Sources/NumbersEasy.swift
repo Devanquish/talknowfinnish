@@ -146,13 +146,22 @@ extension CourseView {
             root.find(name)?.properties["Visible"] = false
         }
         let frames = [0,1,0,1,0,1,0,1,0,1,2,3,4,5]
-        safe.properties["Visible"] = true
-        animateNative(1.4, update: { progress in
-            safe.properties["ImageIndex"] = frames[min(frames.count-1,Int(progress*Double(frames.count)))]
-        }, done: {
-            for chip in self.numberChips { chip.properties["Visible"] = false }
-            safe.properties["Visible"] = false
-            self.finishHardGame()
+        blendGameScene(0.5,change: {
+            safe.properties["ImageIndex"] = 0
+            safe.properties["Visible"] = true
+        },done: {
+            self.animateNative(1.4,update: { progress in
+                safe.properties["ImageIndex"] = frames[min(frames.count-1,Int(progress*Double(frames.count)))]
+            },done: {
+                self.blendGameScene(2,change: {
+                    for chip in self.numberChips { chip.properties["Visible"] = false }
+                    safe.properties["ImageIndex"] = 6
+                },done: {
+                    self.blendGameScene(0.5,change: {
+                        safe.properties["Visible"] = false
+                    },done: { self.finishHardGame() })
+                })
+            })
         })
     }
 }

@@ -139,6 +139,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var numberPrizeHomes: [[Double]] = []
     var numbersEasyAssets: [String:[String:Any]] = [:]
     var numberChips: [Element] = []
+    var gameBlendImage: NSImage?
+    var gameBlendProgress = 1.0
     var bodyEasyAssets: [String:[String:Any]] = [:]
     var bodyWeights: [Int:Int] = [:]
     var shoppingWeights: [Int:Int] = [:]
@@ -359,6 +361,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if screen == "TForm_Speak" { stopSpeakSession() }
         if screen.hasSuffix("Practice") { stopPracticeSession() }
         stopCourseAudio(); gameGeneration += 1
+        gameBlendImage = nil; gameBlendProgress = 1
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
         globeStarted = nil; globeCue = nil
@@ -453,6 +456,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if screen == "TForm_Speak" { updateSpeakAnimation() }
         if screen.hasSuffix("Practice") { updatePracticeRecordingAnimation() }
         render(root, offset: .zero, isRoot: true)
+        if let previous = gameBlendImage {
+            previous.draw(in:NSRect(x:0,y:0,width:1024,height:768),from:.zero,
+                          operation:.sourceOver,fraction:1-gameBlendProgress,respectFlipped:true,hints:nil)
+        }
         if screen == "TForm_Records" { renderRecordsNames() }
         if screen == "TForm_ChooseName" { renderChooseNameList() }
         if screen == "TForm_Speak" { renderSpeakStrip() }

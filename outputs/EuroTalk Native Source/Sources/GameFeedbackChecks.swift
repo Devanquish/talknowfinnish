@@ -118,6 +118,30 @@ extension CourseView {
         try require(root.find("DIBI_Camera")?.visible == true && gameScore == 3,"Colours Yes ExtraTime")
         RunLoop.current.run(until:Date().addingTimeInterval(0.4))
         try require(root.find("DIBI_Camera")?.visible == false && gameScore > 3,"Colours points follow Yes delay")
-        print("Game feedback checks passed: fourteen source-derived routes plus both Numbers reward boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
+        gameTesting = true; section = "Numbers"; show("TForm_NumbersMenu")
+        activate(root.find("DIBBS_Easy")!)
+        stopCourseAudio(); gameGeneration += 1; gameScore = 7; gameTesting = false
+        numberChips[0].properties["Visible"] = true
+        finishNumbersEasy()
+        try require(gameBlendImage != nil && root.find("EtCM_MaleSpeaker")?.visible == false,"Safe starts with scene blend and hidden actors")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.75))
+        try require(gameBlendImage == nil && root.find("DIBIS_Safe")?.visible == true,"Safe frame sequence follows first blend")
+        func waitForSafe(_ description: String, _ condition: () -> Bool) throws {
+            let deadline = Date().addingTimeInterval(10)
+            while !condition() && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            try require(condition(),description)
+        }
+        try waitForSafe("Safe2 blends chips away and selects frame6") {
+            gameBlendImage != nil && root.find("DIBIS_Safe")?.number("ImageIndex") == 6 && numberChips[0].visible == false
+        }
+        let safe2Start = Date()
+        try waitForSafe("Safe3 blends safe away") {
+            gameBlendImage != nil && root.find("DIBIS_Safe")?.visible == false
+        }
+        try require(Date().timeIntervalSince(safe2Start) >= 1.8,"Safe2 retains its two-second blend")
+        try waitForSafe("Safe transitions finish before result") { gameBlendImage == nil && gameShowingResult }
+        print("Game feedback checks passed: fourteen source-derived routes plus Numbers reward and safe-blend boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }
