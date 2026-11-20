@@ -85,6 +85,13 @@ extension CourseView {
         try require(root.find("DIBI_Tick")?.visible == true && gameScore == 3,"Numbers Right ExtraTime preserves tick and score")
         RunLoop.current.run(until:Date().addingTimeInterval(0.4))
         try require(root.find("DIBI_Tick")?.visible == false,"Numbers tick hides at RightExit")
+        stopCourseAudio(); gameGeneration += 1; gameScore = 3
+        let awardChip = numberChips[3], heap = root.find("DIBI_Heap1")!
+        awardChip.properties["Left"] = -1000; awardChip.properties["Top"] = -1000
+        awardNumberChips(1) {}
+        let centreX = heap.number("Left") + Double(Int(heap.number("Width"))/2-Int(awardChip.number("Width"))/2)
+        let centreY = heap.number("Top") + Double(Int(heap.number("Height"))/2-Int(awardChip.number("Height"))/2-18)
+        try require(gameScore == 4 && abs(awardChip.number("Left")-centreX) <= 5 && awardChip.number("Top") == centreY && audio?.url?.lastPathComponent == "click.wav","Numbers award places chip and increments score immediately with click")
         gameTesting = true; section = "Numbers"; show("TForm_NumbersMenu")
         activate(root.find("DIBBS_Hard")!)
         gameGeneration += 1; gameBusy = false; gameScore = 3; gameTesting = false

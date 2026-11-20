@@ -17,7 +17,7 @@ extension CourseView {
                                 "properties":["Left":0,"Top":0,"Width":52,"Height":32,"Visible":false,
                                               "DIBImageList":"DIBVIL_General","IndexMain.DIBIndex":7+i%5],
                                 "children":[]])
-            root.children.append(chip); numberChips.append(chip)
+            (root.find("DIBImageContainer1") ?? root).children.append(chip); numberChips.append(chip)
         }
         easyPause { self.nextNumbersEasyQuestion() }
     }
@@ -105,12 +105,21 @@ extension CourseView {
             }
         }
     }
+    // 0052299c uses integer-centred placement and a small random horizontal offset.
+    func placeNumberChip(_ chip: Element, on target: Element, level: Int) {
+        chip.properties["Left"] = target.number("Left") + Double(Int(target.number("Width"))/2-Int(chip.number("Width"))/2-Int.random(in: -5...4))
+        chip.properties["Top"] = target.number("Top") + Double(Int(target.number("Height"))/2-Int(chip.number("Height"))/2-level*6)
+        bringToFront(chip)
+    }
     func stageNumberChips(at choice: Element) {
-        for offset in 0..<min(5,50-gameScore) {
-            let chip = numberChips[gameScore+offset]
-            chip.properties["Left"] = choice.number("Left") + (choice.number("Width")-chip.number("Width"))/2
-            chip.properties["Top"] = choice.number("Top") - Double(offset*6)
+        let count = min(5,50-gameScore)
+        for offset in 0..<count {
+            let chip = numberChips[gameScore+count-1-offset]
+            placeNumberChip(chip,on:choice,level:offset)
             chip.properties["Visible"] = true
+        }
+        if let mark = root.find("DIBI_Tick") {
+            bringToFront(mark)
         }
         needsDisplay = true
     }
@@ -118,16 +127,11 @@ extension CourseView {
         guard remaining > 0, gameScore < 50 else { done(); return }
         let chip = numberChips[gameScore]
         let heap = root.find("DIBI_Heap\((gameScore/10)%5+1)")
-        let targetX = (heap?.number("Left") ?? 150) + ((heap?.number("Width") ?? 52)-chip.number("Width"))/2
-        let targetY = (heap?.number("Top") ?? 270) - Double((gameScore%10)*6)
-        let startX = chip.number("Left"), startY = chip.number("Top")
-        animateNative(0.18, update: { progress in
-            chip.properties["Left"] = startX+(targetX-startX)*progress
-            chip.properties["Top"] = startY+(targetY-startY)*progress
-        }, done: {
-            self.gameScore += 1; self.updateGameScore()
-            self.gameAudio(["click.wav"]) { self.awardNumberChips(remaining-1,done:done) }
-        })
+        let level = gameScore%10
+        gameScore += 1; updateGameScore()
+        if let heap = heap { placeNumberChip(chip,on:heap,level:level) }
+        // IncScoreEntry positions the chip immediately; click.wav controls cadence.
+        gameAudio(["click.wav"]) { self.awardNumberChips(remaining-1,done:done) }
     }
     func deductNumberChips(_ remaining: Int, done: @escaping () -> Void) {
         guard remaining > 0, gameScore > 0 else { done(); return }
