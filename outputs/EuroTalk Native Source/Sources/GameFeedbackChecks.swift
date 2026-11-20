@@ -64,6 +64,27 @@ extension CourseView {
             RunLoop.current.run(until:Date().addingTimeInterval(0.4))
             try require(gameScore > 3,"\(topic) Hard points follow Right ExtraTime")
         }
+        gameTesting = true; section = "Numbers"; show("TForm_NumbersMenu")
+        activate(root.find("DIBBS_Easy")!)
+        gameGeneration += 1; gameBusy = false; gameScore = 3; gameTesting = false
+        answerNumbersEasy(gameChoices.firstIndex(where: { $0 != gameAnswer })!)
+        try require(root.find("DIBI_Cross")?.visible == true && gameScore == 3,"Numbers Wrong shows cross without deduction")
+        try endRecording()
+        try require(root.find("DIBI_Cross")?.visible == false && gameScore == 3 && audio?.url?.lastPathComponent.contains("no") == true,"Numbers No retains score but hides cross")
+        try endRecording()
+        RunLoop.current.run(until:Date().addingTimeInterval(0.2))
+        try require(gameScore == 3,"Numbers deduction waits for No ExtraTime")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.4))
+        try require(gameScore < 3,"Numbers deduction begins after No ExtraTime")
+        gameTesting = true; show("TForm_NumbersMenu"); activate(root.find("DIBBS_Easy")!)
+        gameGeneration += 1; gameBusy = false; gameScore = 3; gameTesting = false
+        answerNumbersEasy(gameChoices.firstIndex(of:gameAnswer)!)
+        try require(numberChips[3..<8].allSatisfy { $0.visible } && gameScore == 3,"Numbers chips are staged during praise")
+        try endRecording()
+        RunLoop.current.run(until:Date().addingTimeInterval(0.2))
+        try require(root.find("DIBI_Tick")?.visible == true && gameScore == 3,"Numbers Right ExtraTime preserves tick and score")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.4))
+        try require(root.find("DIBI_Tick")?.visible == false,"Numbers tick hides at RightExit")
         // Colours Hard: animation -> shutter -> praise -> ExtraTime500 -> points.
         gameTesting = true; section = "Colours"; show("TForm_ColoursMenu")
         activate(root.find("DIBBS_Hard")!)
@@ -79,6 +100,6 @@ extension CourseView {
         try require(root.find("DIBI_Camera")?.visible == true && gameScore == 3,"Colours Yes ExtraTime")
         RunLoop.current.run(until:Date().addingTimeInterval(0.4))
         try require(root.find("DIBI_Camera")?.visible == false && gameScore > 3,"Colours points follow Yes delay")
-        print("Game feedback checks passed: fourteen source-derived routes plus Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
+        print("Game feedback checks passed: fourteen source-derived routes plus Numbers Easy chip boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }

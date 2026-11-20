@@ -19,7 +19,7 @@ extension CourseView {
                                 "children":[]])
             root.children.append(chip); numberChips.append(chip)
         }
-        nextNumbersEasyQuestion()
+        easyPause { self.nextNumbersEasyQuestion() }
     }
     func nextNumbersEasyQuestion() {
         guard gameQuestion < 10 else { finishNumbersEasy(); return }
@@ -85,20 +85,22 @@ extension CourseView {
         mark?.properties["Top"] = choice.number("Top") + (choice.number("Height")-(mark?.number("Height") ?? 0))/2
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
-            gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.stageNumberChips(at: choice)
+            stageNumberChips(at: choice)
+            playRightFeedback(voice: easyVoice, mark: mark) {
                 self.awardNumberChips(5) {
-                    self.easyPause {
-                        self.gameQuestion += 1; self.nextNumbersEasyQuestion()
-                    }
+                    self.gameQuestion += 1; self.nextNumbersEasyQuestion()
                 }
             }
         } else {
-            gameAudio(["\(easyVoice)nu\(gameChoices[slot]).aif", "\(easyVoice)no\(Int.random(in:1...4)).aif"]) {
+            gameAudio(["\(easyVoice)nu\(gameChoices[slot]).aif"]) {
                 mark?.properties["Visible"] = false
-                self.deductNumberChips(min(2,self.gameScore)) {
-                    self.easyPause { self.sayNumbersEasyQuestion() }
+                self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
+                    // NoExit begins chip deductions after No ExtraTime500.
+                    self.easyPause {
+                        self.deductNumberChips(min(2,self.gameScore)) {
+                            self.sayNumbersEasyQuestion()
+                        }
+                    }
                 }
             }
         }
