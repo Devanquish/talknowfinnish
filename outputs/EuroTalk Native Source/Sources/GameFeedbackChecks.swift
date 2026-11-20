@@ -44,6 +44,26 @@ extension CourseView {
             RunLoop.current.run(until:Date().addingTimeInterval(0.4))
             try require(root.find("DIBI_Tick")?.visible == false,"Right tick ends after 500ms")
         }
+        for topic in ["Food", "Body", "Shopping"] {
+            func enterHard() {
+                gameTesting = true; section = topic; show("TForm_\(topic)Menu")
+                activate(root.find("DIBBS_Hard")!)
+                gameGeneration += 1; gameBusy = false; gameScore = 3; gameTesting = false
+            }
+            enterHard()
+            answerHardGame(gameChoices.firstIndex(where: { $0 != gameAnswer })!)
+            try require(gameScore == 3 && root.find("DIBI_Cross")?.visible != true,"\(topic) Hard Wrong does not show cross")
+            try endRecording()
+            try require(gameScore == 1 && audio?.url?.lastPathComponent.hasPrefix("fno") == true,"\(topic) Hard NoEntry penalty")
+            enterHard()
+            answerHardGame(gameChoices.firstIndex(of:gameAnswer)!)
+            try require(root.find("DIBI_Tick")?.visible != true,"\(topic) Hard Right does not show tick")
+            try endRecording()
+            RunLoop.current.run(until:Date().addingTimeInterval(0.2))
+            try require(gameScore == 3,"\(topic) Hard points wait for Right ExtraTime")
+            RunLoop.current.run(until:Date().addingTimeInterval(0.4))
+            try require(gameScore > 3,"\(topic) Hard points follow Right ExtraTime")
+        }
         // Colours Hard: animation -> shutter -> praise -> ExtraTime500 -> points.
         gameTesting = true; section = "Colours"; show("TForm_ColoursMenu")
         activate(root.find("DIBBS_Hard")!)
@@ -59,6 +79,6 @@ extension CourseView {
         try require(root.find("DIBI_Camera")?.visible == true && gameScore == 3,"Colours Yes ExtraTime")
         RunLoop.current.run(until:Date().addingTimeInterval(0.4))
         try require(root.find("DIBI_Camera")?.visible == false && gameScore > 3,"Colours points follow Yes delay")
-        print("Game feedback checks passed: eleven source-derived routes plus Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
+        print("Game feedback checks passed: fourteen source-derived routes plus Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }

@@ -1255,8 +1255,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         section = sectionName
         hardScreens = sectionName == "Body" ? bodyHardScreens : (sectionName == "Shopping" ? shoppingHardScreens : foodHardScreens)
         gameOrder = Array(hardScreens.indices).shuffled()
-        gameQuestion = 0; gameScore = 0; gameAsked = []; gameBusy = false
-        nextHardQuestion()
+        gameQuestion = 0; gameScore = 0; gameAsked = []; gameBusy = true
+        easyPause { self.nextHardQuestion() }
     }
     func nextHardQuestion() {
         guard gameQuestion < gameOrder.count else { finishHardGame(); return }
@@ -1288,8 +1288,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         for n in ["DIBI_Tick", "DIBI_Cross", "DIBI_Score", "Label_EndScore"] { root.find(n)?.properties["Visible"] = false }
         root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
         updateGameScore(); needsDisplay = true
-        if gameTesting { sayGameQuestion() }
-        else { later(0.5) { self.sayGameQuestion() } }
+        sayGameQuestion()
     }
     func later(_ delay: Double, _ action: @escaping () -> Void) {
         let generation = gameGeneration
@@ -1321,23 +1320,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             setHardWeight(gameAnswer,correct ? max(1, weight * 71 / 100) : min(800, weight * 2))
             firstAttempt = false
         }
-        root.find(correct ? "DIBI_Tick" : "DIBI_Cross")?.properties["Visible"] = true
-        needsDisplay = true
+        // The original FoodHard state handlers do not show Tick/Cross.
         if correct {
-            gameAudio(["fyes\(Int.random(in: 1...4)).aif"]) {
-                let advance = {
+            playRightFeedback(voice: "f", mark: nil) {
+                self.incrementGamePoints(5) {
                     self.gameQuestion += 1; self.nextHardQuestion()
                 }
-                self.incrementGamePoints(5) { if self.gameTesting { advance() } else { self.later(0.5, advance) } }
             }
         } else {
-            gameAudio(["f\(hardPrefix)\(gameChoices[slot]).aif", "fno\(Int.random(in: 1...4)).aif"]) {
-                self.gameScore = max(0, self.gameScore - 2); self.updateGameScore()
-                let repeatQuestion = {
-                    self.root.find("DIBI_Cross")?.properties["Visible"] = false
-                    self.sayGameQuestion(); self.needsDisplay = true
-                }
-                if self.gameTesting { repeatQuestion() } else { self.later(0.5, repeatQuestion) }
+            playWrongFeedback(word: "f\(hardPrefix)\(gameChoices[slot]).aif", voice: "f", mark: nil) {
+                self.sayGameQuestion()
             }
         }
     }
