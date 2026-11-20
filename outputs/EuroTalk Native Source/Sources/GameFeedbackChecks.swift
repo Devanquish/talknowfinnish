@@ -44,6 +44,21 @@ extension CourseView {
             RunLoop.current.run(until:Date().addingTimeInterval(0.4))
             try require(root.find("DIBI_Tick")?.visible == false,"Right tick ends after 500ms")
         }
-        print("Game feedback checks passed: eleven source-derived routes, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
+        // Colours Hard: animation -> shutter -> praise -> ExtraTime500 -> points.
+        gameTesting = true; section = "Colours"; show("TForm_ColoursMenu")
+        activate(root.find("DIBBS_Hard")!)
+        gameGeneration += 1; gameBusy = false; gameScore = 3; gameTesting = false
+        answerColoursHard(gameAnswer)
+        try require(root.find("DIBI_Camera")?.visible == true && root.find("DIBI_Tick")?.visible == true && audio == nil,"Colours camera moves before praise")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.6))
+        try require(root.find("DIBI_Tick")?.visible == false && audio?.url?.lastPathComponent == "camera.wav","Colours shutter follows movement")
+        try endRecording()
+        try require(audio?.url?.lastPathComponent.hasPrefix("fyes") == true && root.find("DIBI_Camera")?.visible == true && gameScore == 3,"Colours praise retains camera and old score")
+        try endRecording()
+        RunLoop.current.run(until:Date().addingTimeInterval(0.2))
+        try require(root.find("DIBI_Camera")?.visible == true && gameScore == 3,"Colours Yes ExtraTime")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.4))
+        try require(root.find("DIBI_Camera")?.visible == false && gameScore > 3,"Colours points follow Yes delay")
+        print("Game feedback checks passed: eleven source-derived routes plus Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }

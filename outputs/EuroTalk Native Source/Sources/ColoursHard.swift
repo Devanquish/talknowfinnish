@@ -29,7 +29,7 @@ extension CourseView {
             big.properties["Visible"] = true
         }
         updateGameScore(); needsDisplay = true
-        sayColoursHardQuestion()
+        easyPause { self.sayColoursHardQuestion() }
     }
     func sayColoursHardQuestion() {
         guard gameQuestion < gameOrder.count else { return }
@@ -53,15 +53,10 @@ extension CourseView {
         mark?.properties["Top"] = button.number("Top") + (button.number("Height") - (mark?.number("Height") ?? 0))/2
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
-            gameAudio(["fyes\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.photographColour(from: button)
-            }
+            photographColour(from: button)
         } else {
-            gameAudio(["fco\(choice).aif", "fno\(Int.random(in:1...4)).aif"]) {
-                mark?.properties["Visible"] = false
-                self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                self.easyPause { self.sayColoursHardQuestion() }
+            playWrongFeedback(word: "fco\(choice).aif", voice: "f", mark: mark) {
+                self.sayColoursHardQuestion()
             }
         }
     }
@@ -79,10 +74,13 @@ extension CourseView {
             camera.properties["Left"] = startX+(endX-startX)*progress
             camera.properties["Top"] = startY+(endY-startY)*progress
         }, done: {
+            self.root.find("DIBI_Tick")?.properties["Visible"] = false
+            if let image = self.coloursHardAssets[String(self.gameAnswer)]?["car"] { self.replaceAsset(13,image) }
             self.gameAudio(["camera.wav"]) {
-                if let image = self.coloursHardAssets[String(self.gameAnswer)]?["car"] { self.replaceAsset(13,image) }
-                camera.properties["Visible"] = false; self.needsDisplay = true
-                self.incrementGamePoints(5) {
+                self.gameAudio(["fyes\(Int.random(in:1...4)).aif"]) {
+                    self.easyPause {
+                        camera.properties["Visible"] = false; self.needsDisplay = true
+                        self.incrementGamePoints(5) {
                     self.animateNative(0.5, update: { progress in
                         big.properties["Left"] = 321+(gallery.number("Left")-321)*progress
                         big.properties["Top"] = 97+(gallery.number("Top")-97)*progress
@@ -93,6 +91,8 @@ extension CourseView {
                         gallery.properties["Visible"] = true
                         self.gameQuestion += 1; self.nextColoursHardQuestion()
                     })
+                        }
+                    }
                 }
             }
         })
