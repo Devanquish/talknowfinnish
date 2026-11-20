@@ -142,9 +142,13 @@ extension CourseView {
     func finishNumbersEasy() {
         gameBusy = true
         guard let safe = root.find("DIBIS_Safe") else { finishHardGame(); return }
+        for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] {
+            root.find(name)?.properties["Visible"] = false
+        }
+        let frames = [0,1,0,1,0,1,0,1,0,1,2,3,4,5]
         safe.properties["Visible"] = true
         animateNative(1.4, update: { progress in
-            safe.properties["ImageIndex"] = min(6,Int(progress*7))
+            safe.properties["ImageIndex"] = frames[min(frames.count-1,Int(progress*Double(frames.count)))]
         }, done: {
             for chip in self.numberChips { chip.properties["Visible"] = false }
             safe.properties["Visible"] = false
