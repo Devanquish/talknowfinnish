@@ -4,7 +4,7 @@ import AppKit
 // TForm_WordsEasy 005003ec–00500c58. The original bitmaps and recordings
 // are supplied by the same resource catalogue as Words Practice.
 extension CourseView {
-    var wordsOrder: [Int] { (practice[section]?["order"] as? [Int]) ?? [] }
+    var wordsOrder: [Int] { practiceOrder }
     func wordsItem(_ id: Int) -> [String:Any] {
         (practice[section]?["items"] as? [String:[String:Any]])?[String(id)] ?? [:]
     }

@@ -56,13 +56,7 @@ extension CourseView {
         quizAdaptiveWeights = Dictionary(uniqueKeysWithValues: (1...8).map {
             ($0, restoredAdaptiveWeights(for: Self.quizTopics[$0]))
         })
-        let categories = quizCategory == 0 ? Array(1...8) : [quizCategory]
-        quizPool = categories.flatMap { category in
-            (quizCatalog[String(category)] ?? [:]).keys.compactMap { key -> QuizCard? in
-                guard let id = Int(key) else { return nil }
-                return QuizCard(category: category, id: id)
-            }
-        }.shuffled()
+        quizPool = quizCatalogForCurrentCategory().shuffled()
         if let icon = quizCatalog[String(quizCategory)]?["icon"] { replaceAsset(7, icon) }
         for slot in 1...11 {
             root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
@@ -114,7 +108,7 @@ extension CourseView {
         let categories = quizCategory == 0 ? Array(1...8) : [quizCategory]
         return categories.flatMap { category in
             (quizCatalog[String(category)] ?? [:]).keys.compactMap { key -> QuizCard? in
-                guard let id = Int(key) else { return nil }
+                guard let id = Int(key), !(category == 1 && excludesFirstWord(id)) else { return nil }
                 return QuizCard(category:category,id:id)
             }
         }

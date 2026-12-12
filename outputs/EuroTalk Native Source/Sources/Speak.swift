@@ -57,7 +57,8 @@ extension CourseView {
 
     func selectSpeakStrip(_ count: Int, animated: Bool = false) {
         stopSpeakSession()
-        guard let order = speakCatalog[section]?["order"] as? [Int], order.count >= count else {
+        let order = lessonCardIDs(speakCatalog[section]?["order"] as? [Int] ?? [])
+        guard order.count >= count else {
             notice("Для этого раздела отсутствуют карточки упражнения."); return
         }
         // NewStripEntry 004fa3e4 draws without replacement until a strip no longer fits.
@@ -320,6 +321,27 @@ extension CourseView {
             if !condition { throw NSError(domain:"SpeakCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
         }
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        let originalLanguage = selectedSourceLanguage
+        defer { selectedSourceLanguage = originalLanguage; sourceLanguageFiles.removeAll() }
+        for language in [7,92,2] {
+            selectedSourceLanguage = language
+            sourceLanguageFiles.removeAll()
+            section = "Words"
+            let expected = Array(1...44).filter { language != 92 || !(16...17).contains($0) }
+            show("TForm_WordsPractice")
+            try require(practiceOrder == expected,"Words practice IDs for source \(language)")
+            selectPractice(15,play:false)
+            playPractice(["m"])
+            try require(audio?.url?.lastPathComponent == "mfw\(expected[15]).aif","Words audio after filtered boundary")
+            stopCourseAudio()
+            show("TForm_Speak")
+            selectSpeakStrip(10)
+            try require(Set(speakItems + speakRemaining) == Set(expected),"Words Speak IDs for source \(language)")
+            section = "Phrases"
+            try require(practiceOrder.count == 30 && practiceOrder.contains(16) && practiceOrder.contains(17),"Phrases unaffected")
+        }
+        selectedSourceLanguage = 7
+        sourceLanguageFiles.removeAll()
         for name in ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"] {
             section = name; show("TForm_Speak")
             var seen = Set<Int>()

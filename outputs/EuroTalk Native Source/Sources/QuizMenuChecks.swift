@@ -41,6 +41,27 @@ extension CourseView {
                             "Quiz menu must display the result in its matching row")
             }
         }
+        let priorLanguage = selectedSourceLanguage
+        defer { selectedSourceLanguage = priorLanguage; sourceLanguageFiles.removeAll() }
+        for language in [92,7,2] {
+            selectedSourceLanguage = language
+            sourceLanguageFiles.removeAll()
+            let expected = Set((1...44).filter { language != 92 || !(16...17).contains($0) })
+            for mode in ["Easy","Hard"] {
+                section = "Words"
+                show("TForm_Words" + mode)
+                try require(Set(wordsOrder) == expected && Set(gameChoices).isSubset(of:expected) && expected.contains(gameAnswer),"Filtered Words choices")
+                for category in [1,0] {
+                    section = "Quiz"; quizCategory = category
+                    show("TForm_Quiz" + mode)
+                    let words = Set(quizPool.filter { $0.category == 1 }.map { $0.id })
+                    try require(words == expected && Set(quizPool) == Set(quizCatalogForCurrentCategory()),"Filtered Quiz start and refill")
+                    if category == 0 {
+                        try require(quizPool.contains { $0.category == 2 && $0.id == 16 },"Food remains available")
+                    }
+                }
+            }
+        }
         print("Quiz menu checks passed: all 18 buttons, eight-topic mixed pools, icons, first spreads and matching score rows.")
     }
 }

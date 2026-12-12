@@ -2,7 +2,14 @@ import AppKit
 
 extension CourseView {
     var otherPractice: Bool { screen.hasSuffix("Practice") && practice[section] != nil }
-    var practiceOrder: [Int] { practice[section]?["order"] as? [Int] ?? [] }
+    // Disc Config.txt leaves Filter1 at 2 and Filter1List at "92".
+    // 00547f04 evaluates the source language, never the Finnish target.
+    func excludesFirstWord(_ id: Int) -> Bool { selectedSourceLanguage == 92 && (16...17).contains(id) }
+    func lessonCardIDs(_ ids: [Int]) -> [Int] {
+        guard section == "Words" else { return ids }
+        return ids.filter { !excludesFirstWord($0) }
+    }
+    var practiceOrder: [Int] { lessonCardIDs(practice[section]?["order"] as? [Int] ?? []) }
     var practicePrefix: String { practice[section]?["prefix"] as? String ?? "" }
     func practiceItem(_ id: Int) -> [String:Any] { (practice[section]?["items"] as? [String:[String:Any]])?[String(id)] ?? [:] }
     func stopPracticeAudio() {
