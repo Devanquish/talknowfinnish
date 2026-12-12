@@ -5,7 +5,7 @@ import AVFoundation
 // four, eight or ten CD words, hear one, record yourself, then compare both.
 extension CourseView {
     func startSpeak() {
-        speakItems = []; speakIndex = 0; speakVoice = "m"; speakBusy = false
+        speakRemaining = []; speakItems = []; speakIndex = 0; speakVoice = "m"; speakBusy = false
         speakRecorder = nil; speakPlayer = nil; speakGeneration += 1
         for name in ["DIBBS_Listen","DIBBS_Record","DIBBS_Play","DIBI_RedLight","DIBIS_Reels","DIBI_Mike"] {
             root.find(name)?.properties["Visible"] = false
@@ -39,7 +39,7 @@ extension CourseView {
         }
         guard event == "ButtonClick" else { return false }
         if (1...3).contains(tag) {
-            selectSpeakStrip([4,8,10][tag-1]); return true
+            selectSpeakStrip([4,8,10][tag-1], animated:true); return true
         }
         guard !speakBusy, speakItems.indices.contains(speakIndex) else { return true }
         switch tag {
@@ -55,19 +55,25 @@ extension CourseView {
         return true
     }
 
-    func selectSpeakStrip(_ count: Int) {
+    func selectSpeakStrip(_ count: Int, animated: Bool = false) {
         stopSpeakSession()
         guard let order = speakCatalog[section]?["order"] as? [Int], order.count >= count else {
             notice("Для этого раздела отсутствуют карточки упражнения."); return
         }
-        speakItems = Array(order.shuffled().prefix(count))
+        // NewStripEntry 004fa3e4 draws without replacement until a strip no longer fits.
+        if speakRemaining.count < count { speakRemaining = order.shuffled() }
+        speakItems = Array(speakRemaining.suffix(count))
+        speakRemaining.removeLast(count)
         speakIndex = 0
         speakHasRecordingPass = false
-        for name in ["DIBBS_Listen","DIBBS_Record","DIBBS_Play"] { root.find(name)?.properties["Visible"] = true }
-        root.find("DIBBS_Play")?.properties["Visible"] = false
-        root.find("DIBI_Mike")?.properties["Visible"] = false
-        root.find("DIBI_RedLight")?.properties["Visible"] = false
-        speakAnimationStart = ProcessInfo.processInfo.systemUptime
+        for name in ["DIBBS_Listen","DIBBS_Record","DIBBS_Play"] { root.find(name)?.properties["Visible"] = false }
+        let ready = {
+            for name in ["DIBBS_Listen","DIBBS_Record"] { self.root.find(name)?.properties["Visible"] = true }
+            self.needsDisplay = true
+        }
+        if animated {
+            animateSpeakStrip(from:count+1, to:0, duration:Double(count)*0.05, then:ready)
+        } else { ready() }
         needsDisplay = true
     }
 
@@ -150,10 +156,15 @@ extension CourseView {
 
     // NextEntry 004faaa0 moves one 125px card, or rewinds the full strip.
     func moveSpeakStrip(then: @escaping () -> Void) {
-        let start = speakIndex, generation = speakGeneration
+        let start = speakIndex
         advanceSpeakCard()
         let target = speakIndex
         let duration = target == 0 ? Double(speakItems.count)*0.05 : 0.1
+        animateSpeakStrip(from:start, to:target, duration:duration, then:then)
+    }
+
+    private func animateSpeakStrip(from start:Int, to target:Int, duration:Double, then:@escaping () -> Void) {
+        let generation = speakGeneration
         let began = ProcessInfo.processInfo.systemUptime
         speakBusy = true
         speakStripPosition = Double(start)
@@ -311,8 +322,18 @@ extension CourseView {
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
         for name in ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"] {
             section = name; show("TForm_Speak")
+            var seen = Set<Int>()
+            let available = Set(speakCatalog[name]?["order"] as? [Int] ?? [])
             for count in [4,8,10] {
-                selectSpeakStrip(count)
+                if available.count - seen.count < count { seen.removeAll() }
+                _ = handleSpeakEvent("ButtonClick",tag:[4,8,10].firstIndex(of:count)!+1)
+                try require(speakBusy && speakStripPosition == Double(count+1) && root.find("DIBBS_Listen")?.visible == false,"New strip enters before Listen")
+                let timeout = Date().addingTimeInterval(2)
+                while speakBusy && Date() < timeout { RunLoop.current.run(until:Date().addingTimeInterval(0.01)) }
+                try require(!speakBusy && speakStripPosition == nil && root.find("DIBBS_Listen")?.visible == true && root.find("DIBBS_Record")?.visible == true,"Strip ready")
+                try require(Set(speakItems).count == count && seen.isDisjoint(with:speakItems) && available.isSuperset(of:speakItems),"Unique cards in \(name)")
+                seen.formUnion(speakItems)
+                try require(Set(speakRemaining) == available.subtracting(seen),"Remaining cards in \(name)")
                 try require(speakItems.count == count && !speakHasRecordingPass,"Fresh strip")
                 try require(root.find("DIBBS_Play")?.visible == false,"Comparison hidden until recording pass")
                 let retained = speakItems

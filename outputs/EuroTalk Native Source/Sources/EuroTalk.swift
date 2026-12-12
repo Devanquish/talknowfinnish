@@ -241,6 +241,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var speakRecorder: AVAudioRecorder?
     var speakRecordingTransaction: RecordingTransaction?
     var speakPlayer: AVAudioPlayer?
+    var speakRemaining: [Int] = []
     var speakStripPosition: Double?
     var speakCompletion: ((Bool) -> Void)?
     var speakAnimationStart = 0.0
