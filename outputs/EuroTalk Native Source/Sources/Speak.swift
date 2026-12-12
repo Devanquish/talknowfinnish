@@ -96,8 +96,8 @@ extension CourseView {
             let player = try AVAudioPlayer(contentsOf:url)
             speakPlayer = player
             player.volume = courseVolume
-            if let actor = actor { actors[actor]?.set("Speak",duration:player.duration) }
             guard player.play() else { speakBusy = false; notice("Не удалось воспроизвести запись."); return }
+            if let actor = actor { actors[actor]?.set("Speak",duration:player.duration,player:player) }
             let generation = speakGeneration
             DispatchQueue.main.asyncAfter(deadline:.now()+player.duration+0.15) { [weak self] in
                 guard let self = self, self.screen == "TForm_Speak", self.speakGeneration == generation else { return }

@@ -46,6 +46,7 @@ final class ActorFrames {
     let count: Int
     let cues: [String: [Double]]
     let cache = NSCache<NSNumber, NSImage>()
+    private weak var speechPlayer: AVAudioPlayer?
     var mode = "Idle"
     var start = 0.0
     var end = 0.0
@@ -55,7 +56,8 @@ final class ActorFrames {
         cues = metadata["cues"] as? [String: [Double]] ?? [:]
         cache.countLimit = 24; set("Idle")
     }
-    func set(_ mode: String, duration: Double = 0) {
+    func set(_ mode: String, duration: Double = 0, player: AVAudioPlayer? = nil) {
+        speechPlayer = mode == "Speak" ? player : nil
         guard let cue = cues[mode], cue.count == 2 else { return }
         self.mode = mode; start = cue[0]; end = cue[1]
         if mode == "Speak" { start = max(0, end - duration) }
@@ -70,8 +72,15 @@ final class ActorFrames {
         } else { offset = min(offset, length) }
         return min(count - 1, max(0, Int((start + offset) * 25)))
     }
+    var currentFrameIndex: Int {
+        // Only speech follows the audio clock. Yes/No may outlast the recording.
+        if let player = speechPlayer {
+            return frameIndex(elapsed: player.isPlaying ? player.currentTime : player.duration)
+        }
+        return frameIndex(elapsed: ProcessInfo.processInfo.systemUptime - began)
+    }
     func image() -> NSImage? {
-        let index = frameIndex(elapsed: ProcessInfo.processInfo.systemUptime - began)
+        let index = currentFrameIndex
         if let image = cache.object(forKey: NSNumber(value: index)) { return image }
         guard let image = NSImage(contentsOf: folder.appendingPathComponent(String(format: "%04d.png", index))) else { return nil }
         cache.setObject(image, forKey: NSNumber(value: index)); return image
@@ -1219,9 +1228,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             audio?.volume = courseVolume
             if let previous = speakingVoice { actors[previous]?.set("Idle") }
             let voice = String(name.prefix(1)); speakingVoice = actors[voice] == nil ? nil : voice
-            actors[voice]?.set(name.contains("yes") ? "Yes" : (name.contains("no") ? "No" : "Speak"), duration: audio?.duration ?? 0)
             audio?.delegate = self
-            if audio?.play() != true { failCourseAudio("Не удалось воспроизвести запись.") }
+            guard audio?.play() == true else { failCourseAudio("Не удалось воспроизвести запись."); return }
+            actors[voice]?.set(name.contains("yes") ? "Yes" : (name.contains("no") ? "No" : "Speak"), duration: audio?.duration ?? 0, player: audio)
         } catch { failCourseAudio("Не удалось прочитать запись: \(error.localizedDescription)") }
     }
     func updateVolumeSlider(_ requested: Float) {
@@ -1239,7 +1248,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         guard flag else { failCourseAudio("Воспроизведение записи прервано ошибкой."); return }
         let generation = audioGeneration
         let actor = speakingVoice.flatMap { actors[$0] }
-        let remaining = actor.map { max(0, $0.end - $0.start - (ProcessInfo.processInfo.systemUptime - $0.began)) } ?? 0
+        let remaining = actor.map { $0.mode == "Speak" ? 0 : max(0, $0.end - $0.start - (ProcessInfo.processInfo.systemUptime - $0.began)) } ?? 0
         // Original waits for both the recorded sound and the reaction movie.
         DispatchQueue.main.asyncAfter(deadline: .now() + remaining) { [weak self] in
             guard let self = self, self.audioGeneration == generation else { return }

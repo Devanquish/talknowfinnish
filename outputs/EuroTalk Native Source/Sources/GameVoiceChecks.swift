@@ -27,6 +27,12 @@ extension CourseView {
                     try require(audio?.isPlaying == true && !gameBusy,"Prompt plays with input enabled")
                     try require(gameAnswer == answer && gameQuestion == question && gameScore == score && !gameHasAnswered,
                                 "Voice controls do not change the question/result")
+                    guard let actor = actors[expected], let player = audio else { throw NSError(domain:"GameVoiceCheck",code:4) }
+                    try require(actor.mode == "Speak" && actors[expected == "m" ? "f" : "m"]?.mode == "Idle", "Only selected actor speaks")
+                    // Simulate an early wall-clock start without delaying playback.
+                    actor.began -= 2
+                    let frame = actor.currentFrameIndex
+                    try require(abs(frame - actor.frameIndex(elapsed:player.currentTime)) <= 1, "Speech frame follows recording on replay: \(file)")
                     checked += 1
                 }
                 for _ in 0..<2 {
