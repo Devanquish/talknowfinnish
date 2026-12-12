@@ -170,3 +170,5 @@
 - Matched integer half-width and half-height arithmetic in 004de83c for all 12 forms calling it in WrongEntry and RightEntry. Feedback checks passed, including explicit marker positions for Words and Phrases on both levels. Inspected one live preview and question for each Easy topic, with both human speakers clear of text. Other rounds and Windows visual comparison remain open.
 
 - --word-rounds-test captures every question in a randomized ten-question run for Words and Phrases on each level. Passed 40 questions, 280 rendered answer asset references, 840 hit-region probes, 20 wrong-answer retries and four final scores. Inspected tenth-round snapshots on all four routes. Accelerated mode skips audio and transition timing. This is not exhaustive permutation coverage.
+
+- --scene-rounds-test checked all 30 Food/Body/Shopping Hard backgrounds against disc filenames and 163 button positions/IDs against original game.ini files. Passed 815 rendered hit probes, 30 prompt file selections, 133 retries and 30 correct answers in accelerated mode. Inspected overview for gross overlaps. This does not verify audible quality or every randomized target.
