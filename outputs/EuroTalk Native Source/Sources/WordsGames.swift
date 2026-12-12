@@ -150,7 +150,10 @@ extension CourseView {
             }
             self.gameChoices = arranged
         },done: {
-            self.root.find("EtCM_MaleSpeaker")?.properties["Visible"] = true
+            if let speaker = self.root.find("EtCM_MaleSpeaker") {
+                self.bringToFront(speaker)
+                speaker.properties["Visible"] = true
+            }
             self.sayWordsQuestion()
         })
     }

@@ -1577,6 +1577,28 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runNarrationChecks()
                 NSApp.terminate(nil); return
             }
+            if let i = args.firstIndex(of:"--words-layout-test"), args.count > i+1 {
+                let folder = URL(fileURLWithPath:args[i+1])
+                try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                for topic in ["Words","Phrases"] {
+                    course.section = topic
+                    course.show("TForm_\(topic)Menu")
+                    course.activate(course.root.find("DIBBS_Easy")!)
+                    let deadline = Date().addingTimeInterval(45)
+                    var preview = false
+                    while course.gameBusy && Date() < deadline {
+                        RunLoop.current.run(until:Date().addingTimeInterval(0.03))
+                        if !preview && course.root.find("DIBI_Word4")?.visible == true && course.root.find("DIBI_Cover")?.visible == false {
+                            try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-preview.png").path)
+                            preview = true
+                        }
+                    }
+                    guard preview && !course.gameBusy else { throw NSError(domain:"WordsLayout",code:1) }
+                    try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-question.png").path)
+                }
+                print("Captured live preview and question screens for Words and Phrases")
+                fflush(stdout); exit(0)
+            }
             if let i = args.firstIndex(of:"--actor-overlay-test"), args.count > i+1 {
                 let folder = URL(fileURLWithPath:args[i+1])
                 try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
