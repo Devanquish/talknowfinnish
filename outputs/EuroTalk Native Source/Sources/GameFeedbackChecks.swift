@@ -35,6 +35,25 @@ extension CourseView {
             while gameBusy && Date() < until { RunLoop.current.run(until:Date().addingTimeInterval(0.02)) }
             try require(shown() == 10 && !gameBusy && root.find("DIBI_Target")?.visible == true,"All pictures precede prompt")
         }
+        for topic in ["Words","Phrases"] {
+            gameTesting = true; section = topic; show("TForm_\(topic)Menu")
+            activate(root.find("DIBBS_Easy")!)
+            let male = root.find("EtCM_MaleSpeaker")!, female = root.find("EtCM_FemaleSpeaker")!
+            try require(male.visible && !female.visible,"Easy question speaker")
+            answerWordsEasy(gameChoices.firstIndex(of:gameAnswer)!)
+            try require(gameQuestion == 1 && male.visible && !female.visible,"Easy second question speaker")
+            gameGeneration += 1; gameTesting = false; gameBusy = true
+            for i in 5...8 { root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
+            male.properties["Visible"] = false; female.properties["Visible"] = true
+            root.find("DIBI_Cover")?.properties["Visible"] = false
+            coverWordsEasy()
+            try require(!male.visible && !female.visible && gameBlendImage != nil && (5...8).allSatisfy { root.find("DIBI_Word\($0)")?.visible == true },"Easy cover and answers blend together")
+            let blendStart = Date()
+            while gameBlendImage != nil && Date().timeIntervalSince(blendStart) < 3 {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            try require(Date().timeIntervalSince(blendStart) >= 0.45 && male.visible && !female.visible && !gameBusy && gameBlendImage == nil,"Easy male prompt follows blend \(topic) male=\(male.visible) female=\(female.visible) busy=\(gameBusy) elapsed=\(Date().timeIntervalSince(blendStart))")
+        }
         for (topic,mode) in routes {
             func enter() {
                 gameTesting = true; section = topic; show("TForm_\(topic)Menu")

@@ -105,7 +105,8 @@ extension CourseView {
             root.find(name)?.properties["Visible"] = false
         }
         for i in 1...8 { root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
-        for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
+        root.find("EtCM_MaleSpeaker")?.properties["Visible"] = false
+        root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
         easyPause { self.nextWordsEasyQuestion() }
     }
     func nextWordsEasyQuestion() {
@@ -136,11 +137,9 @@ extension CourseView {
     }
     func coverWordsEasy() {
         guard let cover = root.find("DIBI_Cover") else { return }
-        cover.properties["Visible"] = true; cover.properties["Opacity"] = 0
-        animateNative(0.5, update: { fraction in
-            cover.properties["Opacity"] = Int(fraction * 255)
-        }, done: {
-            self.root.find("DIBI_Image")?.properties["Visible"] = false
+        root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = false
+        blendGameScene(0.5,change: {
+            cover.properties["Visible"] = true
             let positions = Array(0..<4).shuffled()
             var arranged = [Int](repeating: 0, count: 4)
             for introSlot in 0..<4 {
@@ -150,6 +149,8 @@ extension CourseView {
                 self.root.find("DIBI_Word\(answerSlot+5)")?.properties["Visible"] = true
             }
             self.gameChoices = arranged
+        },done: {
+            self.root.find("EtCM_MaleSpeaker")?.properties["Visible"] = true
             self.sayWordsQuestion()
         })
     }
@@ -164,7 +165,18 @@ extension CourseView {
         let mark = showWordsMark(correct, over: choice)
         if correct {
             playRightFeedback(voice:easyVoice,mark:mark) {
-                self.incrementGamePoints(5) { self.easyPause { self.gameQuestion += 1; self.nextWordsEasyQuestion() } }
+                self.incrementGamePoints(5) {
+                    self.gameQuestion += 1
+                    self.root.find("EtCM_MaleSpeaker")?.properties["Visible"] = false
+                    self.blendGameScene(0.5,change: {
+                        for i in 1...8 { self.root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
+                        self.root.find("DIBI_Image")?.properties["Visible"] = false
+                        self.root.find("DIBI_Cover")?.properties["Visible"] = false
+                    },done: {
+                        self.root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
+                        self.easyPause { self.nextWordsEasyQuestion() }
+                    })
+                }
             }
         } else {
             playWrongFeedback(word:"\(easyVoice)\(wordsPrefix)\(gameChoices[slot]).aif",voice:easyVoice,mark:mark) {

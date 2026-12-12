@@ -133,3 +133,5 @@
 - Completed the remaining source-defined PauseAtStart500 routes: Words/Phrases Easy+Hard and Body/Shopping/Colours/Countries Easy now defer the first question by500 ms. All six original form state lists explicitly specify ettTimer/Duration500. This is startup-only; later question/reveal cadence remains a separate audit.
 
 - Words and Phrases Hard now reveal ten images individually at 100 ms intervals before SayWord (004ff2ec, 004ff404). Native checks observed partial display with input blocked and all ten images visible when input opened in both topics. Exact original runtime cadence remains unverified.
+
+- Words/Phrases Easy now blend the cover and four answers together between female preview and male prompt, then fade the words and cover out before the next preview (005008d0, 0050094c, 00500c58). Both routes passed speaker and input checks at blend completion. A fixed 650 ms sample initially failed, so exact wall-clock timing remains unverified.
