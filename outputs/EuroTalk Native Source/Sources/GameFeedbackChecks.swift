@@ -76,6 +76,14 @@ extension CourseView {
                 let slot = gameChoices.firstIndex(where:{ ($0 == gameAnswer) == (name == "DIBI_Tick") })!
                 let choice = root.find(mode == "Easy" ? "DIBI_Word\(slot+5)" : "DIBImage\(slot+1)")!
                 let mark = root.find(name)!
+                guard let siblings = root.find("DIBImageContainer1")?.children,
+                      let answerIndex = siblings.firstIndex(where:{ $0 === choice }),
+                      let markIndex = siblings.firstIndex(where:{ $0 === mark }), markIndex > answerIndex else {
+                    throw NSError(domain:"FeedbackLayer."+topic+mode+name,code:1)
+                }
+                if let path = ProcessInfo.processInfo.environment["EUROTALK_FEEDBACK_CAPTURES"] {
+                    try exportSnapshot(to:URL(fileURLWithPath:path).appendingPathComponent(topic+mode+"-"+name+".png").path)
+                }
                 try require(mark.number("Left") == choice.number("Left") + (mode == "Easy" ? 120 : 58)
                             && mark.number("Top") == choice.number("Top") + (mode == "Easy" ? -22 : 34),
                             "Original marker coordinates \(topic) \(mode) \(name)")

@@ -381,6 +381,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         gameQuitRequested = false; gameShowingResult = false
         if name.hasSuffix("Practice") { section = name.replacingOccurrences(of:"TForm_",with:"").replacingOccurrences(of:"Practice",with:"") }
         root = Element(raw)
+        // The flattened form appends answer artwork after inherited controls.
+        // Keep feedback above it (WordsEasy child positions 19/20, Quiz 36/37).
+        if isNativeGame {
+            for id in ["DIBI_Cross","DIBI_Tick"] {
+                if let marker = root.find(id) { bringToFront(marker) }
+            }
+        }
         lists = raw["imageLists"] as? [String: [Any]] ?? [:]
         if name == "TForm_StartNew" { configureStartExportControls(root) }
         if name == "TForm_iPod" {
