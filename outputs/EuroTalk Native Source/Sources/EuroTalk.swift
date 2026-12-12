@@ -1683,7 +1683,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkWordRounds(in:URL(fileURLWithPath:args[i+1]))
                 fflush(stdout); exit(0)
             }
-            if let i = args.firstIndex(of:"--words-layout-test"), args.count > i+1 {
+            if let i = args.firstIndex(where: { ["--words-layout-test","--actor-overlay-test"].contains($0) }), args.count > i+1 {
                 let folder = URL(fileURLWithPath:args[i+1])
                 try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
                 for topic in ["Words","Phrases"] {
@@ -1691,35 +1691,33 @@ final class Delegate: NSObject, NSApplicationDelegate {
                     course.show("TForm_\(topic)Menu")
                     course.activate(course.root.find("DIBBS_Easy")!)
                     let deadline = Date().addingTimeInterval(45)
-                    var preview = false
-                    while course.gameBusy && Date() < deadline {
-                        RunLoop.current.run(until:Date().addingTimeInterval(0.03))
-                        if !preview && course.root.find("DIBI_Word4")?.visible == true && course.root.find("DIBI_Cover")?.visible == false {
-                            try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-preview.png").path)
-                            preview = true
+                    var captured = 0
+                    while captured < 5 && Date() < deadline {
+                        RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+                        let question = captured == 4
+                        let voice = question ? "m" : "f"
+                        guard course.root.find("DIBI_Cover")?.visible == question,
+                              course.root.find("DIBI_Word\(captured+1)")?.visible == true,
+                              let player = course.audio, player.isPlaying, player.currentTime > 0.05 else { continue }
+                        let id = question ? course.gameAnswer : course.gameChoices[captured]
+                        guard course.speakingVoice == voice,
+                              course.root.find("EtCM_MaleSpeaker")?.visible == question,
+                              course.root.find("EtCM_FemaleSpeaker")?.visible == !question,
+                              player.url?.lastPathComponent == "\(voice)\(course.wordsPrefix)\(id).aif",
+                              let actor = course.actors[voice], actor.mode == "Speak",
+                              actor.image() != nil, abs(actor.currentFrameIndex - actor.frameIndex(elapsed:player.currentTime)) <= 1
+                        else { throw NSError(domain:"WordsLayout."+topic,code:captured+1) }
+                        let phase = question ? "question" : (captured == 3 ? "preview" : "preview-\(captured+1)")
+                        try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-"+phase+".png").path)
+                        if topic == "Words" && captured >= 3 && args[i] == "--actor-overlay-test" {
+                            try course.exportSnapshot(to:folder.appendingPathComponent(voice+"-words-easy.png").path)
                         }
+                        captured += 1
                     }
-                    guard preview && !course.gameBusy else { throw NSError(domain:"WordsLayout",code:1) }
-                    try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-question.png").path)
+                    guard captured == 5 else { throw NSError(domain:"WordsLayout.timeout."+topic,code:captured) }
                 }
-                print("Captured live preview and question screens for Words and Phrases")
+                print("Verified 8 live previews and 2 prompts with matching speakers, files and audio clocks")
                 fflush(stdout); exit(0)
-            }
-            if let i = args.firstIndex(of:"--actor-overlay-test"), args.count > i+1 {
-                let folder = URL(fileURLWithPath:args[i+1])
-                try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
-                course.gameTesting = true; course.section = "Words"
-                course.chooseActor(voice:"m",number:2); course.chooseActor(voice:"f",number:2)
-                course.show("TForm_WordsEasy")
-                course.root.find("DIBI_Cover")?.properties["Visible"] = false
-                course.root.find("DIBI_Image")?.properties["Visible"] = true
-                for row in 1...8 { course.root.find("DIBI_Word\(row)")?.properties["Visible"] = row <= 4 }
-                for voice in ["m","f"] {
-                    course.root.find("EtCM_MaleSpeaker")?.properties["Visible"] = voice == "m"
-                    course.root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = voice == "f"
-                    try course.exportSnapshot(to:folder.appendingPathComponent(voice+"-words-easy.png").path)
-                }
-                NSApp.terminate(nil); return
             }
             if let i = args.firstIndex(of:"--name-entry-test"), args.count > i+1 {
                 try course.runNameEntryChecks(to:URL(fileURLWithPath:args[i+1]))

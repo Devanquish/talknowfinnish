@@ -179,3 +179,6 @@
 - Native checks passed for 0–20 selection, image, target, source and both speaker clicks, both Listen paths for 1–20, 27 Speak strips, 58 game voice actions and 18 score announcements. Speak comparison used prerecorded samples without live microphone input.
 - Local grouped speech recognition screened both Finnish voices across the nine topics including Time and separate SC 0–20. Comparing with disc labels exposed the NU/SC distinction. Recognition differences including sh14 and sh21 are inconclusive. This does not certify every pronunciation or video sync. Original recordings unchanged.
 - Corrected Russian export metadata for fw11, nu5, use12 and t34 to match disc cards. Verified encoded MP3 and M4A tags for all four and ran --export-test.
+
+- Replaced the artificial male-on-preview overlay fixture with live Words and Phrases Easy transitions. Both --actor-overlay-test and --words-layout-test now verify voice, visible actor, playing file and frame clock for all four previews and the shuffled prompt per topic. Reviewed 10 captures with no opaque speaker rectangle over answers. This checks sampled frames, not phonetic lip sync.
+- Compared default m2/f2 with Native 0.4 m/f. Both video SHA256 fields and cue maps match. RGB on fully opaque pixels matched in all 246 + 421 frames. The remaining 0.4 male frame 0246 was identical to 0245.
