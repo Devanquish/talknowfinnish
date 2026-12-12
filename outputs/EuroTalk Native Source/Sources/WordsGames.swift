@@ -44,7 +44,6 @@ extension CourseView {
     }
     private func revealWordsHardImage(_ slot: Int) {
         guard slot < 10 else {
-            root.find("DIBI_Lozenge")?.properties["Visible"] = true
             root.find("DIBI_Target")?.properties["Visible"] = true
             needsDisplay = true
             sayWordsQuestion()

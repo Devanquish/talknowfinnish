@@ -1577,6 +1577,26 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runNarrationChecks()
                 NSApp.terminate(nil); return
             }
+            if let i = args.firstIndex(of:"--game-layout-test"), args.count > i+1 {
+                let folder = URL(fileURLWithPath:args[i+1])
+                try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                for topic in ["Words","Phrases","Food","Body","Shopping","Countries","Colours","Numbers","Time"] {
+                    for mode in ["Easy","Hard"] {
+                        course.gameTesting = true
+                        course.section = topic
+                        course.show("TForm_\(topic)Menu")
+                        course.activate(course.root.find("DIBBS_\(mode)")!)
+                        let deadline = Date().addingTimeInterval(5)
+                        while course.gameBusy && Date() < deadline {
+                            RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+                        }
+                        guard !course.gameBusy && course.isNativeGame else { throw NSError(domain:"GameLayout."+topic+mode,code:1) }
+                        try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-"+mode+".png").path)
+                    }
+                }
+                print("Captured all 18 playable question layouts with introductory audio skipped")
+                fflush(stdout); exit(0)
+            }
             if let i = args.firstIndex(of:"--words-layout-test"), args.count > i+1 {
                 let folder = URL(fileURLWithPath:args[i+1])
                 try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)

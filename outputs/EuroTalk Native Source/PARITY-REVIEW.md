@@ -137,3 +137,5 @@
 - Words/Phrases Easy now blend the cover and four answers together between female preview and male prompt, then fade the words and cover out before the next preview (005008d0, 0050094c, 00500c58). Both routes passed speaker and input checks at blend completion. A fixed 650 ms sample initially failed, so exact wall-clock timing remains unverified.
 
 - Live Words/Phrases Easy captures (--words-layout-test followed by an output directory) showed the cover obscuring the male speaker even though its visibility flag was true. Raised him above the cover at prompt entry. Repeated rendered captures confirmed the male speaker and four unobstructed answers in both topics.
+
+- Inspected 18 sample question layouts via --game-layout-test with initial audio skipped. Removed the empty transliteration lozenge on Finnish Words/Phrases Hard. Original FormCreate checks the TLIT directory before showing field 0x3ac, which is absent on this target. Rechecked both renders after correction. This samples one question per route.
