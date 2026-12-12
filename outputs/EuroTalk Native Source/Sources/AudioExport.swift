@@ -18,7 +18,10 @@ private struct ExportLabel {
 
     var metadata: [AVMetadataItem] {
         let fields: [(AVMetadataIdentifier,String)] = [(.commonIdentifierTitle,title),(.commonIdentifierAlbumName,album),(.commonIdentifierArtist,"EuroTalk")]
-        return fields.map { key,value in
+        let track = AVMutableMetadataItem()
+        track.identifier = .iTunesMetadataTrackNumber
+        track.value = Data([0,0,0,UInt8(number),0,0,0,0]) as NSData
+        return [track] + fields.map { key,value in
             let item = AVMutableMetadataItem()
             item.identifier = key
             item.value = value as NSString
@@ -218,7 +221,10 @@ extension CourseView {
             let order:[Int]
             if section == "Food" { prefix = "fd"; order = food.keys.compactMap(Int.init).sorted() }
             else if let values = practice[section], let p = values["prefix"] as? String, let ids = values["order"] as? [Int] {
-                prefix = p; order = ids
+                // All 20 srcPhrases files list each topic in ascending ID order.
+                // Keep nu0 after nu20 so original track numbers stay unchanged.
+                prefix = p
+                order = ids.filter { $0 != 0 }.sorted() + ids.filter { $0 == 0 }
             } else {
                 throw NSError(domain:"EuroTalk.Export",code:1,userInfo:[NSLocalizedDescriptionKey:"Missing course section: " + section])
             }
@@ -242,7 +248,18 @@ extension CourseView {
             selectedSourceLanguage = id
             let categories = exportText("srcCategories")
             let localized = try exportTracks()
-            guard categories["fw"] == title, localized.count == 275,
+            let catalogURL = resources.appendingPathComponent("Original Disc Data/data/sources/\(id)source/srcPhrases.txt")
+            let rows = try String(contentsOf:catalogURL,encoding:.utf8)
+            let keys = rows.split(whereSeparator:{ $0.isNewline }).compactMap {
+                $0.split(separator:"|").first.map { String($0).replacingOccurrences(of:"\u{feff}",with:"").lowercased() }
+            }
+            let exported = localized.map { String($0.source.deletingPathExtension().lastPathComponent.dropFirst()) }
+            let included = Set(exported)
+            let original = Set(keys)
+            guard exported.filter({ original.contains($0) }) == keys.filter({ included.contains($0) }),
+                  included.subtracting(original) == Set(["nu0","use29","use30"]),
+                  localized.allSatisfy({ $0.label.number == ($0.id == 0 ? 21 : $0.id) }),
+                  categories["fw"] == title, localized.count == 275,
                   Set(localized.map { $0.label.album }).count == 9,
                   localized.allSatisfy({ $0.label.title != "\($0.label.album) \($0.id)" }) else {
                 throw NSError(domain:"EuroTalk.ExportCheck",code:9,userInfo:[NSLocalizedDescriptionKey:"Catalog \(id): \(categories["fw"] ?? "-")"])
@@ -277,7 +294,7 @@ extension CourseView {
             }
         }
         for section in ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"] {
-            let track = tracks.first { $0.section == section }!
+            let track = tracks.last { $0.section == section }!
             for format in ["mp3","m4a"] {
                 let output = folder.appendingPathComponent(section + "." + format)
                 try exportRecording(track.source,label:track.label,to:output,asMP3:format == "mp3",cancellation:AudioExportCancellation())
