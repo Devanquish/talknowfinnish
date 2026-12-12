@@ -49,10 +49,9 @@ extension CourseView {
             self.easyPause { self.revealCountry(slot+1) }
         }
     }
-    func lowerCountryScreen() {
+    func lowerCountryScreen(destinations: [Int] = Array(0..<4).shuffled()) {
         guard let screen = root.find("DIBI_Screen") else { return }
         let positions = [138.0,342,546,750]
-        let destinations = Array(0..<4).shuffled()
         for sourceSlot in 0..<4 {
             root.find("DIBBS_Button\(destinations[sourceSlot]+1)")?.properties["Tag"] = sourceSlot+1
         }

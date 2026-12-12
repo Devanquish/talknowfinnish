@@ -141,3 +141,5 @@
 - Inspected 18 sample question layouts via --game-layout-test with initial audio skipped. Removed the empty transliteration lozenge on Finnish Words/Phrases Hard. Original FormCreate checks the TLIT directory before showing field 0x3ac, which is absent on this target. Rechecked both renders after correction. This samples one question per route.
 
 - Extended --game-layout-test to check the number of answer regions and resolve their centres using reverse draw order and canActivate. All 125 centres in the sampled 18 first questions resolved to their intended controls. This does not cover edges, all random permutations or semantic correctness of every target.
+
+- Food Easy and Countries Easy passed all 24 four-item permutations each in --game-layout-test. The test drives the native shuffle methods with animations completed immediately and checks 192 picture positions, button tags and event bindings. It does not sample intermediate animation frames or pointer edges.

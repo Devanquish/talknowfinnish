@@ -46,12 +46,11 @@ extension CourseView {
         }
         tick()
     }
-    func shuffleEasyItems() {
-        let positions = [115.0, 338, 561, 784].shuffled()
-        let starts = (0..<4).map { 115.0 + Double($0)*223 }
-        for slot in 0..<4 {
-            let x = [115.0,338,561,784][slot]
-            root.find("DIBBS_Button\(slot+1)")?.properties["Tag"] = positions.firstIndex(of:x)! + 1
+    func shuffleEasyItems(destinations: [Int] = Array(0..<4).shuffled()) {
+        let starts = [115.0,338,561,784]
+        let positions = destinations.map { starts[$0] }
+        for source in 0..<4 {
+            root.find("DIBBS_Button\(destinations[source]+1)")?.properties["Tag"] = source+1
         }
         animateNative(0.25, update: { t in
             for i in 0..<4 { self.root.find("DIBI_Item\(i+1)")?.properties["Left"] = starts[i] + (positions[i]-starts[i])*t }

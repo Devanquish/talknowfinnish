@@ -1611,6 +1611,33 @@ final class Delegate: NSObject, NSApplicationDelegate {
                                 throw NSError(domain:"GameLayout.\(topic).\(mode).\(node.name).blockedBy.\(hit?.name ?? "none")",code:3)
                             }
                         }
+                        if mode == "Easy" && ["Food","Countries"].contains(topic) {
+                            let pictures = answers.map { $0.0 }.filter { $0.name.hasPrefix("DIBI_") }
+                            let buttons = answers.map { $0.0 }.filter { $0.name.hasPrefix("DIBBS_") }.sorted { $0.number("Left") < $1.number("Left") }
+                            guard pictures.count == 4 && buttons.count == 4 else { throw NSError(domain:"ShuffleControls",code:1) }
+                            let homes = pictures.map { $0.number("Left") }.sorted()
+                            var checked = 0
+                            func checkPermutation(_ order: [Int]) throws {
+                                if order.count < 4 {
+                                    for n in 0..<4 where !order.contains(n) { try checkPermutation(order+[n]) }
+                                    return
+                                }
+                                if topic == "Food" { course.shuffleEasyItems(destinations:order) }
+                                else { course.lowerCountryScreen(destinations:order) }
+                                for picture in pictures {
+                                    let source = Int(picture.number("Tag"))-1
+                                    let destination = order[source]
+                                    guard picture.number("Left") == homes[destination],
+                                          buttons[destination].number("Tag") == picture.number("Tag"),
+                                          buttons[destination].string("OnClick") == picture.string("OnClick") else {
+                                        throw NSError(domain:"ShuffleMismatch."+topic,code:2)
+                                    }
+                                    checked += 1
+                                }
+                            }
+                            try checkPermutation([])
+                            print(topic,checked,"picture/button pairings checked")
+                        }
                         print(topic,mode,answers.count,"answer centres reachable")
                         fflush(stdout)
                     }
