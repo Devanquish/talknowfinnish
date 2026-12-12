@@ -144,7 +144,6 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var countriesWeights: [Int:Int] = [:]
     var numberWeights: [Int:Int] = [:]
     var timeWeights: [Int:Int] = [:]
-    var timeHardEarned: [Int] = []
     var numberPrizeHomes: [[Double]] = []
     var numbersEasyAssets: [String:[String:Any]] = [:]
     var numberChips: [Element] = []
@@ -1670,6 +1669,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                     }
                 }
                 print("Captured all 18 playable question layouts with introductory audio skipped")
+                fflush(stdout); exit(0)
+            }
+            if let i = args.firstIndex(of:"--time-rounds-test"), args.count > i+1 {
+                try course.checkTimeRounds(in:URL(fileURLWithPath:args[i+1]))
                 fflush(stdout); exit(0)
             }
             if let i = args.firstIndex(of:"--scene-rounds-test"), args.count > i+1 {
