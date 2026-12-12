@@ -1402,8 +1402,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             later(1) {
                 let isQuizEasy = self.screen == "TForm_QuizEasy"
                 let isQuizHard = self.screen == "TForm_QuizHard"
-                // Both original Quiz forms use the male score recordings.
-                let voice = (isQuizEasy || isQuizHard) ? "m" : (["TForm_FoodHard","TForm_BodyHard","TForm_ShoppingHard"].contains(self.screen) ? "f" : (self.easyVoice == "m" ? "f" : "m"))
+                // SayScoreEntry SC selector 0 = male, 1 = female, 3 = alternate.
+                let voice: String
+                switch self.screen {
+                case "TForm_QuizEasy", "TForm_QuizHard", "TForm_WordsEasy":
+                    voice = "m"
+                case "TForm_TimeEasy", "TForm_ColoursHard", "TForm_FoodHard", "TForm_BodyHard", "TForm_ShoppingHard":
+                    voice = "f"
+                default:
+                    voice = self.easyVoice == "m" ? "f" : "m"
+                }
                 self.easyVoice = voice
                 self.root.find(voice == "m" ? "EtCM_MaleSpeaker" : "EtCM_FemaleSpeaker")?.properties["Visible"] = true
                 // The recovered state lists have separate thresholds: Quiz

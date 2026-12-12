@@ -36,9 +36,19 @@ extension CourseView {
                     try click("EtCM_MaleSpeaker",expected:"m")
                     try click("EtCM_FemaleSpeaker",expected:"f")
                 }
+                let scoreVoice = fixed ?? (easyVoice == "m" ? "f" : "m")
+                gameScore = 42
+                finishHardGame()
+                let deadline = Date().addingTimeInterval(2)
+                while audio?.isPlaying != true && Date() < deadline {
+                    RunLoop.current.run(until: Date().addingTimeInterval(0.01))
+                }
+                let expectedScore = scoreVoice + "sc42.aif"
+                try require(audio?.isPlaying == true && audio?.url?.lastPathComponent == expectedScore,
+                            "\(topic) \(mode) expected \(expectedScore), got \(audio?.url?.lastPathComponent ?? "no audio")")
                 stopCourseAudio()
             }
         }
-        print("Game voice checks passed: \(checked) real repeat/speaker actions across 18 routes select the expected original recording without changing answers or scores.")
+        print("Game voice checks passed: \(checked) real repeat/speaker actions and 18 score announcements select the expected original recording without changing answers or scores.")
     }
 }
