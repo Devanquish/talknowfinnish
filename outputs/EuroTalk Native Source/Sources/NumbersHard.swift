@@ -24,12 +24,8 @@ extension CourseView {
         firstAttempt = true; gameBusy = true
         root.find("DIBI_Tick")?.properties["Visible"] = false
         root.find("DIBI_Cross")?.properties["Visible"] = false
-        root.find("DIBIS_Spin")?.properties["Visible"] = true
-        updateGameScore(); needsDisplay = true
-        gameAudio(["spin.wav"]) {
-            self.root.find("DIBIS_Spin")?.properties["Visible"] = false
-            self.sayNumbersHardQuestion()
-        }
+        updateGameScore()
+        playNumberSpin { self.sayNumbersHardQuestion() }
     }
     func weightedNumber(_ candidates: [Int]) -> Int {
         var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (numberWeights[$1] ?? 100) })

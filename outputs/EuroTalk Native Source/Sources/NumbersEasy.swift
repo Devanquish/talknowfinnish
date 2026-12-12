@@ -48,18 +48,32 @@ extension CourseView {
     func shuffleNumbersEasy() {
         let originals: [(Double,Double)] = [(439,234),(542,234),(427,318),(554,318)]
         let destinations = originals.shuffled()
-        root.find("DIBIS_Spin")?.properties["Visible"] = true
+        animateNative(0.25, update: { progress in
+            for slot in 0..<4 {
+                let item = self.root.find("DIBI_Item\(slot+1)")
+                item?.properties["Left"] = originals[slot].0+(destinations[slot].0-originals[slot].0)*progress
+                item?.properties["Top"] = originals[slot].1+(destinations[slot].1-originals[slot].1)*progress
+            }
+        }, done: {})
+        playNumberSpin { self.sayNumbersEasyQuestion() }
+    }
+    func playNumberSpin(_ done: @escaping () -> Void) {
+        let spinner = root.find("DIBIS_Spin")
+        spinner?.properties["Visible"] = true
+        spinner?.properties["ImageIndex"] = 0
+        var running = true
+        func advance() {
+            guard running else { return }
+            spinner?.properties["ImageIndex"] = 1 - Int(spinner?.number("ImageIndex") ?? 0)
+            self.needsDisplay = true
+            self.later(0.1,advance)
+        }
+        if !gameTesting { later(0.1,advance) }
         gameAudio(["spin.wav"]) {
-            self.animateNative(0.25, update: { progress in
-                for slot in 0..<4 {
-                    let item = self.root.find("DIBI_Item\(slot+1)")
-                    item?.properties["Left"] = originals[slot].0+(destinations[slot].0-originals[slot].0)*progress
-                    item?.properties["Top"] = originals[slot].1+(destinations[slot].1-originals[slot].1)*progress
-                }
-            }, done: {
-                self.root.find("DIBIS_Spin")?.properties["Visible"] = false
-                self.sayNumbersEasyQuestion()
-            })
+            running = false
+            spinner?.properties["Visible"] = false
+            self.needsDisplay = true
+            done()
         }
     }
     func sayNumbersEasyQuestion(_ voice: String? = nil) {

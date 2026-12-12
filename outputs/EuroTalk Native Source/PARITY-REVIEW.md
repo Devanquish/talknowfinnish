@@ -143,3 +143,5 @@
 - Extended --game-layout-test to check the number of answer regions and resolve their centres using reverse draw order and canActivate. All 125 centres in the sampled 18 first questions resolved to their intended controls. This does not cover edges, all random permutations or semantic correctness of every target.
 
 - Food Easy and Countries Easy passed all 24 four-item permutations each in --game-layout-test. The test drives the native shuffle methods with animations completed immediately and checks 192 picture positions, button tags and event bindings. It does not sample intermediate animation frames or pointer edges.
+
+- Numbers Easy ShuffleEntry00522db0 and Hard StartQuestionEntry005185f4 start the two-frame spinner and spin.wav together. Added frame switching at 100 ms and scheduled Easy tile moves during playback. Both routes passed frame and prompt-boundary checks with explicit playback completion. Original frame phase remains unverified.

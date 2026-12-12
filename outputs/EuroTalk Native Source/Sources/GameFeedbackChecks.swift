@@ -201,6 +201,20 @@ extension CourseView {
         }
         RunLoop.current.run(until:thumbStart.addingTimeInterval(2.2))
         try require(thumb.visible && gameShowingResult,"Time third thumbs-up remains visible at ShowScore")
+        for mode in ["Easy","Hard"] {
+            gameTesting = true; section = "Numbers"; show("TForm_NumbersMenu")
+            activate(root.find("DIBBS_\(mode)")!)
+            stopCourseAudio(); gameGeneration += 1; gameTesting = false; gameBusy = true
+            if mode == "Easy" { shuffleNumbersEasy() } else { nextNumbersHardQuestion() }
+            let spin = root.find("DIBIS_Spin")!
+            try require(spin.visible && audio?.url?.lastPathComponent.lowercased() == "spin.wav","Spin recording missing")
+            RunLoop.current.run(until:Date().addingTimeInterval(0.15))
+            try require(spin.number("ImageIndex") == 1 && gameBusy,"Spin second frame")
+            RunLoop.current.run(until:Date().addingTimeInterval(0.1))
+            try require(spin.number("ImageIndex") == 0 && gameBusy,"Spin first frame")
+            try endRecording()
+            try require(!spin.visible && !gameBusy,"Prompt starts on spin completion")
+        }
         print("Game feedback checks passed: fourteen source-derived routes plus Numbers reward and safe-blend boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }
