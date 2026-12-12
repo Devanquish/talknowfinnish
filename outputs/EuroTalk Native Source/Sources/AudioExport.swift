@@ -11,6 +11,22 @@ final class AudioExportCancellation {
     }
 }
 
+private struct ExportLabel {
+    let title: String
+    let album: String
+    let number: Int
+
+    var metadata: [AVMetadataItem] {
+        let fields: [(AVMetadataIdentifier,String)] = [(.commonIdentifierTitle,title),(.commonIdentifierAlbumName,album),(.commonIdentifierArtist,"EuroTalk")]
+        return fields.map { key,value in
+            let item = AVMutableMetadataItem()
+            item.identifier = key
+            item.value = value as NSString
+            return item
+        }
+    }
+}
+
 extension CourseView {
     // TForm_iPod combines both voices for each lesson item. The
     // iTunes path is retained as M4A for current macOS Music compatibility.
@@ -19,7 +35,7 @@ extension CourseView {
         let music = FileManager.default.urls(for:.musicDirectory,in:.userDomainMask).first
             ?? FileManager.default.urls(for:.desktopDirectory,in:.userDomainMask).first!
         let destination = music.appendingPathComponent("EuroTalk Finnish Audio",isDirectory:true)
-        let tracks: [(section:String,id:Int,source:URL)]
+        let tracks: [(section:String,id:Int,source:URL,label:ExportLabel)]
         do { tracks = try exportTracks() }
         catch { notice(error.localizedDescription); return }
         guard !tracks.isEmpty else { notice("Не найдены записи курса для экспорта."); return }
@@ -37,7 +53,7 @@ extension CourseView {
                 for (index,track) in tracks.enumerated() {
                     let file = String(format:"%03d %@ %02d.%@",index+1,track.section,track.id,asMP3 ? "mp3" : "m4a")
                     let output = destination.appendingPathComponent(file)
-                    try self.exportRecording(track.source,to:output,asMP3:asMP3,cancellation:cancellation)
+                    try self.exportRecording(track.source,label:track.label,to:output,asMP3:asMP3,cancellation:cancellation)
                     DispatchQueue.main.async {
                         self.audioExportProgress = Double(index+1) / Double(tracks.count)
                         self.needsDisplay = true
@@ -118,7 +134,7 @@ extension CourseView {
         try file.write(from:pair)
     }
 
-    func exportRecording(_ source:URL,to output:URL,asMP3:Bool,cancellation:AudioExportCancellation) throws {
+    private func exportRecording(_ source:URL,label:ExportLabel? = nil,to output:URL,asMP3:Bool,cancellation:AudioExportCancellation) throws {
         try cancellation.check()
         // Convert beside the destination, publishing only a completed file.
         let staging = output.deletingLastPathComponent().appendingPathComponent(".EuroTalk-" + UUID().uuidString + "." + output.pathExtension)
@@ -127,15 +143,75 @@ extension CourseView {
         defer { try? FileManager.default.removeItem(at:wave) }
         try writeExportPair(source,to:wave)
         try cancellation.check()
-        if asMP3 { try exportMP3(wave,to:staging) }
-        else { try exportM4A(wave,to:staging) }
+        if asMP3 { try exportMP3(wave,label:label,to:staging) }
+        else { try exportM4A(wave,label:label,to:staging) }
         try cancellation.check()
         if FileManager.default.fileExists(atPath:output.path) {
             _ = try FileManager.default.replaceItemAt(output,withItemAt:staging)
         } else { try FileManager.default.moveItem(at:staging,to:output) }
     }
 
-    func exportTracks() throws -> [(section:String,id:Int,source:URL)] {
+    // 0053fa1c falls back to English when the source has no export catalog.
+    private func exportText(_ name:String) -> [String:String] {
+        for language in [selectedSourceLanguage,2] {
+            let url = resources.appendingPathComponent("Original Disc Data/data/sources/\(language)source/\(name).txt")
+            guard let data = try? Data(contentsOf:url) else { continue }
+            let utf16 = data.starts(with:[0xfe,0xff]) || data.starts(with:[0xff,0xfe])
+            guard let text = String(data:data,encoding:utf16 ? .utf16 : .utf8) else { continue }
+            var labels = [String:String]()
+            for line in text.split(whereSeparator:{ $0.isNewline }) {
+                let parts = line.split(separator:"|",maxSplits:1,omittingEmptySubsequences:false)
+                guard parts.count == 2 else { continue }
+                let key = String(parts[0]).replacingOccurrences(of:"\u{feff}",with:"").lowercased()
+                let value = String(parts[1]).trimmingCharacters(in:.whitespaces)
+                if !value.isEmpty { labels[key] = value }
+            }
+            // 17 catalogs have alphabetized keys but values in lesson order.
+            // Source 1 also has sorted keys, with correctly paired values.
+            if name == "srcCategories", ![1,2,3].contains(language) {
+                let keys = ["fw","fd","co","use","fg","nu","t","sh","cy"]
+                let original = labels
+                for (topic,key) in zip(keys,keys.sorted()) { labels[topic] = original[key] }
+            }
+            return labels
+        }
+        return [:]
+    }
+
+    private func exportTracks() throws -> [(section:String,id:Int,source:URL,label:ExportLabel)] {
+        var titles = exportText("srcPhrases")
+        var albums = exportText("srcCategories")
+        // Correct two Russian spelling errors. These three extra
+        // tracks have artwork but no entry in the original text catalog.
+        if selectedSourceLanguage == 7 {
+            albums["co"] = "Цвета"; albums["sh"] = "Покупки"
+        }
+        if selectedSourceLanguage == 29 { albums["sh"] = "Cumpărături" }
+        if selectedSourceLanguage == 72 { titles["use19"] = "Prašau atnešti sąskaitą" }
+        let cardText: [Int:(String,String,String)] = [
+            3:("zéro","Quelle heure est-il?","Excusez moi..."),
+            4:("null","Wie spät ist es?","Entschuldigen Sie bitte?"),
+            5:("cero","¿Qué hora es?","¡Perdón!"),
+            6:("zero","Che ora è?","Mi scusi"),
+            7:("ноль","Который час?","Извините"),
+            8:("nul","Hoe laat is het?","Pardon"),
+            9:("zero","Que horas são?","Faz favor!"),
+            10:("noll","Vad är klockan?","Ursäkta mig"),
+            20:("ゼロ","何時ですか？","すみません"),
+            23:("nula","Kolik je hodin?","Promiňte!"),
+            24:("nula","Koľko je hodín?","Prepáčte!"),
+            27:("нула","Колко е часът?","Извинете!"),
+            28:("zero","Która godzina ?","Przepraszam !"),
+            29:("Zero","Cât e ceasul?","Scuzați-mă"),
+            61:("Nič","Koliko je ura?","Oprostite, prosim."),
+            70:("Null","Mis kell on?","Vabandage!"),
+            71:("nulle","Cik ir pulkstenis?","Lūdzu atvainojiet!"),
+            72:("Nulis","Kiek dabar valandų?","Atleiskite!")
+        ]
+        let extra = cardText[selectedSourceLanguage] ?? ("zero","What time is it?","Excuse me")
+        titles["nu0"] = extra.0
+        titles["use29"] = extra.1
+        titles["use30"] = extra.2
         let ordered = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries"]
         return try ordered.flatMap { section in
             let prefix:String
@@ -146,18 +222,40 @@ extension CourseView {
             } else {
                 throw NSError(domain:"EuroTalk.Export",code:1,userInfo:[NSLocalizedDescriptionKey:"Missing course section: " + section])
             }
-            return try order.map { id in
+            return try order.enumerated().map { index,id in
                 let source = resources.appendingPathComponent("audio/m\(prefix)\(id).aif")
                 guard FileManager.default.fileExists(atPath:source.path) else {
                     throw NSError(domain:"EuroTalk.Export",code:2,userInfo:[NSLocalizedDescriptionKey:"Missing recording: " + source.lastPathComponent])
                 }
-                return (section,id,source)
+                let album = albums[prefix] ?? section
+                let label = ExportLabel(title:titles[prefix + String(id)] ?? "\(album) \(id)",album:album,number:index+1)
+                return (section,id,source,label)
             }
         }
     }
 
     func runAudioExportChecks(to folder:URL) throws {
+        let previousLanguage = selectedSourceLanguage
+        defer { selectedSourceLanguage = previousLanguage }
+        let firstWords = [1:"First Words",2:"First Words",3:"Premier mots",4:"erste Wörter",5:"Primeras palabras",6:"Le prime parole",7:"Первые слова",8:"Eerste woorden",9:"Primeiras palavras",10:"Första",20:"基本単語",23:"První slova",24:"Prvé slová",27:"Първи думи",28:"Pierwsze słowa",29:"Primele euvinte",61:"Prve besede",70:"Eslmesed sõnad",71:"Pamatvārdi",72:"Pirmieji žodžiai"]
+        for (id,title) in firstWords {
+            selectedSourceLanguage = id
+            let categories = exportText("srcCategories")
+            let localized = try exportTracks()
+            guard categories["fw"] == title, localized.count == 275,
+                  Set(localized.map { $0.label.album }).count == 9,
+                  localized.allSatisfy({ $0.label.title != "\($0.label.album) \($0.id)" }) else {
+                throw NSError(domain:"EuroTalk.ExportCheck",code:9,userInfo:[NSLocalizedDescriptionKey:"Catalog \(id): \(categories["fw"] ?? "-")"])
+            }
+        }
+        selectedSourceLanguage = 92
+        guard try exportTracks().first?.label.title == "Yes" else { throw NSError(domain:"EuroTalk.ExportCheck",code:6) }
+        selectedSourceLanguage = 7
         let tracks = try exportTracks()
+        guard tracks.first?.label.title == "Да", tracks.first?.label.album == "Первые слова",
+              tracks.first(where: { $0.section == "Phrases" && $0.id == 29 })?.label.title == "Который час?" else {
+            throw NSError(domain:"EuroTalk.ExportCheck",code:7)
+        }
         guard tracks.count == 275, tracks.filter({ $0.section == "Food" }).count == 41,
               Set(tracks.map { $0.section }).count == 9, Set(tracks.map { $0.source }).count == tracks.count else {
             throw NSError(domain:"EuroTalk.ExportCheck",code:1)
@@ -182,7 +280,12 @@ extension CourseView {
             let track = tracks.first { $0.section == section }!
             for format in ["mp3","m4a"] {
                 let output = folder.appendingPathComponent(section + "." + format)
-                try exportRecording(track.source,to:output,asMP3:format == "mp3",cancellation:AudioExportCancellation())
+                try exportRecording(track.source,label:track.label,to:output,asMP3:format == "mp3",cancellation:AudioExportCancellation())
+                let tags = AVURLAsset(url:output).commonMetadata
+                guard tags.contains(where: { $0.commonKey == .commonKeyTitle && $0.stringValue == track.label.title }),
+                      tags.contains(where: { $0.commonKey == .commonKeyAlbumName && $0.stringValue == track.label.album }) else {
+                    throw NSError(domain:"EuroTalk.ExportCheck",code:8,userInfo:[NSLocalizedDescriptionKey:output.lastPathComponent+" metadata"])
+                }
                 let player = try AVAudioPlayer(contentsOf:output)
                 let expected = Double(try exportPair(track.source).frameLength)/22050
                 guard abs(player.duration-expected) < 0.25 else { throw NSError(domain:"EuroTalk.ExportCheck",code:2) }
@@ -206,10 +309,11 @@ extension CourseView {
         print("Export checks passed: 275 tracks, 18 MP3/M4A samples decoded; cancellation and failed conversion preserve existing files.")
     }
 
-    private func exportM4A(_ source:URL,to output:URL) throws {
+    private func exportM4A(_ source:URL,label:ExportLabel?,to output:URL) throws {
         guard let export = AVAssetExportSession(asset:AVURLAsset(url:source),presetName:AVAssetExportPresetAppleM4A) else {
             throw NSError(domain:"EuroTalk",code:50,userInfo:[NSLocalizedDescriptionKey:"AAC encoder is unavailable"])
         }
+        export.metadata = label?.metadata
         export.outputURL = output
         export.outputFileType = .m4a
         let completion = DispatchSemaphore(value:0)
@@ -220,7 +324,7 @@ extension CourseView {
         }
     }
 
-    private func exportMP3(_ source: URL, to output: URL) throws {
+    private func exportMP3(_ source: URL, label:ExportLabel?, to output: URL) throws {
         // Recent macOS builds list MPG3 in afconvert but reject it at runtime.
         // Prefer a native lame installation when present, retaining afconvert
         // as a fallback for older systems that still expose the encoder.
@@ -228,7 +332,14 @@ extension CourseView {
         let lameCandidates = [bundled, "/opt/homebrew/bin/lame", "/usr/local/bin/lame"].compactMap { $0 }
         if let executable = lameCandidates.first(where: { FileManager.default.isExecutableFile(atPath:$0) }) {
             let process = Process(); process.executableURL = URL(fileURLWithPath:executable)
-            process.arguments = ["--silent", source.path, output.path]
+            var arguments = ["--silent"]
+            if let label {
+                var environment = ProcessInfo.processInfo.environment
+                environment["LC_ALL"] = "en_US.UTF-8"
+                process.environment = environment
+                arguments += ["--id3v2-only","--id3v2-utf16","--tt",label.title,"--ta","EuroTalk","--tl",label.album,"--tn",String(label.number)]
+            }
+            process.arguments = arguments + [source.path,output.path]
             let diagnostics = Pipe(); process.standardError = diagnostics
             try process.run(); process.waitUntilExit()
             if process.terminationStatus == 0 { return }
