@@ -1592,6 +1592,27 @@ final class Delegate: NSObject, NSApplicationDelegate {
                         }
                         guard !course.gameBusy && course.isNativeGame else { throw NSError(domain:"GameLayout."+topic+mode,code:1) }
                         try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-"+mode+".png").path)
+                        let events = ["ItemClick","FlagClick","ImageClick","WordClick","NumberClick","ButtonClick","DIBButtonClick"]
+                        let answers = course.hitRegions.filter { events.contains($0.0.string("OnClick")) }
+                        let expected: Int
+                        switch (topic,mode) {
+                        case ("Numbers","Hard"): expected = 20
+                        case ("Colours","Hard"): expected = 12
+                        case ("Countries",_), ("Food","Easy"): expected = 8
+                        default: expected = course.gameChoices.count
+                        }
+                        guard answers.count == expected && expected > 0 else {
+                            throw NSError(domain:"GameLayout.\(topic).\(mode).count.\(answers.count).expected.\(expected)",code:2)
+                        }
+                        for (node,rect) in answers {
+                            let centre = NSPoint(x:rect.midX,y:rect.midY)
+                            let hit = course.hitRegions.reversed().first { $0.1.contains(centre) && course.canActivate($0.0) }?.0
+                            guard hit === node else {
+                                throw NSError(domain:"GameLayout.\(topic).\(mode).\(node.name).blockedBy.\(hit?.name ?? "none")",code:3)
+                            }
+                        }
+                        print(topic,mode,answers.count,"answer centres reachable")
+                        fflush(stdout)
                     }
                 }
                 print("Captured all 18 playable question layouts with introductory audio skipped")

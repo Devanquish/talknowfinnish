@@ -139,3 +139,5 @@
 - Live Words/Phrases Easy captures (--words-layout-test followed by an output directory) showed the cover obscuring the male speaker even though its visibility flag was true. Raised him above the cover at prompt entry. Repeated rendered captures confirmed the male speaker and four unobstructed answers in both topics.
 
 - Inspected 18 sample question layouts via --game-layout-test with initial audio skipped. Removed the empty transliteration lozenge on Finnish Words/Phrases Hard. Original FormCreate checks the TLIT directory before showing field 0x3ac, which is absent on this target. Rechecked both renders after correction. This samples one question per route.
+
+- Extended --game-layout-test to check the number of answer regions and resolve their centres using reverse draw order and canActivate. All 125 centres in the sampled 18 first questions resolved to their intended controls. This does not cover edges, all random permutations or semantic correctness of every target.
