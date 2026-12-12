@@ -41,7 +41,7 @@ extension CourseView {
         guard slot < 4 else { shuffleNumbersEasy(); return }
         root.find("DIBI_Item\(slot+1)")?.properties["Visible"] = true
         easyVoice = easyVoice == "m" ? "f" : "m"; needsDisplay = true
-        gameAudio(["\(easyVoice)nu\(gameChoices[slot]).aif"]) {
+        gameAudio(["\(easyVoice)sc\(gameChoices[slot]).aif"]) {
             self.easyPause { self.revealNumber(slot+1) }
         }
     }
@@ -80,7 +80,7 @@ extension CourseView {
         guard gameQuestion < 10 else { return }
         gameBusy = true
         easyVoice = voice ?? (easyVoice == "m" ? "f" : "m")
-        playNativeGameQuestion(["\(easyVoice)nu\(gameAnswer).aif"])
+        playNativeGameQuestion(["\(easyVoice)sc\(gameAnswer).aif"])
     }
     func answerNumbersEasy(_ slot: Int) {
         guard !gameBusy, gameQuestion < 10, gameChoices.indices.contains(slot),
@@ -105,7 +105,7 @@ extension CourseView {
                 }
             }
         } else {
-            gameAudio(["\(easyVoice)nu\(gameChoices[slot]).aif"]) {
+            gameAudio(["\(easyVoice)sc\(gameChoices[slot]).aif"]) {
                 mark?.properties["Visible"] = false
                 self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
                     // NoExit begins chip deductions after No ExtraTime500.

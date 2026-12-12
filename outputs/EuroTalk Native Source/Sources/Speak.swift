@@ -90,7 +90,9 @@ extension CourseView {
     func speakSourceURL() -> URL? {
         guard speakItems.indices.contains(speakIndex),
               let prefix = speakCatalog[section]?["prefix"] as? String else { return nil }
-        return resources.appendingPathComponent("audio/\(speakVoice)\(prefix)\(speakItems[speakIndex]).aif")
+        // Numbers uses NU artwork but SC for the Listen pass (005465d6).
+        let audioPrefix = section == "Numbers" ? "sc" : prefix
+        return resources.appendingPathComponent("audio/\(speakVoice)\(audioPrefix)\(speakItems[speakIndex]).aif")
     }
 
     func speakRecordingURL() -> URL? {
@@ -351,6 +353,20 @@ extension CourseView {
             section = name; show("TForm_Speak")
             var seen = Set<Int>()
             let available = Set(speakCatalog[name]?["order"] as? [Int] ?? [])
+            if name == "Numbers" {
+                let priorItems = speakItems
+                speakItems = available.sorted()
+                for voice in ["m","f"] {
+                    speakVoice = voice
+                    for (index,id) in speakItems.enumerated() {
+                        speakIndex = index
+                        try require(speakSourceURL()?.lastPathComponent == "\(voice)sc\(id).aif","Listen uses standalone number")
+                    }
+                }
+                speakItems = priorItems
+                speakIndex = 0
+                speakVoice = "m"
+            }
             for count in [4,8,10] {
                 if available.count - seen.count < count { seen.removeAll() }
                 _ = handleSpeakEvent("ButtonClick",tag:[4,8,10].firstIndex(of:count)!+1)

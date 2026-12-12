@@ -6,7 +6,7 @@ extension CourseView {
             if !ok { throw NSError(domain:"GameVoiceCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
         }
         defer { stopCourseAudio(); gameGeneration += 1; gameTesting = false }
-        let prefixes = ["Words":"fw","Phrases":"use","Food":"fd","Colours":"co","Body":"fg","Numbers":"nu","Time":"t","Shopping":"sh","Countries":"cy"]
+        let prefixes = ["Words":"fw","Phrases":"use","Food":"fd","Colours":"co","Body":"fg","Numbers":"sc","Time":"t","Shopping":"sh","Countries":"cy"]
         var checked = 0
         for topic in sections where topic != "Quiz" {
             for mode in ["Easy","Hard"] {

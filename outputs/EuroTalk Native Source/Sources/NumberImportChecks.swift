@@ -14,6 +14,19 @@ extension CourseView {
             sourceLanguageFiles.removeAll(); pendingNotice = nil
             owner?.contentView = self
         }
+        selectedSourceLanguage = 7; sourceLanguageFiles.removeAll()
+        show("TForm_NumbersPractice")
+        activate(root.find("EtCM_FemaleSpeaker")!)
+        try require(practiceIndex == -1 && audio == nil,"Unselected number remains silent")
+        for (index,id) in practiceOrder.enumerated() {
+            selectPractice(index)
+            try require(audio?.url?.lastPathComponent.hasSuffix("sc\(id).aif") == true,"Number selection \(id)")
+            for (name,prefix) in [("DIBI_Picture","nu"),("DIBI_Target","sc"),("DIBI_Source","sc"),("EtCM_FemaleSpeaker","fsc"),("EtCM_MaleSpeaker","msc")] {
+                activate(root.find(name)!)
+                try require(audio?.isPlaying == true && audio?.url?.lastPathComponent.hasSuffix("\(prefix)\(id).aif") == true,"\(name) number \(id)")
+            }
+        }
+        stopCourseAudio()
         selectedSourceLanguage = 126; sourceLanguageFiles.removeAll()
         show("TForm_NumbersPractice")
         guard let one = practiceOrder.firstIndex(of:1), let zero = practiceOrder.firstIndex(of:0) else {
@@ -30,7 +43,7 @@ extension CourseView {
         try require(audio == nil,"Failed import does not start new narration")
         pendingNotice = nil
         selectPractice(zero)
-        try require(pendingNotice == nil && audio?.url?.lastPathComponent.hasSuffix("nu0.aif") == true && audio?.isPlaying == true,"Repeat bypasses the failed import and pronounces selected zero")
+        try require(pendingNotice == nil && audio?.url?.lastPathComponent.hasSuffix("sc0.aif") == true && audio?.isPlaying == true,"Repeat bypasses the failed import and pronounces selected zero")
         selectPractice(one,play:false); stopCourseAudio()
         try require(file(1) == oldSource && file(3) == oldPicture,"Valid selection recovers")
         show("TForm_NumbersPractice"); pendingNotice = nil

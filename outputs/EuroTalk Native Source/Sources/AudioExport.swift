@@ -188,6 +188,11 @@ extension CourseView {
         // tracks have artwork but no entry in the original text catalog.
         if selectedSourceLanguage == 7 {
             albums["co"] = "Цвета"; albums["sh"] = "Покупки"
+            // The four source bitmaps have the correct spelling, unlike srcPhrases.txt.
+            titles["fw11"] = "Здравствуйте"
+            titles["nu5"] = "пять"
+            titles["use12"] = "Где я могу взять машину напрокат?"
+            titles["t34"] = "половина третьего"
         }
         if selectedSourceLanguage == 29 { albums["sh"] = "Cumpărături" }
         if selectedSourceLanguage == 72 { titles["use19"] = "Prašau atnešti sąskaitą" }
@@ -269,6 +274,13 @@ extension CourseView {
         guard try exportTracks().first?.label.title == "Yes" else { throw NSError(domain:"EuroTalk.ExportCheck",code:6) }
         selectedSourceLanguage = 7
         let tracks = try exportTracks()
+        let corrected = ["mfw11.aif":"Здравствуйте","mnu5.aif":"пять",
+                         "muse12.aif":"Где я могу взять машину напрокат?","mt34.aif":"половина третьего"]
+        for (file,title) in corrected {
+            guard tracks.first(where: { $0.source.lastPathComponent == file })?.label.title == title else {
+                throw NSError(domain:"EuroTalk.ExportCheck",code:10,userInfo:[NSLocalizedDescriptionKey:file])
+            }
+        }
         guard tracks.first?.label.title == "Да", tracks.first?.label.album == "Первые слова",
               tracks.first(where: { $0.section == "Phrases" && $0.id == 29 })?.label.title == "Который час?" else {
             throw NSError(domain:"EuroTalk.ExportCheck",code:7)
@@ -294,7 +306,7 @@ extension CourseView {
             }
         }
         for section in ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"] {
-            let track = tracks.last { $0.section == section }!
+            let track = tracks.first { $0.section == section && corrected[$0.source.lastPathComponent] != nil } ?? tracks.last { $0.section == section }!
             for format in ["mp3","m4a"] {
                 let output = folder.appendingPathComponent(section + "." + format)
                 try exportRecording(track.source,label:track.label,to:output,asMP3:format == "mp3",cancellation:AudioExportCancellation())

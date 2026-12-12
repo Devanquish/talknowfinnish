@@ -10,7 +10,7 @@ extension CourseView {
         return ids.filter { !excludesFirstWord($0) }
     }
     var practiceOrder: [Int] { lessonCardIDs(practice[section]?["order"] as? [Int] ?? []) }
-    var practicePrefix: String { practice[section]?["prefix"] as? String ?? "" }
+    var practicePrefix: String { section == "Numbers" ? "sc" : practice[section]?["prefix"] as? String ?? "" }
     func practiceItem(_ id: Int) -> [String:Any] { (practice[section]?["items"] as? [String:[String:Any]])?[String(id)] ?? [:] }
     func stopPracticeAudio() {
         stopCourseAudio()
@@ -223,10 +223,12 @@ extension CourseView {
         for name in names { root.find(name)?.properties["Visible"] = timePracticeFlashVisible }
         needsDisplay = true
     }
-    func playPractice(_ voices: [String]) {
+    func playPractice(_ voices: [String], picture: Bool = false) {
         guard practiceOrder.indices.contains(practiceIndex) else { return }
         audio?.stop(); audioGeneration += 1; audioCompletion = nil
-        audioQueue = voices.map { "\($0)\(practicePrefix)\(practiceOrder[practiceIndex]).aif" }; playNextAudio()
+        // NumbersPractice 00517994 plays NU for the illustration only.
+        let prefix = section == "Numbers" && picture ? "nu" : practicePrefix
+        audioQueue = voices.map { "\($0)\(prefix)\(practiceOrder[practiceIndex]).aif" }; playNextAudio()
     }
     func activatePractice(_ node: Element) -> Bool {
         let event = node.string("OnClick")
@@ -293,7 +295,12 @@ extension CourseView {
             if event.contains("FemaleSpeaker") { voices = ["f"] }
             else if event.contains("MaleSpeaker") { voices = ["m"] }
             else { easyVoice = easyVoice == "m" ? "f" : "m"; voices = [easyVoice] }
-            if practiceIndex < 0 { selectPractice(0,play:false) }; playPractice(voices); return true
+            if practiceIndex < 0 {
+                if section == "Numbers" { return true }
+                selectPractice(0,play:false)
+            }
+            playPractice(voices,picture:event == "DIBI_PictureClick")
+            return true
         }
         return false
     }

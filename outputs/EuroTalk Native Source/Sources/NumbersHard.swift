@@ -39,7 +39,7 @@ extension CourseView {
         guard gameQuestion < 10 else { return }
         gameBusy = true
         easyVoice = voice ?? (easyVoice == "m" ? "f" : "m")
-        playNativeGameQuestion(["\(easyVoice)nu\(gameAnswer).aif"])
+        playNativeGameQuestion(["\(easyVoice)sc\(gameAnswer).aif"])
     }
     func answerNumbersHard(_ chosen: Int) {
         guard !gameBusy, gameQuestion < 10, (1...20).contains(chosen),
@@ -72,7 +72,7 @@ extension CourseView {
                     }
                 }
             } else {
-                self.gameAudio(["\(self.easyVoice)nu\(chosen).aif"]) {
+                self.gameAudio(["\(self.easyVoice)sc\(chosen).aif"]) {
                     // NoEntry (00518998) applies the penalty before its audio ends.
                     self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
                     self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
