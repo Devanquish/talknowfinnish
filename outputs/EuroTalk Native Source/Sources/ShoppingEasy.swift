@@ -107,18 +107,25 @@ extension CourseView {
     }
     func finishShoppingEasy() {
         gameBusy = true
+        for i in 1...4 { root.find("DIBI_Item\(i)")?.properties["Visible"] = false }
         root.find("DIBI_Drawer")?.properties["Visible"] = true
+        needsDisplay = true
         gameAudio(["cashtill.wav"]) {
             let shelves: [(Element,Double)] = (1...10).compactMap { index in
                 guard let shelf = self.root.find("DIBI_Shel\(index)") else { return nil }
                 return (shelf,shelf.number("Left"))
             }
+            // WizzEntry 00521d38 moves the leftmost delivery to the form edge.
+            let distance = self.root.number("ClientWidth") - (shelves.last?.1 ?? 0)
             self.animateNative(1, update: { progress in
-                for (shelf,start) in shelves { shelf.properties["Left"] = start+997*progress }
-            }, done: {
+                for (shelf,start) in shelves { shelf.properties["Left"] = start+distance*progress }
+            }, done: {})
+            // Wizz exits on a 1200 ms timer, independently of the 1 s motion.
+            let closeDrawer = {
                 self.root.find("DIBI_Drawer")?.properties["Visible"] = false
                 self.finishHardGame()
-            })
+            }
+            if self.gameTesting { closeDrawer() } else { self.later(1.2,closeDrawer) }
         }
     }
 }

@@ -215,6 +215,19 @@ extension CourseView {
             try endRecording()
             try require(!spin.visible && !gameBusy,"Prompt starts on spin completion")
         }
+        gameTesting = true; section = "Shopping"; show("TForm_ShoppingMenu")
+        activate(root.find("DIBBS_Easy")!)
+        stopCourseAudio(); gameGeneration += 1; gameTesting = false
+        gameQuestion = 10; finishShoppingEasy()
+        let drawer = root.find("DIBI_Drawer")!
+        try require(drawer.visible && (1...4).allSatisfy { root.find("DIBI_Item\($0)")?.visible == false }, "Clear choices before Till")
+        try require(audio?.url?.lastPathComponent.lowercased() == "cashtill.wav", "Till recording")
+        try endRecording()
+        let beltStart = Date()
+        RunLoop.current.run(until:beltStart.addingTimeInterval(1.1))
+        try require(drawer.visible && !gameShowingResult && root.find("DIBI_Shel10")?.number("Left") == 1024, "Wizz holds drawer at belt end")
+        RunLoop.current.run(until:beltStart.addingTimeInterval(1.35))
+        try require(!drawer.visible && gameShowingResult, "Wizz timer opens score")
         print("Game feedback checks passed: fourteen source-derived routes plus Numbers reward and safe-blend boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
     }
 }

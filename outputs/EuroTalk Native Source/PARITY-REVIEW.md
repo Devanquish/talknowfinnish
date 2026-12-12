@@ -147,3 +147,5 @@
 - Numbers Easy ShuffleEntry00522db0 and Hard StartQuestionEntry005185f4 start the two-frame spinner and spin.wav together. Added frame switching at 100 ms and scheduled Easy tile moves during playback. Both routes passed frame and prompt-boundary checks with explicit playback completion. Original frame phase remains unverified.
 
 - Both Time StartQuestion forms specify ettEndAnim with no extra delay. Replaced longest-duration plus 50 ms timers with completion of all moving clock hands, preserving 10 ms per sprite step. Game feedback and result checks passed. Exact live Windows playback timing has not been measured.
+
+- Shopping Easy NextEntry 00521c20 clears all four choices before Till. WizzEntry 00521d38 uses form width minus Shel10.Left (1024 - 247) over 1000 ms, with a separate 1200 ms form timer. Native feedback checks passed for Till audio selection, cleared choices, drawer and leftmost shelf at 1100 ms and score at 1350 ms after explicitly ending Till audio.
