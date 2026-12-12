@@ -187,3 +187,59 @@ extension CourseView {
     }
 
 }
+
+extension CourseView {
+    func checkWordRounds(in folder:URL) throws {
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        gameTesting = true
+        defer { gameTesting = false; stopCourseAudio(); gameGeneration += 1 }
+        var checked = 0
+        for topic in ["Words","Phrases"] {
+            for hard in [false,true] {
+                let mode = hard ? "Hard" : "Easy"
+                section = topic
+                show("TForm_\(topic)Menu")
+                activate(root.find("DIBBS_\(mode)")!)
+                var seen = Set<Int>()
+                var points = 0
+                for round in 1...10 {
+                    let name = "\(topic)-\(mode)-\(round)"
+                    func check(_ ok:Bool,_ message:String) throws {
+                        if !ok { throw NSError(domain:"WordRounds",code:round,userInfo:[NSLocalizedDescriptionKey:name+" "+message]) }
+                    }
+                    try check(!gameBusy && !gameShowingResult && gameQuestion == round-1,"question state")
+                    try check(seen.insert(gameAnswer).inserted && gameChoices.contains(gameAnswer) && Set(gameChoices).count == (hard ? 10 : 4),"answer pool")
+                    try exportSnapshot(to:folder.appendingPathComponent(name+".png").path)
+                    if hard {
+                        let target = root.find("DIBI_Target")!
+                        try check(target.visible && asset(target)?["source"] as? String == "sources/13source/\(wordsPrefix)/\(wordsPrefix)\(gameAnswer).png","Finnish prompt")
+                    } else {
+                        try check(root.find("EtCM_MaleSpeaker")?.visible == true && root.find("EtCM_FemaleSpeaker")?.visible == false,"question actors")
+                    }
+                    var buttons = [Element]()
+                    for (slot,id) in gameChoices.enumerated() {
+                        let node = root.find(hard ? "DIBImage\(slot+1)" : "DIBI_Word\(slot+5)")!
+                        let path = hard ? "interface/"+(topic == "Words" ? "firstwords" : "phrases")+"/images" : "sources/7source/"+wordsPrefix
+                        try check(asset(node)?["source"] as? String == "\(path)/\(wordsPrefix)\(id).png","choice \(slot) image")
+                        guard let rect = hitRegions.first(where:{ $0.0 === node })?.1 else { throw NSError(domain:name+".hit",code:slot) }
+                        for x in [rect.minX+1,rect.midX,rect.maxX-1] {
+                            let point = NSPoint(x:x,y:rect.midY)
+                            let hit = hitRegions.reversed().first { $0.1.contains(point) && canActivate($0.0) }?.0
+                            try check(hit === node,"covered choice \(slot)")
+                        }
+                        buttons.append(node); checked += 1
+                    }
+                    let right = gameChoices.firstIndex(of:gameAnswer)!
+                    if round.isMultiple(of:2) {
+                        let wrong = buttons[(right+1)%buttons.count]
+                        activate(wrong); points -= 2
+                        try check(!gameBusy && gameScore == points && wrong.visible == !hard && gameQuestion == round-1,"retry")
+                    }
+                    activate(buttons[right]); points += 5
+                    try check(gameScore == points && gameQuestion == round && gameShowingResult == (round == 10),"result")
+                }
+            }
+        }
+        print("40 questions, \(checked) choice images, \(checked*3) hit points, 20 retries and four results passed")
+    }
+}
