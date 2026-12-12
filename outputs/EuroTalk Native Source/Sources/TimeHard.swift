@@ -23,17 +23,7 @@ extension CourseView {
         root.find("DIBI_Tick")?.properties["Visible"] = false
         root.find("DIBI_Cross")?.properties["Visible"] = false
         updateGameScore()
-        var longest = 0.0
-        for slot in 0..<4 {
-            guard let hand = root.find("DIBIS_Hands\(slot+1)") else { continue }
-            let from = Int(hand.number("ImageIndex")), to = timeHardFrames[gameChoices[slot]]
-            let duration = Double(abs(to-from))*0.01
-            longest = max(longest,duration)
-            animateNative(max(0.01,duration), update: { fraction in
-                hand.properties["ImageIndex"] = from + Int(Double(to-from)*fraction)
-            }, done: { hand.properties["ImageIndex"] = to })
-        }
-        later(longest+0.05) { self.sayTimeHardQuestion() }
+        moveClockHands(gameChoices.map { timeHardFrames[$0] }) { self.sayTimeHardQuestion() }
     }
     func sayTimeHardQuestion(_ voice: String? = nil) {
         guard gameQuestion < 10 else { return }

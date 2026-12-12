@@ -23,20 +23,26 @@ extension CourseView {
         root.find("DIBI_Tick")?.properties["Visible"] = false
         root.find("DIBI_Cross")?.properties["Visible"] = false
         updateGameScore()
-        var longest = 0.0
-        for i in 0..<4 {
-            guard let hand = root.find("DIBIS_Hands\(i+1)") else { continue }
-            let from = Int(hand.number("ImageIndex"))
-            let to = (gameChoices[i]-1)*3
-            let duration = Double(abs(to-from))*0.01
-            longest = max(longest,duration)
-            animateNative(max(0.01,duration), update: { fraction in
-                hand.properties["ImageIndex"] = from + Int(Double(to-from)*fraction)
+        moveClockHands(gameChoices.map { ($0-1)*3 }) { self.sayTimeEasyQuestion() }
+    }
+    // Both StartQuestion states advance on ettEndAnim, after the last hand stops.
+    func moveClockHands(_ targets: [Int], done: @escaping () -> Void) {
+        let moves: [(Element,Int,Int)] = targets.enumerated().compactMap { slot, target in
+            guard let hand = root.find("DIBIS_Hands\(slot+1)") else { return nil }
+            let start = Int(hand.number("ImageIndex"))
+            return start == target ? nil : (hand,start,target)
+        }
+        var pending = moves.count
+        guard pending > 0 else { done(); return }
+        for (hand,start,target) in moves {
+            animateNative(Double(abs(target-start))*0.01, update: { fraction in
+                hand.properties["ImageIndex"] = start + Int(Double(target-start)*fraction)
             }, done: {
-                hand.properties["ImageIndex"] = to
+                hand.properties["ImageIndex"] = target
+                pending -= 1
+                if pending == 0 { done() }
             })
         }
-        later(longest+0.05) { self.sayTimeEasyQuestion() }
     }
     func weightedTime(_ candidates: [Int]) -> Int {
         var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (timeWeights[$1] ?? 100) })

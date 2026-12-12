@@ -145,3 +145,5 @@
 - Food Easy and Countries Easy passed all 24 four-item permutations each in --game-layout-test. The test drives the native shuffle methods with animations completed immediately and checks 192 picture positions, button tags and event bindings. It does not sample intermediate animation frames or pointer edges.
 
 - Numbers Easy ShuffleEntry00522db0 and Hard StartQuestionEntry005185f4 start the two-frame spinner and spin.wav together. Added frame switching at 100 ms and scheduled Easy tile moves during playback. Both routes passed frame and prompt-boundary checks with explicit playback completion. Original frame phase remains unverified.
+
+- Both Time StartQuestion forms specify ettEndAnim with no extra delay. Replaced longest-duration plus 50 ms timers with completion of all moving clock hands, preserving 10 ms per sprite step. Game feedback and result checks passed. Exact live Windows playback timing has not been measured.
