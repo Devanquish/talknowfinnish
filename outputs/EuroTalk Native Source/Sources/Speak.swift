@@ -329,6 +329,11 @@ extension CourseView {
             section = "Words"
             let expected = Array(1...44).filter { language != 92 || !(16...17).contains($0) }
             show("TForm_WordsPractice")
+            let sheets = safePrintCatalog()
+            let rows = sheets["Words"]?["items"] as? [[String:Any]] ?? []
+            let labels = rows.compactMap { ($0["source"] as? [String:Any])?["source"] as? String }
+            try require(labels == expected.map { "sources/7source/fw/fw\($0).png" },"Printed Words follow original source filter")
+            try require((sheets["Phrases"]?["items"] as? [Any])?.count == 30,"Full Phrases print sheet")
             try require(practiceOrder == expected,"Words practice IDs for source \(language)")
             selectPractice(15,play:false)
             playPractice(["m"])

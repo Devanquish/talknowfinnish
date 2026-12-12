@@ -181,7 +181,13 @@ extension CourseView {
     }
     func safePrintCatalog() -> [String:[String:Any]] {
         guard let bytes=try? Data(contentsOf:resources.appendingPathComponent("print.json")),
-              let catalog=try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] else { return [:] }
+              var catalog=try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] else { return [:] }
+        // WordsPrint 004f875c and 004f7694 skip FW16/17 before pagination.
+        if let words = catalog["Words"]?["items"] as? [[String:Any]] {
+            catalog["Words"]?["items"] = words.enumerated().compactMap { index, item in
+                excludesFirstWord(index + 1) ? nil : item
+            }
+        }
         return catalog
     }
     func printLearnerRecords() {

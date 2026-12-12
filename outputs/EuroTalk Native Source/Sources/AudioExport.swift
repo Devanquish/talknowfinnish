@@ -12,8 +12,7 @@ final class AudioExportCancellation {
 }
 
 extension CourseView {
-    // TForm_iPod in the original wrote a male target-language recording for every
-    // lesson item.  Its MP3 button produces actual MPEG Layer 3 files; the
+    // TForm_iPod combines both voices for each lesson item. The
     // iTunes path is retained as M4A for current macOS Music compatibility.
     func exportCourseAudio(asMP3: Bool, revealInFinder: Bool) {
         guard !audioExporting else { return }
@@ -83,13 +82,53 @@ extension CourseView {
         }
     }
 
+    // Windows 0054169b passes male then female to 00541850. The first
+    // blank block spans both clips. Each subsequent blank has sampleRate
+    // bytes (004bdcc8), half a second for the disc's mono 16-bit PCM.
+    private func exportPair(_ source: URL) throws -> AVAudioPCMBuffer {
+        let female = source.deletingLastPathComponent().appendingPathComponent("f" + source.lastPathComponent.dropFirst())
+        func read(_ url: URL) throws -> AVAudioPCMBuffer {
+            let file = try AVAudioFile(forReading:url,commonFormat:.pcmFormatInt16,interleaved:false)
+            guard file.processingFormat.channelCount == 1, file.processingFormat.sampleRate == 22050,
+                  file.length > 0, let buffer = AVAudioPCMBuffer(pcmFormat:file.processingFormat,frameCapacity:AVAudioFrameCount(file.length)) else {
+                throw NSError(domain:"EuroTalk.Export",code:3)
+            }
+            try file.read(into:buffer)
+            guard buffer.frameLength == buffer.frameCapacity else { throw NSError(domain:"EuroTalk.Export",code:4) }
+            return buffer
+        }
+        let male = try read(source), woman = try read(female)
+        let lead = male.frameLength + woman.frameLength
+        let gap: AVAudioFrameCount = 11025
+        let length = 2 * (lead + gap)
+        guard let pair = AVAudioPCMBuffer(pcmFormat:male.format,frameCapacity:length) else {
+            throw NSError(domain:"EuroTalk.Export",code:5)
+        }
+        pair.frameLength = length
+        let samples = pair.int16ChannelData![0]
+        memset(samples,0,Int(length)*2)
+        memcpy(samples + Int(lead),male.int16ChannelData![0],Int(male.frameLength)*2)
+        memcpy(samples + Int(lead + male.frameLength + gap),woman.int16ChannelData![0],Int(woman.frameLength)*2)
+        return pair
+    }
+
+    private func writeExportPair(_ source: URL, to url: URL) throws {
+        let pair = try exportPair(source)
+        let file = try AVAudioFile(forWriting:url,settings:pair.format.settings,commonFormat:.pcmFormatInt16,interleaved:false)
+        try file.write(from:pair)
+    }
+
     func exportRecording(_ source:URL,to output:URL,asMP3:Bool,cancellation:AudioExportCancellation) throws {
         try cancellation.check()
         // Convert beside the destination, publishing only a completed file.
         let staging = output.deletingLastPathComponent().appendingPathComponent(".EuroTalk-" + UUID().uuidString + "." + output.pathExtension)
         defer { try? FileManager.default.removeItem(at:staging) }
-        if asMP3 { try exportMP3(source,to:staging) }
-        else { try exportM4A(source,to:staging) }
+        let wave = staging.deletingPathExtension().appendingPathExtension("wav")
+        defer { try? FileManager.default.removeItem(at:wave) }
+        try writeExportPair(source,to:wave)
+        try cancellation.check()
+        if asMP3 { try exportMP3(wave,to:staging) }
+        else { try exportM4A(wave,to:staging) }
         try cancellation.check()
         if FileManager.default.fileExists(atPath:output.path) {
             _ = try FileManager.default.replaceItemAt(output,withItemAt:staging)
@@ -124,13 +163,29 @@ extension CourseView {
             throw NSError(domain:"EuroTalk.ExportCheck",code:1)
         }
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        for track in tracks {
+            let pair = try exportPair(track.source)
+            let frames = Int(pair.frameLength)
+            let lead = (frames - 22050)/2
+            let samples = UnsafeBufferPointer(start:pair.int16ChannelData![0],count:frames)
+            let male = Int(try AVAudioFile(forReading:track.source).length)
+            let split = lead + male
+            guard samples[..<lead].allSatisfy({ $0 == 0 }),
+                  samples[lead..<split].contains(where:{ $0 != 0 }),
+                  samples[split..<(split+11025)].allSatisfy({ $0 == 0 }),
+                  samples[(split+11025)..<(frames-11025)].contains(where:{ $0 != 0 }),
+                  samples.suffix(11025).allSatisfy({ $0 == 0 }) else {
+                throw NSError(domain:"EuroTalk.ExportCheck",code:5)
+            }
+        }
         for section in ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"] {
             let track = tracks.first { $0.section == section }!
             for format in ["mp3","m4a"] {
                 let output = folder.appendingPathComponent(section + "." + format)
                 try exportRecording(track.source,to:output,asMP3:format == "mp3",cancellation:AudioExportCancellation())
                 let player = try AVAudioPlayer(contentsOf:output)
-                guard player.duration > 0 else { throw NSError(domain:"EuroTalk.ExportCheck",code:2) }
+                let expected = Double(try exportPair(track.source).frameLength)/22050
+                guard abs(player.duration-expected) < 0.25 else { throw NSError(domain:"EuroTalk.ExportCheck",code:2) }
             }
         }
         let existing = folder.appendingPathComponent("Food.m4a")
