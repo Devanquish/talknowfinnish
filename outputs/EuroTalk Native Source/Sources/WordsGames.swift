@@ -37,17 +37,24 @@ extension CourseView {
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Target", "DIBI_TLIT", "DIBI_Lozenge"] {
             root.find(name)?.properties["Visible"] = false
         }
-        for slot in 0..<10 {
-            if let picture = wordsItem(gameChoices[slot])["picture"] { replaceAsset(slot + 4,picture) }
-            root.find("DIBImage\(slot+1)")?.properties["Visible"] = true
-        }
+        for slot in 1...10 { root.find("DIBImage\(slot)")?.properties["Visible"] = false }
         if let target = wordsItem(gameAnswer)["target"] { replaceAsset(1,target) }
-        updateGameScore(); needsDisplay = true
-        easyPause {
-            self.root.find("DIBI_Lozenge")?.properties["Visible"] = true
-            self.root.find("DIBI_Target")?.properties["Visible"] = true
-            self.sayWordsQuestion()
+        updateGameScore()
+        revealWordsHardImage(0)
+    }
+    private func revealWordsHardImage(_ slot: Int) {
+        guard slot < 10 else {
+            root.find("DIBI_Lozenge")?.properties["Visible"] = true
+            root.find("DIBI_Target")?.properties["Visible"] = true
+            needsDisplay = true
+            sayWordsQuestion()
+            return
         }
+        if let picture = wordsItem(gameChoices[slot])["picture"] { replaceAsset(slot + 4,picture) }
+        root.find("DIBImage\(slot+1)")?.properties["Visible"] = true
+        needsDisplay = true
+        if gameTesting { revealWordsHardImage(slot+1) }
+        else { later(0.1) { self.revealWordsHardImage(slot+1) } }
     }
     func sayWordsQuestion(_ voice: String? = nil) {
         guard gameQuestion < 10 else { return }

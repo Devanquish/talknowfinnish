@@ -25,6 +25,16 @@ extension CourseView {
             RunLoop.current.run(until:Date().addingTimeInterval(0.4))
             try require(!gameAsked.isEmpty,"\(topic) \(mode) begins after 500ms")
         }
+        for topic in ["Words","Phrases"] {
+            gameTesting = false; section = topic; show("TForm_\(topic)Menu")
+            activate(root.find("DIBBS_Hard")!)
+            func shown() -> Int { (1...10).filter { root.find("DIBImage\($0)")?.visible == true }.count }
+            RunLoop.current.run(until:Date().addingTimeInterval(0.85))
+            try require((1...9).contains(shown()) && gameBusy && root.find("DIBI_Target")?.visible == false,"Partial picture reveal before prompt")
+            let until = Date().addingTimeInterval(4)
+            while gameBusy && Date() < until { RunLoop.current.run(until:Date().addingTimeInterval(0.02)) }
+            try require(shown() == 10 && !gameBusy && root.find("DIBI_Target")?.visible == true,"All pictures precede prompt")
+        }
         for (topic,mode) in routes {
             func enter() {
                 gameTesting = true; section = topic; show("TForm_\(topic)Menu")
