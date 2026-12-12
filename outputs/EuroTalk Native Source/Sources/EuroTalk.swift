@@ -241,6 +241,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var speakRecorder: AVAudioRecorder?
     var speakRecordingTransaction: RecordingTransaction?
     var speakPlayer: AVAudioPlayer?
+    var speakStripPosition: Double?
+    var speakCompletion: ((Bool) -> Void)?
     var speakAnimationStart = 0.0
     var languageReturnScreen = "TForm_Menu"
     var audioExporting = false
@@ -1244,6 +1246,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     // from x=432…582, while Language and Actor use x=427…577.
     var sliderMinimumX: CGFloat { screen == "TForm_Menu" ? 432 : 427 }
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        if player === speakPlayer {
+            let completion = speakCompletion
+            speakCompletion = nil
+            speakPlayer = nil
+            completion?(flag)
+            return
+        }
         guard player === audio else { return }
         guard flag else { failCourseAudio("Воспроизведение записи прервано ошибкой."); return }
         let generation = audioGeneration

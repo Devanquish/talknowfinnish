@@ -19,6 +19,9 @@ extension CourseView {
         speakRecorder?.delegate = nil
         speakRecorder?.stop(); speakRecorder = nil
         speakRecordingTransaction?.discard(); speakRecordingTransaction = nil
+        speakStripPosition = nil
+        for name in ["DIBIS_Reels","DIBI_Mike","DIBI_RedLight"] { root.find(name)?.properties["Visible"] = false }
+        speakCompletion = nil; speakPlayer?.delegate = nil
         speakPlayer?.stop(); speakPlayer = nil
         speakBusy = false; speakRecordingPass = false
         actors["m"]?.set("Idle"); actors["f"]?.set("Idle")
@@ -44,7 +47,7 @@ extension CourseView {
         case 5:
             speakIndex = 0; speakRecordingPass = true; speakHasRecordingPass = false
             root.find("DIBBS_Play")?.properties["Visible"] = false
-            recordSpeakWord()
+            cueSpeakRecording()
         case 6:
             if speakHasRecordingPass { speakIndex = 0; playSpeakComparison() }
         default: break
@@ -96,18 +99,29 @@ extension CourseView {
             let player = try AVAudioPlayer(contentsOf:url)
             speakPlayer = player
             player.volume = courseVolume
-            guard player.play() else { speakBusy = false; notice("Не удалось воспроизвести запись."); return }
-            if let actor = actor { actors[actor]?.set("Speak",duration:player.duration,player:player) }
+            // Listen, Play1 and Play2 advance on ettEndPlay with no ExtraTime.
             let generation = speakGeneration
-            DispatchQueue.main.asyncAfter(deadline:.now()+player.duration+0.15) { [weak self] in
+            player.delegate = self
+            speakCompletion = { [weak self] success in
                 guard let self = self, self.screen == "TForm_Speak", self.speakGeneration == generation else { return }
                 if let actor = actor { self.actors[actor]?.set("Idle") }
-                self.speakPlayer = nil
+                guard success else {
+                    self.speakBusy = false
+                    self.root.find("DIBIS_Reels")?.properties["Visible"] = false
+                    self.root.find("DIBI_RedLight")?.properties["Visible"] = false
+                    self.speakRecordingPass = false
+                    self.notice("Не удалось воспроизвести запись.")
+                    return
+                }
                 then()
             }
+            guard player.play() else { audioPlayerDidFinishPlaying(player,successfully:false); return }
+            if let actor = actor { actors[actor]?.set("Speak",duration:player.duration,player:player) }
         } catch {
             speakBusy = false
             root.find("DIBIS_Reels")?.properties["Visible"] = false
+            speakRecordingPass = false
+            root.find("DIBI_RedLight")?.properties["Visible"] = false
             notice("Не удалось открыть запись: \(error.localizedDescription)")
         }
     }
@@ -121,6 +135,43 @@ extension CourseView {
             // comparison continue through the explicit Next state.
             self.speakBusy = false
             self.needsDisplay = true
+        }
+    }
+
+    func cueSpeakRecording() {
+        speakBusy = true
+        root.find("DIBI_RedLight")?.properties["Visible"] = true
+        needsDisplay = true
+        playSpeakFile(resources.appendingPathComponent("audio/click.wav"), actor:nil) {
+            self.root.find("DIBI_RedLight")?.properties["Visible"] = false
+            self.recordSpeakWord()
+        }
+    }
+
+    // NextEntry 004faaa0 moves one 125px card, or rewinds the full strip.
+    func moveSpeakStrip(then: @escaping () -> Void) {
+        let start = speakIndex, generation = speakGeneration
+        advanceSpeakCard()
+        let target = speakIndex
+        let duration = target == 0 ? Double(speakItems.count)*0.05 : 0.1
+        let began = ProcessInfo.processInfo.systemUptime
+        speakBusy = true
+        speakStripPosition = Double(start)
+        Timer.scheduledTimer(withTimeInterval: 1.0/60, repeats:true) { [weak self] timer in
+            guard let self = self, self.speakGeneration == generation, self.screen == "TForm_Speak" else {
+                timer.invalidate()
+                return
+            }
+            let t = (ProcessInfo.processInfo.systemUptime - began)/duration
+            self.needsDisplay = true
+            if t >= 1 {
+                timer.invalidate()
+                self.speakStripPosition = nil
+                self.speakBusy = false
+                then()
+            } else {
+                self.speakStripPosition = Double(start) + Double(target-start)*t
+            }
         }
     }
 
@@ -183,11 +234,12 @@ extension CourseView {
         }
         speakRecordingTransaction?.discard(); speakRecordingTransaction=nil
         if saved && speakRecordingPass {
-            speakIndex += 1
-            if speakIndex < speakItems.count { recordSpeakWord() }
-            else {
-                speakIndex = 0; speakRecordingPass = false; speakHasRecordingPass = true
-                root.find("DIBBS_Play")?.properties["Visible"] = true
+            moveSpeakStrip {
+                if self.speakIndex != 0 { self.cueSpeakRecording() }
+                else {
+                    self.speakRecordingPass = false; self.speakHasRecordingPass = true
+                    self.root.find("DIBBS_Play")?.properties["Visible"] = true
+                }
             }
         } else { speakRecordingPass = false; notice("Запись не завершилась.") }
     }
@@ -202,13 +254,16 @@ extension CourseView {
                 self.playSpeakFile(recording,actor:nil) {
                     self.root.find("DIBIS_Reels")?.properties["Visible"] = false
                     self.speakBusy = false
-                    self.advanceSpeakCard()
-                    if self.speakIndex != 0 { self.playSpeakComparison() }
+                    self.moveSpeakStrip {
+                        if self.speakIndex != 0 { self.playSpeakComparison() }
+                    }
                 }
             } else {
                 self.root.find("DIBIS_Reels")?.properties["Visible"] = false
                 self.speakBusy = false
-                self.advanceSpeakCard()
+                self.moveSpeakStrip {
+                    if self.speakIndex != 0 { self.playSpeakComparison() }
+                }
             }
         }
     }
@@ -237,8 +292,9 @@ extension CourseView {
               let catalog = speakCatalog[section]?["items"] as? [String:[String:Any]] else { return }
         NSGraphicsContext.saveGraphicsState()
         NSRect(x:372,y:257,width:278,height:130).clip()
-        for displacement in -1...1 {
-            let index = speakIndex+displacement
+        let position = speakStripPosition ?? Double(speakIndex)
+        for index in (Int(position)-1)...(Int(position)+2) {
+            let displacement = Double(index) - position
             guard speakItems.indices.contains(index),
                   let filename = catalog[String(speakItems[index])]?["file"] as? String else { continue }
             let picture = images[filename] ?? NSImage(contentsOf:resources.appendingPathComponent("assets/"+filename))
@@ -265,6 +321,30 @@ extension CourseView {
             }
         }
         section = "Words"; show("TForm_Speak"); selectSpeakStrip(4)
+        listenSpeakWord()
+        guard let interrupted = speakPlayer else { throw NSError(domain:"SpeakCheck",code:3) }
+        selectSpeakStrip(4)
+        listenSpeakWord()
+        guard let replay = speakPlayer else { throw NSError(domain:"SpeakCheck",code:4) }
+        replay.pause()
+        audioPlayerDidFinishPlaying(interrupted,successfully:true)
+        RunLoop.current.run(until: Date().addingTimeInterval(replay.duration + 0.25))
+        try require(speakBusy && speakPlayer === replay && speakIndex == 0,"Paused replay ignores old completion and elapsed duration")
+        try require(replay.play(),"Resume Listen")
+        let listenDeadline = Date().addingTimeInterval(replay.duration + 2)
+        while speakBusy && Date() < listenDeadline { RunLoop.current.run(until:Date().addingTimeInterval(0.02)) }
+        try require(!speakBusy && speakPlayer == nil && speakIndex == 0,"Listen finishes on actual playback end")
+        cueSpeakRecording()
+        try require(speakPlayer?.url?.lastPathComponent == "click.wav" && root.find("DIBI_RedLight")?.visible == true, "Record cue")
+        selectSpeakStrip(4)
+        try require(speakPlayer == nil && root.find("DIBI_RedLight")?.visible == false,"Cancel cue before recording")
+        var moved = false
+        moveSpeakStrip { moved = true }
+        RunLoop.current.run(until: Date().addingTimeInterval(0.05))
+        try require(speakBusy && (speakStripPosition ?? 0) > 0 && !moved,"Partial strip travel")
+        selectSpeakStrip(4)
+        RunLoop.current.run(until: Date().addingTimeInterval(0.15))
+        try require(!moved && speakStripPosition == nil && speakIndex == 0,"Cancelled movement cannot advance new strip")
         // Prerecorded fixtures exercise the complete comparison pass without
         // requesting microphone access or touching the real learner's files.
         for index in speakItems.indices {
