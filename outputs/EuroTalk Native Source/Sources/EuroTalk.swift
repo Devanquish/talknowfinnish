@@ -710,8 +710,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if styles.contains("fsItalic") { font = NSFontManager.shared.convert(font,toHaveTrait:.italicFontMask) }
         let title = node.string("Caption")
         var target = frame
-        if node.name == "Label_EndScore" {
-            while (title.size(withAttributes:[.font:font]).width > target.width || font.ascender-font.descender > target.height) && font.pointSize > 12 {
+        let awardTotal = screen == "TForm_Award" && node.name == "Label_Score"
+        if node.name == "Label_EndScore" || awardTotal {
+            // Reserve all four digits while the counter rolls up from zero.
+            let sample = awardTotal && title.count <= 4 ? "8888" : title
+            while (ceil(sample.size(withAttributes:[.font:font]).width) > target.width || font.ascender-font.descender > target.height) && font.pointSize > 12 {
                 font = NSFontManager.shared.convert(font,toSize:font.pointSize-1)
             }
         } else if node.properties["AutoSize"] as? Bool != false {
@@ -1573,6 +1576,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             if let i = args.firstIndex(of: "--document-layout-test"), args.count > i+1 {
                 try course.runDocumentLayoutChecks(to: URL(fileURLWithPath: args[i+1]))
                 NSApp.terminate(nil); return
+            }
+            if let i = args.firstIndex(of:"--award-voice-test"), args.count > i+1 {
+                try course.runAwardVoiceChecks(to:URL(fileURLWithPath:args[i+1]))
+                fflush(stdout); exit(0)
             }
             if args.contains("--language-greeting-test") {
                 try course.runLanguageGreetingChecks()

@@ -49,11 +49,21 @@ extension CourseView {
             return resources.appendingPathComponent("audio/" + name)
         }
         let localized = String(selectedSourceLanguage) + name.dropFirst()
-        let base = resources.appendingPathComponent("Original Disc Data/data/sources/\(selectedSourceLanguage)source/general/aif")
-        let stem = (localized as NSString).deletingPathExtension
+        return sourceRecording(id:selectedSourceLanguage, stem:(localized as NSString).deletingPathExtension)
+    }
+    private func sourceRecording(id:Int, stem:String) -> URL? {
+        // Windows looks up filenames without regard to case. Disc 102 uses
+        // 102GM.mp3 and 102Help1.mp3 even on case-sensitive Mac volumes.
+        let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(id)source/general/aif")
+        guard let files = try? FileManager.default.contentsOfDirectory(at:folder,includingPropertiesForKeys:nil) else { return nil }
         // 0050daa8 / 00507d9c: prefer AIFF, then MP3, otherwise silence.
-        return ["aif","mp3"].map { base.appendingPathComponent(stem + "." + $0) }
-            .first { FileManager.default.fileExists(atPath:$0.path) }
+        for ext in ["aif","mp3"] {
+            let filename = stem + "." + ext
+            if let file = files.first(where:{ $0.lastPathComponent.caseInsensitiveCompare(filename) == .orderedSame }) {
+                return file
+            }
+        }
+        return nil
     }
     func selectLanguageRow() {
         guard lastClickPoint.y >= 392, lastClickPoint.y < 605 else { return }
@@ -71,10 +81,7 @@ extension CourseView {
         let parts = Calendar.current.dateComponents([.hour, .minute, .second], from: date)
         let seconds = (parts.hour ?? 0)*3600 + (parts.minute ?? 0)*60 + (parts.second ?? 0)
         let stem = "\(id)g" + Self.greetingSuffix(secondsSinceMidnight: seconds)
-        let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(id)source/general/aif")
-        // Original prefers AIFF, then MP3, and stays silent if neither exists.
-        return ["aif", "mp3"].map { folder.appendingPathComponent(stem + "." + $0) }
-            .first { FileManager.default.fileExists(atPath: $0.path) }
+        return sourceRecording(id:id,stem:stem)
     }
     func playLanguageGreeting() {
         stopCourseAudio()

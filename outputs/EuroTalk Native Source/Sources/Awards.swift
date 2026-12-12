@@ -86,9 +86,9 @@ extension CourseView {
         for name in ["Bronze","Silver","Gold"] {
             let medal = root.find("DIBIS_\(name)")
             medal?.properties["ImageIndex"] = 0
-            medal?.properties["Opacity"] = 120
+            medal?.properties["Opacity"] = 255
         }
-        root.find("DIBBS_Print")?.properties["Visible"] = false
+        root.find("DIBBS_Print")?.properties["Enabled"] = false
         needsDisplay = true
         startAwardSequence(score)
     }
@@ -109,12 +109,21 @@ extension CourseView {
         }
     }
 
+    private func setAwardScore(_ score:Int) {
+        // 00525368: angle constants 0052544c/5c, centre (513,389), radius 129.
+        let angle = Double(score) * 4.27 / 1800 + 1.01
+        let blob = root.find("DIBI_Blob")
+        blob?.properties["Left"] = Int((513 - 129*sin(angle)).rounded(.toNearestOrEven)) - 9
+        blob?.properties["Top"] = Int((389 + 129*cos(angle)).rounded(.toNearestOrEven)) - 9
+        root.find("Label_Score")?.properties["Caption"] = String(score)
+        needsDisplay = true
+    }
+
     private func animateAwardScore(from: Int, to: Int, duration: Double, done: @escaping () -> Void) {
         let start = ProcessInfo.processInfo.systemUptime
         func tick() {
             let fraction = min(1, max(0, (ProcessInfo.processInfo.systemUptime-start)/max(0.001,duration)))
-            root.find("Label_Score")?.properties["Caption"] = String(Int((Double(from)+Double(to-from)*fraction).rounded()))
-            needsDisplay = true
+            setAwardScore(Int((Double(from)+Double(to-from)*fraction).rounded()))
             if fraction < 1 { awardLater(1.0/30.0,tick) } else { done() }
         }
         tick()
@@ -134,7 +143,16 @@ extension CourseView {
         // Bronze/Silver/Gold state entries reveal their medal and play the
         // corresponding ding at the start of the following score interval.
         if let medal, score >= from {
-            root.find("DIBIS_\(medal)")?.properties["Opacity"] = 255
+            // 005255d0 / 00525698 / 00525760 run strip frames 0...11 over
+            // 0x4b0 ms independently of the remaining score interval.
+            if let strip = root.find("DIBIS_\(medal)") {
+                for frame in 1...11 {
+                    awardLater(1.2 * Double(frame) / 11) {
+                        strip.properties["ImageIndex"] = frame
+                        self.needsDisplay = true
+                    }
+                }
+            }
             if let effect { _ = playAwardTrack(effect,into:false) }
         }
         animateAwardScore(from:from,to:endpoint,duration:duration) {
@@ -151,19 +169,38 @@ extension CourseView {
     }
 
     private func finishAwardSequence(_ score: Int) {
-        root.find("Label_Score")?.properties["Caption"] = String(score)
-        root.find("DIBBS_Print")?.properties["Visible"] = score >= 900
+        setAwardScore(score)
+        // FinishedEntry 0052583c stops the scale and selects WRDK/WRDN
+        // from the same threshold that controls the print button.
+        awardScalePlayer?.stop()
+        let printable = score >= 900
+        root.find("DIBBS_Print")?.properties["Enabled"] = printable
         needsDisplay = true
+        playStandaloneAudio(printable ? "7wrdk.mp3" : "7wrdn.mp3")
+    }
+
+    // 00524cec draws learners, not game keys. Comparator 004c0670 sorts
+    // by descending total. Keep the current row in the ten-line viewport.
+    private func awardRows() -> [LearnerProfile] {
+        let sorted = learnerProfiles.sorted { $0.total > $1.total }
+        let current = sorted.firstIndex { $0.id == currentProfileID } ?? 0
+        return Array(sorted.dropFirst(max(0,current-9)).prefix(10))
     }
 
     func renderAwardScores() {
-        guard let learner = currentLearner else { return }
-        let font = NSFont(name:"Arial",size:13) ?? NSFont.systemFont(ofSize:13)
-        let rows = learner.bestScores.sorted { $0.key < $1.key }.prefix(9)
-        for (offset,entry) in rows.enumerated() {
-            let game = entry.key.replacingOccurrences(of:"TForm_",with:"")
-            let label = "\(game)  \(entry.value)"
-            label.draw(in:NSRect(x:138,y:546+offset*18,width:293,height:18),withAttributes:[.font:font,.foregroundColor:NSColor.black])
+        guard let list = root.find("DIBI_List"), list.visible else { return }
+        let area = NSRect(x:list.number("Left"),y:list.number("Top"),width:list.number("Width"),height:list.number("Height"))
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        area.clip()
+        for (index,learner) in awardRows().enumerated() {
+            let selected = learner.id == currentProfileID
+            let font = NSFont(name:selected ? "Arial Bold" : "Arial",size:16) ?? NSFont.systemFont(ofSize:16)
+            let style:[NSAttributedString.Key:Any] = [.font:font,.foregroundColor:selected ? NSColor.red : NSColor.black]
+            let y = area.minY + CGFloat(index*18)
+            let points = String(learner.total)
+            points.draw(at:NSPoint(x:area.minX+40-points.size(withAttributes:style).width,y:y),withAttributes:style)
+            learner.name.draw(at:NSPoint(x:area.minX+60,y:y),withAttributes:style)
         }
     }
 
@@ -178,5 +215,63 @@ extension CourseView {
         let operation = NSPrintOperation(view:page,printInfo:info)
         operation.showsPrintPanel = true
         operation.run()
+    }
+}
+
+extension CourseView {
+    func runAwardVoiceChecks(to folder:URL) throws {
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        courseVolume = 0
+        for (language,score) in [(7,0),(7,899),(7,900),(102,1200),(2,1500),(7,1800),(153,0)] {
+            selectSourceLanguage(language)
+            learnerProfiles = [LearnerProfile(id:"test",name:"Alex",createdAt:Date(),lastUsed:Date(),
+                sessions:1,bestScores:["TForm_WordsEasy":score])]
+            if score == 900 {
+                for n in 1...11 {
+                    learnerProfiles.append(LearnerProfile(id:String(n),name:"Student \(n)",createdAt:Date(),lastUsed:Date(),
+                        sessions:1,bestScores:["TForm_WordsEasy":900+n]))
+                }
+            }
+            currentProfileID = "test"
+            show("TForm_Award")
+            guard let button = root.find("DIBBS_Print"), button.visible, !canActivate(button) else {
+                throw NSError(domain:"AwardVoice.initialButton",code:score)
+            }
+            let deadline = Date().addingTimeInterval((awardScalePlayer?.duration ?? 0)+3)
+            while awardScalePlayer?.isPlaying == true || (audio == nil && language != 153) {
+                guard Date() < deadline else { throw NSError(domain:"AwardVoice.timeout",code:score) }
+                RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+            }
+            let expected = language == 153 ? nil : "\(language)wrd\(score >= 900 ? "k" : "n").mp3"
+            let points = [0:[395,449],899:[504,251],900:[504,251],1200:[589,283],1500:[632,361],1800:[613,449]]
+            guard let xy = points[score], let blob = root.find("DIBI_Blob"),
+                  Int(blob.number("Left")) == xy[0], Int(blob.number("Top")) == xy[1],
+                  score != 900 || awardRows().map({$0.total}) == Array((900...909).reversed()),
+                  canActivate(button) == (score >= 900),
+                  root.find("Label_Score")?.string("Caption") == String(score),
+                  audio?.url?.lastPathComponent.lowercased() == expected,
+                  expected == nil || audio?.isPlaying == true else {
+                throw NSError(domain:"AwardVoice.\(language)",code:score)
+            }
+            if score >= 900 {
+                RunLoop.current.run(until:Date().addingTimeInterval(1.35))
+            }
+            for (name,threshold) in [("Bronze",900),("Silver",1200),("Gold",1500)] {
+                guard root.find("DIBIS_\(name)")?.number("ImageIndex") == (score >= threshold ? 11 : 0) else {
+                    throw NSError(domain:"AwardVoice.medal."+name,code:score)
+                }
+            }
+            try exportSnapshot(to:folder.appendingPathComponent("award-\(language)-\(score).png").path)
+            guard let label = root.find("Label_Score") else { throw NSError(domain:"AwardVoice.label",code:score) }
+            let frame = NSRect(x:0,y:0,width:label.number("Width"),height:label.number("Height"))
+            let layout = labelLayout(label,in:frame)
+            let hit = hitRegions.reversed().first { $0.1.contains(NSPoint(x:512,y:715)) && canActivate($0.0) }?.0
+            guard String(score).size(withAttributes:[.font:layout.font]).width <= frame.width,
+                  (hit === button) == (score >= 900) else { throw NSError(domain:"AwardVoice.layout",code:score) }
+            let recording = audio
+            show("TForm_Menu")
+            guard recording?.isPlaying != true else { throw NSError(domain:"AwardVoice.exit",code:score) }
+        }
+        print("Award voice checks passed for seven results, print threshold, missing speech and exit")
     }
 }
