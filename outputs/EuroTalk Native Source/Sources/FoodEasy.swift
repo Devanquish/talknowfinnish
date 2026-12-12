@@ -73,8 +73,7 @@ extension CourseView {
         }
         let mark = root.find(correct ? "DIBI_Tick" : "DIBI_Cross")!
         let item = root.find("DIBI_Item\(slot+1)")!
-        mark.properties["Left"] = item.number("Left") + (item.number("Width")-mark.number("Width"))/2
-        mark.properties["Top"] = item.number("Top") + (item.number("Height")-mark.number("Height"))/2
+        mark.centerFeedback(over: item)
         mark.properties["Visible"] = true; needsDisplay = true
         if correct {
             gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {

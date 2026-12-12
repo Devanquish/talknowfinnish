@@ -45,8 +45,7 @@ extension CourseView {
         }
         let mark = root.find(correct ? "DIBI_Tick" : "DIBI_Cross")
         if let mark = mark {
-            mark.properties["Left"] = choice.number("Left") + (choice.number("Width") - mark.number("Width"))/2
-            mark.properties["Top"] = choice.number("Top") + (choice.number("Height") - mark.number("Height"))/2
+            mark.centerFeedback(over: choice)
             mark.properties["Visible"] = true
         }
         needsDisplay = true

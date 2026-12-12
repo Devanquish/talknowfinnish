@@ -95,8 +95,7 @@ extension CourseView {
             firstAttempt = false
         }
         let mark = root.find(correct ? "DIBI_Tick" : "DIBI_Cross")
-        mark?.properties["Left"] = choice.number("Left") + (choice.number("Width")-(mark?.number("Width") ?? 0))/2
-        mark?.properties["Top"] = choice.number("Top") + (choice.number("Height")-(mark?.number("Height") ?? 0))/2
+        mark?.centerFeedback(over: choice)
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
             stageNumberChips(at: choice)

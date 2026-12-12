@@ -49,8 +49,7 @@ extension CourseView {
             firstAttempt = false
         }
         let mark = root.find(correct ? "DIBI_Tick" : "DIBI_Cross")
-        mark?.properties["Left"] = button.number("Left") + (button.number("Width") - (mark?.number("Width") ?? 0))/2
-        mark?.properties["Top"] = button.number("Top") + (button.number("Height") - (mark?.number("Height") ?? 0))/2
+        mark?.centerFeedback(over: button)
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
             photographColour(from: button)

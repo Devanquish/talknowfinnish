@@ -73,8 +73,7 @@ extension CourseView {
             firstAttempt = false
         }
         let mark = root.find(correct ? "DIBI_Tick" : "DIBI_Cross")
-        mark?.properties["Left"] = jar.number("Left") + (jar.number("Width")-(mark?.number("Width") ?? 0))/2
-        mark?.properties["Top"] = jar.number("Top") + (jar.number("Height")-(mark?.number("Height") ?? 0))/2
+        mark?.centerFeedback(over: jar)
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
             playRightFeedback(voice:easyVoice,mark:mark) {

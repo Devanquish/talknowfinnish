@@ -70,8 +70,7 @@ extension CourseView {
             firstAttempt = false
         }
         let mark = root.find(correct ? "DIBI_Tick" : "DIBI_Cross")
-        mark?.properties["Left"] = hand.number("Left") + (hand.number("Width")-(mark?.number("Width") ?? 0))/2
-        mark?.properties["Top"] = hand.number("Top") + (hand.number("Height")-(mark?.number("Height") ?? 0))/2
+        mark?.centerFeedback(over: hand)
         mark?.properties["Visible"] = true; needsDisplay = true
         if correct {
             playRightFeedback(voice: "f", mark: mark) {

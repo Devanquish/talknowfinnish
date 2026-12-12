@@ -71,11 +71,21 @@ extension CourseView {
                 default: if mode == "Hard" { answerCountriesHard(slot) } else { answerCountriesEasy(slot) }
                 }
             }
+            func verifyWordMarker(_ name:String) throws {
+                guard topic == "Words" || topic == "Phrases" else { return }
+                let slot = gameChoices.firstIndex(where:{ ($0 == gameAnswer) == (name == "DIBI_Tick") })!
+                let choice = root.find(mode == "Easy" ? "DIBI_Word\(slot+5)" : "DIBImage\(slot+1)")!
+                let mark = root.find(name)!
+                try require(mark.number("Left") == choice.number("Left") + (mode == "Easy" ? 120 : 58)
+                            && mark.number("Top") == choice.number("Top") + (mode == "Easy" ? -22 : 34),
+                            "Original marker coordinates \(topic) \(mode) \(name)")
+            }
             enter(); answer(false)
+            try verifyWordMarker("DIBI_Cross")
             try require(gameScore == 3 && root.find("DIBI_Cross")?.visible == true,"Wrong phase: \(topic) \(mode)")
             try endRecording()
             try require(gameScore == 1 && root.find("DIBI_Cross")?.visible == false && audio?.url?.lastPathComponent.contains("no") == true,"No-entry boundary: \(topic) \(mode)")
-            enter(); answer(true); try endRecording()
+            enter(); answer(true); try verifyWordMarker("DIBI_Tick"); try endRecording()
             try require(root.find("DIBI_Tick")?.visible == true && gameScore == 3,"Right ExtraTime begins with tick and no points")
             RunLoop.current.run(until:Date().addingTimeInterval(0.2))
             try require(root.find("DIBI_Tick")?.visible == true,"Right tick survives first 200ms")

@@ -1,5 +1,14 @@
 import AppKit
 
+extension Element {
+    // Delphi 004de83c halves each dimension separately with integer division.
+    func centerFeedback(over choice: Element) {
+        for (axis,size) in [("Left","Width"),("Top","Height")] {
+            properties[axis] = choice.number(axis) + Double(Int(choice.number(size))/2 - Int(number(size))/2)
+        }
+    }
+}
+
 extension CourseView {
     // Shared source-state pattern: WrongExit -> NoEntry -> ExtraTime500.
     func playWrongFeedback(word: String, voice: String, mark: Element?, then: @escaping () -> Void) {
