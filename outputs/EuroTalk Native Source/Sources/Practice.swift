@@ -15,6 +15,17 @@ extension CourseView {
     func stopPracticeAudio() {
         stopCourseAudio()
     }
+    // 004e8e00 and 004e8e34 dispatch the same next-card method on start and completion.
+    func advancePracticeSequence() {
+        guard sequential else { return }
+        if screen == "TForm_FoodPractice" {
+            selectFood(selectedFood >= 41 ? 1 : selectedFood + 1)
+        } else if otherPractice, !practiceOrder.isEmpty {
+            selectPractice((practiceIndex + 1) % practiceOrder.count)
+        } else {
+            stopPracticeAudio()
+        }
+    }
     func configurePractice() {
         practiceIndex = -1; practiceStart = 0; practiceHour = 1; easyVoice = "m"
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
@@ -227,6 +238,8 @@ extension CourseView {
         guard practiceOrder.indices.contains(practiceIndex) else { return }
         guard practiceRecorder == nil else { return }
         if practicePlayer != nil { stopPracticeCapture() }
+        // 004e7bea remembers explicit speaker choices for the next alternation.
+        if let voice = voices.last { easyVoice = voice }
         audio?.stop(); audioGeneration += 1; audioCompletion = nil
         // NumbersPractice 00517994 plays NU for the illustration only.
         let prefix = section == "Numbers" && picture ? "nu" : practicePrefix
@@ -288,7 +301,7 @@ extension CourseView {
         }
         if event == "DIBButton_SeqClick" {
             if sequential { stopPracticeAudio() }
-            else { sequential = true; selectPractice(practiceIndex >= 0 ? practiceIndex : 0) }
+            else { sequential = true; advancePracticeSequence() }
             return true
         }
         if event.contains("SpeakerClick") || ["DIBI_PictureClick","DIBI_TargetClick","DIBI_ImageClick","DIBImageClick"].contains(event) {

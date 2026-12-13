@@ -53,23 +53,41 @@ extension Delegate {
 
 extension Delegate {
     func startPracticeAudioCheck(target: URL) {
-        let names = ["Words","Phrases","Colours","Body","Numbers","Time","Shopping","Countries"]
-        var completed: [String] = []; var voices = Set<String>()
+        let names = ["Food","Words","Phrases","Colours","Body","Numbers","Time","Shopping","Countries"]
+        var completed: [String] = []
+        var previousVoice: String?
+        var failure: String?
         let started = ProcessInfo.processInfo.systemUptime
         func begin(_ name: String) {
-            course.show("TForm_\(name)Practice"); course.sequential = true; course.selectPractice(0)
+            course.show("TForm_\(name)Practice")
+            if name == "Food" { course.selectFood(40,play:false) }
+            else { course.selectPractice(course.practiceOrder.count-2,play:false) }
+            guard let button = course.root.find("DIBButton_Seq") else { failure = "Missing Seq in "+name; return }
+            guard let female = course.root.find("EtCM_FemaleSpeaker") else { failure = "Missing speaker in "+name; return }
+            course.activate(female)
+            guard course.speakingVoice == "f" else { failure = "Manual female speaker in "+name; return }
+            course.activate(button)
+            let atEnd = name == "Food" ? course.selectedFood == 41 : course.practiceIndex == course.practiceOrder.count-1
+            previousVoice = course.speakingVoice
+            if !atEnd || previousVoice != "m" || !course.audioQueue.isEmpty { failure = "Expected final card and one voice in "+name }
         }
         begin(names[0])
         Timer.scheduledTimer(withTimeInterval:0.025,repeats:true) { timer in
-            if let voice = self.course.speakingVoice { voices.insert(voice) }
             let elapsed = ProcessInfo.processInfo.systemUptime-started
-            if self.course.practiceIndex == 1 && voices == Set(["m","f"]) {
-                self.course.stopPracticeAudio(); completed.append(names[completed.count]); voices = []
-                if completed.count < names.count { begin(names[completed.count]) }
+            let name = names[completed.count]
+            let first = name == "Food" ? self.course.selectedFood == 1 && self.course.pageStart == 1 : self.course.practiceIndex == 0
+            if first, let voice = self.course.speakingVoice, failure == nil {
+                if voice == previousVoice || !self.course.audioQueue.isEmpty { failure = "Expected alternating voice in "+name }
+                if let button = self.course.root.find("DIBButton_Seq") { self.course.activate(button) }
+                if self.course.sequential || self.course.audio != nil { failure = "Stop failed in "+name }
+                if failure == nil {
+                    completed.append(name)
+                    if completed.count < names.count { begin(names[completed.count]) }
+                }
             }
-            if completed.count == names.count || elapsed > 150 {
+            if failure != nil || completed.count == names.count || elapsed > 150 {
                 timer.invalidate(); self.course.stopPracticeAudio()
-                let report: [String:Any] = ["status":completed.count == names.count ? "passed":"failed","sectionsWithBothVoicesAndAutomaticAdvance":completed,"elapsedSeconds":elapsed]
+                let report: [String:Any] = ["status":completed.count == names.count ? "passed":"failed","sectionsWithBothVoicesAndAutomaticAdvance":completed,"elapsedSeconds":elapsed,"failure":failure ?? (elapsed > 150 ? "Timeout in "+name : "")]
                 if let data = try? JSONSerialization.data(withJSONObject:report,options:.prettyPrinted) { try? data.write(to:target) }
                 NSApp.terminate(nil)
             }

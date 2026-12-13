@@ -429,7 +429,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if name == "TForm_QuizMenu" { configureQuizMenu() }
         if name.hasSuffix("Menu") && name != "TForm_Menu" && name != "TForm_QuizMenu" { configureSectionMenuScores() }
         if name == "TForm_FoodPractice" {
-            section = "Food"; pageStart = 1; selectedFood = 0; updateFoodPage()
+            section = "Food"; pageStart = 1; selectedFood = 0; easyVoice = "m"; updateFoodPage()
             root.find("EtCM_MaleSpeaker")?.properties["Visible"] = true
             root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
         }
@@ -1128,13 +1128,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                 pageStart = max(1, min(37, pageStart + (event.contains("Left") ? -18 : 18)))
                 updateFoodPage(); return
             }
-            if event == "DIBI_PictureClick" { sequential = false; playFood(["m", "f"]); return }
+            if event == "DIBI_PictureClick" { sequential = false; playAlternatingFood(); return }
             if event == "EtCM_MaleSpeakerClick" || event == "EtCM_FemaleSpeakerClick" {
                 sequential = false; playFood([event.contains("Female") ? "f" : "m"]); return
             }
             if event == "DIBButton_SeqClick" {
                 if sequential { stopPracticeAudio() }
-                else { sequential = true; selectFood(selectedFood > 0 ? selectedFood : 1) }
+                else { sequential = true; advancePracticeSequence() }
                 return
             }
         }
@@ -1213,12 +1213,19 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         root.find("DIBButton_Record")?.properties["Enabled"] = true
         root.find("DIBButton_Play")?.properties["Enabled"] = practiceRecordingURL().map { FileManager.default.fileExists(atPath:$0.path) } ?? false
         needsDisplay = true
-        if play { playFood(["m", "f"]) }
+        if play { playAlternatingFood() }
+    }
+    func playAlternatingFood() {
+        guard selectedFood > 0 else { return }
+        easyVoice = easyVoice == "m" ? "f" : "m"
+        playFood([easyVoice])
     }
     func playFood(_ voices: [String]) {
         guard selectedFood > 0 else { return }
         guard practiceRecorder == nil else { return }
         if practicePlayer != nil { stopPracticeCapture() }
+        // 004e7bea remembers explicit speaker choices for the next alternation.
+        if let voice = voices.last { easyVoice = voice }
         audio?.stop(); audioGeneration += 1
         audioQueue = voices.map { "\($0)fd\(selectedFood).aif" }
         playNextAudio()
@@ -1236,23 +1243,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     func playNextAudio() {
         guard !audioQueue.isEmpty else {
             if let done = audioCompletion { audioCompletion = nil; done(); return }
-            if sequential && otherPractice {
-                if practiceIndex+1 < practiceOrder.count {
-                    let generation = audioGeneration
-                    DispatchQueue.main.asyncAfter(deadline:.now()+0.6) { [weak self] in
-                        guard let self = self, self.sequential, self.audioGeneration == generation else { return }
-                        self.selectPractice(self.practiceIndex+1)
-                    }
-                } else { sequential = false }
-                return
-            }
-            if sequential && selectedFood < 41 {
+            if sequential && screen.hasSuffix("Practice") {
                 let generation = audioGeneration
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
                     guard let self = self, self.sequential, self.audioGeneration == generation else { return }
-                    self.selectFood(self.selectedFood + 1)
+                    self.advancePracticeSequence()
                 }
-            } else { sequential = false }
+            }
             return
         }
         do {
