@@ -289,6 +289,8 @@ func recordPracticeProgress() {
 
     func scrollNameList(by direction: Int) {
         nameListOffset = min(max(0, nameListOffset + direction), max(0, learnerProfiles.count - 12))
+        root.find("DIBBS_Up")?.properties["Enabled"] = recordsOffset > 0
+        root.find("DIBBS_Down")?.properties["Enabled"] = recordsOffset + 12 < learnerProfiles.count
         needsDisplay = true
     }
 
@@ -401,11 +403,21 @@ func recordPracticeProgress() {
         learnerProfiles[profileIndex].adaptiveWeights?[section] = Dictionary(uniqueKeysWithValues: values.map { (String($0.key),$0.value) })
     }
 
+    // State 4 (005459d0) uses the Award ranking (0054709c / 004c0670).
+    // Only sort the view. Profile actions must address the stored learner.
+    func refreshRecordOrder() {
+        let totals = learnerProfiles.map { $0.total }
+        recordOrder = learnerProfiles.indices.sorted { totals[$0] > totals[$1] }
+    }
+
     func configureRecordsScreen() {
         guard screen == "TForm_Records" else { return }
-        if !learnerProfiles.indices.contains(recordSelectedIndex) {
-            recordSelectedIndex = max(0,learnerProfiles.count-1)
+        scrollRecords(by:0)
+        let total = learnerProfiles[safe:recordSelectedIndex]?.total ?? 0
+        for (medal,threshold) in [("Bronze",900),("Silver",1200),("Gold",1500)] {
+            root.find("DIBI_"+medal)?.properties["Visible"] = total >= threshold
         }
+        root.find("DIBBS_Delete")?.properties["Enabled"] = learnerProfiles.indices.contains(recordSelectedIndex)
         if let selected = learnerProfiles[safe:recordSelectedIndex] {
             root.find("Label_Name")?.properties["Caption"] = selected.name
             root.find("Label_Score")?.properties["Caption"] = String(selected.total)
@@ -428,27 +440,27 @@ func recordPracticeProgress() {
             }
             root.find("DIBI_BigAward")?.properties["Visible"] = false
         }
-        root.find("DIBI_Cover")?.properties["Visible"] = learnerProfiles.isEmpty
+        root.find("DIBI_Cover")?.properties["Visible"] = !learnerProfiles.indices.contains(recordSelectedIndex)
         needsDisplay = true
     }
 
     func renderRecordsNames() {
-        let font = NSFont(name:"Arial",size:14) ?? NSFont.systemFont(ofSize:14)
         let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byTruncatingTail
-        let visible = learnerProfiles.dropFirst(recordsOffset).prefix(12)
-        for (offset,profile) in visible.enumerated() {
-            let index = recordsOffset+offset
+        let visible = recordOrder.dropFirst(recordsOffset).prefix(12)
+        for (offset,index) in visible.enumerated() {
+            let profile = learnerProfiles[index]
             let rect = NSRect(x:226,y:253+offset*18,width:188,height:18)
-            if index == recordSelectedIndex {
-                NSColor(calibratedRed:0.8,green:0.9,blue:1,alpha:0.55).setFill()
-                rect.fill()
-            }
-            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:NSColor.black,.paragraphStyle:paragraph])
+            // 005271f0 highlights the current learner in bold red.
+            let selected = index == recordSelectedIndex
+            let font = NSFont(name:selected ? "Arial Bold" : "Arial",size:16) ?? NSFont.systemFont(ofSize:16)
+            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:selected ? NSColor.red : NSColor.black,.paragraphStyle:paragraph])
         }
     }
 
     func scrollRecords(by direction: Int) {
         recordsOffset = min(max(0, recordsOffset + direction), max(0, learnerProfiles.count - 12))
+        root.find("DIBBS_Up")?.properties["Enabled"] = recordsOffset > 0
+        root.find("DIBBS_Down")?.properties["Enabled"] = recordsOffset + 12 < learnerProfiles.count
         needsDisplay = true
     }
 
@@ -494,9 +506,11 @@ func recordPracticeProgress() {
             guard let self, let dialog else { return }
             dialog.sheetParent?.endSheet(dialog); dialog.orderOut(nil)
             guard confirmed, self.learnerProfiles.indices.contains(index) else { return }
+            let row = self.recordOrder.firstIndex(of:index)
             let deleted = self.learnerProfiles.remove(at:index)
+            self.refreshRecordOrder()
             if self.currentProfileID == deleted.id { self.currentProfileID = self.learnerProfiles.first?.id }
-            self.recordSelectedIndex = max(0,min(self.recordSelectedIndex,self.learnerProfiles.count-1))
+            self.recordSelectedIndex = row.flatMap { self.recordOrder[safe:$0] } ?? -1
             self.saveLearnerProfiles(); self.configureRecordsScreen()
         }
         let panel = NSPanel(contentRect:view.bounds,styleMask:[.borderless],backing:.buffered,defer:false)
@@ -507,13 +521,11 @@ func recordPracticeProgress() {
 
     func handleRecordsEvent(_ event: String) -> Bool {
         switch event {
-        case "DIBI_ListClick", "DIBI_ListDblClick":
+        case "DIBI_ListClick":
             let row = Int((lastClickPoint.y-253)/18)
-            let index = recordsOffset+row
-            if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) {
+            if row >= 0 && row < 12, let index = recordOrder[safe:recordsOffset+row] {
                 recordSelectedIndex = index
-                if event == "DIBI_ListDblClick" { selectLearner(index); show("TForm_Menu") }
-                else { configureRecordsScreen() }
+                configureRecordsScreen()
             }
             return true
         case "DIBBS_UpMouseDown":
@@ -525,7 +537,9 @@ func recordPracticeProgress() {
         case "DIBBS_CreateClick":
             requestNewLearnerName(fromRecords:true); return true
         case "DIBBS_FlagClick":
-            if learnerProfiles.indices.contains(recordSelectedIndex) { selectLearner(recordSelectedIndex); show("TForm_Menu") }
+            // 00527da0 opens the language picker with return state 4.
+            languageReturnScreen = screen
+            show("TForm_Language")
             return true
         case "DIBBS_DeleteClick":
             showOriginalDeleteDialog(for:recordSelectedIndex)

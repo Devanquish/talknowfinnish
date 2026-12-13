@@ -227,6 +227,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var learnerStoreWritable = true
     var currentProfileID: String?
     var recordsOffset = 0
+    var recordOrder: [Int] = []
     var recordSelectedIndex = 0
     var recordsScrollDirection = 0
     var recordsScrollSerial = 0
@@ -376,6 +377,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
         globeStarted = nil; globeCue = nil
+        let previousScreen = screen
         screen = name
         gameHasAnswered = false
         gameQuitRequested = false; gameShowingResult = false
@@ -408,7 +410,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             resetMenuIdleTimer()
         }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(name) { updateVolumeSlider(courseVolume) }
-        if name == "TForm_Records" { configureRecordsScreen() }
+        if name == "TForm_Records" {
+            // Records.FormCreate 00527390 starts at the selected learner,
+            // clamped so the last twelve names fill the list.
+            if previousScreen != "TForm_Language" {
+                recordSelectedIndex = learnerProfiles.firstIndex { $0.id == currentProfileID } ?? -1
+            }
+            refreshRecordOrder()
+            recordsOffset = recordOrder.firstIndex(of:recordSelectedIndex) ?? 0
+            configureRecordsScreen()
+        }
         if name == "TForm_ChooseName" || name == "TForm_TypeName" { configureNameEntry() }
         if name == "TForm_NewUser" { configureNewUserScreen() }
         if name == "TForm_QuizMenu" { configureQuizMenu() }
@@ -711,7 +722,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         let title = node.string("Caption")
         var target = frame
         let awardTotal = screen == "TForm_Award" && node.name == "Label_Score"
-        if node.name == "Label_EndScore" || awardTotal {
+        if screen == "TForm_Records" && node.name == "Label_Name" {
+            while ceil(title.size(withAttributes:[.font:font]).width) > target.width && font.pointSize > 1 {
+                font = NSFontManager.shared.convert(font,toSize:font.pointSize-1)
+            }
+        } else if node.name == "Label_EndScore" || awardTotal {
             // Reserve all four digits while the counter rolls up from zero.
             let sample = awardTotal && title.count <= 4 ? "8888" : title
             while (ceil(sample.size(withAttributes:[.font:font]).width) > target.width || font.ascender-font.descender > target.height) && font.pointSize > 12 {

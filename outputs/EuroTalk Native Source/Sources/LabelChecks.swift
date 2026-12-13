@@ -21,6 +21,36 @@ extension CourseView {
         let frame = NSRect(x:name.number("Left"),y:name.number("Top"),width:name.number("Width"),height:name.number("Height"))
         try require(labelLayout(name,in:frame).frame.width == frame.width,"Fixed-width name remains bounded")
         try exportSnapshot(to:folder.appendingPathComponent("records-labels.png").path)
+        let fit = labelLayout(name,in:frame)
+        try require(name.string("Caption").size(withAttributes:[.font:fit.font]).width <= frame.width,"Complete learner name fits")
+        learnerProfiles = (0..<18).map { i in
+            LearnerProfile(id:String(i),name:"Student \(i+1)",createdAt:now,lastUsed:now,sessions:2,bestScores:["TForm_WordsEasy":i*100])
+        }
+        currentProfileID = "0"
+        show("TForm_Records")
+        try require(recordsOffset == 6 && recordSelectedIndex == 0 && !canActivate(root.find("DIBBS_Down")!),"Last learner in view")
+        try require(recordOrder == Array((0...17).reversed()),"Ranked without reordering stored profiles")
+        scrollRecords(by:-100)
+        for score in [1500,1200,900,800] {
+            lastClickPoint = NSPoint(x:240,y:262+(17-score/100-recordsOffset)*18)
+            activate(root.find("DIBI_List")!)
+            try require(recordSelectedIndex == score/100,"Select row")
+            for (id,threshold) in [("Bronze",900),("Silver",1200),("Gold",1500)] {
+                try require(root.find("DIBI_"+id)?.visible == (score >= threshold),"Medal "+id)
+            }
+            try exportSnapshot(to:folder.appendingPathComponent("records-\(score).png").path)
+        }
+        activate(root.find("DIBBS_Flag")!)
+        try require(screen == "TForm_Language","Records flag opens languages")
+        selectSourceLanguage(2)
+        activate(root.find("DIBBS_Exit")!)
+        try require(screen == "TForm_Records" && recordSelectedIndex == 8 && currentProfileID == "0" && learnerProfiles.allSatisfy{$0.sessions == 2},"Flag return preserves selection and sessions")
+        scrollRecords(by:-100)
+        try require(recordsOffset == 0 && !canActivate(root.find("DIBBS_Up")!) && canActivate(root.find("DIBBS_Down")!),"Top scroll limit")
+        learnerProfiles = []; currentProfileID = nil
+        show("TForm_Records")
+        try require(root.find("DIBI_Cover")?.visible == true && !canActivate(root.find("DIBBS_Delete")!),"Empty list")
+        print("Records checks passed: active learner, scroll limits, language round trip, sessions and medals.")
         print("Label checks passed: date, 5-digit session count, 6-digit score, original bold font and fixed-width long name.")
     }
 }

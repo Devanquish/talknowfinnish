@@ -153,8 +153,11 @@ final class EuroTalkRecordsPrintView: NSView {
                 learner.name.draw(in:rect(47,y,350,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black,.paragraphStyle:rowStyle])
                 date.string(from:learner.lastUsed).draw(in:rect(441,y,180,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
                 String(learner.total).draw(in:rect(667,y,120,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
-                let medal = learner.total >= 1500 ? 3 : (learner.total >= 1200 ? 5 : (learner.total >= 900 ? 1 : -1))
-                if medal >= 0 { original(medal,at:rect(865,y-4,32,32)) }
+                // 0052648c draws each earned medal in its own column.
+                let total = learner.total
+                if total >= 900 { original(1,at:rect(865,y-4,32,32)) }
+                if total >= 1200 { original(5,at:rect(900,y-4,32,32)) }
+                if total >= 1500 { original(3,at:rect(934,y-4,32,32)) }
             }
         }
     }
@@ -192,7 +195,7 @@ extension CourseView {
     }
     func printLearnerRecords() {
         let lists = learnerRecordsPrintImages()
-        let page = EuroTalkRecordsPrintView(resources:resources,images:lists,learners:learnerProfiles)
+        let page = EuroTalkRecordsPrintView(resources:resources,images:lists,learners:recordOrder.map { learnerProfiles[$0] })
         page.localize = { [weak self] in self?.localizedSourceImage($0,fallback:$1) }
         let info = NSPrintInfo.shared.copy() as! NSPrintInfo
         info.paperSize = NSSize(width:595,height:842)

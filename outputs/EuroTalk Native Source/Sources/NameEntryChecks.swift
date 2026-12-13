@@ -98,7 +98,17 @@ extension CourseView {
         try require(screen == "TForm_Records" && learnerProfiles.count == afterCreate,"Records name cancellation returns without creating learner")
         guard let flag = root.find("DIBBS_Flag") else { throw NSError(domain:"NameEntryCheck",code:8) }
         activate(flag)
-        try require(screen == "TForm_Menu" && currentLearner?.sessions == 1,"Session starts only when the new learner enters course")
+        try require(screen == "TForm_Language" && currentLearner?.sessions == 0,"Records flag changes language without logging in")
+        activate(root.find("DIBBS_Exit")!)
+        try require(screen == "TForm_Records","Language returns to Records")
+        activate(root.find("DIBBS_Exit")!)
+        activate(root.find("DIBBS_Start")!)
+        try require(screen == "TForm_ChooseName","Start opens learner selection")
+        scrollNameList(by:afterCreate)
+        lastClickPoint = NSPoint(x:410,y:150+(afterCreate-1-nameListOffset)*18)
+        activate(root.find("DIBI_List")!)
+        activate(root.find("DIBBS_Button")!)
+        try require(screen == "TForm_Menu" && currentLearner?.name == "Record without session" && currentLearner?.sessions == 1,"Session starts only when the new learner enters course")
         print("Name-entry checks passed: empty/whitespace, selection, typing, length limit, mouse submission, duplicate handling and original TypeName position.")
     }
 }
