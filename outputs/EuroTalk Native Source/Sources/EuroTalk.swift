@@ -161,6 +161,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var globeFrameCount = 0
     var globeStarted: TimeInterval?
     var globeCue: [Double]?
+    var globePosition = 0.0
+    var globeSerial = 0
     var practice: [String:[String:Any]] = [:]
     var practiceTables: [String:[Int]] = [:]
     var practiceIndex = -1
@@ -383,7 +385,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         gameBlendImage = nil; gameBlendProgress = 1
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
-        globeStarted = nil; globeCue = nil
+        globeStarted = nil; globeCue = nil; globePosition = 0; globeSerial += 1
         let previousScreen = screen
         screen = name
         gameHasAnswered = false

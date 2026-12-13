@@ -21,7 +21,7 @@ extension CourseView {
         if screen == "TForm_FoodPractice" {
             selectFood(selectedFood >= 41 ? 1 : selectedFood + 1)
         } else if otherPractice, !practiceOrder.isEmpty {
-            selectPractice((practiceIndex + 1) % practiceOrder.count)
+            selectPractice((practiceIndex + 1) % practiceOrder.count,animateGlobe:false)
         } else {
             stopPracticeAudio()
         }
@@ -169,12 +169,14 @@ extension CourseView {
         for name in ["DIBI_Source", "DIBI_Target"] { root.find(name)?.properties["Visible"] = true }
         if let a = item["picture"] {
             replaceAsset(section == "Countries" ? 8 : 3,a)
-            for name in ["DIBI_Picture","DIBI_Image","DIBI_Glass"] { root.find(name)?.properties["Visible"] = true }
+            for name in ["DIBI_Picture","DIBI_Image"] { root.find(name)?.properties["Visible"] = true }
         }
         if section == "Body" {
             for i in 1...18 { root.find("DIBImage\(i)")?.properties["Visible"] = i == id }
         }
-        if section == "Countries", previousIndex != index, animateGlobe { startCountryGlobe(for:id) }
+        if section == "Countries", previousIndex != index || !animateGlobe {
+            startCountryGlobe(for:id,animated:animateGlobe)
+        }
         let size = section == "Shopping" ? 18 : (section == "Countries" ? 5 : 7)
         if section == "Countries", sequential || !((practiceStart..<practiceStart+size).contains(index)) {
             // 005155c8 keeps the automatically advanced flag near the fourth
@@ -208,17 +210,36 @@ extension CourseView {
             playPractice([easyVoice])
         }
     }
-    func startCountryGlobe(for id: Int) {
-        guard let cue = globeCues["cy\(id)"], cue.count == 2, cue[1] > cue[0] else { return }
-        globeCue = cue; globeStarted = ProcessInfo.processInfo.systemUptime
+    func startCountryGlobe(for id: Int, animated: Bool) {
+        // 00514b63 uses two equivalent cue positions one revolution apart.
+        // Begin at the current movie position, including interrupted turns.
+        let now = ProcessInfo.processInfo.systemUptime
+        if let began = globeStarted, let range = globeCue {
+            globePosition = min(range[1], range[0] + max(0,now-began))
+        }
+        globeSerial += 1
+        let serial = globeSerial
+        globeStarted = nil; globeCue = nil
+        root.find("EtCM_Globe")?.properties["Visible"] = false
+        root.find("DIBI_Glass")?.properties["Visible"] = true
+        needsDisplay = true
+        guard animated, let cue = globeCues["cy\(id)"], cue.count == 2,
+              cue[1] > cue[0], globeFrameCount > 0 else { return }
+        if globePosition > cue[1] { globePosition = max(0,globePosition-Double(globeFrameCount)/50) }
+        let target = globePosition <= cue[0] ? cue[0] : cue[1]
+        let duration = target-globePosition
+        guard duration >= 0.010 else { return }
+        globeCue = [globePosition,target]; globeStarted = now
         root.find("EtCM_Globe")?.properties["Visible"] = true
         root.find("DIBI_Glass")?.properties["Visible"] = false
-        needsDisplay = true
-        later(cue[1]-cue[0]) {
-            guard self.screen == "TForm_CountriesPractice", self.globeCue == cue else { return }
+        // Practice is not a game. The game-only later() helper discards this callback.
+        DispatchQueue.main.asyncAfter(deadline:.now()+duration) { [weak self] in
+            guard let self, self.screen == "TForm_CountriesPractice", self.globeSerial == serial else { return }
+            self.globePosition = target
+            self.globeStarted = nil; self.globeCue = nil
             self.root.find("EtCM_Globe")?.properties["Visible"] = false
             self.root.find("DIBI_Glass")?.properties["Visible"] = true
-            self.globeStarted = nil; self.needsDisplay = true
+            self.needsDisplay = true
         }
     }
     func setPracticeHour(_ hour: Int) {
@@ -270,21 +291,16 @@ extension CourseView {
         if event == "DIBButton_PlayClick" || event == "PlayMixer1Click" { playPracticeRecording(); return true }
         if event == "PracticeSelect" { stopPracticeAudio(); selectPractice(Int(node.number("Tag"))); return true }
         if event == "DIBI_FlagsClick", section == "Countries" {
-            // The original flag strip reports the clicked country through its
-            // tag; keep that direct selection distinct from the magnifier's
-            // one-step advance route below.
             stopPracticeAudio()
             let index = Int(node.number("Tag")) - 1
-            if practiceOrder.indices.contains(index) { selectPractice(index, play:true, animateGlobe:false) }
+            if practiceOrder.indices.contains(index) { selectPractice(index) }
             return true
         }
         if event == "DIBI_GlassClick", section == "Countries" {
-            // TForm_CountriesPractice.DIBI_GlassClick enters 005155c8: it
-            // advances (wrapping after country 24), keeps the magnifier
-            // visible rather than replaying the globe cue, then speaks once.
+            // 005155b0 calls 004e7b78 with selector 3 to repeat this country.
             stopPracticeAudio()
-            let next = practiceIndex >= 0 ? (practiceIndex + 1) % practiceOrder.count : 0
-            selectPractice(next, play:true, animateGlobe:false)
+            guard practiceOrder.indices.contains(practiceIndex) else { return true }
+            playPractice([easyVoice == "m" ? "f" : "m"])
             return true
         }
         if ["PracticePrevious","PracticeNext","DIBButton_LeftClick","DIBButton_RightClick"].contains(event) {

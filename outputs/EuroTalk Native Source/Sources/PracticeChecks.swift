@@ -39,6 +39,29 @@ extension Delegate {
             course.selectPractice(0,play:false)
             try course.exportSnapshot(to:folder.appendingPathComponent(name+"-settled.png").path)
         }
+        course.show("TForm_CountriesPractice")
+        let globe = course.root.find("EtCM_Globe")!
+        let glass = course.root.find("DIBI_Glass")!
+        course.activate(course.root.find("NativePractice0")!)
+        try require(globe.visible && !glass.visible && course.globeCue == [0,0.8],"First rotation")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.95))
+        try require(!globe.visible && glass.visible && course.globeStarted == nil,"Globe completion")
+        try course.exportSnapshot(to:folder.appendingPathComponent("Countries-glass.png").path)
+        let voice = course.easyVoice
+        course.activate(glass)
+        try require(course.practiceIndex == 0 && course.speakingVoice != nil && course.easyVoice != voice && glass.visible,"Magnifier repeats current country")
+        course.activate(course.root.find("NativePractice1")!)
+        try require(course.globeCue == [0.8,1.6],"Continue from last position")
+        course.activate(course.root.find("DIBButton_Seq")!)
+        try require(course.practiceIndex == 2 && !globe.visible && glass.visible && course.globeStarted == nil,"Sequence suppresses globe")
+        course.stopPracticeAudio()
+        course.show("TForm_CountriesPractice")
+        course.selectPractice(1,play:false)
+        RunLoop.current.run(until:Date().addingTimeInterval(0.9))
+        try require(globe !== course.root.find("EtCM_Globe") && course.globeStarted != nil,"Stale completion ignored")
+        course.selectPractice(2,play:false)
+        try require(course.globeCue?.last == course.globeCues["cy3"]?.last,"Second revolution")
+        course.show("TForm_Menu")
         print("Practice scroll passed for Words, Phrases and Countries.")
     }
     func runPracticeChecks(folder: URL) throws {
