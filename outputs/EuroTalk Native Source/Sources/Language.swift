@@ -7,42 +7,70 @@ extension CourseView {
         guard let data = try? String(contentsOf:path,encoding:.utf8) else { return [7] }
         return data.split(whereSeparator: { $0.isWhitespace }).compactMap { Int($0) }
     }
-    func configureLanguageList() {
-        let selected = installedSourceIDs.firstIndex(of:selectedSourceLanguage) ?? 0
-        root.find("DIBI_Cursor")?.properties["Visible"] = selected >= languageScrollRow && selected < languageScrollRow + 7
-        root.find("DIBI_Cursor")?.properties["Top"] = 392 + (selected-languageScrollRow)*30
+    private func positionLanguageList(_ pixels:Int, selected:Int) {
+        languagePixelOffset = pixels
+        let top = 392 + selected*30 - pixels
+        let cursor = root.find("DIBI_Cursor")
+        cursor?.properties["Visible"] = selected >= 0 && top < 605 && top+30 > 392
+        cursor?.properties["Top"] = top
         needsDisplay = true
     }
+
+    func configureLanguageList() {
+        let ids = installedSourceIDs
+        root.find("DIBBS_Up")?.properties["Enabled"] = languageScrollRow > 0
+        root.find("DIBBS_Down")?.properties["Enabled"] = languageScrollRow + 7 < ids.count
+        positionLanguageList(languageScrollRow*30,selected:ids.firstIndex(of:selectedSourceLanguage) ?? -1)
+    }
+
     func revealSelectedLanguage() {
-        let selected = installedSourceIDs.firstIndex(of:selectedSourceLanguage) ?? 0
-        if selected < languageScrollRow || selected >= languageScrollRow+7 {
-            languageScrollRow = min(selected,max(0,installedSourceIDs.count-7))
-        }
+        // FormCreate 00506ca8 starts at the selected row unless fewer than
+        // seven rows remain. Do not retain the last viewport on re-entry.
+        let ids = installedSourceIDs
+        languageScrollRow = min(ids.firstIndex(of:selectedSourceLanguage) ?? 0,max(0,ids.count-7))
         configureLanguageList()
     }
+
     func scrollLanguages(by direction:Int) {
+        languageMotionSerial += 1
         languageScrollRow = min(max(0,languageScrollRow+direction),max(0,installedSourceIDs.count-7))
         configureLanguageList()
     }
+
     func beginLanguageScroll(_ direction:Int) {
-        languageScrollDirection = direction; languageScrollSerial += 1
-        let serial = languageScrollSerial
-        scrollLanguages(by:direction)
-        func repeatScroll(after delay:Double) {
-            DispatchQueue.main.asyncAfter(deadline:.now()+delay) { [weak self] in
-                guard let self, self.screen == "TForm_Language",
-                      self.languageScrollSerial == serial, self.languageScrollDirection == direction else { return }
-                self.scrollLanguages(by:direction)
-                repeatScroll(after:0.10)
+        languageScrollDirection = direction
+        languageScrollSerial += 1
+        let hold = languageScrollSerial
+        let ids = installedSourceIDs
+        // 00507184 reduces each 400 ms step by 100 ms down to 100 ms.
+        // MouseUp ends repetition but allows the current step to finish.
+        func step(_ milliseconds:Int) {
+            let from = languagePixelOffset
+            let previous = languageScrollRow
+            scrollLanguages(by:direction)
+            guard previous != languageScrollRow else { return }
+            let motion = languageMotionSerial
+            let target = languageScrollRow*30
+            let selected = ids.firstIndex(of:selectedSourceLanguage) ?? -1
+            let start = ProcessInfo.processInfo.systemUptime
+            func tick() {
+                guard screen == "TForm_Language", languageMotionSerial == motion else { return }
+                let elapsed = ProcessInfo.processInfo.systemUptime - start
+                let t = min(1,elapsed*1000/Double(milliseconds))
+                positionLanguageList(from+Int((Double(target-from)*t).rounded()),selected:selected)
+                if t < 1 {
+                    DispatchQueue.main.asyncAfter(deadline:.now()+0.015) { tick() }
+                } else if hold == languageScrollSerial && languageScrollDirection == direction {
+                    step(max(100,milliseconds-100))
+                }
             }
+            tick()
         }
-        repeatScroll(after:0.40)
+        step(400)
     }
+
     func endLanguageScroll() {
         languageScrollDirection = 0; languageScrollSerial += 1
-    }
-    func renderInstalledLanguage() {
-        // Original flags bitmap includes the language names.
     }
     func sourceInstructionAudio(_ name:String) -> URL? {
         guard name.hasPrefix("7") else {
@@ -67,7 +95,7 @@ extension CourseView {
     }
     func selectLanguageRow() {
         guard lastClickPoint.y >= 392, lastClickPoint.y < 605 else { return }
-        let row = languageScrollRow + Int((lastClickPoint.y - 392) / 30)
+        let row = Int(lastClickPoint.y - 392 + CGFloat(languagePixelOffset)) / 30
         guard installedSourceIDs.indices.contains(row) else { return }
         let previous = selectedSourceLanguage
         selectSourceLanguage(installedSourceIDs[row])
@@ -97,6 +125,7 @@ extension CourseView {
             notice("Sorry, this language is not available in this version."); return
         }
         stopPracticeAudio()
+        languageMotionSerial += 1
         selectedSourceLanguage = id
         coursePreferences.set(id,forKey:"SourceLanguageID")
         sourceLanguageFiles.removeAll()

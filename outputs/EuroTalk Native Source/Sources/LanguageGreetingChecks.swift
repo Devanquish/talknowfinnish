@@ -24,7 +24,7 @@ extension CourseView {
         try require(sourceGreetingURL(for: 999999) == nil, "Absent greeting must not fall back to Russian")
         selectSourceLanguage(2)
         show("TForm_Language")
-        languageScrollRow = installedSourceIDs.firstIndex(of: 7)!
+        scrollLanguages(by: installedSourceIDs.firstIndex(of: 7)! - languageScrollRow)
         lastClickPoint = NSPoint(x: 400, y: 405)
         selectLanguageRow()
         try require(selectedSourceLanguage == 7 && audio?.url == sourceGreetingURL(for: 7),

@@ -105,6 +105,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var screen = "TForm_Menu"
     var lists: [String: [Any]] = [:]
     var images: [String: NSImage] = [:]
+    var languagePixelOffset = 0
+    var languageMotionSerial = 0
     var languageScrollRow = 0
     var languageScrollDirection = 0
     var languageScrollSerial = 0
@@ -118,7 +120,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var section = "Words"
     var pendingNotice: String?
     var courseVolume: Float = coursePreferences.object(forKey:"EuroTalkVolume") as? Float ?? 1
-    var volumeSliderDragging = false
+    var volumeGrabOffset: CGFloat?
     var food: [String: [String: Any]] = [:]
     var pageStart = 1
     var selectedFood = 0
@@ -354,6 +356,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
+        volumeGrabOffset = nil
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
         if name == "TForm_iPod" { captureAudioExportBackdrop() }
         else { audioExportBackdrop = nil; audioExportBackdropLists = [:] }
@@ -362,6 +365,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         // Award too; finalization may write the same value again harmlessly.
         if isNativeGame && name != screen { recordGameResult() }
         endLanguageScroll()
+        languageMotionSerial += 1
         if name != "TForm_ChooseName" && name != "TForm_TypeName" { removeNameEntry() }
         // Every show rebuilds the form, including BoxExit returning to Start.
         // Its previous native document overlay must not survive that rebuild.
@@ -493,7 +497,6 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if screen == "TForm_ChooseName" { renderChooseNameList() }
         if screen == "TForm_Speak" { renderSpeakStrip() }
         if screen == "TForm_Award" { renderAwardScores() }
-        if screen == "TForm_Language" { renderInstalledLanguage() }
         NSGraphicsContext.restoreGraphicsState()
         if let window = window {
             var children: [CourseButtonAccessibility] = []
@@ -584,7 +587,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                                         y: min(ny - 1, index / nx) * h + offsetY,
                                         width: w - offsetX, height: h - offsetY)
                     if node.name == "DIBI_List", screen == "TForm_Language" {
-                        source = CGRect(x:0,y:languageScrollRow*30,width:166,height:213)
+                        source = CGRect(x:0,y:languagePixelOffset,width:166,height:min(213,cg.height-languagePixelOffset))
                     }
                     if let crop = cg.cropping(to: source) {
                         let sprite = NSImage(cgImage: crop, size: NSSize(width: w-offsetX, height: h-offsetY))
@@ -605,6 +608,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                             motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
                         }
                         var spriteFrame = frame
+                        if screen == "TForm_Language" && node.name == "DIBI_Cursor" {
+                            NSRect(x:408,y:392,width:167,height:213).clip()
+                        }
+                        if screen == "TForm_Language" && node.name == "DIBI_List" {
+                            // The strip ends eight pixels before the viewport bottom.
+                            spriteFrame.size.height = CGFloat(crop.height)
+                        }
                         if node.name == "DIBI_BigArm", let reveal = node.properties["NativeClipWidth"] as? Double {
                             NSRect(x:frame.minX,y:frame.minY,width:min(frame.width,max(0,reveal)),height:frame.height).clip()
                         }
@@ -624,7 +634,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                         if node.name == "DIBI_List", screen != "TForm_Language", let rep = sprite.representations.first {
                             sprite.size = NSSize(width:rep.pixelsWide,height:rep.pixelsHigh)
                             let h = min(CGFloat(rep.pixelsHigh), frame.height)
-                            sourceRect = NSRect(x: 0, y: max(0,CGFloat(rep.pixelsHigh)-h-CGFloat(screen == "TForm_Language" ? languageScrollRow * 30 : 0)),
+                            sourceRect = NSRect(x: 0, y: max(0,CGFloat(rep.pixelsHigh)-h),
                                                 width: CGFloat(rep.pixelsWide), height: h)
                         } else { sourceRect = .zero }
                         if node.name == "DIBI_Cover", ["TForm_QuizHard", "TForm_QuizEasy"].contains(screen) {
@@ -852,13 +862,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             }
         }
         if ["TForm_Menu","TForm_Language","TForm_Actor"].contains(screen), pressed == "DIBI_Slider" {
-            volumeSliderDragging = true; updateVolumeSlider(Float((point(event).x - sliderMinimumX) / 150))
+            beginVolumeDrag(at: point(event).x)
         }
         needsDisplay = true
     }
     override func mouseDragged(with event: NSEvent) {
-        guard volumeSliderDragging else { return }
-        updateVolumeSlider(Float((point(event).x - sliderMinimumX) / 150))
+        dragVolume(to: point(event).x)
     }
     override func mouseUp(with event: NSEvent) {
         lastClickPoint = point(event)
@@ -881,7 +890,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             return
         }
         let node = hit(event); let chosen = pressed; pressed = nil; needsDisplay = true
-        if volumeSliderDragging { volumeSliderDragging = false; updateVolumeSlider(Float((lastClickPoint.x - sliderMinimumX) / 150)); return }
+        if volumeGrabOffset != nil { volumeGrabOffset = nil; return }
         if screen == "TForm_ChooseName", let node, chosen == node.name,
            node.name == "DIBI_List", event.clickCount == 2 {
             // 0050c92c delegates an enabled list double-click to the same
@@ -1260,11 +1269,23 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             actors[voice]?.set(name.contains("yes") ? "Yes" : (name.contains("no") ? "No" : "Speak"), duration: audio?.duration ?? 0, player: audio)
         } catch { failCourseAudio("Не удалось прочитать запись: \(error.localizedDescription)") }
     }
+    func beginVolumeDrag(at x: CGFloat) {
+        guard let left = root.find("DIBI_Slider")?.properties["Left"] as? Double else { return }
+        volumeGrabOffset = x - CGFloat(left)
+    }
+
+    func dragVolume(to x: CGFloat) {
+        guard let offset = volumeGrabOffset else { return }
+        let position = (x - offset - sliderMinimumX).rounded()
+        guard (0...150).contains(position) else { return }
+        updateVolumeSlider(Float(position) / 150)
+    }
+
     func updateVolumeSlider(_ requested: Float) {
         courseVolume = min(1,max(0,requested))
         coursePreferences.set(courseVolume,forKey:"EuroTalkVolume")
         audio?.volume = courseVolume; speakPlayer?.volume = courseVolume; practicePlayer?.volume = courseVolume
-        root?.find("DIBI_Slider")?.properties["Left"] = Double(sliderMinimumX + CGFloat(Int(courseVolume * 150)))
+        root?.find("DIBI_Slider")?.properties["Left"] = Double(sliderMinimumX + CGFloat(Int((courseVolume * 150).rounded())))
         needsDisplay = true
     }
     // Recovered from the three DIBI_SliderMouseMove handlers: Menu runs
@@ -1788,10 +1809,17 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
                 course.selectSourceLanguage(2)
                 try require(course.selectedSourceLanguage == 2,"English source language selected")
-                course.show("TForm_Language"); course.languageScrollRow = 0
+                course.show("TForm_Language")
+                let up = course.root.find("DIBBS_Up")!, down = course.root.find("DIBBS_Down")!
+                try require(course.languageScrollRow == 1 && course.languagePixelOffset == 30,"Selected English starts at top")
+                course.scrollLanguages(by:-1)
+                try require(!course.canActivate(up) && course.canActivate(down),"Top arrow disabled")
+                try course.exportSnapshot(to:folder.appendingPathComponent("language-top.png").path)
                 course.beginLanguageScroll(1)
                 try require(course.languageScrollRow == 1,"Arrow steps immediately")
-                RunLoop.current.run(until:Date().addingTimeInterval(0.46))
+                RunLoop.current.run(until:Date().addingTimeInterval(0.18))
+                try require((1..<30).contains(course.languagePixelOffset),"First step moves progressively")
+                RunLoop.current.run(until:Date().addingTimeInterval(0.30))
                 try require(course.languageScrollRow >= 2,"Held arrow repeats")
                 course.endLanguageScroll()
                 let stoppedRow = course.languageScrollRow
@@ -1799,6 +1827,11 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try require(course.languageScrollRow == stoppedRow,"Released arrow stops")
                 course.scrollLanguages(by:10000)
                 try require(course.languageScrollRow == course.installedSourceIDs.count-7,"Language bottom boundary")
+                try require(course.canActivate(up) && !course.canActivate(down),"Bottom arrow disabled")
+                course.selectSourceLanguage(course.installedSourceIDs.last!)
+                try require(course.root.find("DIBI_Cursor")?.number("Top") == 572,"Last row cursor")
+                try course.exportSnapshot(to:folder.appendingPathComponent("language-bottom.png").path)
+                course.selectSourceLanguage(2)
                 course.scrollLanguages(by:-10000)
                 try require(course.languageScrollRow == 0,"Language top boundary")
                 course.beginLanguageScroll(1); course.show("TForm_Menu")

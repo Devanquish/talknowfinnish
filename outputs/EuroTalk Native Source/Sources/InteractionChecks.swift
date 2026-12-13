@@ -18,6 +18,23 @@ extension CourseView {
         func require(_ value:Bool,_ message:String) throws {
             if !value { throw NSError(domain:"InteractionCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
         }
+        let savedVolume = courseVolume
+        for form in ["TForm_Menu", "TForm_Language", "TForm_Actor"] {
+            show(form)
+            try require(volumeGrabOffset == nil, "Navigation cancels slider drag")
+            updateVolumeSlider(0.5)
+            beginVolumeDrag(at: sliderMinimumX + 81)
+            dragVolume(to: sliderMinimumX + 81)
+            try require(courseVolume == 0.5 && volumeGrabOffset == 6, "Preserve slider grab point on "+form)
+            for x in 0...150 {
+                dragVolume(to: sliderMinimumX + CGFloat(x + 6))
+                let left = root.find("DIBI_Slider")?.properties["Left"] as? Double
+                try require(left == Double(sliderMinimumX) + Double(x) && courseVolume == Float(x)/150, "Slider position on "+form)
+            }
+            dragVolume(to: sliderMinimumX - 20)
+            try require(courseVolume == 1, "Ignore out-of-range movement")
+        }
+        updateVolumeSlider(savedVolume)
         section = "Food"; show("TForm_FoodPractice")
         guard let record = root.find("DIBButton_Record"), let back = root.find("DIBButton_Quit") else {
             throw NSError(domain:"InteractionCheck",code:2)
