@@ -56,6 +56,8 @@ extension Delegate {
         let names = ["Food","Words","Phrases","Colours","Body","Numbers","Time","Shopping","Countries"]
         var completed: [String] = []
         var previousVoice: String?
+        var expectedEnd = 0.0
+        var gaps = [String:Int]()
         var failure: String?
         let started = ProcessInfo.processInfo.systemUptime
         func begin(_ name: String) {
@@ -69,6 +71,8 @@ extension Delegate {
             course.activate(button)
             let atEnd = name == "Food" ? course.selectedFood == 41 : course.practiceIndex == course.practiceOrder.count-1
             previousVoice = course.speakingVoice
+            guard let player = course.audio else { failure = "Missing final recording in "+name; return }
+            expectedEnd = ProcessInfo.processInfo.systemUptime + (player.duration - player.currentTime)
             if !atEnd || previousVoice != "m" || !course.audioQueue.isEmpty { failure = "Expected final card and one voice in "+name }
         }
         begin(names[0])
@@ -77,6 +81,10 @@ extension Delegate {
             let name = names[completed.count]
             let first = name == "Food" ? self.course.selectedFood == 1 && self.course.pageStart == 1 : self.course.practiceIndex == 0
             if first, let voice = self.course.speakingVoice, failure == nil {
+                // Includes output latency, card loading and up to one 25 ms polling interval.
+                let gap = Int(((ProcessInfo.processInfo.systemUptime - expectedEnd)*1000).rounded())
+                gaps[name] = gap
+                if gap < -50 || gap >= 550 { failure = "Unexpected playback gap in "+name }
                 if voice == previousVoice || !self.course.audioQueue.isEmpty { failure = "Expected alternating voice in "+name }
                 if let button = self.course.root.find("DIBButton_Seq") { self.course.activate(button) }
                 if self.course.sequential || self.course.audio != nil { failure = "Stop failed in "+name }
@@ -87,7 +95,7 @@ extension Delegate {
             }
             if failure != nil || completed.count == names.count || elapsed > 150 {
                 timer.invalidate(); self.course.stopPracticeAudio()
-                let report: [String:Any] = ["status":completed.count == names.count ? "passed":"failed","sectionsWithBothVoicesAndAutomaticAdvance":completed,"elapsedSeconds":elapsed,"failure":failure ?? (elapsed > 150 ? "Timeout in "+name : "")]
+                let report: [String:Any] = ["status":completed.count == names.count ? "passed":"failed","sectionsWithBothVoicesAndAutomaticAdvance":completed,"elapsedSeconds":elapsed,"estimatedTransitionMilliseconds":gaps,"failure":failure ?? (elapsed > 150 ? "Timeout in "+name : "")]
                 if let data = try? JSONSerialization.data(withJSONObject:report,options:.prettyPrinted) { try? data.write(to:target) }
                 NSApp.terminate(nil)
             }

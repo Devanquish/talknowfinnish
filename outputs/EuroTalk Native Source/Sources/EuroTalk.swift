@@ -1244,11 +1244,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         guard !audioQueue.isEmpty else {
             if let done = audioCompletion { audioCompletion = nil; done(); return }
             if sequential && screen.hasSuffix("Practice") {
-                let generation = audioGeneration
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
-                    guard let self = self, self.sequential, self.audioGeneration == generation else { return }
-                    self.advancePracticeSequence()
-                }
+                // 004e8310 / 004e887c -> 004e8e34 advance on media completion.
+                // The delegate already checked the player and generation.
+                advancePracticeSequence()
             }
             return
         }
