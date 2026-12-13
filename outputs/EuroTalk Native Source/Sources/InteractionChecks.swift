@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 
 extension CourseView {
     func captureButtonStates(to folder:URL) throws {
@@ -34,6 +35,25 @@ extension CourseView {
             dragVolume(to: sliderMinimumX - 20)
             try require(courseVolume == 1, "Ignore out-of-range movement")
         }
+        guard diagnosticLaunch else { throw NSError(domain:"PracticeReplay",code:4) }
+        updateVolumeSlider(0)
+        for topic in ["Food","Words","Phrases","Colours","Body","Numbers","Time","Shopping","Countries"] {
+            section = topic
+            show("TForm_"+topic+"Practice")
+            if topic == "Food" { selectFood(1,play:false) } else { selectPractice(0,play:false) }
+            guard let url = practiceRecordingURL() else { throw NSError(domain:"PracticeReplay",code:5) }
+            try FileManager.default.createDirectory(at:url.deletingLastPathComponent(),withIntermediateDirectories:true)
+            try FileManager.default.copyItem(at:resources.appendingPathComponent("audio/bading.wav"),to:url)
+            playPracticeRecording()
+            guard let replay = practicePlayer else { throw NSError(domain:"PracticeReplay",code:6) }
+            if topic == "Food" { playFood(["m"]) } else { playPractice(["m"]) }
+            try require(!replay.isPlaying && practicePlayer == nil && speakingVoice == "m", "Speaker interrupts replay in "+topic)
+            playPracticeRecording()
+            try require(audio == nil && speakingVoice == nil && practicePlayer != nil, "Replay interrupts speaker in "+topic)
+            stopPracticeCapture()
+            try FileManager.default.removeItem(at:url)
+        }
+        print("Practice replay and native speaker interruption passed in nine topics.")
         updateVolumeSlider(savedVolume)
         section = "Food"; show("TForm_FoodPractice")
         guard let record = root.find("DIBButton_Record"), let back = root.find("DIBButton_Quit") else {
@@ -44,6 +64,28 @@ extension CourseView {
         try require(!accessibility.accessibilityPerformPress(),"Accessibility cannot activate disabled button")
         selectFood(1,play:false)
         try require(canActivate(record),"Record is enabled after selecting a word")
+        guard diagnosticLaunch, let file = practiceRecordingURL() else { throw NSError(domain:"PracticeReplay",code:1) }
+        try FileManager.default.createDirectory(at:file.deletingLastPathComponent(),withIntermediateDirectories:true)
+        try FileManager.default.copyItem(at:resources.appendingPathComponent("audio/bading.wav"),to:file)
+        updateVolumeSlider(0)
+        playPracticeRecording()
+        guard let old = practicePlayer else { throw NSError(domain:"PracticeReplay",code:2) }
+        playPracticeRecording()
+        guard let current = practicePlayer else { throw NSError(domain:"PracticeReplay",code:3) }
+        current.pause()
+        audioPlayerDidFinishPlaying(old,successfully:true)
+        RunLoop.current.run(until:Date().addingTimeInterval(current.duration + 0.1))
+        try require(practicePlayer === current && root.find("DIBI_Playback")?.visible == true, "Paused recording survives elapsed duration and stale completion")
+        try require(current.play(), "Resume practice replay")
+        let deadline = Date().addingTimeInterval(current.duration + 2)
+        while practicePlayer != nil && Date() < deadline { RunLoop.current.run(until:Date().addingTimeInterval(0.01)) }
+        try require(practicePlayer == nil && root.find("DIBI_Playback")?.visible == false, "Playback indicator follows actual completion")
+        playPracticeRecording()
+        selectFood(2,play:false)
+        try require(practicePlayer == nil && root.find("DIBI_Playback")?.visible == false, "Changing word stops playback")
+        try FileManager.default.removeItem(at:file)
+        updateVolumeSlider(savedVolume)
+        selectFood(1,play:false)
         root.properties["Enabled"] = false
         try require(!canActivate(record),"Disabled ancestor blocks child actions")
         root.properties["Enabled"] = true

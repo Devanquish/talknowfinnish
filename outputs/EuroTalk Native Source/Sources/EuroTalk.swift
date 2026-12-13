@@ -1217,6 +1217,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     }
     func playFood(_ voices: [String]) {
         guard selectedFood > 0 else { return }
+        guard practiceRecorder == nil else { return }
+        if practicePlayer != nil { stopPracticeCapture() }
         audio?.stop(); audioGeneration += 1
         audioQueue = voices.map { "\($0)fd\(selectedFood).aif" }
         playNextAudio()
@@ -1292,6 +1294,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     // from x=432…582, while Language and Actor use x=427…577.
     var sliderMinimumX: CGFloat { screen == "TForm_Menu" ? 432 : 427 }
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        if player === practicePlayer {
+            player.delegate = nil
+            practicePlayer = nil
+            root.find("DIBI_Playback")?.properties["Visible"] = false
+            needsDisplay = true
+            if !flag { notice("Воспроизведение записи прервано ошибкой.") }
+            return
+        }
         if player === speakPlayer {
             let completion = speakCompletion
             speakCompletion = nil

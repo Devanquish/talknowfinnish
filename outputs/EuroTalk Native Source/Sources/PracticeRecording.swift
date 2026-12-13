@@ -25,6 +25,7 @@ extension CourseView {
         practiceRecorder?.delegate = nil
         practiceRecorder?.stop(); practiceRecorder = nil
         practiceRecordingTransaction?.discard(); practiceRecordingTransaction = nil
+        practicePlayer?.delegate = nil
         practicePlayer?.stop(); practicePlayer = nil
         for name in ["DIBI_Record","DIBI_Bar","DIBI_Playback"] {
             root?.find(name)?.properties["Visible"] = false
@@ -106,22 +107,17 @@ extension CourseView {
         guard practiceRecorder == nil,
               let url=practiceRecordingURL(), FileManager.default.fileExists(atPath:url.path) else { return }
         stopPracticeAudio()
+        practicePlayer?.delegate = nil
         practicePlayer?.stop()
         practiceCaptureGeneration += 1
-        let generation=practiceCaptureGeneration
         do {
             let player=try AVAudioPlayer(contentsOf:url)
             practicePlayer=player
+            player.delegate=self
             player.volume=courseVolume
             root.find("DIBI_Playback")?.properties["Visible"] = true
             guard player.play() else { throw NSError(domain:"EuroTalk",code:4) }
             needsDisplay=true
-            DispatchQueue.main.asyncAfter(deadline:.now()+player.duration) { [weak self] in
-                guard let self=self, self.practiceCaptureGeneration==generation else { return }
-                self.practicePlayer=nil
-                self.root.find("DIBI_Playback")?.properties["Visible"] = false
-                self.needsDisplay=true
-            }
         } catch {
             practicePlayer=nil
             root.find("DIBI_Playback")?.properties["Visible"] = false

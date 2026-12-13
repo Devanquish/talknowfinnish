@@ -225,6 +225,8 @@ extension CourseView {
     }
     func playPractice(_ voices: [String], picture: Bool = false) {
         guard practiceOrder.indices.contains(practiceIndex) else { return }
+        guard practiceRecorder == nil else { return }
+        if practicePlayer != nil { stopPracticeCapture() }
         audio?.stop(); audioGeneration += 1; audioCompletion = nil
         // NumbersPractice 00517994 plays NU for the illustration only.
         let prefix = section == "Numbers" && picture ? "nu" : practicePrefix
