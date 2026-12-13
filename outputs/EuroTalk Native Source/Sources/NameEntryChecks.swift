@@ -26,6 +26,9 @@ extension CourseView {
         guard let returningStart = root.find("DIBBS_Start") else { throw NSError(domain:"NameEntryCheck",code:11) }
         activate(returningStart)
         try require(screen == "TForm_ChooseName","Returning local Start uses ChooseName")
+        try require(nameSelectedIndex == 0 && canActivate(root.find("DIBBS_Button")!) && currentLearner?.sessions == 1,"Only learner is ready without login")
+        try require(!canActivate(root.find("DIBBS_Up")!) && !canActivate(root.find("DIBBS_Down")!), "Single row disables scrolling")
+        try exportSnapshot(to:folder.appendingPathComponent("single-learner.png").path)
         guard let returningCancel = root.find("DIBBS_Exit") else { throw NSError(domain:"NameEntryCheck",code:15) }
         activate(returningCancel)
         try require(screen == "TForm_StartNew","Returning-name cancellation returns to Start")
@@ -35,6 +38,7 @@ extension CourseView {
         try require(screen == "TForm_Records","Student Records remains a separate action")
         let now = Date()
         learnerProfiles = [LearnerProfile(id:"name-check",name:String(repeating:"Длинное имя äö ",count:5),createdAt:now,lastUsed:now,sessions:1,bestScores:[:])]
+        learnerProfiles.append(LearnerProfile(id:"second",name:"Second",createdAt:now,lastUsed:now,sessions:0,bestScores:[:]))
         currentProfileID = nil
         show("TForm_ChooseName")
         guard let field = nameEntry, let confirm = root.find("DIBBS_Button") else { throw NSError(domain:"NameEntryCheck",code:2) }
@@ -109,6 +113,26 @@ extension CourseView {
         activate(root.find("DIBI_List")!)
         activate(root.find("DIBBS_Button")!)
         try require(screen == "TForm_Menu" && currentLearner?.name == "Record without session" && currentLearner?.sessions == 1,"Session starts only when the new learner enters course")
+        learnerProfiles = (1...17).map { LearnerProfile(id:String($0),name:"Student \($0)",createdAt:now,lastUsed:now,sessions:0,bestScores:["TForm_WordsEasy":$0]) }
+        recordsOffset = 5
+        show("TForm_ChooseName")
+        let up = root.find("DIBBS_Up")!, down = root.find("DIBBS_Down")!
+        try require(nameListOffset == 0 && !canActivate(up) && canActivate(down),"Fresh chooser ignores Records offset")
+        for _ in 0..<5 { activate(down) }
+        try require(nameListOffset == 5 && canActivate(up) && !canActivate(down),"Bottom boundary")
+        lastClickPoint = NSPoint(x:410,y:348)
+        activate(root.find("DIBI_List")!)
+        try require(nameSelectedIndex == 0 && recordOrder == Array((0...16).reversed()),"Last visible learner is the lowest score")
+        try exportSnapshot(to:folder.appendingPathComponent("last-learner.png").path)
+        for _ in 0..<5 { activate(up) }
+        try require(nameListOffset == 0 && !canActivate(up) && canActivate(down),"Top boundary")
+        activate(down)
+        show("TForm_ChooseName")
+        try require(nameListOffset == 0 && nameSelectedIndex == nil,"Reopening resets scroll and selection")
+        lastClickPoint = NSPoint(x:410,y:150)
+        activate(root.find("DIBI_List")!)
+        activate(root.find("DIBBS_Button")!)
+        try require(currentLearner?.id == "17" && currentLearner?.sessions == 1 && learnerProfiles.first?.sessions == 0,"Login uses the ranked learner, not its row number")
         print("Name-entry checks passed: empty/whitespace, selection, typing, length limit, mouse submission, duplicate handling and original TypeName position.")
     }
 }

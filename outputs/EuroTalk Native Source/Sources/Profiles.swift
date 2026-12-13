@@ -198,8 +198,15 @@ func recordPracticeProgress() {
            let instructions = assets["records"] {
             root.find("DIBI_Help")?.properties["NativeAsset"] = instructions
         }
-        nameListOffset = max(0,min(nameListOffset,max(0,learnerProfiles.count-12)))
-        nameSelectedIndex = nil
+        // ChooseName.FormCreate 0050c1d4 always opens at the top and
+        // selects the only existing learner without starting a session.
+        nameListOffset = 0
+        nameSelectedIndex = screen == "TForm_ChooseName" && learnerProfiles.count == 1 ? 0 : nil
+        if screen == "TForm_ChooseName" {
+            // Start (00545b3c) prepares the same score order as Records.
+            refreshRecordOrder()
+            scrollNameList(by:0)
+        }
         guard nameEntry == nil else {
             nameEntry?.stringValue = ""; layoutNameEntry(); updateNameConfirmation(); return
         }
@@ -278,19 +285,21 @@ func recordPracticeProgress() {
     }
 
     func renderChooseNameList() {
-        let font=NSFont(name:"Arial",size:14) ?? NSFont.systemFont(ofSize:14)
         let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byTruncatingTail
-        for (offset,profile) in learnerProfiles.dropFirst(nameListOffset).prefix(12).enumerated() {
-            let index=nameListOffset+offset, rect=NSRect(x:398,y:143+offset*18,width:188,height:18)
-            if index == nameSelectedIndex { NSColor(calibratedRed:0.8,green:0.9,blue:1,alpha:0.7).setFill(); rect.fill() }
-            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:NSColor.black,.paragraphStyle:paragraph])
+        for (offset,index) in recordOrder.dropFirst(nameListOffset).prefix(12).enumerated() {
+            let profile = learnerProfiles[index]
+            let rect = NSRect(x:398,y:143+offset*18,width:188,height:18)
+            // 0050c034 uses bold red lettering on the original white list.
+            let selected = index == nameSelectedIndex
+            let font = NSFont(name:selected ? "Arial Bold" : "Arial",size:16) ?? NSFont.systemFont(ofSize:16)
+            profile.name.draw(in:rect,withAttributes:[.font:font,.foregroundColor:selected ? NSColor.red : NSColor.black,.paragraphStyle:paragraph])
         }
     }
 
     func scrollNameList(by direction: Int) {
         nameListOffset = min(max(0, nameListOffset + direction), max(0, learnerProfiles.count - 12))
-        root.find("DIBBS_Up")?.properties["Enabled"] = recordsOffset > 0
-        root.find("DIBBS_Down")?.properties["Enabled"] = recordsOffset + 12 < learnerProfiles.count
+        root.find("DIBBS_Up")?.properties["Enabled"] = nameListOffset > 0
+        root.find("DIBBS_Down")?.properties["Enabled"] = nameListOffset + 12 < learnerProfiles.count
         needsDisplay = true
     }
 
@@ -320,8 +329,8 @@ func recordPracticeProgress() {
     func handleChooseNameEvent(_ event:String) -> Bool {
         switch event {
         case "DIBI_ListClick", "DIBI_ListDblClick":
-            let row=Int((lastClickPoint.y-143)/18), index=nameListOffset+row
-            if row >= 0 && row < 12 && learnerProfiles.indices.contains(index) {
+            let row = Int((lastClickPoint.y-143)/18)
+            if row >= 0 && row < 12, let index = recordOrder[safe:nameListOffset+row] {
                 nameSelectedIndex=index; nameEntry?.stringValue=""; updateNameConfirmation()
             }
             return true
