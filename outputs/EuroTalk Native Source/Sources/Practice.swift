@@ -56,23 +56,23 @@ extension CourseView {
     func updatePracticePage() {
         root.children.removeAll { $0.name.hasPrefix("NativePractice") }
         if section == "Words" || section == "Phrases" {
-            for slot in 0..<7 where practiceStart+slot < practiceOrder.count {
+            for slot in -1...7 where practiceOrder.indices.contains(practiceStart+slot) {
                 let index = practiceStart+slot
                 if let a = practiceItem(practiceOrder[index])["source"] {
                     addPracticeCell(name:"NativePractice\(slot)",asset:a,x:342,y:380+Double(slot*32),width:300,height:24,index:index)
                 }
             }
-            root.find("DIBBS_Up")?.properties["Visible"] = practiceStart > 0
-            root.find("DIBBS_Down")?.properties["Visible"] = practiceStart+7 < practiceOrder.count
+            root.find("DIBBS_Up")?.properties["Enabled"] = practiceStart > 0
+            root.find("DIBBS_Down")?.properties["Enabled"] = practiceStart+7 < practiceOrder.count
         } else if section == "Countries" {
-            for slot in 0..<5 where practiceStart+slot < practiceOrder.count {
+            for slot in -1...5 where practiceOrder.indices.contains(practiceStart+slot) {
                 let index = practiceStart+slot
                 if let a = practiceItem(practiceOrder[index])["flag"] {
                     addPracticeCell(name:"NativePractice\(slot)",asset:a,x:152+Double(slot*135),y:69,width:135,height:80,index:index)
                 }
             }
-            root.find("DIBBS_Back")?.properties["Visible"] = practiceStart > 0
-            root.find("DIBBS_Forward")?.properties["Visible"] = practiceStart+5 < practiceOrder.count
+            root.find("DIBBS_Back")?.properties["Enabled"] = practiceStart > 0
+            root.find("DIBBS_Forward")?.properties["Enabled"] = practiceStart+5 < practiceOrder.count
         } else if section == "Shopping" {
             for slot in 0..<18 {
                 let i = practiceStart+slot
@@ -88,7 +88,7 @@ extension CourseView {
     func updatePracticeCursor() {
         guard ["Words","Phrases","Countries"].contains(section), let cursor = root.find("DIBI_Cursor") else { return }
         let count = section == "Countries" ? 5 : 7
-        cursor.properties["Visible"] = (practiceStart..<practiceStart+count).contains(practiceIndex)
+        cursor.properties["Visible"] = practiceIndex >= 0 && ((practiceStart..<practiceStart+count).contains(practiceIndex) || practiceShift != 0)
         if section == "Countries" { cursor.properties["Left"] = 152+(practiceIndex-practiceStart)*135 }
         else { cursor.properties["Top"] = 376+(practiceIndex-practiceStart)*32 }
     }
@@ -101,19 +101,33 @@ extension CourseView {
         stopPracticeAudio()
         practiceScrollDirection = direction
         practiceScrollSerial += 1
-        let serial = practiceScrollSerial
-        scrollPracticeViewport(by:direction)
-        // TForm_WordsPractice and TForm_CountriesPractice both seed their
-        // button-repeat timer with 400 ms on MouseDown, then move one item.
-        func repeatScroll(after delay: Double) {
-            DispatchQueue.main.asyncAfter(deadline:.now()+delay) { [weak self] in
-                guard let self, self.otherPractice, self.practiceScrollSerial == serial,
-                      self.practiceScrollDirection == direction else { return }
-                self.scrollPracticeViewport(by:direction)
-                repeatScroll(after:0.10)
+        let hold = practiceScrollSerial
+        let stride: CGFloat = section == "Countries" ? 135 : 32
+        // 004fe0bc and 00515560 reduce each completed step by 100 ms.
+        func step(_ ms: Int) {
+            let from = practiceStart
+            let shift = practiceShift
+            scrollPracticeViewport(by:direction)
+            guard from != practiceStart else { return }
+            practiceMotionSerial += 1
+            let motion = practiceMotionSerial
+            let delta = shift + CGFloat(practiceStart-from)*stride
+            let start = ProcessInfo.processInfo.systemUptime
+            func tick() {
+                guard motion == practiceMotionSerial, otherPractice else { return }
+                let t = min(1,(ProcessInfo.processInfo.systemUptime-start)*1000/Double(ms))
+                practiceShift = (delta * CGFloat(1-t)).rounded()
+                updatePracticeCursor()
+                needsDisplay = true
+                if t < 1 {
+                    DispatchQueue.main.asyncAfter(deadline:.now()+0.015) { tick() }
+                } else if hold == practiceScrollSerial && practiceScrollDirection == direction {
+                    step(max(100,ms-100))
+                }
             }
+            tick()
         }
-        repeatScroll(after:0.40)
+        step(400)
     }
     func endPracticeScroll() {
         practiceScrollDirection = 0
@@ -121,6 +135,7 @@ extension CourseView {
     }
     func selectPractice(_ index: Int, play: Bool = true, animateGlobe: Bool = true) {
         guard practiceOrder.indices.contains(index) else { return }
+        practiceMotionSerial += 1; practiceShift = 0
         let previousIndex = practiceIndex
         if practiceIndex != index { stopPracticeCapture() }
         practiceIndex = index
@@ -161,10 +176,14 @@ extension CourseView {
         }
         if section == "Countries", previousIndex != index, animateGlobe { startCountryGlobe(for:id) }
         let size = section == "Shopping" ? 18 : (section == "Countries" ? 5 : 7)
-        if section == "Countries" {
+        if section == "Countries", sequential || !((practiceStart..<practiceStart+size).contains(index)) {
             // 005155c8 keeps the automatically advanced flag near the fourth
             // position, shifting the five-flag viewport one item at a time.
             practiceStart = min(max(0,index-3),max(0,practiceOrder.count-size))
+            updatePracticePage()
+        } else if sequential && ["Words","Phrases"].contains(section) {
+            // 004fe4c8 moves the list one row when the selection reaches row seven.
+            practiceStart = min(max(0,index-5),max(0,practiceOrder.count-size))
             updatePracticePage()
         } else if ["Words","Phrases","Shopping"].contains(section) && !(practiceStart..<practiceStart+size).contains(index) {
             practiceStart = section == "Shopping" ? (index/size)*size : min((index/size)*size,max(0,practiceOrder.count-size)); updatePracticePage()

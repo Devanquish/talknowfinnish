@@ -2,6 +2,45 @@ import AppKit
 import AVFoundation
 
 extension Delegate {
+    func runScrollChecks(folder: URL) throws {
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        func require(_ ok: Bool, _ text: String) throws {
+            if !ok { throw NSError(domain:"PracticeScroll",code:1,userInfo:[NSLocalizedDescriptionKey:text]) }
+        }
+        for name in ["Words","Phrases","Countries"] {
+            course.show("TForm_\(name)Practice")
+            course.selectPractice(0,play:false)
+            try course.exportSnapshot(to:folder.appendingPathComponent(name+"-top.png").path)
+            let flags = name == "Countries"
+            let back = course.root.find(flags ? "DIBBS_Back" : "DIBBS_Up")!
+            let forward = course.root.find(flags ? "DIBBS_Forward" : "DIBBS_Down")!
+            try require(back.visible && !course.canActivate(back) && course.canActivate(forward),"Initial arrows "+name)
+            let cells = course.hitRegions.filter { $0.0.name.hasPrefix("NativePractice") }
+            try require(cells.count == (flags ? 5 : 7) && cells.allSatisfy { flags ? $0.1.width == 135 : $0.1.height == 32 },"Full hit regions "+name)
+            course.beginPracticeScroll(1)
+            RunLoop.current.run(until:Date().addingTimeInterval(0.17))
+            try require(course.practiceShift > 0 && course.practiceShift < (flags ? 135 : 32),"Intermediate offset "+name)
+            try course.exportSnapshot(to:folder.appendingPathComponent(name+"-moving.png").path)
+            course.endPracticeScroll()
+            RunLoop.current.run(until:Date().addingTimeInterval(0.45))
+            try require(course.practiceStart == 1 && course.practiceShift == 0 && course.canActivate(back),"Release and reverse "+name)
+            course.scrollPracticeViewport(by:1000)
+            try require(forward.visible && !course.canActivate(forward) && course.canActivate(back),"End arrows "+name)
+            course.scrollPracticeViewport(by:-1000)
+            if flags {
+                course.selectPractice(4,play:false,animateGlobe:false)
+                try require(course.practiceStart == 0,"Direct flag selection keeps viewport")
+            } else {
+                course.sequential = true
+                course.selectPractice(6,play:false)
+                try require(course.practiceStart == 1,"Auto advance by one row")
+                course.sequential = false
+            }
+            course.selectPractice(0,play:false)
+            try course.exportSnapshot(to:folder.appendingPathComponent(name+"-settled.png").path)
+        }
+        print("Practice scroll passed for Words, Phrases and Countries.")
+    }
     func runPracticeChecks(folder: URL) throws {
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
         func require(_ ok: Bool, _ text: String) throws { if !ok { throw NSError(domain:"PracticeCheck",code:1,userInfo:[NSLocalizedDescriptionKey:text]) } }

@@ -167,6 +167,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var practiceStart = 0
     var practiceScrollDirection = 0
     var practiceScrollSerial = 0
+    var practiceMotionSerial = 0
+    var practiceShift: CGFloat = 0
     var practiceHour = 1
     var timePracticeFlashPhase = 0
     var timePracticeFlashVisible = true
@@ -364,6 +366,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         // EtStateList1Stop.  Leaving mid-round therefore updates Records and
         // Award too; finalization may write the same value again harmlessly.
         if isNativeGame && name != screen { recordGameResult() }
+        endPracticeScroll(); practiceMotionSerial += 1; practiceShift = 0
         endLanguageScroll()
         languageMotionSerial += 1
         if name != "TForm_ChooseName" && name != "TForm_TypeName" { removeNameEntry() }
@@ -556,6 +559,17 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     func render(_ node: Element, offset: NSPoint, isRoot: Bool = false) {
         guard node.visible else { return }
         var frame = NSRect(x: offset.x + (isRoot ? 0 : node.number("Left")), y: offset.y + (isRoot ? 0 : node.number("Top")), width: node.number("Width", isRoot ? 1024 : 0), height: node.number("Height", isRoot ? 768 : 0))
+        let cell = node.name.hasPrefix("NativePractice")
+        let strip = (cell || node.name == "DIBI_Cursor") && otherPractice && ["Words","Phrases","Countries"].contains(section)
+        let flags = section == "Countries"
+        let viewport = flags ? NSRect(x:152,y:63,width:675,height:92) : NSRect(x:342,y:376,width:300,height:224)
+        if strip {
+            if flags { frame.origin.x += practiceShift } else { frame.origin.y += practiceShift }
+            guard frame.insetBy(dx:0,dy:cell && !flags ? -4 : 0).intersects(viewport) else { return }
+            NSGraphicsContext.saveGraphicsState()
+            viewport.clip()
+        }
+        defer { if strip { NSGraphicsContext.restoreGraphicsState() } }
         if let a = asset(node), let file = a["file"] as? String {
             if node.properties["AutoSize"] as? Bool == true {
                 let columns = node.kind == "TDIBButtonStrip" ? 4 : max(1, Int(node.number("NumImagesX", 1)))
@@ -697,7 +711,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             NSColor.gray.setFill(); frame.fill()
         }
         if (!node.string("OnClick").isEmpty || !node.string("OnMouseDown").isEmpty) && frame.width > 0 && frame.height > 0 && !node.kind.contains("Container") {
-            hitRegions.append((node, frame))
+            if strip && cell {
+                let row = flags ? frame : frame.insetBy(dx:0,dy:-4)
+                hitRegions.append((node,row.intersection(viewport)))
+            } else { hitRegions.append((node, frame)) }
         }
         // Nonvisual components can have designer Left/Top properties: do not draw them.
         for child in node.children { render(child, offset: isRoot ? .zero : frame.origin) }
@@ -1927,6 +1944,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 }
                 return
             }
+            if let i = args.firstIndex(of:"--practice-scroll-test"), args.count > i+1 {
+                try runScrollChecks(folder:URL(fileURLWithPath:args[i+1]))
+                fflush(stdout); exit(0)
+            }
             if let i = args.firstIndex(of: "--self-test"), args.count > i+1 {
                 try runChecks(folder: URL(fileURLWithPath: args[i+1])); try runPracticeChecks(folder: URL(fileURLWithPath: args[i+1])); NSApp.terminate(nil); return
             }
@@ -1988,12 +2009,14 @@ final class Delegate: NSObject, NSApplicationDelegate {
         try course.exportSnapshot(to: folder.appendingPathComponent("food-first-word.png").path)
         try require(course.actors["m"] != nil && course.actors["f"] != nil && course.actors.count >= 4,
                     "All original actor movies loaded")
+        var checkedFrames = 0
         for actor in course.actors.values {
             let idleLength = actor.end - actor.start
             try require(actor.frameIndex(elapsed: 0) == actor.frameIndex(elapsed: idleLength * 2), "Idle palindrome returns to start")
             try require(actor.frameIndex(elapsed: 0) != actor.frameIndex(elapsed: idleLength / 2), "Actor animation changes frames")
             for index in 0..<actor.count {
                 try require(NSImage(contentsOf: actor.folder.appendingPathComponent(String(format: "%04d.png", index))) != nil, "Actor frame decodes")
+                checkedFrames += 1
             }
         }
         course.gameTesting = true
@@ -2109,6 +2132,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
         course.show("TForm_Actor")
         try require(course.selectedMaleActor == 1 && course.selectedFemaleActor == 2, "Actor selection persists")
         try course.exportSnapshot(to: folder.appendingPathComponent("actor.png").path)
+        course.chooseActor(voice:"m",number:2)
         course.show("TForm_Award")
         try course.exportSnapshot(to: folder.appendingPathComponent("award.png").path)
         course.show("TForm_Language")
@@ -2118,9 +2142,9 @@ final class Delegate: NSObject, NSApplicationDelegate {
         course.show("TForm_TypeName")
         try require(course.nameEntry != nil, "TypeName native entry field created")
         course.show("TForm_Menu")
-        let report: [String: Any] = ["status":"passed", "formsLoaded":course.forms.count, "foodItems":41, "audioFilesDecoded":82, "actorFramesDecoded": course.actors.values.reduce(0) { $0 + $1.count }, "easyGameQuestions":10, "hardGameQuestions":10, "hardGameWrongAndCorrectPaths":true, "architecture":"arm64", "fullCourseParityVerified":false]
+        let report: [String: Any] = ["status":"passed", "formsLoaded":course.forms.count, "foodItems":41, "audioFilesDecoded":82, "actorFramesDecoded": checkedFrames, "easyGameQuestions":10, "hardGameQuestions":10, "hardGameWrongAndCorrectPaths":true, "architecture":"arm64", "fullCourseParityVerified":false]
         try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys]).write(to: folder.appendingPathComponent("checks.json"))
-        print("Native checks passed: food practice, both ten-question games, scoring, 668 actor frames.")
+        print("Native checks passed: food practice, both ten-question games, scoring, \(checkedFrames) actor frames.")
     }
     @objc func selectScreen(_ sender: NSMenuItem) { if let name = sender.representedObject as? String { course.show(name) } }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
