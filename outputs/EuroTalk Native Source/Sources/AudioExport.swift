@@ -386,3 +386,32 @@ extension CourseView {
         }
     }
 }
+
+extension CourseView {
+    func checkSpeechCues() throws {
+        let tracks = try exportTracks()
+        for voice in ["m", "f"] {
+            guard let actor = actors[voice + "2"], let cue = actor.cues["Speak"] else {
+                throw NSError(domain:"SpeechCue",code:1)
+            }
+            defer { actor.set("Idle") }
+            let span = cue[1] - cue[0]
+            var full = 0
+            for track in tracks {
+                let name = voice + track.source.lastPathComponent.dropFirst()
+                let url = track.source.deletingLastPathComponent().appendingPathComponent(name)
+                let player = try AVAudioPlayer(contentsOf:url)
+                actor.set("Speak", duration:player.duration, player:player)
+                let offset = span - min(span,player.duration)
+                if player.duration >= span { full += 1 }
+                guard abs(actor.start - cue[0] - offset) < 0.000001,
+                      actor.frameIndex(elapsed:0) >= Int(cue[0]*25),
+                      actor.frameIndex(elapsed:player.duration) == Int(cue[1]*25) else {
+                    throw NSError(domain:name,code:2)
+                }
+            }
+            guard tracks.count == 275 else { throw NSError(domain:"SpeechCue",code:3) }
+            print(voice, tracks.count, "speech cues checked,", full, "full-length cues")
+        }
+    }
+}

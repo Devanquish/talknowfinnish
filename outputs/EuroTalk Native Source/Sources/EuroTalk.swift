@@ -60,7 +60,9 @@ final class ActorFrames {
         speechPlayer = mode == "Speak" ? player : nil
         guard let cue = cues[mode], cue.count == 2 else { return }
         self.mode = mode; start = cue[0]; end = cue[1]
-        if mode == "Speak" { start = max(0, end - duration) }
+        // 004e7c89 selects end alignment. 004e4a97–004e4ab6 retains
+        // the cue start in EDX when the sound spans the entire cue.
+        if mode == "Speak" { start = max(cue[0], end - duration) }
         began = ProcessInfo.processInfo.systemUptime
     }
     func frameIndex(elapsed: Double) -> Int {
@@ -1610,6 +1612,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 fflush(stdout); exit(0)
             }
             if args.contains("--reaction-test") {
+                try course.checkSpeechCues()
                 try course.runReactionChecks()
                 fflush(stdout); exit(0)
             }
