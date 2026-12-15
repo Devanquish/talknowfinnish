@@ -2047,12 +2047,20 @@ final class Delegate: NSObject, NSApplicationDelegate {
         try require(course.actors["m"] != nil && course.actors["f"] != nil && course.actors.count >= 4,
                     "All original actor movies loaded")
         var checkedFrames = 0
-        for actor in course.actors.values {
+        // m and f alias the selected numbered movies.
+        for key in ["m1","m2","f1","f2"] {
+            guard let actor = course.actors[key], actor.count > 0 else {
+                throw NSError(domain:"MissingMovie."+key,code:1)
+            }
             let idleLength = actor.end - actor.start
             try require(actor.frameIndex(elapsed: 0) == actor.frameIndex(elapsed: idleLength * 2), "Idle palindrome returns to start")
             try require(actor.frameIndex(elapsed: 0) != actor.frameIndex(elapsed: idleLength / 2), "Actor animation changes frames")
             for index in 0..<actor.count {
-                try require(NSImage(contentsOf: actor.folder.appendingPathComponent(String(format: "%04d.png", index))) != nil, "Actor frame decodes")
+                let frameURL = actor.folder.appendingPathComponent(String(format: "%04d.png", index))
+                let decoded = autoreleasepool {
+                    NSImage(contentsOf:frameURL)?.cgImage(forProposedRect:nil,context:nil,hints:nil)?.dataProvider?.data != nil
+                }
+                try require(decoded, "Actor frame decodes: "+frameURL.path)
                 checkedFrames += 1
             }
         }
