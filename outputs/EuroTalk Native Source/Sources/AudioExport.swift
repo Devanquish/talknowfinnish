@@ -184,8 +184,8 @@ extension CourseView {
     private func exportTracks() throws -> [(section:String,id:Int,source:URL,label:ExportLabel)] {
         var titles = exportText("srcPhrases")
         var albums = exportText("srcCategories")
-        // Correct localized metadata before adding the three extra
-        // tracks have artwork but no entry in the original text catalog.
+        // Windows 0053fa1c reads the export catalog. The loop at 00540c2c
+        // removes empty entries and recordings missing either voice.
         if selectedSourceLanguage == 7 {
             albums["co"] = "Цвета"; albums["sh"] = "Покупки"
             // Both the disc bitmap and the text catalog miss the second ц.
@@ -197,45 +197,24 @@ extension CourseView {
             titles["t34"] = "половина третьего"
         }
         if selectedSourceLanguage == 29 { albums["sh"] = "Cumpărături" }
-        if selectedSourceLanguage == 72 { titles["use19"] = "Prašau atnešti sąskaitą" }
-        let cardText: [Int:(String,String,String)] = [
-            3:("zéro","Quelle heure est-il?","Excusez moi..."),
-            4:("null","Wie spät ist es?","Entschuldigen Sie bitte?"),
-            5:("cero","¿Qué hora es?","¡Perdón!"),
-            6:("zero","Che ora è?","Mi scusi"),
-            7:("ноль","Который час?","Извините"),
-            8:("nul","Hoe laat is het?","Pardon"),
-            9:("zero","Que horas são?","Faz favor!"),
-            10:("noll","Vad är klockan?","Ursäkta mig"),
-            20:("ゼロ","何時ですか？","すみません"),
-            23:("nula","Kolik je hodin?","Promiňte!"),
-            24:("nula","Koľko je hodín?","Prepáčte!"),
-            27:("нула","Колко е часът?","Извинете!"),
-            28:("zero","Która godzina ?","Przepraszam !"),
-            29:("Zero","Cât e ceasul?","Scuzați-mă"),
-            61:("Nič","Koliko je ura?","Oprostite, prosim."),
-            70:("Null","Mis kell on?","Vabandage!"),
-            71:("nulle","Cik ir pulkstenis?","Lūdzu atvainojiet!"),
-            72:("Nulis","Kiek dabar valandų?","Atleiskite!")
-        ]
-        let extra = cardText[selectedSourceLanguage] ?? ("zero","What time is it?","Excuse me")
-        titles["nu0"] = extra.0
-        titles["use29"] = extra.1
-        titles["use30"] = extra.2
         let ordered = ["Words", "Food", "Colours", "Phrases", "Body", "Numbers", "Time", "Shopping", "Countries"]
         return try ordered.flatMap { section in
             let prefix:String
             let order:[Int]
             if section == "Food" { prefix = "fd"; order = food.keys.compactMap(Int.init).sorted() }
             else if let values = practice[section], let p = values["prefix"] as? String, let ids = values["order"] as? [Int] {
-                // All 20 srcPhrases files list each topic in ascending ID order.
-                // Keep nu0 after nu20 so original track numbers stay unchanged.
                 prefix = p
-                order = ids.filter { $0 != 0 }.sorted() + ids.filter { $0 == 0 }
+                order = ids.sorted()
             } else {
                 throw NSError(domain:"EuroTalk.Export",code:1,userInfo:[NSLocalizedDescriptionKey:"Missing course section: " + section])
             }
-            return try order.enumerated().map { index,id in
+            let available = order.filter { id in
+                let stem = prefix + String(id)
+                return titles[stem] != nil && ["m","f"].allSatisfy { voice in
+                    FileManager.default.fileExists(atPath:resources.appendingPathComponent("audio/" + voice + stem + ".aif").path)
+                }
+            }
+            return try available.enumerated().map { index,id in
                 let source = resources.appendingPathComponent("audio/m\(prefix)\(id).aif")
                 guard FileManager.default.fileExists(atPath:source.path) else {
                     throw NSError(domain:"EuroTalk.Export",code:2,userInfo:[NSLocalizedDescriptionKey:"Missing recording: " + source.lastPathComponent])
@@ -261,12 +240,12 @@ extension CourseView {
                 $0.split(separator:"|").first.map { String($0).replacingOccurrences(of:"\u{feff}",with:"").lowercased() }
             }
             let exported = localized.map { String($0.source.deletingPathExtension().lastPathComponent.dropFirst()) }
-            let included = Set(exported)
-            let original = Set(keys)
-            guard exported.filter({ original.contains($0) }) == keys.filter({ included.contains($0) }),
-                  included.subtracting(original) == Set(["nu0","use29","use30"]),
-                  localized.allSatisfy({ $0.label.number == ($0.id == 0 ? 21 : $0.id) }),
-                  categories["fw"] == title, localized.count == 275,
+            let expected = keys.filter { key in
+                !["fw45","fw46","fw47","fw48","fw49","fw50"].contains(key) && !(id == 72 && key == "use19")
+            }
+            guard exported == expected,
+                  localized.allSatisfy({ $0.label.number == ($0.section == "Phrases" && id == 72 && $0.id > 19 ? $0.id - 1 : $0.id) }),
+                  categories["fw"] == title, localized.count == (id == 72 ? 271 : 272),
                   Set(localized.map { $0.label.album }).count == 9,
                   localized.allSatisfy({ $0.label.title != "\($0.label.album) \($0.id)" }) else {
                 throw NSError(domain:"EuroTalk.ExportCheck",code:9,userInfo:[NSLocalizedDescriptionKey:"Catalog \(id): \(categories["fw"] ?? "-")"])
@@ -284,10 +263,10 @@ extension CourseView {
             }
         }
         guard tracks.first?.label.title == "Да", tracks.first?.label.album == "Первые слова",
-              tracks.first(where: { $0.section == "Phrases" && $0.id == 29 })?.label.title == "Который час?" else {
+              tracks.filter({ $0.section == "Phrases" }).count == 28 else {
             throw NSError(domain:"EuroTalk.ExportCheck",code:7)
         }
-        guard tracks.count == 275, tracks.filter({ $0.section == "Food" }).count == 41,
+        guard tracks.count == 272, tracks.filter({ $0.section == "Food" }).count == 41,
               Set(tracks.map { $0.section }).count == 9, Set(tracks.map { $0.source }).count == tracks.count else {
             throw NSError(domain:"EuroTalk.ExportCheck",code:1)
         }
@@ -337,7 +316,7 @@ extension CourseView {
               !(try FileManager.default.contentsOfDirectory(atPath:folder.path)).contains(where: { $0.hasPrefix(".EuroTalk-") }) else {
             throw NSError(domain:"EuroTalk.ExportCheck",code:5)
         }
-        print("Export checks passed: 275 tracks, 18 MP3/M4A samples decoded; cancellation and failed conversion preserve existing files.")
+        print("Export checks passed: 272 Russian catalog tracks, 18 MP3/M4A samples decoded; cancellation and failed conversion preserve existing files.")
     }
 
     private func exportM4A(_ source:URL,label:ExportLabel?,to output:URL) throws {
@@ -389,7 +368,14 @@ extension CourseView {
 
 extension CourseView {
     func checkSpeechCues() throws {
-        let tracks = try exportTracks()
+        // Exercise every lesson, including the three cards absent from export.
+        var stems = food.keys.map { "fd" + $0 }
+        for topic in practice.values {
+            guard let prefix = topic["prefix"] as? String, let ids = topic["order"] as? [Int] else {
+                throw NSError(domain:"SpeechCue",code:4)
+            }
+            stems += ids.map { prefix + String($0) }
+        }
         for voice in ["m", "f"] {
             guard let actor = actors[voice + "2"], let cue = actor.cues["Speak"] else {
                 throw NSError(domain:"SpeechCue",code:1)
@@ -397,9 +383,9 @@ extension CourseView {
             defer { actor.set("Idle") }
             let span = cue[1] - cue[0]
             var full = 0
-            for track in tracks {
-                let name = voice + track.source.lastPathComponent.dropFirst()
-                let url = track.source.deletingLastPathComponent().appendingPathComponent(name)
+            for stem in stems {
+                let name = voice + stem + ".aif"
+                let url = resources.appendingPathComponent("audio/" + name)
                 let player = try AVAudioPlayer(contentsOf:url)
                 actor.set("Speak", duration:player.duration, player:player)
                 let offset = span - min(span,player.duration)
@@ -410,8 +396,8 @@ extension CourseView {
                     throw NSError(domain:name,code:2)
                 }
             }
-            guard tracks.count == 275 else { throw NSError(domain:"SpeechCue",code:3) }
-            print(voice, tracks.count, "speech cues checked,", full, "full-length cues")
+            guard Set(stems).count == 275 else { throw NSError(domain:"SpeechCue",code:3) }
+            print(voice, stems.count, "speech cues checked,", full, "full-length cues")
         }
     }
 }
