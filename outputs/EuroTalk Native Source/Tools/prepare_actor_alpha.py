@@ -13,7 +13,9 @@ MATTE_VERSION = "boundary-neutral-170-close7-v2"
 
 def prepare_frame(path):
     with Image.open(path) as original:
-        if original.info.get("eurotalk_actor_matte") == MATTE_VERSION:
+        collar = path.parent.name == "m2" and original.size == (240, 284)
+        version = MATTE_VERSION + ("-collar-v3" if collar else "")
+        if original.info.get("eurotalk_actor_matte") == version:
             return False
         image = original.convert("RGBA")
     candidate = Image.new("L", image.size)
@@ -21,6 +23,16 @@ def prepare_frame(path):
         255 if min(r, g, b) >= 170 and max(r, g, b)-min(r, g, b) <= 25 else 0
         for r, g, b, _ in image.getdata()
     ])
+    if collar:
+        # male2.mov: the white shirt touches the studio backdrop on the
+        # left. Follow the neck as it moves, bridging to the dark sweater
+        # before the flood fill so the original shirt pixels stay opaque.
+        neck = candidate.crop((65, 108, 144, 109))
+        left = 65 + ImageOps.invert(neck).getbbox()[0]
+        ImageDraw.Draw(candidate).polygon([
+            (left + 2, 108), (left - 6, 112), (left - 11, 122),
+            (left - 11, 140), (125, 140), (125, 119), (119, 108)
+        ], fill=0)
     connected = ImageOps.expand(candidate, border=1, fill=255)
     ImageDraw.floodfill(connected, (0, 0), 128)
     connected = connected.crop((1, 1, image.width+1, image.height+1))
@@ -30,9 +42,11 @@ def prepare_frame(path):
     alpha = alpha.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7))
     if alpha.getextrema() != (0, 255):
         raise ValueError(f"Actor matte must preserve both foreground and transparent background: {path}")
+    if collar and alpha.crop((76, 120, 125, 138)).getextrema() != (255, 255):
+        raise ValueError(f"Transparent gap in male2 shirt: {path}")
     image.putalpha(alpha)
     metadata = PngInfo()
-    metadata.add_text("eurotalk_actor_matte", MATTE_VERSION)
+    metadata.add_text("eurotalk_actor_matte", version)
     image.save(path, pnginfo=metadata)
     return True
 
