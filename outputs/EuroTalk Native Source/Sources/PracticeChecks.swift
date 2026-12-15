@@ -62,6 +62,27 @@ extension Delegate {
         course.selectPractice(2,play:false)
         try require(course.globeCue?.last == course.globeCues["cy3"]?.last,"Second revolution")
         course.show("TForm_Menu")
+        course.show("TForm_TimePractice")
+        let small = course.root.find("DIBI_LittleHand")!, big = course.root.find("DIBI_BigHand")!
+        try require(!small.visible && !big.visible && course.timePracticeFlashPhase == 1,"Initial hands")
+        course.activate(course.root.find("DIBBS_Hour1")!)
+        try require(small.visible && !big.visible && course.timePracticeFlashPhase == 2,"Only hour hand")
+        try course.exportSnapshot(to:folder.appendingPathComponent("Time-hour.png").path)
+        course.activate(course.root.find("DIBBS_Min40")!)
+        RunLoop.current.run(until:Date().addingTimeInterval(0.13))
+        try require(big.visible && course.timePracticeFlashPhase == 0 && (61..<100).contains(course.practiceClockMinutes),"Moving minute hand")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.36))
+        try require(course.practiceClockMinutes == 100,"Reached 1:40")
+        try course.exportSnapshot(to:folder.appendingPathComponent("Time-minute.png").path)
+        course.activate(course.root.find("DIBBS_Min0")!)
+        course.activate(course.root.find("DIBBS_Hour2")!)
+        RunLoop.current.run(until:Date().addingTimeInterval(0.46))
+        try require(!big.visible && course.practiceClockMinutes == 120 && course.timePracticeFlashPhase == 0,"Cancelled movement and completed tutorial")
+        course.show("TForm_TimePractice")
+        course.activate(course.root.find("DIBButton_Seq")!)
+        try require(course.timePracticeFlashPhase == 0 && course.root.find("DIBI_BigHand")?.visible == true,"Sequence ends clock tutorial")
+        course.stopPracticeAudio()
+        print("Practice clock passed hour, minute, interruption and sequence checks.")
         print("Practice scroll passed for Words, Phrases and Countries.")
     }
     func runPracticeChecks(folder: URL) throws {
@@ -92,6 +113,9 @@ extension Delegate {
                     let m = times[index*2]
                     try require(course.root.find("DIBBS_Min\(m)")?.visible == true,"Time minute choice")
                     try require(course.practiceHour == index/3+1,"Time hour")
+                    let total = (index/3+1)*60 + m
+                    try require(course.root.find("DIBI_LittleHand")?.number("PracticeRotation") == Double((total/2)%360) &&
+                                course.root.find("DIBI_BigHand")?.number("PracticeRotation") == Double((total*6)%360),"Clock angles")
                 }
             }
             try course.exportSnapshot(to:folder.appendingPathComponent("\(name)-last.png").path)

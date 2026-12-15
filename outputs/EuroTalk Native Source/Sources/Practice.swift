@@ -133,7 +133,7 @@ extension CourseView {
         practiceScrollDirection = 0
         practiceScrollSerial += 1
     }
-    func selectPractice(_ index: Int, play: Bool = true, animateGlobe: Bool = true) {
+    func selectPractice(_ index: Int, play: Bool = true, animateGlobe: Bool = true, animateClock: Bool = false) {
         guard practiceOrder.indices.contains(index) else { return }
         practiceMotionSerial += 1; practiceShift = 0
         let previousIndex = practiceIndex
@@ -196,10 +196,8 @@ extension CourseView {
         if section == "Time", let times = practiceTables["time"] {
             if let pair = stride(from:1,to:times.count,by:2).first(where:{ times[$0] == id }) {
                 setPracticeHour(pair/6+1)
-                let minutes = times[pair-1]
-                for (name,angle) in [("DIBI_LittleHand",Double(practiceHour*30)+Double(minutes)/2),("DIBI_BigHand",Double(minutes*6))] {
-                    root.find(name)?.properties["Visible"] = true; root.find(name)?.properties["PracticeRotation"] = angle
-                }
+                setTimePracticeFlash(phase:0)
+                setTimePracticeClock(hour:practiceHour,minutes:times[pair-1],animated:animateClock)
             }
         }
         needsDisplay = true
@@ -249,13 +247,37 @@ extension CourseView {
         for m in stride(from:0,to:60,by:5) { root.find("DIBBS_Min\(m)")?.properties["Visible"] = minutes.contains(m) }
         needsDisplay = true
     }
-    func setTimePracticeClock(hour: Int, minutes: Int) {
-        for (name, angle) in [("DIBI_LittleHand", Double(hour * 30) + Double(minutes) / 2),
-                              ("DIBI_BigHand", Double(minutes * 6))] {
-            root.find(name)?.properties["Visible"] = true
-            root.find(name)?.properties["PracticeRotation"] = angle
+    // 005198b4 uses whole degrees and centres both sprites at (511,434).
+    func positionPracticeHands(_ total: Int) {
+        practiceClockMinutes = total
+        for (name,angle) in [("DIBI_LittleHand",total/2 % 360),("DIBI_BigHand",total*6 % 360)] {
+            guard let hand = root.find(name) else { continue }
+            hand.properties["Left"] = 511 - Int(hand.number("Width"))/2
+            hand.properties["Top"] = 434 - Int(hand.number("Height"))/2
+            hand.properties["PracticeRotation"] = Double(angle)
         }
         needsDisplay = true
+    }
+    func setTimePracticeClock(hour: Int, minutes: Int, animated: Bool = false, hourOnly: Bool = false) {
+        practiceClockSerial += 1
+        let serial = practiceClockSerial
+        let from = practiceClockMinutes, target = hour*60 + minutes
+        root.find("DIBI_LittleHand")?.properties["Visible"] = true
+        root.find("DIBI_BigHand")?.properties["Visible"] = !hourOnly
+        // 00519784 cancels any current movement and allows 10 ms per minute.
+        guard animated, from != target else { positionPracticeHands(target); return }
+        let start = ProcessInfo.processInfo.systemUptime
+        func tick() {
+            guard practiceClockSerial == serial, screen == "TForm_TimePractice" else { return }
+            let elapsed = ProcessInfo.processInfo.systemUptime - start
+            let distance = min(abs(target-from),Int(elapsed*100))
+            let value = from + (target > from ? distance : -distance)
+            positionPracticeHands(value)
+            if value != target {
+                DispatchQueue.main.asyncAfter(deadline:.now()+0.01) { tick() }
+            }
+        }
+        tick()
     }
     func setTimePracticeFlash(phase: Int) {
         timePracticeFlashPhase = phase
@@ -316,10 +338,10 @@ extension CourseView {
             stopPracticeAudio(); selectPractice((section == "Shopping" ? practiceStart : 0)+Int(node.number("Tag"))-1); return true
         }
         if event == "DIBBS_HourClick" {
-            stopPracticeAudio(); let h = Int(node.number("Tag")); setPracticeHour(h); setTimePracticeClock(hour:h,minutes:0)
+            stopPracticeAudio(); let h = Int(node.number("Tag")); setPracticeHour(h); setTimePracticeClock(hour:h,minutes:0,hourOnly:true)
             // 00519718 turns off the flashing blue hour arrows and starts
             // Timer_Flash on the red minute pair.
-            setTimePracticeFlash(phase:2)
+            if timePracticeFlashPhase == 1 { setTimePracticeFlash(phase:2) }
             // The original Hour handler only moves the hands and reveals the
             // three minute choices; it does not select or speak a word until
             // DIBBS_MinClick is used.
@@ -330,7 +352,7 @@ extension CourseView {
             let m = Int(node.number("Tag"))
             if let p = stride(from:(practiceHour-1)*6,to:practiceHour*6,by:2).first(where:{times[$0]==m}), let i = practiceOrder.firstIndex(of:times[p+1]) {
                 // 00519784 disables Timer_Flash after accepting a minute.
-                setTimePracticeFlash(phase:0); selectPractice(i)
+                selectPractice(i,animateClock:true)
             }
             return true
         }

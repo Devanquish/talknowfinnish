@@ -172,6 +172,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var practiceMotionSerial = 0
     var practiceShift: CGFloat = 0
     var practiceHour = 1
+    var practiceClockMinutes = 0
+    var practiceClockSerial = 0
     var timePracticeFlashPhase = 0
     var timePracticeFlashVisible = true
     var timePracticeFlashNext = 0.0
@@ -368,6 +370,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         // EtStateList1Stop.  Leaving mid-round therefore updates Records and
         // Award too; finalization may write the same value again harmlessly.
         if isNativeGame && name != screen { recordGameResult() }
+        practiceClockSerial += 1; practiceClockMinutes = 0
         endPracticeScroll(); practiceMotionSerial += 1; practiceShift = 0
         endLanguageScroll()
         languageMotionSerial += 1
