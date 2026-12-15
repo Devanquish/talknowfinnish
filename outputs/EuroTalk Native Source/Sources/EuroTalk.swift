@@ -1881,14 +1881,34 @@ final class Delegate: NSObject, NSApplicationDelegate {
                           let png = rep.representation(using:.png,properties:[:]) else { throw NSError(domain:"PrintCheck",code:1) }
                     try png.write(to:folder.appendingPathComponent(name))
                 }
-                if let catalog = course.safePrintCatalog()["Food"],
-                   let lists = (course.forms["TForm_Print"] ?? course.forms["TForm_FoodPrint"])?["imageLists"] as? [String:Any],
-                   let raw = lists["DIBVIL_General"] as? [Any] {
-                    let page = EuroTalkStudyPrintView(resources:resources,layout:raw.compactMap { $0 as? [String:Any] },catalog:catalog,section:"Food")
-                    page.localize = { self.course.localizedSourceImage($0,fallback:$1) }
-                    try capturePrint(page,"english-food-print.png")
-                    try capturePrint(page,"english-food-last.png",page:page.pageCount-1)
-                } else { throw NSError(domain:"PrintCheck",code:2) }
+                guard let lists = (course.forms["TForm_Print"] ?? course.forms["TForm_FoodPrint"])?["imageLists"] as? [String:Any],
+                      let raw = lists["DIBVIL_General"] as? [Any] else { throw NSError(domain:"PrintCheck",code:2) }
+                let catalogs = course.safePrintCatalog()
+                var pages = 0, entries = 0
+                for topic in course.sections.dropLast() {
+                    guard let catalog = catalogs[topic] else { throw NSError(domain:"PrintCheck",code:3) }
+                    let view = EuroTalkStudyPrintView(resources:resources,layout:raw.compactMap { $0 as? [String:Any] },catalog:catalog,section:topic)
+                    var rendered = [String]()
+                    view.localize = { asset, image in
+                        if let file = asset["file"] as? String { rendered.append(file) }
+                        return self.course.localizedSourceImage(asset,fallback:image)
+                    }
+                    for page in 0..<view.pageCount {
+                        rendered.removeAll()
+                        let name = topic == "Food" && page == 0 ? "english-food-print.png" :
+                            topic == "Food" && page == view.pageCount-1 ? "english-food-last.png" :
+                            "english-\(topic)-\(page+1).png"
+                        try capturePrint(view,name,page:page)
+                        let slice = view.items.dropFirst(page*10).prefix(10)
+                        let expected = slice.flatMap { item in ["picture","target","source"].compactMap { (item[$0] as? [String:Any])?["file"] as? String } }
+                        let files = Set(expected)
+                        try require(expected.count == slice.count*3 && rendered.filter { files.contains($0) } == expected,"Printed artwork "+name)
+                        pages += 1
+                        entries += slice.count
+                    }
+                }
+                try require(pages == 31 && entries == 274,"All English dictionary pages")
+                print("Rendered 31 dictionary pages with all 274 picture and label triples.")
                 let learner = LearnerProfile(id:"print-check",name:"Print check",createdAt:Date(),lastUsed:Date(),sessions:1,bestScores:["TForm_FoodEasy":950])
                 let certificate = EuroTalkCertificateView(resources:resources,assets:course.awardResources(),learner:learner,medal:"bronze")
                 certificate.localize = { self.course.localizedSourceImage($0,fallback:$1) }

@@ -66,13 +66,14 @@ final class EuroTalkStudyPrintView: NSView {
             // Build the actual page from its independent original components.
             if layout.indices.contains(1) { draw(layout[1],NSRect(x:0,y:0,width:1107,height:139)) }
             if layout.indices.contains(2) { draw(layout[2],NSRect(x:0,y:1506,width:1107,height:64)) }
-            draw(icon,NSRect(x:39,y:32,width:57,height:57))
+            draw(icon,NSRect(x:39,y:32,width:56,height:57))
             if layout.indices.contains(6) { draw(layout[6],NSRect(x:482,y:28,width:143,height:47)) }
             for cell in 0..<10 {
                 let itemIndex=page*10+cell
                 guard items.indices.contains(itemIndex) else { break }
                 let item=items[itemIndex]
-                let x=CGFloat(cell%2)*489, y=CGFloat(cell/2)*276
+                // 004f7946 advances Top five times per column, then resets Top.
+                let x=CGFloat(cell/5)*489, y=CGFloat(cell%5)*276
                 if layout.indices.contains(3) { draw(layout[3],NSRect(x:81+x,y:282+y,width:470,height:91)) }
                 if let picture=item["picture"] as? [String:Any] {
                     draw(picture,pictureRect.offsetBy(dx:x,dy:y),fit:true)
@@ -85,7 +86,9 @@ final class EuroTalkStudyPrintView: NSView {
             }
             let number=String(page+1)
             let font=NSFont(name:"Arial-BoldMT",size:29*scale) ?? NSFont.boldSystemFont(ofSize:29*scale)
-            number.draw(in:NSRect(x:540*scale,y:pageRect.minY+1526*scale,width:31*scale,height:29*scale),withAttributes:[.font:font,.foregroundColor:NSColor.black])
+            let bounds = NSRect(x:540*scale,y:pageRect.minY+1526*scale,width:31*scale,height:29*scale)
+            let label = NSAttributedString(string:number,attributes:[.font:font,.foregroundColor:NSColor.black])
+            label.draw(at:NSPoint(x:bounds.midX-label.size().width/2,y:bounds.midY-label.size().height/2))
         }
     }
 }
