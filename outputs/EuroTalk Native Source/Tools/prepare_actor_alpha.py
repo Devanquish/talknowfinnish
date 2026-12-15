@@ -14,13 +14,15 @@ MATTE_VERSION = "boundary-neutral-170-close7-v2"
 def prepare_frame(path):
     with Image.open(path) as original:
         collar = path.parent.name == "m2" and original.size == (240, 284)
-        version = MATTE_VERSION + ("-collar-v3" if collar else "")
+        presenter = path.parent.name in ("m2", "f2")
+        version = MATTE_VERSION + ("-pc-v4" if presenter else "")
         if original.info.get("eurotalk_actor_matte") == version:
             return False
         image = original.convert("RGBA")
     candidate = Image.new("L", image.size)
+    # WMV chroma blocks tint the bright studio backdrop near hair.
     candidate.putdata([
-        255 if min(r, g, b) >= 170 and max(r, g, b)-min(r, g, b) <= 25 else 0
+        255 if min(r, g, b) >= 170 and max(r, g, b)-min(r, g, b) <= (44 if presenter and min(r, g, b) >= 205 else 25) else 0
         for r, g, b, _ in image.getdata()
     ])
     if collar:

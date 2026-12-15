@@ -1,4 +1,4 @@
-"""Decode original Sorenson movies losslessly; preserve native 25 fps.
+"""Decode original course movies; preserve native 25 fps.
 Cue timecodes use 30 units/sec, verified in recovered tc2frames SuperTalk.
 """
 from pathlib import Path
@@ -8,15 +8,26 @@ manifest={}
 def tc(s):
  h,m,s,f=map(int,s.split(':'));return h*3600+m*60+s+f/30
 for voice,folder,name in [('m1','videom/male1','male'),('m2','videom/male2','male'),('f1','videof/female1','female'),('f2','videof/female2','female')]:
- src=data/folder/(name+'.mov')
- probe=subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_name','-of','default=nw=1',str(src)],capture_output=True,text=True)
- if probe.returncode!=0:src=data/folder/(name+'.avi')
+ # The longer Windows movies have separate PC timecodes for both presenters.
+ pc = data/folder/('PC'+name.title()+'.txt')
+ timing = pc if pc.exists() else data/folder/(name+'.txt')
+ src = data/folder/(name.title()+'.wmv' if pc.exists() else name+'.mov')
+ if not src.exists(): src=data/folder/(name+'.avi')
  dest=out/voice;dest.mkdir(exist_ok=True)
  subprocess.run(['ffmpeg','-y','-v','error','-i',str(src),'-vf','fps=25','-fps_mode','cfr','-start_number','0',str(dest/'%04d.png')],check=True)
+ # The PC encoders appended a black frame. Clamp playback to the
+ # last visible frame while keeping the original cue endpoints.
+ if pc.exists():
+  from PIL import Image
+  last = sorted(dest.glob("[0-9][0-9][0-9][0-9].png"))[-1]
+  with Image.open(last) as frame:
+   black = all(high < 10 for _, high in frame.convert("RGB").getextrema())
+  if black:
+   last.unlink()
  cues={}
- for line in (data/folder/(name+'.txt')).read_text().splitlines():
+ for line in timing.read_text().splitlines():
   kind,start,end=line.split('|');cues[kind]=[tc(start),tc(end)]
- manifest[voice]={'fps':25,'count':len(list(dest.glob('*.png'))),'cues':cues,'sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest()}
+ manifest[voice]={'movie':src.name,'timing':timing.name,'fps':25,'count':len(list(dest.glob('*.png'))),'cues':cues,'sourceSHA256':hashlib.sha256(src.read_bytes()).hexdigest()}
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
 frank_source=data/'interface/body/easy/frank.avi'
 frank_dest=out/'frank';frank_dest.mkdir(exist_ok=True)
