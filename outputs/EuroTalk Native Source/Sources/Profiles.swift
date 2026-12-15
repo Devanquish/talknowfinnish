@@ -81,28 +81,31 @@ struct LearnerProfile: Codable {
 
 extension CourseView {
     func configureMenuProgressLights() {
-        // FUN_0050da54 walks nine topics × five result types. The native
-        // matrix currently has authoritative entries for Easy (2) and Hard
-        // (3); keep the other original lamps off until their corresponding
-        // Practice/Speak/Quiz result is recorded.
-        let topics = ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"]
-        for (topicIndex, topic) in topics.enumerated() {
-   let easySection = topic
-            let easyKey = ["Words","Phrases"].contains(topic) ? "TForm_WordsEasy-\(easySection)" : "TForm_\(topic)Easy"
-            let hardKey = ["Words","Phrases"].contains(topic) ? "TForm_WordsHard-\(easySection)" : "TForm_\(topic)Hard"
-            for type in 0..<5 {
-                root.find("DIBIS_Light\(topicIndex * 5 + type + 1)")?.properties["Visible"] = false
+        // 0050de54 groups the lights by topic. 0050da54 reads columns
+        // 0...4 only. Quiz results are stored separately in columns 5 and 6.
+        let scores = currentLearner?.bestScores ?? [:]
+        for (row, topic) in sections.dropLast().enumerated() {
+            let shared = topic == "Words" || topic == "Phrases"
+            let keys = [
+                "TForm_\(topic)Practice", "TForm_Speak-\(topic)",
+                shared ? "TForm_WordsEasy-\(topic)" : "TForm_\(topic)Easy",
+                shared ? "TForm_WordsHard-\(topic)" : "TForm_\(topic)Hard",
+                "TForm_Print-\(topic)"
+            ]
+            for (column,key) in keys.enumerated() {
+                root.find("DIBIS_Light\(row*5+column+1)")?.properties["Visible"] = (scores[key] ?? -1) >= 0
             }
-   let practiceKey = "TForm_\(topic)Practice"
-   let speakKey = "TForm_Speak-\(topic)"
-   let quizCategory = Self.quizTopics.firstIndex(of: topic)
-   let quizCompleted = quizCategory.map { currentLearner?.bestScores["TForm_QuizEasy-\($0)"] != nil || currentLearner?.bestScores["TForm_QuizHard-\($0)"] != nil } ?? false
-   root.find("DIBIS_Light\(topicIndex * 5 + 1)")?.properties["Visible"] = currentLearner?.bestScores[practiceKey] != nil
-   root.find("DIBIS_Light\(topicIndex * 5 + 2)")?.properties["Visible"] = currentLearner?.bestScores[speakKey] != nil
-   root.find("DIBIS_Light\(topicIndex * 5 + 3)")?.properties["Visible"] = currentLearner?.bestScores[easyKey] != nil
-   root.find("DIBIS_Light\(topicIndex * 5 + 4)")?.properties["Visible"] = currentLearner?.bestScores[hardKey] != nil
-   root.find("DIBIS_Light\(topicIndex * 5 + 5)")?.properties["Visible"] = quizCompleted
         }
+    }
+
+    // 004f7abc writes a zero in column 4 after the print job completes.
+    func finishStudyPrint(success: Bool, topic: String, learnerID: String?) {
+        guard success, let learnerID, sections.dropLast().contains(topic),
+              let index = learnerProfiles.firstIndex(where: { $0.id == learnerID }) else { return }
+        let key = "TForm_Print-"+topic
+        guard learnerProfiles[index].bestScores[key] != 0 else { return }
+        learnerProfiles[index].bestScores[key] = 0
+        saveLearnerProfiles()
     }
 
     // The original Quit handlers write participation only after selection.

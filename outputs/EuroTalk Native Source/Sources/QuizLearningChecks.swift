@@ -56,11 +56,22 @@ extension CourseView {
         }
         learnerProfiles[0].bestScores = ["TForm_QuizEasy-4": 1, "TForm_QuizHard-5": 1]
         show("TForm_Menu")
-        try require(root.find("DIBIS_Light20")?.visible == false,
-                    "Body quiz must not mark Phrases complete")
-        try require(root.find("DIBIS_Light25")?.visible == true && root.find("DIBIS_Light30")?.visible == true,
-                    "Body and Numbers quiz results must light their own menu rows")
+        let topics = ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"]
+        for (row,topic) in topics.enumerated() {
+            let light = "DIBIS_Light"+String(row*5+5)
+            try require(root.find(light)?.visible == false,"Quiz cannot mark a print job")
+            finishStudyPrint(success:false,topic:topic,learnerID:currentProfileID)
+            try require(currentLearner?.bestScores["TForm_Print-"+topic] == nil,"Cancelled print")
+            finishStudyPrint(success:true,topic:topic,learnerID:currentProfileID)
+            configureMenuProgressLights()
+            try require(root.find(light)?.visible == true,"Print indicator "+topic)
+        }
+        let saved = try LearnerStore.load(learnerStoreURL)
+        try require(saved.first?.total == 2 && saved.first?.bestScores.count == 11,"Print marks persist without adding points")
+        for lamp in 1...45 {
+            try require(root.find("DIBIS_Light"+String(lamp))?.visible == (lamp%5 == 0),"Only print lights should be on")
+        }
         print("Quiz learning checks passed: weighted draws, first attempts, category isolation, bounds, persisted weights and fresh round pools.")
-        print("Quiz menu mapping checks passed: Body and Numbers indicators, no Phrases quiz.")
+        print("All 45 lamps passed simulated print completion, cancellation and quiz isolation checks.")
     }
 }

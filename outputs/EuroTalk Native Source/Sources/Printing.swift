@@ -180,7 +180,8 @@ extension CourseView {
         info.leftMargin=0;info.rightMargin=0;info.topMargin=0;info.bottomMargin=0
         let operation=NSPrintOperation(view:page,printInfo:info)
         operation.showsPrintPanel=true
-        operation.run()
+        let topic = section, learnerID = currentProfileID
+        finishStudyPrint(success:operation.run(),topic:topic,learnerID:learnerID)
     }
     func safePrintCatalog() -> [String:[String:Any]] {
         guard let bytes=try? Data(contentsOf:resources.appendingPathComponent("print.json")),
