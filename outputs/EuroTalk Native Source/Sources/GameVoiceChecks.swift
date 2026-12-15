@@ -58,3 +58,47 @@ extension CourseView {
         print("Game voice checks passed: \(checked) real repeat/speaker actions and 18 score announcements select the expected original recording without changing answers or scores.")
     }
 }
+
+extension CourseView {
+    func runReactionChecks() throws {
+        func check(_ ok: Bool, _ info: String) throws {
+            if !ok { throw NSError(domain:"Reaction", code:1, userInfo:[NSLocalizedDescriptionKey:info]) }
+        }
+        defer { stopCourseAudio() }
+        gameTesting = false
+        var samples = 0, longerMovies = 0
+        for voice in ["m", "f"] {
+            guard let actor = actors[voice], actor === actors[voice + "2"] else {
+                throw NSError(domain:"Presenter", code:2)
+            }
+            for mode in ["Yes", "No"] {
+                guard let cue = actor.cues[mode], cue.count == 2 else { throw NSError(domain:"Cue",code:3) }
+                for n in 1...4 {
+                    let file = voice + mode.lowercased() + String(n) + ".aif"
+                    var completed: Double?
+                    gameAudio([file]) { completed = ProcessInfo.processInfo.systemUptime }
+                    guard let player = audio else { throw NSError(domain:file,code:4) }
+                    try check(player.url?.lastPathComponent == file && actor.mode == mode, file)
+                    let start = actor.began
+                    let duration = max(cue[1] - cue[0],player.duration)
+                    if duration > player.duration { longerMovies += 1 }
+                    var previous = -1
+                    while completed == nil && ProcessInfo.processInfo.systemUptime < start + duration + 2 {
+                        let time = ProcessInfo.processInfo.systemUptime - start
+                        let expected = min(actor.count-1, Int(min(cue[1],cue[0]+time)*25))
+                        let index = actor.currentFrameIndex
+                        try check(actor.mode == mode && index >= previous && abs(index-expected) <= 1 &&
+                                  actor.image() != nil, "Frame \(index) at \(time) in \(file)")
+                        previous = index
+                        samples += 1
+                        RunLoop.current.run(until: Date().addingTimeInterval(0.02))
+                    }
+                    let elapsed = (completed ?? start) - start
+                    try check(completed != nil && elapsed >= duration - 0.045 && actor.mode == "Idle" &&
+                              speakingVoice == nil, "\(file) ended after \(elapsed), expected \(duration)")
+                }
+            }
+        }
+        print("16 reactions, \(samples) frame samples, \(longerMovies) movies longer than audio")
+    }
+}

@@ -1609,6 +1609,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runLearnLabelChecks()
                 fflush(stdout); exit(0)
             }
+            if args.contains("--reaction-test") {
+                try course.runReactionChecks()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--game-voice-test") {
                 try course.runGameVoiceChecks()
                 fflush(stdout); exit(0)
