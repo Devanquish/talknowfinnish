@@ -258,6 +258,16 @@ extension CourseView {
         }
         needsDisplay = true
     }
+    // TForm_Screen creates the animation timer with 0x14 ms (004e79c4).
+    static let practiceTickMilliseconds = 20
+
+    // 004a6cdc measures elapsed milliseconds. 004a72d7 divides the signed
+    // displacement before adding the start, truncating towards zero.
+    static func clockMinute(from: Int, to: Int, elapsedMS: Int) -> Int {
+        let duration = abs(to-from)*10
+        guard elapsedMS < duration else { return to }
+        return from + (to-from)*max(0,elapsedMS)/duration
+    }
     func setTimePracticeClock(hour: Int, minutes: Int, animated: Bool = false, hourOnly: Bool = false) {
         practiceClockSerial += 1
         let serial = practiceClockSerial
@@ -266,15 +276,17 @@ extension CourseView {
         root.find("DIBI_BigHand")?.properties["Visible"] = !hourOnly
         // 00519784 cancels any current movement and allows 10 ms per minute.
         guard animated, from != target else { positionPracticeHands(target); return }
-        let start = ProcessInfo.processInfo.systemUptime
+        let start = DispatchTime.now()
+        let interval = Self.practiceTickMilliseconds
         func tick() {
             guard practiceClockSerial == serial, screen == "TForm_TimePractice" else { return }
-            let elapsed = ProcessInfo.processInfo.systemUptime - start
-            let distance = min(abs(target-from),Int(elapsed*100))
-            let value = from + (target > from ? distance : -distance)
-            positionPracticeHands(value)
+            let elapsed = Int((DispatchTime.now().uptimeNanoseconds-start.uptimeNanoseconds)/1_000_000)
+            let value = Self.clockMinute(from:from,to:target,elapsedMS:elapsed)
+            if value != practiceClockMinutes { positionPracticeHands(value) }
             if value != target {
-                DispatchQueue.main.asyncAfter(deadline:.now()+0.01) { tick() }
+                // Keep ticks anchored to the start, skipping any missed frames.
+                let next = (elapsed/interval+1)*interval
+                DispatchQueue.main.asyncAfter(deadline:start + .milliseconds(next)) { tick() }
             }
         }
         tick()

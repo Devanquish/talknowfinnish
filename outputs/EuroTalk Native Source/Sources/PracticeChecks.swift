@@ -62,6 +62,24 @@ extension Delegate {
         course.selectPractice(2,play:false)
         try require(course.globeCue?.last == course.globeCues["cy3"]?.last,"Second revolution")
         course.show("TForm_Menu")
+        guard let times = course.practiceTables["time"] else { throw NSError(domain:"PracticeClock",code:1) }
+        try require(CourseView.practiceTickMilliseconds == 20,"Recovered clock timer")
+        var samples = 0
+        for hour in 1...12 {
+            let choices = (0..<3).map { hour*60 + times[(hour-1)*6 + $0*2] }
+            for start in choices {
+                for end in choices {
+                    for ms in stride(from:0,through:abs(end-start)*10+20,by:20) {
+                        let expected = start + (end-start).signum()*min(ms/10,abs(end-start))
+                        try require(CourseView.clockMinute(from:start,to:end,elapsedMS:ms) == expected,"Clock step")
+                        samples += 1
+                    }
+                }
+            }
+        }
+        try require(CourseView.clockMinute(from:100,to:60,elapsedMS:39) == 97 &&
+                    CourseView.clockMinute(from:60,to:100,elapsedMS:39) == 63,"Late tick rounding")
+        print("Clock interpolation passed \(samples) samples in 108 transitions.")
         course.show("TForm_TimePractice")
         let small = course.root.find("DIBI_LittleHand")!, big = course.root.find("DIBI_BigHand")!
         try require(!small.visible && !big.visible && course.timePracticeFlashPhase == 1,"Initial hands")
