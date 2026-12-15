@@ -184,11 +184,13 @@ extension CourseView {
     private func exportTracks() throws -> [(section:String,id:Int,source:URL,label:ExportLabel)] {
         var titles = exportText("srcPhrases")
         var albums = exportText("srcCategories")
-        // Correct two Russian spelling errors. These three extra
+        // Correct localized metadata before adding the three extra
         // tracks have artwork but no entry in the original text catalog.
         if selectedSourceLanguage == 7 {
             albums["co"] = "Цвета"; albums["sh"] = "Покупки"
-            // The four source bitmaps have the correct spelling, unlike srcPhrases.txt.
+            // Both the disc bitmap and the text catalog miss the second ц.
+            titles["fd37"] = "пицца"
+            // The following four source bitmaps have the correct spelling, unlike srcPhrases.txt.
             titles["fw11"] = "Здравствуйте"
             titles["nu5"] = "пять"
             titles["use12"] = "Где я могу взять машину напрокат?"
@@ -274,7 +276,7 @@ extension CourseView {
         guard try exportTracks().first?.label.title == "Yes" else { throw NSError(domain:"EuroTalk.ExportCheck",code:6) }
         selectedSourceLanguage = 7
         let tracks = try exportTracks()
-        let corrected = ["mfw11.aif":"Здравствуйте","mnu5.aif":"пять",
+        let corrected = ["mfd37.aif":"пицца","mfw11.aif":"Здравствуйте","mnu5.aif":"пять",
                          "muse12.aif":"Где я могу взять машину напрокат?","mt34.aif":"половина третьего"]
         for (file,title) in corrected {
             guard tracks.first(where: { $0.source.lastPathComponent == file })?.label.title == title else {
