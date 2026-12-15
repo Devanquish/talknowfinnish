@@ -10,7 +10,11 @@ extension CourseView {
             guard let player = audio else { throw NSError(domain:"NarrationCheck",code:2) }
             player.stop()
             audioPlayerDidFinishPlaying(player,successfully:true)
-            RunLoop.current.run(until:Date().addingTimeInterval(0.08))
+            let deadline = Date().addingTimeInterval(2)
+            while audioCompletion != nil && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+            }
+            try require(audioCompletion == nil,"Completion handler did not run")
         }
         coursePreferences.removeObject(forKey:"IntroNarrationPlayed")
         coursePreferences.removeObject(forKey:"MenuIntroNarrationPlayedV2")
@@ -36,6 +40,37 @@ extension CourseView {
         show("TForm_Menu"); playIntroNarrationIfNeeded()
         try require(audio?.url?.lastPathComponent == "7help3.mp3","Legacy welcome flag does not suppress menu explanation")
         stopCourseAudio()
-        print("Narration checks passed: correct screen recordings, interruption, completion, duplicate callbacks, legacy preference and one-time menu explanation.")
+        coursePreferences.set(true,forKey:"MenuIntroNarrationPlayedV2")
+        show("TForm_NewUser")
+        guard let help = root.find("DIBBS_Help") else { throw NSError(domain:"MissingHelp",code:3) }
+        activate(help)
+        let opened = helpPanel != nil && audio?.url?.lastPathComponent == "7help2.mp3"
+        closeOriginalHelp()
+        try require(opened && screen == "TForm_ChooseName" && menuExplanationRequested,"Help 35 requests menu explanation")
+        show("TForm_Menu")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.1))
+        try require(audio?.url?.lastPathComponent == "7help3.mp3" && !menuExplanationRequested,"Requested menu explanation plays once")
+        try completeRecording()
+        show("TForm_Menu")
+        RunLoop.current.run(until:Date().addingTimeInterval(0.1))
+        try require(audio == nil,"Help request consumed")
+        for (form,key,file) in [("TForm_StartNew","IntroNarrationPlayed","7help1.mp3"),
+                                ("TForm_Menu","MenuIntroNarrationPlayedV2","7help3.mp3")] {
+            coursePreferences.removeObject(forKey:key)
+            show(form)
+            let startDeadline = Date().addingTimeInterval(2)
+            while audio?.isPlaying != true && Date() < startDeadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+            }
+            guard let player = audio, player.url?.lastPathComponent == file, player.isPlaying else {
+                throw NSError(domain:file,code:4)
+            }
+            let deadline = Date().addingTimeInterval(player.duration + 3)
+            while !coursePreferences.bool(forKey:key) && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.05))
+            }
+            try require(!player.isPlaying && coursePreferences.bool(forKey:key),"Natural completion of "+file)
+        }
+        print("Narration checks passed: natural welcome and menu completion, help 35 replay, correct screen recordings, interruption, completion, duplicate callbacks, legacy preference and one-time menu explanation.")
     }
 }

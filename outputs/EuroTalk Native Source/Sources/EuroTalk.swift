@@ -185,6 +185,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var practiceCaptureGeneration = 0
     var practiceRecordStarted = 0.0
     var helpPanel: NSPanel?
+    var menuExplanationRequested = false
     var afterHelpClosed: (() -> Void)?
     var gameFinaleFinished = false
     var easyVoice = "m"
@@ -473,7 +474,11 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         needsDisplay = true
         onScreenChanged?(name)
         if ["TForm_Start","TForm_StartNew","TForm_Menu"].contains(name) {
-            DispatchQueue.main.async { [weak self] in self?.playIntroNarrationIfNeeded() }
+            let generation = audioGeneration
+            DispatchQueue.main.async { [weak self] in
+                guard let self, self.screen == name, self.audioGeneration == generation else { return }
+                self.playIntroNarrationIfNeeded()
+            }
         }
     }
     override func updateTrackingAreas() {
@@ -836,11 +841,15 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             recording = "7help3.mp3"; preference = "MenuIntroNarrationPlayedV2"
         default: return
         }
-        guard !coursePreferences.bool(forKey:preference), audioCompletion == nil, audio?.isPlaying != true,
+        // 00507f7c sets +CB8 after sheet 35. Menu FormCreate consumes it
+        // independently of the automatic first-launch welcome.
+        let requested = screen == "TForm_Menu" && menuExplanationRequested
+        guard requested || !coursePreferences.bool(forKey:preference), audioCompletion == nil, audio?.isPlaying != true,
               let recordingURL = sourceInstructionAudio(recording),
               FileManager.default.fileExists(atPath:recordingURL.path) else { return }
         stopCourseAudio()
         let generation = audioGeneration
+        if requested { menuExplanationRequested = false }
         audioQueue = [recording]
         audioCompletion = { [weak self] in
             guard let self, self.audioGeneration == generation else { return }
@@ -1045,8 +1054,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             // and continues into the original learner-name route after it is
             // dismissed.
             playStandaloneAudio("7help2.mp3")
-            afterHelpClosed = { [weak self] in self?.show("TForm_ChooseName") }
             showHelp(page:35)
+            if helpPanel != nil {
+                afterHelpClosed = { [weak self] in
+                    self?.menuExplanationRequested = true
+                    self?.show("TForm_ChooseName")
+                }
+            }
             return
         }
         if screen == "TForm_iPod", event == "DIBBS_CancelClick" { requestAudioExportCancellation(); return }
@@ -1690,7 +1704,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
             }
             if args.contains("--narration-test") {
                 try course.runNarrationChecks()
-                NSApp.terminate(nil); return
+                fflush(stdout); exit(0)
             }
             if let i = args.firstIndex(of:"--game-layout-test"), args.count > i+1 {
                 let folder = URL(fileURLWithPath:args[i+1])
@@ -2192,5 +2206,8 @@ final class Delegate: NSObject, NSApplicationDelegate {
         print("Native checks passed: food practice, both ten-question games, scoring, \(checkedFrames) actor frames.")
     }
     @objc func selectScreen(_ sender: NSMenuItem) { if let name = sender.representedObject as? String { course.show(name) } }
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        // The narration check closes its help panel before the main window is shown.
+        !CommandLine.arguments.contains("--narration-test")
+    }
 }
