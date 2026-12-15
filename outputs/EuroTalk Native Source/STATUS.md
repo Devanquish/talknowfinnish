@@ -122,7 +122,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 
 ## 0.6 continuation — saved adaptation and portable audio
 - Adaptive question weights are now saved per learner and section alongside records. A word answered incorrectly remains more likely to recur after the app is relaunched; a repeatedly correct word becomes less frequent. This replaces the earlier session-only implementation.
-- Restored the original later-version StartNew/iPod route. On macOS its MP3/iTunes choices use native AVFoundation to export the supplied original Finnish recordings as M4A to `Music/EuroTalk Finnish Audio`; the iTunes route also reveals that folder in Finder for adding it to the Music library. No Windows converter, external command, or emulator is used.
+- StartNew/iPod exports MP3 tracks under `Music/EuroTalk/Talk Now! Finnish - <topic>/<card>.mp3`. The Music/iTunes action writes numbered M4A files under `Music/EuroTalk Finnish Audio`. Both reveal the destination in Finder.
 - Source typechecking and packaging succeeded. The current `EuroTalk Finnish Native Preview 0.6.dmg` was recreated and its disk-image checksum is valid. Per the user's request, no interactive game, microphone, printing, or export run was performed in this stage.
 
 ## 0.6 continuation — original startup and learner flow
@@ -177,7 +177,7 @@ Final 0.5 DMG checksum verified; 2893 bundled files match the build. Food regres
 - Recovered `FUN_0054718c` called by the original name-confirmation handler. It only appends a typed name not already in the student list; a duplicate beeps and clears the field rather than entering that learner. Native entry now follows this distinction, while list selection and its double-click route remain the way to reopen an existing learner.
 
 ## 0.6 continuation — actual MP3 audio export
-- Restored the semantic split of the original `TForm_iPod` actions. MP3 now writes genuine `.mp3` files through a native macOS encoder: Homebrew `lame` is preferred on current macOS, with Apple's `afconvert` retained as a fallback where its MP3 encoder is available. The destination folder opens after conversion, matching the original MP3/Explorer route. The Music/iTunes artwork retains a separate M4A export path for current macOS Music support; neither route uses Wine, Rosetta or a Windows converter.
+- Restored the semantic split of the original `TForm_iPod` actions. MP3 now writes genuine `.mp3` files through a native macOS encoder: the bundled arm64 `lame` is preferred, followed by Homebrew, with Apple's `afconvert` retained as a fallback where its MP3 encoder is available. The destination folder opens after conversion, matching the original MP3/Explorer route. The Music/iTunes artwork retains a separate M4A export path for current macOS Music support; neither route uses Wine, Rosetta or a Windows converter.
 
 ## 0.6 continuation — Quiz canvas repeat action
 - Restored `PaintBox1Click` for both Quiz forms. The original sends its mouse-action trigger to the active Quiz state list, which repeats the current target prompt; clicking the native Quiz play field now follows the same repeat route when an answer transition is not in progress.

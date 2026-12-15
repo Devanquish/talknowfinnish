@@ -16,6 +16,18 @@ private struct ExportLabel {
     let album: String
     let number: Int
 
+    // 0054152b, 0054164b and 005416bb. Target 13 is Finnish in langlist.txt.
+    var mp3Album: String { "Talk Now! Finnish - " + album }
+
+    func mp3URL(in folder: URL, source: URL) throws -> URL {
+        let stem = String(source.deletingPathExtension().lastPathComponent.dropFirst())
+        guard !album.isEmpty, !album.contains("/"), !stem.isEmpty else {
+            throw NSError(domain:"EuroTalk.Export",code:11)
+        }
+        return folder.appendingPathComponent(mp3Album, isDirectory:true)
+            .appendingPathComponent(stem + ".mp3")
+    }
+
     var metadata: [AVMetadataItem] {
         let fields: [(AVMetadataIdentifier,String)] = [(.commonIdentifierTitle,title),(.commonIdentifierAlbumName,album),(.commonIdentifierArtist,"EuroTalk")]
         let track = AVMutableMetadataItem()
@@ -37,7 +49,7 @@ extension CourseView {
         guard !audioExporting else { return }
         let music = FileManager.default.urls(for:.musicDirectory,in:.userDomainMask).first
             ?? FileManager.default.urls(for:.desktopDirectory,in:.userDomainMask).first!
-        let destination = music.appendingPathComponent("EuroTalk Finnish Audio",isDirectory:true)
+        let destination = music.appendingPathComponent(asMP3 ? "EuroTalk" : "EuroTalk Finnish Audio",isDirectory:true)
         let tracks: [(section:String,id:Int,source:URL,label:ExportLabel)]
         do { tracks = try exportTracks() }
         catch { notice(error.localizedDescription); return }
@@ -54,8 +66,15 @@ extension CourseView {
             do {
                 try FileManager.default.createDirectory(at:destination,withIntermediateDirectories:true)
                 for (index,track) in tracks.enumerated() {
-                    let file = String(format:"%03d %@ %02d.%@",index+1,track.section,track.id,asMP3 ? "mp3" : "m4a")
-                    let output = destination.appendingPathComponent(file)
+                    try cancellation.check()
+                    let output: URL
+                    if asMP3 {
+                        output = try track.label.mp3URL(in:destination,source:track.source)
+                        try FileManager.default.createDirectory(at:output.deletingLastPathComponent(),withIntermediateDirectories:true)
+                    } else {
+                        let file = String(format:"%03d %@ %02d.m4a",index+1,track.section,track.id)
+                        output = destination.appendingPathComponent(file)
+                    }
                     try self.exportRecording(track.source,label:track.label,to:output,asMP3:asMP3,cancellation:cancellation)
                     DispatchQueue.main.async {
                         self.audioExportProgress = Double(index+1) / Double(tracks.count)
@@ -71,7 +90,7 @@ extension CourseView {
                     self.needsDisplay = true
                     if revealInFinder { NSWorkspace.shared.activateFileViewerSelecting([destination]) }
                     let format = asMP3 ? "MP3" : "M4A"
-                    self.notice("Экспортировано \(tracks.count) исходных финских записей в «Музыка/EuroTalk Finnish Audio». Формат \(format).")
+                    self.notice("Экспортировано \(tracks.count) исходных финских записей в «\(destination.path)». Формат \(format).")
                 }
             } catch {
                 DispatchQueue.main.async {
@@ -234,6 +253,12 @@ extension CourseView {
             selectedSourceLanguage = id
             let categories = exportText("srcCategories")
             let localized = try exportTracks()
+            let paths = try localized.map { try $0.label.mp3URL(in:folder,source:$0.source) }
+            guard Set(paths).count == localized.count,
+                  Set(paths.map { $0.deletingLastPathComponent() }).count == 9,
+                  paths.allSatisfy({ $0.deletingLastPathComponent().deletingLastPathComponent().standardizedFileURL.path == folder.standardizedFileURL.path }) else {
+                throw NSError(domain:"EuroTalk.ExportCheck",code:11)
+            }
             let catalogURL = resources.appendingPathComponent("Original Disc Data/data/sources/\(id)source/srcPhrases.txt")
             let rows = try String(contentsOf:catalogURL,encoding:.utf8)
             let keys = rows.split(whereSeparator:{ $0.isNewline }).compactMap {
@@ -289,11 +314,21 @@ extension CourseView {
         for section in ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"] {
             let track = tracks.first { $0.section == section && corrected[$0.source.lastPathComponent] != nil } ?? tracks.last { $0.section == section }!
             for format in ["mp3","m4a"] {
-                let output = folder.appendingPathComponent(section + "." + format)
+                let output = format == "mp3" ? try track.label.mp3URL(in:folder,source:track.source)
+                    : folder.appendingPathComponent(section + "." + format)
+                if format == "mp3" {
+                    try FileManager.default.createDirectory(at:output.deletingLastPathComponent(),withIntermediateDirectories:true)
+                    if section == "Food" {
+                        guard output.path.hasSuffix("/Talk Now! Finnish - Продукты питания/fd37.mp3") else {
+                            throw NSError(domain:"EuroTalk.ExportCheck",code:12)
+                        }
+                        try Data("previous export".utf8).write(to:output)
+                    }
+                }
                 try exportRecording(track.source,label:track.label,to:output,asMP3:format == "mp3",cancellation:AudioExportCancellation())
                 let tags = AVURLAsset(url:output).commonMetadata
                 guard tags.contains(where: { $0.commonKey == .commonKeyTitle && $0.stringValue == track.label.title }),
-                      tags.contains(where: { $0.commonKey == .commonKeyAlbumName && $0.stringValue == track.label.album }) else {
+                      tags.contains(where: { $0.commonKey == .commonKeyAlbumName && $0.stringValue == (format == "mp3" ? track.label.mp3Album : track.label.album) }) else {
                     throw NSError(domain:"EuroTalk.ExportCheck",code:8,userInfo:[NSLocalizedDescriptionKey:output.lastPathComponent+" metadata"])
                 }
                 let player = try AVAudioPlayer(contentsOf:output)
@@ -347,7 +382,7 @@ extension CourseView {
                 var environment = ProcessInfo.processInfo.environment
                 environment["LC_ALL"] = "en_US.UTF-8"
                 process.environment = environment
-                arguments += ["--id3v2-only","--id3v2-utf16","--tt",label.title,"--ta","EuroTalk","--tl",label.album,"--tn",String(label.number)]
+                arguments += ["--id3v2-only","--id3v2-utf16","--tt",label.title,"--ta","EuroTalk","--tl",label.mp3Album,"--tn",String(label.number)]
             }
             process.arguments = arguments + [source.path,output.path]
             let diagnostics = Pipe(); process.standardError = diagnostics
