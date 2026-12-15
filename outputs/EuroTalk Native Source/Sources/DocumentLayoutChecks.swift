@@ -17,6 +17,7 @@ extension CourseView {
             }
             var referenceWidth: CGFloat?
             var referenceHeight: CGFloat?
+            var readingPosition: CGFloat?
             for size in [NSSize(width:1024,height:768), NSSize(width:640,height:500),
                          NSSize(width:1536,height:1152), NSSize(width:1024,height:768)] {
                 frame = NSRect(origin:.zero,size:size)
@@ -33,6 +34,24 @@ extension CourseView {
                 let expected = NSRect(x:origin.x+342*canvasScale,y:origin.y+212*canvasScale,
                                       width:341*canvasScale,height:265*canvasScale)
                 try require(scroll.frame == expected,"Document remains aligned with original panel")
+                let clip = scroll.contentView
+                let visible = clip.documentVisibleRect
+                let lastLine = used.maxY + text.textContainerInset.height
+                try require((lastLine > visible.height) == (filename == "PCReadMe.rtf") && lastLine <= text.bounds.height + 1,
+                            "Last line must fit the scrollable document: \(filename) \(lastLine) vs \(text.bounds)")
+                if let position = readingPosition {
+                    try require(abs(visible.minY-position)<2,
+                                "Reading position moved: \(position) to \(visible.minY) at \(size)")
+                }
+                func scrollTo(_ y: CGFloat) {
+                    let proposed = NSRect(x:0,y:y,width:clip.bounds.width,height:clip.bounds.height)
+                    clip.scroll(to:clip.constrainBoundsRect(proposed).origin)
+                    scroll.reflectScrolledClipView(clip)
+                }
+                scrollTo(text.bounds.height)
+                try require(clip.documentVisibleRect.maxY >= lastLine - 1,
+                            "Unreachable last line of \(filename) at \(size)")
+                scrollTo(0)
                 let picture = NSImage(size:size)
                 picture.lockFocusFlipped(true)
                 displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
@@ -41,11 +60,41 @@ extension CourseView {
                    let rep = NSBitmapImageRep(data:tiff), let png = rep.representation(using:.png,properties:[:]) {
                     try png.write(to:folder.appendingPathComponent("\(filename)-\(Int(size.width)).png"))
                 }
+                scrollTo((text.bounds.height-visible.height)*0.45)
+                readingPosition = clip.documentVisibleRect.minY
+                try require((clip.documentVisibleRect.minY > 1) == (filename == "PCReadMe.rtf"), "Unexpected scroll range")
             }
             guard let close = root.find("DIBBS_BoxExit") else { throw NSError(domain:"DocumentLayoutCheck",code:3) }
             activate(close)
             try require(startDocument == nil && scroll.superview == nil,"Leaving removes document overlay")
         }
+        let originalLanguage = selectedSourceLanguage
+        defer { selectSourceLanguage(originalLanguage) }
+        show("TForm_Language")
+        let ids = installedSourceIDs
+        for size in [NSSize(width:640,height:500), NSSize(width:1024,height:768), NSSize(width:1536,height:1152)] {
+            frame = NSRect(origin:.zero,size:size)
+            for first in stride(from:0,to:ids.count,by:7) {
+                scrollLanguages(by:first-languageScrollRow)
+                let picture = NSImage(size:size)
+                picture.lockFocusFlipped(true)
+                displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+                picture.unlockFocus()
+                for index in first..<min(first+7,ids.count) {
+                    let row = index-languageScrollRow
+                    let centre = NSPoint(x:490,y:407+30*row)
+                    let location = convert(NSPoint(x:origin.x+centre.x*canvasScale,y:origin.y+centre.y*canvasScale),to:nil)
+                    guard let event = NSEvent.mouseEvent(with:.leftMouseUp,location:location,modifierFlags:[],timestamp:0,
+                            windowNumber:window?.windowNumber ?? 0,context:nil,eventNumber:1,clickCount:1,pressure:0),
+                          let node = hit(event) else { throw NSError(domain:"LanguageHit",code:index) }
+                    lastClickPoint = point(event)
+                    activate(node)
+                    try require(selectedSourceLanguage == ids[index] && root.find("DIBI_Cursor")?.number("Top") == Double(392+30*row),
+                                "Language row \(index) at \(size) reached \(node.name)")
+                }
+            }
+        }
+        print("Checked \(ids.count) language rows at three sizes")
         print("Document layout checks passed: both original RTFs at three window sizes, stable wrapping, matching text/canvas scale and overlay removal.")
     }
 }

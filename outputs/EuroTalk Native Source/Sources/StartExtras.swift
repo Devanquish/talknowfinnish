@@ -43,11 +43,14 @@ extension CourseView {
     func layoutStartDocument() {
         guard let scroll=startDocument else { return }
         let scale=canvasScale
+        let clip = scroll.contentView
+        let readingY = max(0,clip.documentVisibleRect.minY)
         // Original RichEdit bounds: runtime Left=342; DFM Top/Width/Height.
         scroll.frame=NSRect(x:origin.x+342*scale,y:origin.y+212*scale,width:341*scale,height:265*scale)
         // Keep RTF layout in original canvas units. Scaling only the frame
         // changes wrapping and leaves fonts smaller than the surrounding UI.
         scroll.setBoundsSize(NSSize(width:341,height:265))
+        scroll.tile()
         if let text = scroll.documentView as? NSTextView {
             text.isVerticallyResizable = true
             text.isHorizontallyResizable = false
@@ -58,6 +61,11 @@ extension CourseView {
             text.setFrameSize(NSSize(width:textWidth,height:max(text.frame.height,265)))
             text.textContainer?.widthTracksTextView = false
             text.textContainer?.containerSize = NSSize(width:textWidth-2*text.textContainerInset.width,height:CGFloat.greatestFiniteMagnitude)
+            // AppKit can leave the clip origin negative after a scale change,
+            // particularly for the short licence. Restore the document anchor.
+            let y = min(readingY, max(0,text.bounds.height-clip.bounds.height))
+            clip.scroll(to:NSPoint(x:0,y:y))
+            scroll.reflectScrolledClipView(clip)
         }
     }
 
