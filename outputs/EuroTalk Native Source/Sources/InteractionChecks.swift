@@ -113,6 +113,33 @@ extension CourseView {
         let now = Date()
         learnerProfiles = [LearnerProfile(id:"keyboard-check",name:"Keyboard check",createdAt:now,lastUsed:now,sessions:1,bestScores:[:])]
         currentProfileID = "keyboard-check"; section = "Food"
+        let topics = ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"]
+        for (index,topic) in topics.enumerated() {
+            let form = "TForm_"+topic+"Practice"
+            show(form)
+            for actor in ["EtCM_MaleSpeaker","EtCM_FemaleSpeaker"] {
+                guard let speaker = root.find(actor), canActivate(speaker) else { throw NSError(domain:"PracticeActor."+topic,code:1) }
+                activate(speaker)
+                try require(practiceSelectedID == nil && speakingVoice == nil,"No implicit selection in "+topic)
+            }
+            keyDown(with:escape)
+            try require(screen == "TForm_"+topic+"Menu" && currentLearner?.bestScores[form] == nil,"No credit for empty practice "+topic)
+            show(form)
+            if topic == "Food" { selectFood(1,play:false) } else { selectPractice(0,play:false) }
+            try require(currentLearner?.bestScores[form] == nil,"Defer practice credit until exit "+topic)
+            if topic == "Numbers" {
+                activate(root.find("EtCM_FemaleSpeaker")!)
+                try require(audio?.url?.lastPathComponent == "fsc0.aif","Zero remains a valid selection")
+            }
+            activate(root.find("DIBButton_Quit")!)
+            try require(screen == "TForm_"+topic+"Menu" && currentLearner?.bestScores[form] == 0,"Practice credit "+topic)
+            show("TForm_Menu")
+            try require(root.find("DIBIS_Light"+String(index*5+1))?.visible == true,"Practice light "+topic)
+        }
+        let stored = try LearnerStore.load(learnerStoreURL)
+        try require(stored.first?.bestScores.count == topics.count && stored.first?.total == 0,"Nine persisted participation marks without points")
+        print("Practice credit passed for nine topics, empty exits, zero, lamps and saved results.")
+        section = "Food"
         show("TForm_Speak"); selectSpeakStrip(4); keyDown(with:escape)
         try require(screen == "TForm_FoodMenu" && currentLearner?.bestScores["TForm_Speak-Food"] == 0,"Escape saves Speak participation")
         show("TForm_Menu"); keyDown(with:escape)

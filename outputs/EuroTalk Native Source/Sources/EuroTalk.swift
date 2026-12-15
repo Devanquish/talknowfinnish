@@ -1198,6 +1198,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         } else if event.contains("RecordsClick") { show("TForm_Records")
         } else if event.contains("StartClick") { show("TForm_NewUser"); requestNewLearnerName()
         } else if event.contains("QuitClick") || event.contains("ExitClick") {
+            if screen.hasSuffix("Practice") { recordPracticeProgress() }
             if screen == "TForm_QuizEasy" || screen == "TForm_QuizHard" { requestQuizExit(); return }
             if isNativeGame { requestNativeGameExit(); return }
             if screen == "TForm_Menu" { show("TForm_StartNew") }

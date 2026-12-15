@@ -139,7 +139,6 @@ extension CourseView {
         let previousIndex = practiceIndex
         if practiceIndex != index { stopPracticeCapture() }
         practiceIndex = index
-        recordPracticeProgress()
         let id = practiceOrder[index], item = practiceItem(id)
         if section == "Numbers" {
             // 005178d0 skips imports when the selected number is unchanged,
@@ -374,15 +373,14 @@ extension CourseView {
             return true
         }
         if event.contains("SpeakerClick") || ["DIBI_PictureClick","DIBI_TargetClick","DIBI_ImageClick","DIBImageClick"].contains(event) {
+            // 004e7b78 only repeats a selected item. Numbers uses its own
+            // -1 sentinel (00517a5c/00517a9c), so index zero is valid too.
+            guard practiceOrder.indices.contains(practiceIndex) else { return true }
             stopPracticeAudio()
             let voices: [String]
             if event.contains("FemaleSpeaker") { voices = ["f"] }
             else if event.contains("MaleSpeaker") { voices = ["m"] }
             else { easyVoice = easyVoice == "m" ? "f" : "m"; voices = [easyVoice] }
-            if practiceIndex < 0 {
-                if section == "Numbers" { return true }
-                selectPractice(0,play:false)
-            }
             playPractice(voices,picture:event == "DIBI_PictureClick")
             return true
         }
