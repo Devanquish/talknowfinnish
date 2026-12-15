@@ -1597,6 +1597,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runFoodFeedbackChecks()
                 fflush(stdout); exit(0)
             }
+            if args.contains("--translation-test") {
+                try course.runTranslationChecks()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--number-import-test") {
                 try course.runNumberImportChecks()
                 fflush(stdout); exit(0)

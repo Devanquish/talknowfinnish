@@ -52,3 +52,52 @@ extension CourseView {
         print("Number import checks passed: original partial update, missing-source error, no Russian substitution, repeated-zero audio, valid selection recovery and initial visibility.")
     }
 }
+
+extension CourseView {
+    func runTranslationChecks() throws {
+        func check(_ ok: Bool, _ info: String) throws {
+            if !ok { throw NSError(domain:"TranslationCheck",code:1,userInfo:[NSLocalizedDescriptionKey:info]) }
+        }
+        show("TForm_Language")
+        selectSourceLanguage(7)
+        var labels = [(asset:[String:Any],original:NSImage)]()
+        for topic in sections.dropLast() {
+            section = topic
+            let ids = topic == "Food" ? Array(1...41) : practiceOrder
+            for id in ids {
+                let item = topic == "Food" ? food[String(id)] : practiceItem(id)
+                guard let asset = item?["source"] as? [String:Any], let file = asset["file"] as? String,
+                      let image = NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)) else {
+                    throw NSError(domain:"TranslationAsset."+topic,code:id)
+                }
+                labels.append((asset,image))
+            }
+        }
+        try check(labels.count == 275 && installedSourceIDs.count == 110,"Incomplete language inventory")
+        var decoded = 0, missing = 0
+        for language in installedSourceIDs {
+            try autoreleasepool {
+                selectSourceLanguage(language)
+                try check(selectedSourceLanguage == language,"Language switch")
+                for (asset,original) in labels {
+                    let path = asset["source"] as? String ?? ""
+                    let info = String(language)+" "+path
+                    guard let image = localizedSourceImage(asset,fallback:original,allowMissingFallback:false) else {
+                        try check(language == 126 && path.hasSuffix("/nu/nu0.png"),info)
+                        missing += 1
+                        continue
+                    }
+                    try check((image === original) == (language == 7),info+" fallback")
+                    guard let cg = image.cgImage(forProposedRect:nil,context:nil,hints:nil) else {
+                        throw NSError(domain:info,code:2)
+                    }
+                    let bitmap = NSBitmapImageRep(cgImage:cg)
+                    try check(bitmap.colorAt(x:0,y:bitmap.pixelsHigh-1)?.alphaComponent == 0,info+" background")
+                    decoded += 1
+                }
+            }
+        }
+        try check(missing == 1 && decoded == 30249,"Unexpected label count")
+        print("Decoded 30249 translated labels across 110 sources. Only source 126 number zero is absent.")
+    }
+}

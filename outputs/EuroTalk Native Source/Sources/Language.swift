@@ -166,11 +166,20 @@ extension CourseView {
         // Preserve the prepared asset's original colour-key transparency.
         if let original = fallback?.cgImage(forProposedRect:nil,context:nil,hints:nil) {
             let template = rgba(original)
-            if template.colorAt(x:0,y:template.pixelsHigh-1)?.alphaComponent == 0,
-               let mask = bitmap.colorAt(x:0,y:bitmap.pixelsHigh-1) {
+            // Both bitmaps use the packed, premultiplied RGBA layout above.
+            // Compare the four bytes directly instead of creating NSColor
+            // objects for every pixel of each word or full-size help page.
+            if let originalBytes = template.bitmapData,
+               originalBytes[(template.pixelsHigh-1)*template.bytesPerRow+3] == 0,
+               let pixels = bitmap.bitmapData {
+                let key = pixels.advanced(by:(bitmap.pixelsHigh-1)*bitmap.bytesPerRow)
+                let r = key[0], g = key[1], b = key[2], a = key[3]
                 for y in 0..<bitmap.pixelsHigh {
-                    for x in 0..<bitmap.pixelsWide where bitmap.colorAt(x:x,y:y) == mask {
-                        bitmap.setColor(NSColor(deviceRed:0,green:0,blue:0,alpha:0),atX:x,y:y)
+                    let row = pixels.advanced(by:y*bitmap.bytesPerRow)
+                    for x in stride(from:0,to:bitmap.pixelsWide*4,by:4) {
+                        if row[x] == r && row[x+1] == g && row[x+2] == b && row[x+3] == a {
+                            row[x] = 0; row[x+1] = 0; row[x+2] = 0; row[x+3] = 0
+                        }
                     }
                 }
             }
