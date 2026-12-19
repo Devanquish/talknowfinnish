@@ -205,6 +205,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var gameBusy = false
     var gameGeneration = 0
     var gameTesting = false
+    var checkingFullScore = false
     var scoreAnimationStart: TimeInterval?
     var firstAttempt = true
     var weights: [Int: Int] = [:]
@@ -1406,6 +1407,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         sayGameQuestion()
     }
     func later(_ delay: Double, _ action: @escaping () -> Void) {
+        let delay = checkingFullScore ? 0.0 : delay
         let generation = gameGeneration
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             guard let self = self, self.isNativeGame, self.gameGeneration == generation else { return }
@@ -1636,6 +1638,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             }
             if args.contains("--help-modal-test") {
                 try course.runHelpModalChecks()
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--full-score-test") {
+                try course.checkFullScore()
                 fflush(stdout); exit(0)
             }
             if args.contains("--game-result-test") {
