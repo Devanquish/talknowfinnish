@@ -9,7 +9,14 @@ extension Delegate {
         }
         for name in ["Words","Phrases","Countries"] {
             course.show("TForm_\(name)Practice")
+            if name != "Countries" {
+                try require(course.root.find("DIBI_Lozenge")?.visible == false, "No extra bar before selection in "+name)
+            }
             course.selectPractice(0,play:false)
+            if name != "Countries" {
+                try require(course.root.find("DIBI_Lozenge")?.visible == false &&
+                            course.root.find("DIBI_Target")?.visible == true, "Only Finnish target visible in "+name)
+            }
             try course.exportSnapshot(to:folder.appendingPathComponent(name+"-top.png").path)
             let flags = name == "Countries"
             let back = course.root.find(flags ? "DIBBS_Back" : "DIBBS_Up")!

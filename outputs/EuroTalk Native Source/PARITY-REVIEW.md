@@ -283,3 +283,9 @@ A fresh TypeName submission with the name Audit opened TForm_NewUser in TalkNow.
 Follow-up resolves the two pending items above. In a separate Windows test profile the empty submission persisted a [Student] section with Sessions=1. The native first TypeName now accepts an empty name. Records creation and returning-user selection retain their existing guards.
 
 In another empty profile, submitted Review, clicked NewUser Help at 44,728 and dismissed THelpDlg via its inner TDIBImageContainer at 229,350. Windows showed TForm_Menu directly with Review and 0 points. Removed the extra ChooseName transition. The name-entry and narration tests passed, including natural completion of welcome and menu audio. Compared the settled Russian Windows menu to a native snapshot at 1024 × 768. Mean absolute RGB error was 0.670 on a 0–255 scale with different profile names. This is a static comparison only.
+
+### First Words practice comparison
+
+Captured the returning learner, WordsMenu, empty WordsPractice and the first selected word Да / Kyllä. Windows MCI failed to initialize in the comparison prefix. The empty screen was captured after dismissing that error. The selected frame has a media error at left, outside the measured text and bottom controls. These frames cannot verify speaker video or sound.
+
+Removed the unused transliteration bar from the shared Words/Phrases form. Moved Record, Play and Seq left by 2, 1 and 2 canvas units respectively based on both Windows frames. After correction all three button crops have their lowest mean absolute RGB error at zero displacement within a ±5 pixel search. Mean errors for the target region, list and controls are 0.62, 0.69 and 3.03 on a 0–255 scale. Tested both forms before and after selection and checked scrolling including Countries. Phrases uses the same layout but still needs a separate live comparison.
