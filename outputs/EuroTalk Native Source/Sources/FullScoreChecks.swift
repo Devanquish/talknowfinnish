@@ -8,42 +8,52 @@ extension CourseView {
         checkingFullScore = true
         defer { checkingFullScore = false; gameTesting = false; gameGeneration += 1 }
         var results = [String:Int]()
+        let initialFrame = frame
+        defer { frame = initialFrame }
         var answers = 0
         func play(_ expected: Int, key: String, quiz: Bool) throws {
             let form = screen
-            let deadline = Date().addingTimeInterval(30)
+            let deadline = Date().addingTimeInterval(90)
             let before = answers
             while !gameShowingResult && Date() < deadline {
                 RunLoop.current.run(until: Date().addingTimeInterval(0.002))
                 if gameShowingResult || gameBusy { continue }
-                if quiz {
-                    guard quizRemaining.contains(quizTargetSlot) else { continue }
-                    answerQuiz(quizTargetSlot)
-                    answers += 1
-                    continue
-                }
-                let slot = gameChoices.firstIndex(of:gameAnswer) ?? -1
-                guard slot >= 0 || ["TForm_ColoursHard","TForm_NumbersHard"].contains(form) else {
-                    throw NSError(domain:key+" missing answer",code:gameAnswer)
-                }
-                switch form {
-                case "TForm_WordsEasy": answerWordsEasy(slot)
-                case "TForm_WordsHard": answerWordsHard(slot)
-                case "TForm_FoodEasy": answerEasyGame(slot)
-                case "TForm_FoodHard","TForm_BodyHard","TForm_ShoppingHard": answerHardGame(slot)
-                case "TForm_BodyEasy": answerBodyEasy(slot)
-                case "TForm_ShoppingEasy": answerShoppingEasy(slot)
-                case "TForm_ColoursEasy": answerColoursEasy(slot)
-                case "TForm_ColoursHard": answerColoursHard(gameAnswer)
-                case "TForm_NumbersEasy": answerNumbersEasy(slot)
-                case "TForm_NumbersHard": answerNumbersHard(gameAnswer)
-                case "TForm_TimeEasy": answerTimeEasy(slot)
-                case "TForm_TimeHard": answerTimeHard(slot)
-                case "TForm_CountriesEasy": answerCountriesEasy(slot)
-                case "TForm_CountriesHard": answerCountriesHard(slot)
-                default: throw NSError(domain:"GameResultCheck",code:4)
+                if quiz && !quizRemaining.contains(quizTargetSlot) { continue }
+                let slot = quiz ? quizTargetSlot : (gameChoices.firstIndex(of:gameAnswer) ?? -1)
+                let direct = ["TForm_ColoursHard","TForm_NumbersHard"].contains(form)
+                guard slot >= 0 || direct else { throw NSError(domain:key+" missing answer",code:gameAnswer) }
+                let tag = direct ? gameAnswer : slot + (form == "TForm_WordsEasy" ? 5 : 1)
+                try autoreleasepool {
+                    let sizes = [NSSize(width:640,height:500), NSSize(width:1024,height:768), NSSize(width:1536,height:1152)]
+                    frame.size = sizes[answers % sizes.count]
+                    let canvas = NSImage(size:bounds.size)
+                    canvas.lockFocusFlipped(true)
+                    displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+                    canvas.unlockFocus()
+                    let events = ["ItemClick","FlagClick","ImageClick","WordClick","NumberClick","ButtonClick","DIBButtonClick"]
+                    let choices = hitRegions.filter { node,_ in
+                        quiz ? node.name == "DIBIS_Card\(tag)" :
+                            events.contains(node.string("OnClick")) && Int(node.number("Tag")) == tag
+                    }
+                    guard let (node,rect) = choices.first else {
+                        throw NSError(domain:key+" missing answer tag",code:tag)
+                    }
+                    let location = convert(NSPoint(x:origin.x+rect.midX*canvasScale,y:origin.y+rect.midY*canvasScale),to:nil)
+                    func event(_ type:NSEvent.EventType) throws -> NSEvent {
+                        guard let e = NSEvent.mouseEvent(with:type,location:location,modifierFlags:[],timestamp:0,
+                                windowNumber:window?.windowNumber ?? 0,context:nil,eventNumber:1,clickCount:1,pressure:1),
+                              let target = hit(e) else { throw NSError(domain:key+" missed "+node.name,code:tag) }
+                        // Face and backing share the Windows card handler and slot.
+                        let matches = quiz ? target.string("OnClick") == "DIBI_CardClick" &&
+                            target.number("Tag") == Double(tag) : target === node
+                        guard matches else { throw NSError(domain:key+" blocked "+node.name+" by "+target.name,code:tag) }
+                        return e
+                    }
+                    mouseDown(with:try event(.leftMouseDown))
+                    mouseUp(with:try event(.leftMouseUp))
                 }
                 answers += 1
+                guard answers-before <= (quiz ? expected : 10) else { throw NSError(domain:key+" extra click",code:answers) }
             }
             results[key] = expected
             guard gameShowingResult, gameScore == expected, answers-before == (quiz ? expected : 10),
@@ -80,6 +90,7 @@ extension CourseView {
               currentLearner?.bestScores == results else { throw NSError(domain:"Saved total",code:answers) }
         checkingFullScore = false
         gameTesting = false
+        frame = initialFrame
         show("TForm_Award")
         let deadline = Date().addingTimeInterval((awardScalePlayer?.duration ?? 0)+4)
         while audio == nil && Date() < deadline {
