@@ -814,6 +814,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
     }
     func configureNewUserScreen() {
+        root.find("Label_Name")?.properties["Visible"] = true
+        root.find("Label_Name")?.properties["Caption"] = currentLearner?.name ?? ""
         // TForm_NewUser.Timer1 alternates the two-frame arrow every 500 ms.
         newUserArrowFrame = 0
         newUserArrowNext = ProcessInfo.processInfo.systemUptime + 0.5

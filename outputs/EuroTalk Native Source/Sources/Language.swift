@@ -17,6 +17,7 @@ extension CourseView {
     }
 
     func configureLanguageList() {
+        root.find("DIBI_Label")?.properties["Visible"] = true
         let ids = installedSourceIDs
         root.find("DIBBS_Up")?.properties["Enabled"] = languageScrollRow > 0
         root.find("DIBBS_Down")?.properties["Enabled"] = languageScrollRow + 7 < ids.count
@@ -133,6 +134,15 @@ extension CourseView {
         configureLanguageList()
     }
     func localizedSourceImage(_ asset:[String:Any], fallback:NSImage?, allowMissingFallback: Bool = true) -> NSImage? {
+        // TalkNow keeps the target disc underneath the localized Learn label.
+        if (asset["source"] as? String)?.lowercased() == "sources/7source/general/cdfront.png" {
+            let key = "target:13:cdfront"
+            if let cached = images[key] { return cached }
+            let url = resources.appendingPathComponent("Original Disc Data/data/sources/13source/general/cdfront.png")
+            guard let disc = NSImage(contentsOf:url) else { return fallback }
+            images[key] = disc
+            return disc
+        }
         guard selectedSourceLanguage != 7, let source = asset["source"] as? String,
               source.hasPrefix("sources/7source/") else { return fallback }
         let relative = String(source.dropFirst("sources/7source/".count)).lowercased()

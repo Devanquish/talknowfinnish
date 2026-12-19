@@ -274,7 +274,9 @@ extension CourseView {
         let returnToRecords = screen == "TForm_TypeName" && typeNameFromRecords
         let profile=LearnerProfile(id:UUID().uuidString,name:entered,createdAt:now,lastUsed:now,sessions:returnToRecords ? 0 : 1,bestScores:[:])
         learnerProfiles.append(profile); currentProfileID=profile.id; recordSelectedIndex=learnerProfiles.count-1
-        saveLearnerProfiles(); show(returnToRecords ? "TForm_Records" : "TForm_Menu")
+        let firstStart = screen == "TForm_TypeName" && !returnToRecords
+        saveLearnerProfiles()
+        show(returnToRecords ? "TForm_Records" : (firstStart ? "TForm_NewUser" : "TForm_Menu"))
     }
 
     func renderChooseNameList() {

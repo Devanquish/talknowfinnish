@@ -21,7 +21,9 @@ extension CourseView {
         firstField.stringValue = "First learner"
         controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:firstField))
         submitNameEntry(nil)
-        try require(screen == "TForm_Menu" && currentLearner?.sessions == 1,"First learner enters course with one session")
+        try require(screen == "TForm_NewUser" && currentLearner?.sessions == 1,"First learner sees NewUser")
+        try require(root.find("Label_Name")?.properties["Visible"] as? Bool == true && root.find("Label_Name")?.properties["Caption"] as? String == "First learner","NewUser displays learner name")
+        try exportSnapshot(to:folder.appendingPathComponent("new-user.png").path)
         show("TForm_StartNew")
         guard let returningStart = root.find("DIBBS_Start") else { throw NSError(domain:"NameEntryCheck",code:11) }
         activate(returningStart)

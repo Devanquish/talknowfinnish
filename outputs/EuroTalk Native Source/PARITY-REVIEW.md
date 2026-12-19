@@ -271,3 +271,9 @@ Ran the Windows executable against a private copy of the course disc in a separa
 | 894,417 | TForm_iPod 403 × 119 at 282,514 after subtracting canvas origin 352,161 from 634,675 |
 
 The native RTF layout now reserves the measured 17-unit gutter for Read Me only. DocumentLayoutChecks verifies both widths across window sizes. NameEntryChecks verifies the entire TypeName field rectangle.
+
+### Window captures and first learner
+
+Subsequent window-only capture succeeded for the running Windows program. The Russian StartNew and TypeName frames show the Finnish house and flag with Russian lettering. Fixed the disc layer to 13source/general/cdfront.png and restored DIBI_Label on Language. On the Russian StartNew canvas, mean absolute RGB error at 1024 × 768 fell from 3.170 to 0.501 on a 0–255 scale. This comparison excludes the OS frame and black surround. Language snapshots were taken with different scroll positions.
+
+A fresh TypeName submission with the name Audit opened TForm_NewUser in TalkNow.exe. Restored that transition and the centered learner name above the flashing Help arrow. Verified the native name and arrow on a rendered frame. The Windows empty-name click also reached NewUser. The port still requires a name pending verification of anonymous profile persistence. The transition after closing the first help sheet still needs live comparison.
