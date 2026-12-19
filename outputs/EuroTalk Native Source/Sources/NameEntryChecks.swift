@@ -80,7 +80,9 @@ extension CourseView {
         show("TForm_TypeName")
         guard let typeField = nameEntry else { throw NSError(domain:"NameEntryCheck",code:4) }
         let expectedY = origin.y + 469*canvasScale
-        try require(abs(typeField.frame.minY-expectedY) < 0.1,"TypeName uses its own original edit position")
+        let expectedEdit = NSRect(x:origin.x+359*canvasScale,y:expectedY,
+                                  width:306*canvasScale,height:32*canvasScale)
+        try require(typeField.frame == expectedEdit,"TypeName matches the original TEdit rectangle")
         typeField.stringValue = "Тест äö"
         controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:typeField))
         try exportSnapshot(to:folder.appendingPathComponent("type-name.png").path)

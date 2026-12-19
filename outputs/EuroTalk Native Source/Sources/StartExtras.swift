@@ -36,7 +36,9 @@ extension CourseView {
             text.textStorage?.setAttributedString(rich)
         } else { text.string = String(data:data,encoding:.utf8) ?? "" }
         let scroll = NSScrollView(frame:.zero)
-        scroll.hasVerticalScroller = true; scroll.borderType = .noBorder; scroll.documentView = text
+        // TalkNow's TRichEdit reserves a 17-unit gutter only for PCReadMe.
+        scroll.hasVerticalScroller = filename == "PCReadMe.rtf"
+        scroll.borderType = .noBorder; scroll.documentView = text
         startDocument = scroll; addSubview(scroll); layoutStartDocument(); needsDisplay = true
     }
 
@@ -57,7 +59,7 @@ extension CourseView {
             // AppKit pixel-aligns the clip view at fractional scales. Keep
             // that rounding out of text layout so lines do not jump on resize.
             text.autoresizingMask = []
-            let textWidth: CGFloat = 341 - (scroll.scrollerStyle == .legacy ? NSScroller.scrollerWidth(for:.regular,scrollerStyle:.legacy) : 0)
+            let textWidth: CGFloat = scroll.hasVerticalScroller ? 324 : 341
             text.setFrameSize(NSSize(width:textWidth,height:max(text.frame.height,265)))
             text.textContainer?.widthTracksTextView = false
             text.textContainer?.containerSize = NSSize(width:textWidth-2*text.textContainerInset.width,height:CGFloat.greatestFiniteMagnitude)

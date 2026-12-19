@@ -254,3 +254,20 @@
 - End-to-end score check. Windows 00548d78 sums positive entries in columns 2, 3, 5 and 6 (bytes at 005528cc). Ran --full-score-test with an isolated empty profile. It uses the actual answer handlers with shortened delays, muted playback and no quiz timeout. All 18 topic games yielded 50 each. Nine Easy quizzes yielded 45 each and nine Hard quizzes 55 each. After 1080 answers, reloading the learner store restored the exact 36 entries and 1800 points. Award displayed 1800, enabled printing and selected 7wrdk.mp3. This checks scoring and persistence, not physical mouse interaction, printing or real-time animation.
 
 - Full-score mouse follow-up. Redrew the AppKit game view before every answer, alternating 640×500, 1024×768 and 1536×1152. Sent synthetic mouseDown and mouseUp events at the rendered answer centers, accepting either Quiz card layer only for its matching handler and tag. All 1080 answers led to exactly the same 36 stored scores and 1800 points as the previous direct-handler run. Also inspected snapshots of the 18 non-Quiz layouts. This checks centers at alternating sizes, without proving identical Windows artwork, edge behavior or wall-clock timing.
+
+### Live TalkNow.exe comparison of StartNew
+
+Ran the Windows executable against a private copy of the course disc in a separate CX23 prefix. Sent mouse messages to its visible TDIBImageContainer and enumerated the process's visible window classes, parent-relative bounds and client sizes. These are control measurements. The Windows capture buffers were black, so this run cannot verify artwork or text pixel equivalence.
+
+| Click in the 1024 × 768 canvas | Observed Windows result |
+| --- | --- |
+| 157,404 | Read Me TRichEdit at 342,212, outer 341 × 265, client 324 × 265 |
+| 518,505 | Return to StartNew, TRichEdit removed |
+| 157,330 | Licence at the same bounds, client 341 × 265 |
+| 518,505 then 795,696 | TypeName with TEdit at 359,469 measuring 306 × 32 on the empty profile |
+| 157,294 | TForm_Records |
+| 510,692 | TForm_Language |
+| 265,694 | THelpDlg measuring 455 × 381 |
+| 894,417 | TForm_iPod 403 × 119 at 282,514 after subtracting canvas origin 352,161 from 634,675 |
+
+The native RTF layout now reserves the measured 17-unit gutter for Read Me only. DocumentLayoutChecks verifies both widths across window sizes. NameEntryChecks verifies the entire TypeName field rectangle.

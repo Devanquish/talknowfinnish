@@ -34,6 +34,8 @@ extension CourseView {
                 let expected = NSRect(x:origin.x+342*canvasScale,y:origin.y+212*canvasScale,
                                       width:341*canvasScale,height:265*canvasScale)
                 try require(scroll.frame == expected,"Document remains aligned with original panel")
+                let windowsWidth: CGFloat = filename == "PCReadMe.rtf" ? 324 : 341
+                try require(text.bounds.width == windowsWidth, "Windows RichEdit client width for "+filename)
                 let clip = scroll.contentView
                 let visible = clip.documentVisibleRect
                 let lastLine = used.maxY + text.textContainerInset.height
