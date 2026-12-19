@@ -238,10 +238,15 @@ extension CourseView {
         updateNameConfirmation(allowSelection:false)
     }
 
+    // The Windows first-start path persists an empty [Student] entry.
+    private var allowsUnnamedFirstLearner: Bool {
+        screen == "TForm_TypeName" && !typeNameFromRecords && learnerProfiles.isEmpty
+    }
+
     func updateNameConfirmation(allowSelection:Bool = true) {
         let entered = nameEntry?.stringValue.trimmingCharacters(in:.whitespacesAndNewlines) ?? ""
         let selected = allowSelection && screen == "TForm_ChooseName" && nameSelectedIndex.map { learnerProfiles.indices.contains($0) } == true
-        root.find("DIBBS_Button")?.properties["Enabled"] = !entered.isEmpty || selected
+        root.find("DIBBS_Button")?.properties["Enabled"] = allowsUnnamedFirstLearner || !entered.isEmpty || selected
         needsDisplay = true
     }
 
@@ -262,7 +267,7 @@ extension CourseView {
             selectLearner(learnerProfiles.firstIndex(where:{$0.id == selected.id})!)
             show("TForm_Menu"); return
         }
-        guard !entered.isEmpty else { notice("Введите имя или выберите ученика из списка."); return }
+        guard allowsUnnamedFirstLearner || !entered.isEmpty else { notice("Введите имя или выберите ученика из списка."); return }
         if learnerProfiles.contains(where: { $0.name == entered }) {
             // 0054718c only appends a typed name that is absent from the
             // student list.  The caller beeps and clears its edit control on

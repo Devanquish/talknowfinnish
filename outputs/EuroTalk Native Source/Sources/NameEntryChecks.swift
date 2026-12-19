@@ -7,6 +7,11 @@ extension CourseView {
         }
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
         learnerProfiles = []; currentProfileID = nil
+        requestNewLearnerName()
+        submitNameEntry(nil)
+        try require(screen == "TForm_NewUser" && currentLearner?.name == "" && currentLearner?.sessions == 1,
+                    "TypeName accepts an unnamed first session")
+        learnerProfiles = []; currentProfileID = nil
         show("TForm_StartNew")
         guard let start = root.find("DIBBS_Start") else { throw NSError(domain:"NameEntryCheck",code:9) }
         activate(start)

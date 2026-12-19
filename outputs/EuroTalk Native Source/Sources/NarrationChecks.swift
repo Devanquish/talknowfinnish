@@ -46,8 +46,7 @@ extension CourseView {
         activate(help)
         let opened = helpPanel != nil && audio?.url?.lastPathComponent == "7help2.mp3"
         closeOriginalHelp()
-        try require(opened && screen == "TForm_ChooseName" && menuExplanationRequested,"Help 35 requests menu explanation")
-        show("TForm_Menu")
+        try require(opened && screen == "TForm_Menu","Help 35 opens Menu directly")
         RunLoop.current.run(until:Date().addingTimeInterval(0.1))
         try require(audio?.url?.lastPathComponent == "7help3.mp3" && !menuExplanationRequested,"Requested menu explanation plays once")
         try completeRecording()

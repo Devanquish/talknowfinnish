@@ -1054,14 +1054,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if startScreen, event == "DIBBS_iPodClick" { show("TForm_iPod"); return }
         if screen == "TForm_NewUser", event == "DIBBS_HelpClick" {
             // NewUser help (handler 00507f7c) plays 7help2, opens sheet 35,
-            // and continues into the original learner-name route after it is
-            // dismissed.
+            // and opens Menu directly with the profile created by TypeName.
             playStandaloneAudio("7help2.mp3")
             showHelp(page:35)
             if helpPanel != nil {
                 afterHelpClosed = { [weak self] in
                     self?.menuExplanationRequested = true
-                    self?.show("TForm_ChooseName")
+                    self?.show("TForm_Menu")
                 }
             }
             return

@@ -277,3 +277,9 @@ The native RTF layout now reserves the measured 17-unit gutter for Read Me only.
 Subsequent window-only capture succeeded for the running Windows program. The Russian StartNew and TypeName frames show the Finnish house and flag with Russian lettering. Fixed the disc layer to 13source/general/cdfront.png and restored DIBI_Label on Language. On the Russian StartNew canvas, mean absolute RGB error at 1024 × 768 fell from 3.170 to 0.501 on a 0–255 scale. This comparison excludes the OS frame and black surround. Language snapshots were taken with different scroll positions.
 
 A fresh TypeName submission with the name Audit opened TForm_NewUser in TalkNow.exe. Restored that transition and the centered learner name above the flashing Help arrow. Verified the native name and arrow on a rendered frame. The Windows empty-name click also reached NewUser. The port still requires a name pending verification of anonymous profile persistence. The transition after closing the first help sheet still needs live comparison.
+
+### Live first-help dismissal
+
+Follow-up resolves the two pending items above. In a separate Windows test profile the empty submission persisted a [Student] section with Sessions=1. The native first TypeName now accepts an empty name. Records creation and returning-user selection retain their existing guards.
+
+In another empty profile, submitted Review, clicked NewUser Help at 44,728 and dismissed THelpDlg via its inner TDIBImageContainer at 229,350. Windows showed TForm_Menu directly with Review and 0 points. Removed the extra ChooseName transition. The name-entry and narration tests passed, including natural completion of welcome and menu audio. Compared the settled Russian Windows menu to a native snapshot at 1024 × 768. Mean absolute RGB error was 0.670 on a 0–255 scale with different profile names. This is a static comparison only.
