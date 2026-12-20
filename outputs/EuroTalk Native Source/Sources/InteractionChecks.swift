@@ -19,6 +19,27 @@ extension CourseView {
         func require(_ value:Bool,_ message:String) throws {
             if !value { throw NSError(domain:"InteractionCheck",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
         }
+        show("TForm_WordsMenu")
+        let canvas = NSImage(size:bounds.size)
+        canvas.lockFocusFlipped(true)
+        displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+        canvas.unlockFocus()
+        func pointer(_ type:NSEvent.EventType, _ x:CGFloat, _ y:CGFloat) throws -> NSEvent {
+            let location = convert(NSPoint(x:origin.x+x*canvasScale,y:origin.y+y*canvasScale),to:nil)
+            guard let event = NSEvent.mouseEvent(with:type,location:location,modifierFlags:[],timestamp:0,
+                    windowNumber:window?.windowNumber ?? 0,context:nil,eventNumber:1,clickCount:1,pressure:1)
+            else { throw NSError(domain:"InteractionCheck",code:2) }
+            return event
+        }
+        for (name,x,y) in [("DIBButton_Help",44.0,728.0),("DIBButton_Quit",978.0,728.0),("DIBBS_Practice",440.0,274.0)] {
+            mouseMoved(with:try pointer(.mouseMoved,x,y))
+            mouseDown(with:try pointer(.leftMouseDown,x,y))
+            mouseDragged(with:try pointer(.leftMouseDragged,170,710))
+            try require(pressed == name,"Pressed artwork retained during drag for "+name)
+            mouseUp(with:try pointer(.leftMouseUp,170,710))
+            try require(pressed == nil && hovered != name && helpPanel == nil && screen == "TForm_WordsMenu",
+                        "Release outside cancels activation and stale hover for "+name)
+        }
         let savedVolume = courseVolume
         for form in ["TForm_Menu", "TForm_Language", "TForm_Actor"] {
             show(form)

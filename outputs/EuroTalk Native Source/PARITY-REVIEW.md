@@ -295,3 +295,9 @@ Removed the unused transliteration bar from the shared Words/Phrases form. Moved
 Captured all nine Windows submenus from the returning learner route and compared native screenshots at a common 1024 × 768. The original 176 × 47 strips contain four 44 × 47 cells. Matching opaque artwork against Windows confirmed top-left placement at (22,705) and (959,705) in WordsMenu. Preserved the 47 × 46 control rectangles for input and stopped stretching the icons. Re-rendered all nine menus. Across 80 × 80 crops of Help and Back, mean absolute RGB differences fell from 7.194–7.790 to 0.561–0.730 on a 0–255 scale. Whole-menu differences now range from 0.452 to 0.792. These are static comparisons and do not cover hover or pressed states.
 
 The live PhrasesPractice capture confirms one empty target bar and seven visible rows. Record, Play and Seq have zero best-fit translation in a ±5 pixel search. Windows reported MCI initialization failure here too. This capture does not establish actor or audio parity.
+
+### Cancelled mouse gestures
+
+Sent Windows messages on WordsMenu at Help (44,728), Back (978,728) and Practice (440,274). Button-down changed the artwork. Moving out to (170,710) retained the down image. Releasing there restored the original screen pixel-for-pixel for all three. Posted movement alone showed no hover change, so this does not establish physical cursor hover fidelity.
+
+Updated AppKit release handling to recompute the hover target even when drag events replaced mouseMoved. The interaction test now sends mouseMoved, leftMouseDown, leftMouseDragged and leftMouseUp through the rendered view at the measured locations. Verified press retention, cancellation, no dialog/navigation, and clearing the previous hover.

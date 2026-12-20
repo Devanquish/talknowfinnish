@@ -913,6 +913,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     }
     override func mouseUp(with event: NSEvent) {
         lastClickPoint = point(event)
+        // AppKit sends drag events instead of mouseMoved while held.
+        // Refresh hover even on cancelled clicks and scroll/slider releases.
+        hovered = hit(event)?.name
         if languageScrollDirection != 0 {
             endLanguageScroll(); pressed = nil; needsDisplay = true; return
         }
