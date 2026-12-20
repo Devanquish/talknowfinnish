@@ -3,6 +3,13 @@ import AVFoundation
 
 // Original four-frame strips: normal, disabled, pressed, mouse-over.
 enum OriginalButtonStrip {
+    // flip1...9 and Food Easy button.png have a transparent column between
+    // cells, with no trailing separator. Packed strips use the cell width.
+    static func horizontalStride(width: Int, columns: Int) -> Int {
+        let cell = width / columns
+        return columns > 1 && width % columns == columns - 1 ? cell + 1 : cell
+    }
+
     static func frame(enabled:Bool, pressed:Bool, hovered:Bool) -> Int {
         !enabled ? 1 : (pressed ? 2 : (hovered ? 3 : 0))
     }
@@ -612,7 +619,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                     let w = cg.width / nx, h = cg.height / ny
                     let offsetX = min(max(0, Int(node.number("OffsetX"))), max(0,w-1))
                     let offsetY = min(max(0, Int(node.number("OffsetY"))), max(0,h-1))
-                    var source = CGRect(x: (index % nx) * w + offsetX,
+                    let stride = OriginalButtonStrip.horizontalStride(width:cg.width, columns:nx)
+                    var source = CGRect(x: (index % nx) * stride + offsetX,
                                         y: min(ny - 1, index / nx) * h + offsetY,
                                         width: w - offsetX, height: h - offsetY)
                     if node.name == "DIBI_List", screen == "TForm_Language" {
@@ -800,32 +808,25 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         menuIdleNext = ProcessInfo.processInfo.systemUptime + 5
         for number in 1...10 { root.find("DIBIS_Sect\(number)")?.properties["ImageIndex"] = 0 }
     }
-    func advanceMenuIdleAnimation() {
-        guard screen == "TForm_Menu" else { return }
-        let now = ProcessInfo.processInfo.systemUptime
-        if let started = menuIdleAnimationStarted {
-            let progress = min(1, max(0, (now - started) / 0.5))
-            let frame = menuIdleReturning ? Int((1 - progress) * 8) : Int(progress * 8)
-            for number in 1...10 { root.find("DIBIS_Sect\(number)")?.properties["ImageIndex"] = frame }
-            if progress == 1 {
-                menuIdleAnimationStarted = nil
-                if menuIdleReturning {
-                    menuIdleReturning = false
-                    // Original code waits a random one-to-six seconds before
-                    // the next outward flip.
-                    menuIdleNext = now + 1 + Double.random(in: 0...5)
-                } else {
-                    menuIdleReturning = true
-                    menuIdleNext = now + 1
-                }
-            }
-        } else if now >= menuIdleNext {
+    func advanceMenuIdleAnimation(now: Double = ProcessInfo.processInfo.systemUptime) {
+        guard screen == "TForm_Menu", hovered?.hasPrefix("DIBIS_Sect") != true else { return }
+        // 0050e704 arms the next timer when the 500 ms animation starts.
+        if menuIdleAnimationStarted == nil, now >= menuIdleNext {
             menuIdleAnimationStarted = now
+            menuIdleNext = now + 1 + (menuIdleReturning ? Double(Int.random(in: 0..<5000))/1000 : 0)
         }
-        // The one-second pause between outward and return transitions is
-        // represented by menuIdleNext while menuIdleReturning is set.
-        if menuIdleAnimationStarted == nil, menuIdleReturning, now >= menuIdleNext {
-            menuIdleAnimationStarted = now
+        guard let started = menuIdleAnimationStarted else { return }
+        // 004a714b divides the signed displacement before adding the start frame.
+        let steps = Int(min(1, max(0, (now - started) / 0.5)) * 8)
+        let frame = menuIdleReturning ? 8 - steps : steps
+        for number in 1...10 {
+            if let icon = root.find("DIBIS_Sect\(number)"), icon.visible {
+                icon.properties["ImageIndex"] = frame
+            }
+        }
+        if steps == 8 {
+            menuIdleAnimationStarted = nil
+            menuIdleReturning.toggle()
         }
     }
     func configureNewUserScreen() {
@@ -882,7 +883,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if hovered != new { hovered = new; needsDisplay = true }
         if new != nil { NSCursor.pointingHand.set() } else { NSCursor.arrow.set() }
     }
-    override func mouseExited(with event: NSEvent) { hovered = nil; needsDisplay = true }
+    override func mouseExited(with event: NSEvent) {
+        if hovered?.hasPrefix("DIBIS_Sect") == true { resetMenuIdleTimer() }
+        hovered = nil; needsDisplay = true
+    }
     override func mouseDown(with event: NSEvent) {
         pressed = hit(event)?.name
         if screen == "TForm_Language", let direction = pressed == "DIBBS_Up" ? -1 : (pressed == "DIBBS_Down" ? 1 : 0), direction != 0 {

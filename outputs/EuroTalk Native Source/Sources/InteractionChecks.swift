@@ -115,6 +115,39 @@ extension CourseView {
         try require(screen == "TForm_FoodPractice","Hidden back button is inert")
         back.properties["Visible"] = true
         show("TForm_Menu")
+        canvas.lockFocusFlipped(true)
+        displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+        canvas.unlockFocus()
+        let icons = (1...10).compactMap { root.find("DIBIS_Sect\($0)") }
+        try require(icons.count == 10,"All topic icons available")
+        func captureMenu(_ label: String) throws {
+            guard let path = ProcessInfo.processInfo.environment["EUROTALK_MENU_CAPTURES"] else { return }
+            let folder = URL(fileURLWithPath:path, isDirectory:true)
+            try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+            try exportSnapshot(to:folder.appendingPathComponent(label+".png").path)
+        }
+        for (width,count,stride) in [(1199,10,120),(1200,10,120),(203,4,51),(176,4,44),(119,1,119)] {
+            try require(OriginalButtonStrip.horizontalStride(width:width,columns:count) == stride,
+                        "Horizontal cell stride for \(width) pixels")
+        }
+        menuIdleNext = 100
+        for (now,frame) in [(99.99,0),(100.0,0),(100.25,4),(100.5,8),(100.99,8),
+                            (101.0,8),(101.05,8),(101.25,4),(101.5,0)] {
+            advanceMenuIdleAnimation(now:now)
+            if now == 100 || now == 100.25 || now == 100.5 { try captureMenu("flip-\(frame)") }
+            try require(icons.allSatisfy { $0.number("ImageIndex") == Double(frame) },
+                        "Menu flip frame at \(now)")
+        }
+        try require(menuIdleNext >= 102 && menuIdleNext < 107,"Menu repeat interval")
+        mouseMoved(with:try pointer(.mouseMoved,513,187))
+        try require(hovered == "DIBIS_Sect1","First topic hover")
+        try captureMenu("hover")
+        advanceMenuIdleAnimation(now:menuIdleNext + 10)
+        try require(menuIdleAnimationStarted == nil,"Hover suspends idle animation")
+        mouseMoved(with:try pointer(.mouseMoved,170,710))
+        try require(hovered == nil && menuIdleNext > ProcessInfo.processInfo.systemUptime + 4.8,
+                    "Movement restarts five-second menu delay")
+        print("Menu timing checks passed for all ten icons, hover and restart.")
         activate(back)
         try require(screen == "TForm_Menu" && !canActivate(back),"Previous screen button is inert")
 
