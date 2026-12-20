@@ -32,12 +32,6 @@ extension CourseView {
         root.find("DIBButton_Record")?.properties["Enabled"] = false
         root.find("DIBButton_Play")?.properties["Enabled"] = false
         if section == "Words" || section == "Phrases" {
-            // The live Windows buttons sit slightly left of the design-time positions.
-            for (name, shift) in [("DIBButton_Record", 2.0), ("DIBButton_Play", 1.0), ("DIBButton_Seq", 2.0)] {
-                if let button = root.find(name) {
-                    button.properties["Left"] = button.number("Left") - shift
-                }
-            }
             // Finnish has no transliteration row. Keep the target bar in the background.
             for name in ["DIBI_Lozenge", "DIBI_TLIT"] { root.find(name)?.properties["Visible"] = false }
             root.find("DIBI_List")?.properties["Visible"] = false

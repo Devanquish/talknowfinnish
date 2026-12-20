@@ -301,3 +301,9 @@ The live PhrasesPractice capture confirms one empty target bar and seven visible
 Sent Windows messages on WordsMenu at Help (44,728), Back (978,728) and Practice (440,274). Button-down changed the artwork. Moving out to (170,710) retained the down image. Releasing there restored the original screen pixel-for-pixel for all three. Posted movement alone showed no hover change, so this does not establish physical cursor hover fidelity.
 
 Updated AppKit release handling to recompute the hover target even when drag events replaced mouseMoved. The interaction test now sends mouseMoved, leftMouseDown, leftMouseDragged and leftMouseUp through the rendered view at the measured locations. Verified press retention, cancellation, no dialog/navigation, and clearing the previous hover.
+
+### First Words game shells and shared bottom controls
+
+Captured separate Windows starts for TForm_WordsEasy and TForm_WordsHard. The MCI error prevented a live question from starting. Compare only the static backgrounds and controls. The 68 × 70 Play cell matches (479,683) in both games. In WordsPractice the 54 × 56 Record and Seq cells match (357,689) and (611,688). Their hit boxes are deliberately larger.
+
+Removed the earlier manual offsets and preserved the original hit boxes. Rendered all three bottom strips at their intrinsic sizes. Mean absolute RGB differences in the sound crop (465,675)–(555,760) fell from 9.454 to 0.895 in each game. For the selected Да / Kyllä practice frame the combined controls crop fell from 3.03 to 0.48. Practice scroll and clock checks passed. Live actor playback, question progression and score animation remain unverified against Windows.
