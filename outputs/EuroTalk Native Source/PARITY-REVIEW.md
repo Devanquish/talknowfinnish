@@ -315,3 +315,11 @@ Resolved the reference runtime MCI failure by pointing the isolated comparison e
 On Words Hard, selecting thumbs down for Ei showed a red tick and then 5 points. Two incorrect choices for hotelli removed the selected cards and reduced the score to 3 then 1. Selecting the correct image advanced to vasen with 6 points. This agrees with the native +5 and −2 rules. Randomized cards differ between sessions. No frame-by-frame synchronization or audio identity claim.
 
 The installed native release captured all 18 topic/level layouts with introductory audio skipped. Its feedback checks passed using explicit audio completion callbacks. Live Windows comparisons for other topics are still pending.
+
+### Live first-question frames across 18 modes
+
+Compared one Windows question and one native question per topic and difficulty (nine topics × two levels). Both game variants of each topic were opened via the Windows menu. Pictures and answer order are randomized. This comparison checks placement and visible controls, not identical questions, animation timing or complete rounds.
+
+Corrected the game score's Arial baseline and centering. The red zero now occupies x=933…954, y=48…82 at 1024 × 768. Mean absolute RGB error in the 52 × 65 score crop decreased for every mode, from 6.634 to 3.518 for 17 frames and 7.128 to 4.012 for Food Hard. Font rasterization still differs.
+
+Countries Hard's bottom mask obscured Replay. Moved the button above the mask. Sound-region error dropped from 23.419 to 0.844. The layout test now checks the actual hit target at (513,718). The 18 layouts, 58 voice/repeat actions and 18 score announcements passed.

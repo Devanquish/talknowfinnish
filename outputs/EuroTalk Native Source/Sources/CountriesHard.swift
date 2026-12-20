@@ -6,6 +6,8 @@ extension CourseView {
     func startCountriesHard() {
         section = "Countries"; gameQuestion = 0; gameScore = 0; gameAsked = []
         easyVoice = "m"; gameBusy = true
+        // The serialized bottom mask otherwise paints over the replay button.
+        if let replay = root.find("DIBButton_Play") { bringToFront(replay) }
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Score", "DIBI_Arm"] {
             root.find(name)?.properties["Visible"] = false
         }

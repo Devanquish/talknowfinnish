@@ -769,6 +769,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if styles.contains("fsItalic") { font = NSFontManager.shared.convert(font,toHaveTrait:.italicFontMask) }
         let title = node.string("Caption")
         var target = frame
+        // Match the Windows Arial baseline and centering in the round score bubble.
+        if isNativeGame && node.name == "Label_Score" && frame.width == 66 && frame.height == 55 {
+            target = frame.offsetBy(dx:-1,dy:2)
+        }
         let awardTotal = screen == "TForm_Award" && node.name == "Label_Score"
         if screen == "TForm_Records" && node.name == "Label_Name" {
             while ceil(title.size(withAttributes:[.font:font]).width) > target.width && font.pointSize > 1 {
@@ -1740,6 +1744,13 @@ final class Delegate: NSObject, NSApplicationDelegate {
                         guard !course.gameBusy && course.isNativeGame else { throw NSError(domain:"GameLayout."+topic+mode,code:1) }
                         try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-"+mode+".png").path)
                         let events = ["ItemClick","FlagClick","ImageClick","WordClick","NumberClick","ButtonClick","DIBButtonClick"]
+                        if topic == "Countries" && mode == "Hard" {
+                            let center = NSPoint(x:513,y:718)
+                            let hit = course.hitRegions.reversed().first { $0.1.contains(center) && course.canActivate($0.0) }
+                            guard hit?.0.name == "DIBButton_Play" else {
+                                throw NSError(domain:"GameLayout.CountriesHard.Replay",code:4)
+                            }
+                        }
                         let answers = course.hitRegions.filter { events.contains($0.0.string("OnClick")) }
                         let expected: Int
                         switch (topic,mode) {
