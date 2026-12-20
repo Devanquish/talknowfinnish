@@ -307,3 +307,11 @@ Updated AppKit release handling to recompute the hover target even when drag eve
 Captured separate Windows starts for TForm_WordsEasy and TForm_WordsHard. The MCI error prevented a live question from starting. Compare only the static backgrounds and controls. The 68 × 70 Play cell matches (479,683) in both games. In WordsPractice the 54 × 56 Record and Seq cells match (357,689) and (611,688). Their hit boxes are deliberately larger.
 
 Removed the earlier manual offsets and preserved the original hit boxes. Rendered all three bottom strips at their intrinsic sizes. Mean absolute RGB differences in the sound crop (465,675)–(555,760) fell from 9.454 to 0.895 in each game. For the selected Да / Kyllä practice frame the combined controls crop fell from 3.03 to 0.48. Practice scroll and clock checks passed. Live actor playback, question progression and score animation remain unverified against Windows.
+
+### Live WMV and scoring follow-up
+
+Resolved the reference runtime MCI failure by pointing the isolated comparison environment at its bundled GStreamer plugins and library directory. The native app and media files are unchanged. Windows opened both original WMV streams, showing the human woman during Words Easy introduction, the human man on the answer panel and both in Words Hard. The live video controls measured 240 × 284 at (15,424) and (765,424). The Mac port intentionally removes their rectangular pale backgrounds to avoid obscuring content.
+
+On Words Hard, selecting thumbs down for Ei showed a red tick and then 5 points. Two incorrect choices for hotelli removed the selected cards and reduced the score to 3 then 1. Selecting the correct image advanced to vasen with 6 points. This agrees with the native +5 and −2 rules. Randomized cards differ between sessions. No frame-by-frame synchronization or audio identity claim.
+
+The installed native release captured all 18 topic/level layouts with introductory audio skipped. Its feedback checks passed using explicit audio completion callbacks. Live Windows comparisons for other topics are still pending.
