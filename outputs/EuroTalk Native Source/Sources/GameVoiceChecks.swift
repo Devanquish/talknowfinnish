@@ -45,6 +45,13 @@ extension CourseView {
                 let scoreVoice = fixed ?? (easyVoice == "m" ? "f" : "m")
                 gameScore = 42
                 finishHardGame()
+                if form == "TForm_WordsHard" {
+                    try require(root.find("EtCM_MaleSpeaker")?.visible == true &&
+                                root.find("EtCM_FemaleSpeaker")?.visible == true,
+                                "Both presenters remain visible during the score animation")
+                    try require(root.find("DIBButton_Play")?.enabled == false,
+                                "Words Hard disables replay while presenting the result")
+                }
                 let deadline = Date().addingTimeInterval(2)
                 while audio?.isPlaying != true && Date() < deadline {
                     RunLoop.current.run(until: Date().addingTimeInterval(0.01))

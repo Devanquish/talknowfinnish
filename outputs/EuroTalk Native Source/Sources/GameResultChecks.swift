@@ -64,6 +64,11 @@ extension CourseView {
                 try require(screen == form,"Repeated exit preserves finale: \(form)")
                 completeGameFinale()
                 try require(screen == "TForm_\(topic)Menu","Finale returns to selected section")
+                let badge = mode + "Score"
+                try require(root.find("DIBI_" + badge)?.visible == true &&
+                            root.find("Label_" + badge)?.visible == true &&
+                            root.find("Label_" + badge)?.string("Caption") == "0",
+                            "Section menu shows zero on its score disc: \(form)")
                 try require(currentLearner?.bestScores[key] == 0,"An answered zero replaces the old score: \(form)")
             }
         }

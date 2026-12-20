@@ -145,6 +145,7 @@ extension CourseView {
             }
             keyDown(with:escape)
             try require(screen == "TForm_"+topic+"Menu" && currentLearner?.bestScores[form] == nil,"No credit for empty practice "+topic)
+            try require(root.find("DIBI_PracticeTick")?.visible == false,"Practice tick false on "+screen)
             show(form)
             if topic == "Food" { selectFood(1,play:false) } else { selectPractice(0,play:false) }
             try require(currentLearner?.bestScores[form] == nil,"Defer practice credit until exit "+topic)
@@ -154,6 +155,7 @@ extension CourseView {
             }
             activate(root.find("DIBButton_Quit")!)
             try require(screen == "TForm_"+topic+"Menu" && currentLearner?.bestScores[form] == 0,"Practice credit "+topic)
+            try require(root.find("DIBI_PracticeTick")?.visible == true,"Practice tick true on "+screen)
             show("TForm_Menu")
             try require(root.find("DIBIS_Light"+String(index*5+1))?.visible == true,"Practice light "+topic)
         }
@@ -163,6 +165,7 @@ extension CourseView {
         section = "Food"
         show("TForm_Speak"); selectSpeakStrip(4); keyDown(with:escape)
         try require(screen == "TForm_FoodMenu" && currentLearner?.bestScores["TForm_Speak-Food"] == 0,"Escape saves Speak participation")
+        try require(root.find("DIBI_SpeakTick")?.visible == true,"Speak tick true on "+screen)
         show("TForm_Menu"); keyDown(with:escape)
         try require(screen == "TForm_Menu","Escape at root menu is inert")
         var deletion:Bool?

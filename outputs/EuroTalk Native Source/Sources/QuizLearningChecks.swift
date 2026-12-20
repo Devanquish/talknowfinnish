@@ -65,6 +65,10 @@ extension CourseView {
             finishStudyPrint(success:true,topic:topic,learnerID:currentProfileID)
             configureMenuProgressLights()
             try require(root.find(light)?.visible == true,"Print indicator "+topic)
+            show("TForm_"+topic+"Menu")
+            try require(root.find("DIBI_PrintTick")?.visible == true,"Print tick "+topic)
+            try require(root.find("DIBI_EasyScore")?.visible == false && root.find("DIBI_HardScore")?.visible == false,"Unplayed games "+topic)
+            show("TForm_Menu")
         }
         let saved = try LearnerStore.load(learnerStoreURL)
         try require(saved.first?.total == 2 && saved.first?.bestScores.count == 11,"Print marks persist without adding points")

@@ -80,18 +80,22 @@ struct LearnerProfile: Codable {
 }
 
 extension CourseView {
+    private func sectionProgressKeys(_ topic: String) -> [String] {
+        let shared = topic == "Words" || topic == "Phrases"
+        return [
+            "TForm_\(topic)Practice", "TForm_Speak-\(topic)",
+            shared ? "TForm_WordsEasy-\(topic)" : "TForm_\(topic)Easy",
+            shared ? "TForm_WordsHard-\(topic)" : "TForm_\(topic)Hard",
+            "TForm_Print-\(topic)"
+        ]
+    }
+
     func configureMenuProgressLights() {
         // 0050de54 groups the lights by topic. 0050da54 reads columns
         // 0...4 only. Quiz results are stored separately in columns 5 and 6.
         let scores = currentLearner?.bestScores ?? [:]
         for (row, topic) in sections.dropLast().enumerated() {
-            let shared = topic == "Words" || topic == "Phrases"
-            let keys = [
-                "TForm_\(topic)Practice", "TForm_Speak-\(topic)",
-                shared ? "TForm_WordsEasy-\(topic)" : "TForm_\(topic)Easy",
-                shared ? "TForm_WordsHard-\(topic)" : "TForm_\(topic)Hard",
-                "TForm_Print-\(topic)"
-            ]
+            let keys = sectionProgressKeys(topic)
             for (column,key) in keys.enumerated() {
                 root.find("DIBIS_Light\(row*5+column+1)")?.properties["Visible"] = (scores[key] ?? -1) >= 0
             }
@@ -125,11 +129,16 @@ extension CourseView {
         let menuSection = screen
             .replacingOccurrences(of:"TForm_",with:"")
             .replacingOccurrences(of:"Menu",with:"")
-        let sharedWordsGame = ["Words","Phrases"].contains(menuSection)
-        let easyKey = sharedWordsGame ? "TForm_WordsEasy-\(menuSection)" : "TForm_\(menuSection)Easy"
-        let hardKey = sharedWordsGame ? "TForm_WordsHard-\(menuSection)" : "TForm_\(menuSection)Hard"
-        let easy = currentLearner?.bestScores[easyKey]
-        let hard = currentLearner?.bestScores[hardKey]
+        let scores = currentLearner?.bestScores ?? [:]
+        let values = sectionProgressKeys(menuSection).map { scores[$0].flatMap { $0 >= 0 ? $0 : nil } }
+        // 004ea1c7...004ea217 checks columns 0, 1 and 4 for nonnegative values.
+        root.find("DIBI_PracticeTick")?.properties["Visible"] = values[0] != nil
+        root.find("DIBI_SpeakTick")?.properties["Visible"] = values[1] != nil
+        root.find("DIBI_PrintTick")?.properties["Visible"] = values[4] != nil
+        let easy = values[2], hard = values[3]
+        // The original white captions require their separate purple discs.
+        root.find("DIBI_EasyScore")?.properties["Visible"] = easy != nil
+        root.find("DIBI_HardScore")?.properties["Visible"] = hard != nil
         root.find("Label_EasyScore")?.properties["Caption"] = easy.map(String.init) ?? "0"
         root.find("Label_EasyScore")?.properties["Visible"] = easy != nil
         root.find("Label_HardScore")?.properties["Caption"] = hard.map(String.init) ?? "0"

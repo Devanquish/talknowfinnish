@@ -323,3 +323,13 @@ Compared one Windows question and one native question per topic and difficulty (
 Corrected the game score's Arial baseline and centering. The red zero now occupies x=933…954, y=48…82 at 1024 × 768. Mean absolute RGB error in the 52 × 65 score crop decreased for every mode, from 6.634 to 3.518 for 17 frames and 7.128 to 4.012 for Food Hard. Font rasterization still differs.
 
 Countries Hard's bottom mask obscured Replay. Moved the button above the mask. Sound-region error dropped from 23.419 to 0.844. The layout test now checks the actual hit target at (513,718). The 18 layouts, 58 voice/repeat actions and 18 score announcements passed.
+
+### First Words Hard result and topic menus
+
+Completed a Windows round with ten correct first attempts. TalkNow13.ini contained a score of 50 and ten weights of 71. Compared its settled result and subsequent menu against native diagnostic renders with the same score. Both presenters remain visible and Replay is disabled during the result. At 1024 × 768 the yellow 50 now spans x442–578 and y332–428, the red 50 x920–968 and y48–82. Mean absolute RGB error in the central crop fell from 10.67 to 3.34. Presenter pose and glyph smoothing still differ. The Phrases route shares this form. Other game endings require separate visual comparisons.
+
+The Windows menu showed a purple score disc. On macOS the correct white caption was drawn on white because its separate DIBI_HardScore was hidden. Restored both score backgrounds including for zero. Error in the 60 × 60 Hard badge crop fell from 56.87 to 1.79. The three nonnegative checks at 004ea1c7–004ea217 select columns 0, 1 and 4 for Practice, Speak and Print ticks. Both menus now use the same progress keys. Print checks simulate the print completion callback.
+
+For code-only changes run python3 Tools/quick_check.py --interaction-test --quiz-learning-test. This caches debug compilation under ~/Library/Caches/EuroTalkChecks and reuses the local release resources. After changing assets or before distribution use Tools/build.sh and Tools/package_dmg.sh.
+
+For the local WindowsReview captures, run the app with --game-layout-test and an absolute WindowsReview/Latest output directory, then run python3 Tools/compare_games.py ../WindowsReview/Latest. The contact sheet compares all 18 pairs and the CSV isolates stable control regions. Different random question content and video frames make a whole-frame equality test inappropriate. The tool assumes the recorded Windows desktop geometry and fails on missing inputs.

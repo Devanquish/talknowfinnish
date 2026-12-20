@@ -679,9 +679,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                         }
                         if node.name == "DIBI_Score" && isNativeGame {
                             let text = String(gameScore)
-                            let font = NSFont(name: "Arial", size: 128)!
+                            // AppKit Arial at 134 matches the 97-pixel Windows score glyphs.
+                            let font = NSFont(name: "Arial", size: 134)!
                             let size = text.size(withAttributes: [.font: font])
-                            let point = NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2)
+                            let point = NSPoint(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2 - 2)
                             text.draw(at: NSPoint(x: point.x + 5, y: point.y + 5), withAttributes: [.font: font, .foregroundColor: NSColor.black])
                             text.draw(at: point, withAttributes: [.font: font, .foregroundColor: NSColor.yellow])
                         }
@@ -771,7 +772,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         var target = frame
         // Match the Windows Arial baseline and centering in the round score bubble.
         if isNativeGame && node.name == "Label_Score" && frame.width == 66 && frame.height == 55 {
-            target = frame.offsetBy(dx:-1,dy:2)
+            target = frame.offsetBy(dx:title.count == 1 ? -1 : 0,dy:2)
         }
         let awardTotal = screen == "TForm_Award" && node.name == "Label_Score"
         if screen == "TForm_Records" && node.name == "Label_Name" {
@@ -1511,7 +1512,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         if screen == "TForm_FoodHard", let base = forms["TForm_FoodHard"]?["imageLists"] as? [String: [Any]], let background = base["DIBVIL_General"]?.first { replaceAsset(0, background) }
         if ["TForm_BodyHard","TForm_ShoppingHard"].contains(screen), let background = hardScreens.first?["base"] { replaceAsset(0,background) }
-        for n in ["DIBI_Tick", "DIBI_Cross", "EtCM_FemaleSpeaker"] { root.find(n)?.properties["Visible"] = false }
+        for n in ["DIBI_Tick", "DIBI_Cross"] { root.find(n)?.properties["Visible"] = false }
+        if screen == "TForm_WordsHard" {
+            // Both actors remain on screen throughout the Windows score animation.
+            root.find("DIBButton_Play")?.properties["Enabled"] = false
+        } else {
+            root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = false
+        }
         // Original FUN_004faf3c draws centered yellow text with a 5px black shadow
         // directly on ScoreFront, then FUN_004fb050 grows/spins it for 1000ms.
         for (name, x, y) in [("DIBI_Score", 359, 231), ("Label_EndScore", 436, 308)] {
