@@ -282,7 +282,8 @@ extension CourseView {
             // student list.  The caller beeps and clears its edit control on
             // an exact duplicate; selecting that learner remains a list
             // action rather than silently entering the course.
-            NSSound.beep(); nameEntry?.stringValue = ""; updateNameConfirmation(); return
+            if !diagnosticLaunch { NSSound.beep() }
+            nameEntry?.stringValue = ""; updateNameConfirmation(); return
         }
         let now=Date()
         let returnToRecords = screen == "TForm_TypeName" && typeNameFromRecords

@@ -95,7 +95,7 @@ extension CourseView {
 
     private func playAwardTrack(_ name: String, into slot: Bool) -> Double {
         guard let player = try? AVAudioPlayer(contentsOf: resources.appendingPathComponent("audio/" + name)) else { return 0 }
-        player.volume = courseVolume
+        player.volume = playbackVolume
         player.play()
         if slot { awardScalePlayer = player } else { awardEffectPlayer = player }
         return player.duration

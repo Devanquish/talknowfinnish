@@ -107,7 +107,7 @@ extension CourseView {
         do {
             let player = try AVAudioPlayer(contentsOf:url)
             speakPlayer = player
-            player.volume = courseVolume
+            player.volume = playbackVolume
             // Listen, Play1 and Play2 advance on ettEndPlay with no ExtraTime.
             let generation = speakGeneration
             player.delegate = self

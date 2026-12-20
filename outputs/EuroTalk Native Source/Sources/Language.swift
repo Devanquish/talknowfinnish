@@ -116,7 +116,7 @@ extension CourseView {
         stopCourseAudio()
         guard let url = sourceGreetingURL(for: selectedSourceLanguage),
               let player = try? AVAudioPlayer(contentsOf: url) else { return }
-        audio = player; player.volume = courseVolume; player.delegate = self
+        audio = player; player.volume = playbackVolume; player.delegate = self
         if !diagnosticLaunch { _ = player.play() }
     }
     func selectSourceLanguage(_ id:Int) {

@@ -121,6 +121,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var tracking: NSTrackingArea?
     var section = "Words"
     var pendingNotice: String?
+    // Diagnostics exercise real playback and callbacks without changing system or learner volume.
+    var playbackVolume: Float { diagnosticLaunch ? 0 : courseVolume }
     var courseVolume: Float = coursePreferences.object(forKey:"EuroTalkVolume") as? Float ?? 1
     var volumeGrabOffset: CGFloat?
     var food: [String: [String: Any]] = [:]
@@ -1315,7 +1317,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                 playNextAudio(); return
             }
             audio = try AVAudioPlayer(contentsOf: url)
-            audio?.volume = courseVolume
+            audio?.volume = playbackVolume
             if let previous = speakingVoice { actors[previous]?.set("Idle") }
             let voice = String(name.prefix(1)); speakingVoice = actors[voice] == nil ? nil : voice
             audio?.delegate = self
@@ -1338,7 +1340,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     func updateVolumeSlider(_ requested: Float) {
         courseVolume = min(1,max(0,requested))
         coursePreferences.set(courseVolume,forKey:"EuroTalkVolume")
-        audio?.volume = courseVolume; speakPlayer?.volume = courseVolume; practicePlayer?.volume = courseVolume
+        audio?.volume = playbackVolume; speakPlayer?.volume = playbackVolume; practicePlayer?.volume = playbackVolume
         root?.find("DIBI_Slider")?.properties["Left"] = Double(sliderMinimumX + CGFloat(Int((courseVolume * 150).rounded())))
         needsDisplay = true
     }
@@ -1498,7 +1500,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             for i in 1...10 { root.find("DIBImage\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Target", "DIBI_TLIT", "DIBI_Lozenge"] { root.find(n)?.properties["Visible"] = false }
         }
-        if screen == "TForm_WordsEasy" {
+        // Early exit overlays the current answer panel. Normal Next clears it.
+        if screen == "TForm_WordsEasy" && !gameQuitRequested {
             for i in 1...8 { root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Cover", "DIBI_Image"] { root.find(n)?.properties["Visible"] = false }
         }

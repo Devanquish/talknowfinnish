@@ -32,6 +32,7 @@ extension CourseView {
                 gameTesting = false
                 playNativeGameQuestion(["msc0.aif"])
                 try require(!gameBusy && audio?.isPlaying == true,"Answers available during real prompt audio: \(form)")
+                try require(audio?.volume == 0, "Diagnostic prompt must be silent")
                 gameTesting = true
                 let slot = gameChoices.firstIndex(where: { $0 != gameAnswer }) ?? 0
                 switch form {
@@ -60,6 +61,12 @@ extension CourseView {
                     RunLoop.current.run(until:Date().addingTimeInterval(0.02))
                 }
                 try require(gameShowingResult && screen == form,"Answered exit reaches result: \(form)")
+                if form == "TForm_WordsEasy" {
+                    try require(root.find("DIBI_Cover")?.visible == true, "Early exit keeps answer panel")
+                    for i in 5...8 {
+                        try require(root.find("DIBI_Word\(i)")?.visible == true, "Keep answers behind score")
+                    }
+                }
                 activate(answeredQuit)
                 try require(screen == form,"Repeated exit preserves finale: \(form)")
                 completeGameFinale()
