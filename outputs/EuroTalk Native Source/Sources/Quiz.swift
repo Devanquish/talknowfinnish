@@ -49,7 +49,7 @@ extension CourseView {
         gameHasAnswered = false
         quizQuitRequested = false; quizShowingResult = false
         section = "Quiz"; quizHard = hard; quizSpreadSize = 2; quizTimedMode = false
-        gameQuestion = 0; gameScore = 0; gameBusy = true; quizTimerSerial += 1
+        gameQuestion = 0; gameScore = 0; gameBusy = true; endQuizWait()
         quizCards = []; quizRemaining = []
         quizAnswerClock.reset(seconds: 0)
         quizCoverAngle = 0; quizPreviewCounting = false; quizClockHasStarted = false
@@ -175,19 +175,20 @@ extension CourseView {
     func sayQuizTarget() {
         guard quizCards.indices.contains(quizTargetSlot), quizRemaining.contains(quizTargetSlot) else { return }
         quizAnswerClock.pause()
-        quizTimerSerial += 1
+        endQuizWait()
         let serial = quizTimerSerial
         gameBusy = true
         gameAudio([quizCards[quizTargetSlot].sound]) {
             if self.quizQuitRequested { self.finishQuiz(); return }
             self.gameBusy = false
+            self.beginQuizWait(serial:serial)
             if self.quizHard && self.quizTimedMode && (!self.gameTesting || self.quizClockTesting) {
                 self.quizAnswerClock.resume()
                 self.quizClockHasStarted = true
                 let timeout = self.quizAnswerClock.remaining()
                 self.later(timeout) {
                     guard self.quizTimerSerial == serial, !self.gameBusy, self.quizRemaining.contains(self.quizTargetSlot) else { return }
-                    self.quizTimerSerial += 1
+                    self.endQuizWait()
                     self.quizAnswerClock.pause()
                     self.gameBusy = true
                     // Timeout routes through Undeal in the original state
@@ -209,7 +210,7 @@ extension CourseView {
         // Repeat, timeout and quit do not make a new result eligible to save.
         gameHasAnswered = true
         quizAnswerClock.pause()
-        quizTimerSerial += 1; gameBusy = true
+        endQuizWait(); gameBusy = true
         if quizHard && !quizTimedMode {
             flipQuizCard(slot, faceUp: true, duration: 0.3, click: true) {
                 self.reactToQuizAnswer(slot)
@@ -247,7 +248,7 @@ extension CourseView {
         guard !quizShowingResult else { return }
         quizShowingResult = true
         quizAnswerClock.pause()
-        quizTimerSerial += 1
+        endQuizWait()
         // WaitUserExit (004fd0c8 / 00505b58) goes directly to ShowScore.
         // Only a completed spread goes through UndealCard.
         if !quizQuitRequested {

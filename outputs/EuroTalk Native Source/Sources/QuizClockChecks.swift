@@ -21,6 +21,33 @@ extension CourseView {
         try require(clock.remaining(now: 120) == 0, "Expired budget clamps to zero")
 
         gameTesting = true; quizClockTesting = true; quizCategory = 0
+        for form in ["TForm_QuizEasy","TForm_QuizHard"] {
+            show(form); gameGeneration += 1
+            quizCards = Array(quizPool.prefix(3)); quizRemaining = [0,1,2]
+            quizTargetSlot = 0
+            sayQuizTarget()
+            try require(root.find("DIBIS_Drum")?.visible == true, "WaitUser shows the drum on "+form)
+            func captureIdle(_ label: String) throws {
+                guard let path = ProcessInfo.processInfo.environment["EUROTALK_IDLE_CAPTURES"] else { return }
+                let folder = URL(fileURLWithPath:path, isDirectory:true)
+                try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                try exportSnapshot(to:folder.appendingPathComponent(form+"-"+label+".png").path)
+            }
+            try captureIdle("start")
+            for (choice,frame) in [1,1,2,4,5,12,1].enumerated() {
+                let name = choice == 6 ? "DIBIS_Drum" : "DIBIS_Head"
+                playQuizIdle(choice,serial:quizTimerSerial)
+                wait(0.15)
+                try require(root.find(name)?.number("ImageIndex") == Double(frame), "Idle frame on "+form)
+                try captureIdle(String(choice))
+                sayQuizTarget()
+                try require(root.find(name)?.number("ImageIndex") == 0, "Replay resets idle pose")
+            }
+            answerQuiz(0)
+            try require(root.find("DIBIS_Drum")?.visible == false, "Answer hides drum")
+            gameGeneration += 1
+        }
+        print("Quiz idle checks passed for all seven choices in both modes.")
         show("TForm_QuizHard")
         gameGeneration += 1 // Cancel the automatic initial deal.
         defer { gameGeneration += 1; quizClockTesting = false; gameTesting = false }
