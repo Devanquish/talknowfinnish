@@ -289,3 +289,9 @@ In another empty profile, submitted Review, clicked NewUser Help at 44,728 and d
 Captured the returning learner, WordsMenu, empty WordsPractice and the first selected word Да / Kyllä. Windows MCI failed to initialize in the comparison prefix. The empty screen was captured after dismissing that error. The selected frame has a media error at left, outside the measured text and bottom controls. These frames cannot verify speaker video or sound.
 
 Removed the unused transliteration bar from the shared Words/Phrases form. Moved Record, Play and Seq left by 2, 1 and 2 canvas units respectively based on both Windows frames. After correction all three button crops have their lowest mean absolute RGB error at zero displacement within a ±5 pixel search. Mean errors for the target region, list and controls are 0.62, 0.69 and 3.03 on a 0–255 scale. Tested both forms before and after selection and checked scrolling including Countries. Phrases uses the same layout but still needs a separate live comparison.
+
+### Nine section menus and Phrases
+
+Captured all nine Windows submenus from the returning learner route and compared native screenshots at a common 1024 × 768. The original 176 × 47 strips contain four 44 × 47 cells. Matching opaque artwork against Windows confirmed top-left placement at (22,705) and (959,705) in WordsMenu. Preserved the 47 × 46 control rectangles for input and stopped stretching the icons. Re-rendered all nine menus. Across 80 × 80 crops of Help and Back, mean absolute RGB differences fell from 7.194–7.790 to 0.561–0.730 on a 0–255 scale. Whole-menu differences now range from 0.452 to 0.792. These are static comparisons and do not cover hover or pressed states.
+
+The live PhrasesPractice capture confirms one empty target bar and seven visible rows. Record, Play and Seq have zero best-fit translation in a ±5 pixel search. Windows reported MCI initialization failure here too. This capture does not establish actor or audio parity.

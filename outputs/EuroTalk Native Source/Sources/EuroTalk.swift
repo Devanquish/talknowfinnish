@@ -635,6 +635,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                             motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
                         }
                         var spriteFrame = frame
+                        // Submenu controls have 47×46 hit areas, but Windows draws
+                        // the 44×47 strip cells unscaled at the top-left corner.
+                        if let path = a["source"] as? String,
+                           path == "interface/common/submenus/help.png" || path == "interface/common/submenus/exit.png" {
+                            spriteFrame.size = sprite.size
+                        }
                         if screen == "TForm_Language" && node.name == "DIBI_Cursor" {
                             NSRect(x:408,y:392,width:167,height:213).clip()
                         }
