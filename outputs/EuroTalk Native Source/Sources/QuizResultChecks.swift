@@ -33,6 +33,21 @@ extension CourseView {
                 try require(currentLearner?.bestScores[key] == 0,"An answered zero-score game replaces the old result")
             }
         }
+        for hard in [false,true] {
+            quizCategory = 0
+            show(hard ? "TForm_QuizHard" : "TForm_QuizEasy")
+            gameGeneration += 1
+            gameHasAnswered = true
+            gameBusy = false
+            let layers = ["DIBIS_Card1", "DIBI_Pic1", "DIBIS_Card2", "DIBI_Pic2"]
+            for name in layers { root.find(name)?.properties["Visible"] = name != "DIBI_Pic2" }
+            requestQuizExit()
+            try require(quizShowingResult && gameBusy, "Early quiz score blocks new answers")
+            for name in layers {
+                try require(root.find(name)?.visible == (name != "DIBI_Pic2"), "Keep dealt card state "+name)
+            }
+            completeQuizFinale()
+        }
         // Exercise pending exit during actual asynchronous right/wrong feedback.
         // Diagnostic audio completes synchronously, but card/actor animations run.
         for hard in [false,true] {

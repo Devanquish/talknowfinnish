@@ -248,9 +248,13 @@ extension CourseView {
         quizShowingResult = true
         quizAnswerClock.pause()
         quizTimerSerial += 1
-        for slot in 1...11 {
-            root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
-            root.find("DIBI_Pic\(slot)")?.properties["Visible"] = false
+        // WaitUserExit (004fd0c8 / 00505b58) goes directly to ShowScore.
+        // Only a completed spread goes through UndealCard.
+        if !quizQuitRequested {
+            for slot in 1...11 {
+                root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
+                root.find("DIBI_Pic\(slot)")?.properties["Visible"] = false
+            }
         }
         finishHardGame()
     }

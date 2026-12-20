@@ -1469,12 +1469,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             }
         }
     }
-    func finishHardGame() {
-        guard !gameShowingResult else { return }
-        gameShowingResult = true
-        stopCourseAudio()
-        gameBusy = true
-        recordGameResult()
+    private func clearCompletedRound() {
         for i in 1...8 { root.find("DIBBS_\(i)")?.properties["Visible"] = false }
         if screen == "TForm_ColoursEasy" {
             for i in 1...4 { root.find("DIBI_Colour\(i)")?.properties["Visible"] = false }
@@ -1500,8 +1495,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             for i in 1...10 { root.find("DIBImage\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Target", "DIBI_TLIT", "DIBI_Lozenge"] { root.find(n)?.properties["Visible"] = false }
         }
-        // Early exit overlays the current answer panel. Normal Next clears it.
-        if screen == "TForm_WordsEasy" && !gameQuitRequested {
+        if screen == "TForm_WordsEasy" {
             for i in 1...8 { root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
             for n in ["DIBI_Cover", "DIBI_Image"] { root.find(n)?.properties["Visible"] = false }
         }
@@ -1513,13 +1507,25 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             for i in 1...4 { root.find("DIBI_Flag\(i)")?.properties["Visible"] = false }
             root.find("DIBI_Arm")?.properties["Visible"] = false
         }
+    }
+
+    func finishHardGame() {
+        guard !gameShowingResult else { return }
+        gameShowingResult = true
+        stopCourseAudio()
+        gameBusy = true
+        recordGameResult()
+        // SayWordExit/SpeakExit(-1) jumps straight to ShowScore without Next.
+        // Picture Hard alone clears the answer strips in ShowScore (005039d8).
+        let pictureHard = ["TForm_FoodHard","TForm_BodyHard","TForm_ShoppingHard"].contains(screen)
+        if !gameQuitRequested || pictureHard { clearCompletedRound() }
         if screen == "TForm_FoodHard", let base = forms["TForm_FoodHard"]?["imageLists"] as? [String: [Any]], let background = base["DIBVIL_General"]?.first { replaceAsset(0, background) }
         if ["TForm_BodyHard","TForm_ShoppingHard"].contains(screen), let background = hardScreens.first?["base"] { replaceAsset(0,background) }
         for n in ["DIBI_Tick", "DIBI_Cross"] { root.find(n)?.properties["Visible"] = false }
         if screen == "TForm_WordsHard" {
             // Both actors remain on screen throughout the Windows score animation.
             root.find("DIBButton_Play")?.properties["Enabled"] = false
-        } else {
+        } else if !gameQuitRequested {
             root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = false
         }
         // Original FUN_004faf3c draws centered yellow text with a 5px black shadow

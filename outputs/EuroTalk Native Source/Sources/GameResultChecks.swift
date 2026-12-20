@@ -55,12 +55,32 @@ extension CourseView {
                 try require(gameHasAnswered,"Accepted answer enables result saving: \(form)")
                 try require(audio == nil && audioCompletion == nil,"Answer cancels prompt and its callback: \(form)")
                 guard let answeredQuit = root.find("DIBButton_Quit") else { throw NSError(domain:"GameResultCheck",code:5) }
+                let pictureHard = mode == "Hard" && ["Body","Shopping","Food"].contains(topic)
+                let sceneNames = ["EtCM_MaleSpeaker","EtCM_FemaleSpeaker","EtCM_Frank",
+                                  "DIBI_Camera","DIBI_Drawer","DIBI_Map","DIBI_Arm","DIBI_Big"] +
+                    ["DIBI_Item","DIBI_Flag","DIBI_Colour","DIBImage"].flatMap { prefix in
+                        (1...10).map { prefix + String($0) }
+                    }
+                let visibleScene = sceneNames.filter { root.find($0)?.visible == true }
                 activate(answeredQuit)
                 let deadline = Date().addingTimeInterval(8)
                 while !gameShowingResult && Date() < deadline {
                     RunLoop.current.run(until:Date().addingTimeInterval(0.02))
                 }
                 try require(gameShowingResult && screen == form,"Answered exit reaches result: \(form)")
+                for name in visibleScene {
+                    try require(root.find(name)?.visible == true,"Early exit hid \(name) on \(form)")
+                }
+                if pictureHard {
+                    for i in 1...8 {
+                        try require(root.find("DIBBS_\(i)")?.visible == false,"Picture Hard strip \(i) on \(form)")
+                    }
+                }
+                if let path = ProcessInfo.processInfo.environment["EUROTALK_RESULT_CAPTURES"] {
+                    let folder = URL(fileURLWithPath:path, isDirectory:true)
+                    try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                    try exportSnapshot(to:folder.appendingPathComponent("\(topic)-\(mode).png").path)
+                }
                 if form == "TForm_WordsEasy" {
                     try require(root.find("DIBI_Cover")?.visible == true, "Early exit keeps answer panel")
                     for i in 5...8 {

@@ -333,3 +333,11 @@ The Windows menu showed a purple score disc. On macOS the correct white caption 
 For code-only changes run python3 Tools/quick_check.py --interaction-test --quiz-learning-test. This caches debug compilation under ~/Library/Caches/EuroTalkChecks and reuses the local release resources. After changing assets or before distribution use Tools/build.sh and Tools/package_dmg.sh.
 
 For the local WindowsReview captures, run the app with --game-layout-test and an absolute WindowsReview/Latest output directory, then run python3 Tools/compare_games.py ../WindowsReview/Latest. The contact sheet compares all 18 pairs and the CSV isolates stable control regions. Different random question content and video frames make a whole-frame equality test inappropriate. The tool assumes the recorded Windows desktop geometry and fails on missing inputs.
+
+### Early exits and silent diagnostics
+
+A captured Windows First Words Easy exit at zero shows the blue panel with all four choices behind the score. The macOS diagnostic render now has the same score bounds (yellow x480–541 y332–428 and red x933–954 y48–82). Help, exit, replay and counter crops all aligned at zero displacement. Answers differ across random draws.
+
+In the 14 non-quiz SayWordExit/SpeakExit handlers, the exit path jumps to ShowScore without the ordinary Next cleanup. The picture-hard handler at 005039d8 explicitly clears the eight strips and restores BG.png. The other ShowScoreEntry handlers call 004fb050 directly. A pending manual exit now preserves scene visibility for the overlay. Quiz WaitUserExit (004fd0c8, 00505b58) likewise skips the full undeal sequence on exit. Normal completion still clears the cards. Compared 18 native early-exit snapshots and checked the four answer routes in quiz feedback. This is code-path evidence for the other topics, not a live Windows capture of every exit. Set EUROTALK_RESULT_CAPTURES to an absolute directory when running --game-result-test to regenerate the 18 frames.
+
+Diagnostic launches use zero playback volume at player creation and on slider updates. The game result check requires active playback and zero volume in every non-quiz route. This preserves playback callbacks and does not assess audible quality. Normal launches retain the learner volume.
