@@ -14,7 +14,14 @@ extension CourseView {
             try require(label?.visible == true && label?.string("Caption") == String(expected),
                         "Visible quiz total \(expected)")
         }
+        func capture(_ name:String) throws {
+            guard let path = ProcessInfo.processInfo.environment["EUROTALK_SCORE_CAPTURES"] else { return }
+            let folder = URL(fileURLWithPath:path, isDirectory:true)
+            try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+            try exportSnapshot(to:folder.appendingPathComponent(name+".png").path)
+        }
         try checkTotal(0)
+        try capture("initial")
         try require(root.find("Label_Easy1")?.visible == false,"Unplayed row hidden")
         var expectedTotal = 0
         try require(quizMenuSide == 1,"Initial hard side")
@@ -87,6 +94,19 @@ extension CourseView {
         try checkTotal(expectedTotal - 17)
         try require(root.find("Label_Hard9")?.visible == true &&
                     root.find("Label_Hard9")?.string("Caption") == "0","Played zero stays visible")
+        try capture("replay")
+        let learner = currentProfileID
+        learnerProfiles.removeAll()
+        currentProfileID = nil
+        loadLearnerProfiles()
+        try require(learner != nil && learnerProfiles.first?.id == learner, "Reload quiz learner")
+        currentProfileID = learner
+        show("TForm_Records")
+        try require(root.find("Label_Score")?.string("Caption") == String(expectedTotal - 17),
+                    "Records must reflect the latest quiz attempt")
+        try capture("records")
+        show("TForm_QuizMenu")
+        try checkTotal(expectedTotal - 17)
         let priorLanguage = selectedSourceLanguage
         defer { selectedSourceLanguage = priorLanguage; sourceLanguageFiles.removeAll() }
         for language in [92,7,2] {

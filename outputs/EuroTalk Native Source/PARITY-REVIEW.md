@@ -361,3 +361,7 @@ The disc's nine 1199-pixel flip sheets contain ten 119-pixel frames separated by
 ### Quiz aggregate display
 
 0050f0f8 skips negative entries in the two nine-row loops. After the second loop, 0050f1be writes and shows the aggregate unconditionally. The native menu now displays zero on a new profile and excludes missing entries. The quiz menu check verifies the running total for all 18 rows and a replay replacing 17 with zero while retaining the visible row.
+
+### Quiz results after profile reload
+
+The quiz menu check now reloads the diagnostic learner from disk after 18 scores and a replay replacing 17 with 0. Both Records and the reopened quiz menu showed 65, with no ordinary game scores in this profile. EUROTALK_SCORE_CAPTURES exports initial, replay and records snapshots. Russian sources/7source/general/studrec3.png contains two identical score captions. The last line corresponds to Award in 1source and Palkinto in 13source. Kept the original Russian artwork.
