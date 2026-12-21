@@ -357,3 +357,7 @@ The disc's nine 1199-pixel flip sheets contain ten 119-pixel frames separated by
 ### Quiz menu side changes and idle motion
 
 0050f644 resets both Deal strips to index 5 and both Head strips to 0 only on a side change. 0050f6e4 picks a delay below 2500 ms. 0050f724 selects a two-second deal (one case) or a 300 ms head gesture (two and four cases). 0050f7d8 maps steps 0–9 to the two strips. 004a72d7 uses signed interpolation over nine transitions. Native checks exercise both directions on each side, all six short choices, side cancellation, and all 18 button routes. Live Windows timing remains unmeasured.
+
+### Quiz aggregate display
+
+0050f0f8 skips negative entries in the two nine-row loops. After the second loop, 0050f1be writes and shows the aggregate unconditionally. The native menu now displays zero on a new profile and excludes missing entries. The quiz menu check verifies the running total for all 18 rows and a replay replacing 17 with zero while retaining the visible row.

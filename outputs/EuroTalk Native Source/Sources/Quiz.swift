@@ -16,21 +16,20 @@ extension CourseView {
         // hidden until that exact route has been completed, just as they do
         // in the Delphi form.
         let categories = Array(1...8) + [0]
+        let scores = currentLearner?.bestScores ?? [:]
+        var total = 0
         for (offset, category) in categories.enumerated() {
-            let slot = offset + 1
-            let easy = currentLearner?.bestScores["TForm_QuizEasy-\(category)"]
-            let hard = currentLearner?.bestScores["TForm_QuizHard-\(category)"]
-            root.find("Label_Easy\(slot)")?.properties["Caption"] = easy.map(String.init) ?? "0"
-            root.find("Label_Easy\(slot)")?.properties["Visible"] = easy != nil
-            root.find("Label_Hard\(slot)")?.properties["Caption"] = hard.map(String.init) ?? "0"
-            root.find("Label_Hard\(slot)")?.properties["Visible"] = hard != nil
+            for mode in ["Easy","Hard"] {
+                let score = scores["TForm_Quiz\(mode)-\(category)"] ?? -1
+                let label = root.find("Label_\(mode)\(offset+1)")
+                label?.properties["Visible"] = score >= 0
+                label?.properties["Caption"] = String(max(0,score))
+                if score >= 0 { total += score }
+            }
         }
-        let total = categories.reduce(0) { partial, category in
-            partial + (currentLearner?.bestScores["TForm_QuizEasy-\(category)"] ?? 0)
-                + (currentLearner?.bestScores["TForm_QuizHard-\(category)"] ?? 0)
-        }
+        // 0050f1be shows the aggregate even before the first attempt.
         root.find("Label_Total")?.properties["Caption"] = String(total)
-        root.find("Label_Total")?.properties["Visible"] = total > 0
+        root.find("Label_Total")?.properties["Visible"] = true
         quizMenuSide = -1
         selectQuizMenuSide(1)
     }

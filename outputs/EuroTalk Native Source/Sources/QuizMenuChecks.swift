@@ -9,6 +9,14 @@ extension CourseView {
         gameTesting = true
         defer { gameGeneration += 1; gameTesting = false }
         show("TForm_QuizMenu")
+        func checkTotal(_ expected:Int) throws {
+            let label = root.find("Label_Total")
+            try require(label?.visible == true && label?.string("Caption") == String(expected),
+                        "Visible quiz total \(expected)")
+        }
+        try checkTotal(0)
+        try require(root.find("Label_Easy1")?.visible == false,"Unplayed row hidden")
+        var expectedTotal = 0
         try require(quizMenuSide == 1,"Initial hard side")
         for side in [0,1] {
             selectQuizMenuSide(side)
@@ -61,15 +69,24 @@ extension CourseView {
                 let expectedIcon = quizCatalog[String(category)]?["icon"]?["file"] as? String
                 try require(selectedIcon == expectedIcon && selectedIcon != nil, "Original selected-topic icon")
                 gameScore = category == 0 ? 17 : 3
+                expectedTotal += gameScore
                 gameHasAnswered = true // The supplied score represents an answered game.
                 recordGameResult()
                 try require(currentLearner?.bestScores["TForm_Quiz\(mode)-\(category)"] == gameScore,
                             "Result must be recorded under the selected category")
                 show("TForm_QuizMenu")
+                try checkTotal(expectedTotal)
                 try require(root.find("Label_\(mode)\(buttonIndex)")?.string("Caption") == String(gameScore),
                             "Quiz menu must display the result in its matching row")
             }
         }
+        quizCategory = 0
+        show("TForm_QuizHard"); gameGeneration += 1
+        gameHasAnswered = true; gameScore = 0
+        show("TForm_QuizMenu")
+        try checkTotal(expectedTotal - 17)
+        try require(root.find("Label_Hard9")?.visible == true &&
+                    root.find("Label_Hard9")?.string("Caption") == "0","Played zero stays visible")
         let priorLanguage = selectedSourceLanguage
         defer { selectedSourceLanguage = priorLanguage; sourceLanguageFiles.removeAll() }
         for language in [92,7,2] {
