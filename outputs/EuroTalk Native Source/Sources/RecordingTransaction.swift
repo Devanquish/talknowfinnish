@@ -50,3 +50,55 @@ final class RecordingTransaction {
         print("Recording checks passed: valid WAV replacement; cancelled and invalid recordings preserve prior audio. Microphone not used.")
     }
 }
+
+extension CourseView {
+    func checkRecordingIsolation() throws {
+        guard diagnosticLaunch else { throw NSError(domain:"RecordingIsolation",code:1) }
+        let now = Date()
+        learnerProfiles = ["First","Second"].map {
+            LearnerProfile(id:UUID().uuidString,name:$0,createdAt:now,lastUsed:now,sessions:0,bestScores:[:])
+        }
+        let fixture = resources.appendingPathComponent("audio/bading.wav")
+        let bytes = try Data(contentsOf:fixture)
+        var saved = Set<URL>()
+        for index in [0,1,0] {
+            selectLearner(index)
+            for topic in sections where topic != "Quiz" {
+                section = topic
+                show("TForm_\(topic)Practice")
+                if topic == "Food" { selectFood(1,play:false) } else { selectPractice(0,play:false) }
+                guard let id = practiceSelectedID, let practice = practiceRecordingURL(),
+                      let button = root.find("DIBButton_Play"),
+                      button.enabled == saved.contains(practice) else {
+                    throw NSError(domain:"PracticeIsolation-"+topic,code:index)
+                }
+                show("TForm_Speak")
+                speakItems = [id]; speakIndex = 0
+                guard let speak = speakRecordingURL(), speak != practice else {
+                    throw NSError(domain:"SpeakIsolation-"+topic,code:index)
+                }
+                for file in [practice,speak] {
+                    guard file.deletingLastPathComponent().lastPathComponent == currentProfileID,
+                          FileManager.default.fileExists(atPath:file.path) == saved.contains(file) else {
+                        throw NSError(domain:"RecordingPath-"+topic,code:index)
+                    }
+                    if index == 0 && !saved.contains(file) {
+                        let transaction = try RecordingTransaction(destination:file)
+                        try bytes.write(to:transaction.temporary)
+                        try transaction.commit()
+                        saved.insert(file)
+                    }
+                    if index == 0, try Data(contentsOf:file) != bytes {
+                        throw NSError(domain:"RecordingBytes-"+topic,code:index)
+                    }
+                }
+                show("TForm_Menu")
+            }
+            learnerProfiles.removeAll()
+            currentProfileID = nil
+            loadLearnerProfiles()
+        }
+        guard saved.count == 18 else { throw NSError(domain:"RecordingCount",code:saved.count) }
+        print("Recording isolation passed across two learners, nine topics and both recording modes.")
+    }
+}

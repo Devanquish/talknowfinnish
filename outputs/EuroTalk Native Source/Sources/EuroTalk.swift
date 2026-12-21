@@ -1890,6 +1890,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
             }
             if let i = args.firstIndex(of:"--recording-test"), args.count > i+1 {
                 try RecordingTransaction.runChecks(in:URL(fileURLWithPath:args[i+1]))
+                try course.checkRecordingIsolation()
                 NSApp.terminate(nil); return
             }
             if let i = args.firstIndex(of:"--speak-test"), args.count > i+1 {

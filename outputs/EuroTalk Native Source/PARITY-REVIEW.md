@@ -381,3 +381,7 @@ The 188 × 216 viewport at (398,143) uses the same initial delay and 100 ms acce
 ### Duplicate learner names
 
 0054718c compares typed names through 00409514, which calls CompareStringA via 00558440 with user locale 0400 and ignore-case flag 1. The native comparison uses the current locale and preserves Unicode names. Login and Records Create checks reject mixed-case duplicates after trimming surrounding whitespace, including Cyrillic and ÄÖ. The existing learner and session counts remain intact. No existing records are merged. Exact legacy code-page collation is not guaranteed.
+
+### Recording isolation
+
+--recording-test now uses two temporary profiles across all nine topics. For one item per topic it commits a fixture WAV in Practice and Speak under the first profile. After reload the second learner has neither file and no enabled Practice replay. After another reload the first learner has 18 unchanged files and enabled Practice replay. This checks paths, byte preservation and Practice availability, not microphone input or audible quality.
