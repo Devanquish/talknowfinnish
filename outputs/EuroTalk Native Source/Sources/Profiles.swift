@@ -277,10 +277,13 @@ extension CourseView {
             show("TForm_Menu"); return
         }
         guard allowsUnnamedFirstLearner || !entered.isEmpty else { notice("Введите имя или выберите ученика из списка."); return }
-        if learnerProfiles.contains(where: { $0.name == entered }) {
+        // 0054718c calls 00409514 (CompareStringA, NORM_IGNORECASE).
+        if learnerProfiles.contains(where: {
+            $0.name.compare(entered, options: .caseInsensitive, locale: .current) == .orderedSame
+        }) {
             // 0054718c only appends a typed name that is absent from the
             // student list.  The caller beeps and clears its edit control on
-            // an exact duplicate; selecting that learner remains a list
+            // a case-insensitive duplicate; selecting that learner remains a list
             // action rather than silently entering the course.
             if !diagnosticLaunch { NSSound.beep() }
             nameEntry?.stringValue = ""; updateNameConfirmation(); return

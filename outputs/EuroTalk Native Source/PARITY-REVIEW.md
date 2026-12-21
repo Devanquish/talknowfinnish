@@ -377,3 +377,7 @@ The 188 × 216 viewport at (398,143) uses the same initial delay and 100 ms acce
 ### ChooseName confirmation
 
 0050c94c delegates Return to 0050c92c, which only invokes the enabled confirmation button. The second mouse release now follows the same path without selecting a second row. --name-entry-test sends AppKit down/up pairs over empty space and across the first row boundary (y=160 to 162). The selected learner gains one session even when the pointer crosses into the next row.
+
+### Duplicate learner names
+
+0054718c compares typed names through 00409514, which calls CompareStringA via 00558440 with user locale 0400 and ignore-case flag 1. The native comparison uses the current locale and preserves Unicode names. Login and Records Create checks reject mixed-case duplicates after trimming surrounding whitespace, including Cyrillic and ÄÖ. The existing learner and session counts remain intact. No existing records are merged. Exact legacy code-page collation is not guaranteed.

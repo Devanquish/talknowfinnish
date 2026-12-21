@@ -97,6 +97,14 @@ extension CourseView {
         controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:nextField))
         activate(nextConfirm)
         try require(learnerProfiles.count == count && nextField.stringValue.isEmpty && !canActivate(nextConfirm),"Duplicate name resets disabled confirmation without creating learner")
+        let priorID = currentProfileID
+        let priorSessions = learnerProfiles.map { $0.sessions }
+        nextField.stringValue = "  НОВЫЙ УЧЕНИК ÄÖ  "
+        controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:nextField))
+        submitNameEntry(nextField)
+        try require(screen == "TForm_ChooseName" && learnerProfiles.count == count &&
+                    currentProfileID == priorID && learnerProfiles.map { $0.sessions } == priorSessions &&
+                    nextField.stringValue.isEmpty && !canActivate(nextConfirm),"Case-only duplicate at login")
         nextField.stringValue = "Keyboard learner"
         controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:nextField))
         submitNameEntry(nil)
@@ -116,6 +124,12 @@ extension CourseView {
         try require(screen == "TForm_TypeName" && typeNameFromRecords,"Records Create uses TypeName mode 4")
         try require(helpContent()?.tiffRepresentation == helpContent(page:38)?.tiffRepresentation && helpContent() != nil,"Records name entry uses original help 38")
         guard let recordsField = nameEntry else { throw NSError(domain:"NameEntryCheck",code:6) }
+        let recordsCount = learnerProfiles.count
+        recordsField.stringValue = "keyboard LEARNER"
+        controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:recordsField))
+        submitNameEntry(recordsField)
+        try require(screen == "TForm_TypeName" && learnerProfiles.count == recordsCount &&
+                    recordsField.stringValue.isEmpty,"Case-only duplicate from Records")
         recordsField.stringValue = "Record without session"
         controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:recordsField))
         try exportSnapshot(to:folder.appendingPathComponent("records-create-name.png").path)
