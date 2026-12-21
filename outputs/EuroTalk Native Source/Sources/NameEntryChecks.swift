@@ -135,6 +135,12 @@ extension CourseView {
         try exportSnapshot(to:folder.appendingPathComponent("last-learner.png").path)
         for _ in 0..<5 { activate(up) }
         try require(nameListOffset == 0 && !canActivate(up) && canActivate(down),"Top boundary")
+        beginRecordsScroll(1,now:ProcessInfo.processInfo.systemUptime-0.2)
+        endRecordsScroll()
+        lastClickPoint = NSPoint(x:410,y:357)
+        activate(root.find("DIBI_List")!)
+        try require(nameSelectedIndex == recordOrder[12],"Partially visible chooser row")
+        try require(recordsOffset == 5,"Chooser preserves Records offset")
         activate(down)
         show("TForm_ChooseName")
         try require(nameListOffset == 0 && nameSelectedIndex == nil,"Reopening resets scroll and selection")

@@ -369,3 +369,7 @@ The quiz menu check now reloads the diagnostic learner from disk after 18 scores
 ### Records scrolling
 
 005277c0/005277f0 start an 18-pixel row transition at 400 ms. 00527820 decreases the duration by 100 ms down to 100. The native view now clips moving names to the 188 × 216 list and accepts a click on the visible portion of the thirteenth row. --label-test checks the halfway offset, repeat ramp, release, hit selection and navigation cancellation. 004c0670 subtracts scores without an explicit name comparison. The Windows sort order for tied scores remains unverified.
+
+### ChooseName scrolling
+
+The 188 × 216 viewport at (398,143) uses the same initial delay and 100 ms acceleration steps as Records (0050c588 and 0050c5b8). 0050c718 accepts the thirteenth partial row. The two forms now share interpolation and repeat handling but keep independent list offsets. The 17-profile chooser check selects the partially visible bottom row halfway through a downward movement and checks that the Records offset is unchanged.

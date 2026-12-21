@@ -296,9 +296,13 @@ extension CourseView {
 
     func renderChooseNameList() {
         let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byTruncatingTail
-        for (offset,index) in recordOrder.dropFirst(nameListOffset).prefix(12).enumerated() {
+        let pixels = recordsPixelOffset()
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        NSRect(x:398,y:143,width:188,height:216).clip()
+        for (offset,index) in recordOrder.dropFirst(pixels / 18).prefix(13).enumerated() {
             let profile = learnerProfiles[index]
-            let rect = NSRect(x:398,y:143+offset*18,width:188,height:18)
+            let rect = NSRect(x:398,y:143+offset*18-pixels%18,width:188,height:18)
             // 0050c034 uses bold red lettering on the original white list.
             let selected = index == nameSelectedIndex
             let font = NSFont(name:selected ? "Arial Bold" : "Arial",size:16) ?? NSFont.systemFont(ofSize:16)
@@ -313,34 +317,11 @@ extension CourseView {
         needsDisplay = true
     }
 
-    func beginNameListScroll(_ direction: Int) {
-        nameListScrollDirection = direction
-        nameListScrollSerial += 1
-        let serial = nameListScrollSerial
-        scrollNameList(by:direction)
-        // TForm_ChooseName seeds the original repeat timer with 400 ms on
-        // MouseDown, then continues one row at a time while held.
-        func repeatScroll(after delay: Double) {
-            DispatchQueue.main.asyncAfter(deadline:.now()+delay) { [weak self] in
-                guard let self, self.screen == "TForm_ChooseName", self.nameListScrollSerial == serial,
-                      self.nameListScrollDirection == direction else { return }
-                self.scrollNameList(by:direction)
-                repeatScroll(after:0.10)
-            }
-        }
-        repeatScroll(after:0.40)
-    }
-
-    func endNameListScroll() {
-        nameListScrollDirection = 0
-        nameListScrollSerial += 1
-    }
-
     func handleChooseNameEvent(_ event:String) -> Bool {
         switch event {
         case "DIBI_ListClick", "DIBI_ListDblClick":
-            let row = Int((lastClickPoint.y-143)/18)
-            if row >= 0 && row < 12, let index = recordOrder[safe:nameListOffset+row] {
+            let row = (Int(lastClickPoint.y-143)+recordsPixelOffset())/18
+            if (143..<359).contains(lastClickPoint.y), let index = recordOrder[safe:row] {
                 nameSelectedIndex=index; nameEntry?.stringValue=""; updateNameConfirmation()
             }
             return true
@@ -487,16 +468,20 @@ extension CourseView {
         needsDisplay = true
     }
 
+    // ChooseName 0050c5b8 and Records 00527820 share timing but have separate offsets.
+    private var activeListOffset: Int { screen == "TForm_ChooseName" ? nameListOffset : recordsOffset }
+
     func recordsPixelOffset(now: Double = ProcessInfo.processInfo.systemUptime) -> Int {
-        guard let motion = recordsMotion else { return recordsOffset * 18 }
+        guard let motion = recordsMotion else { return activeListOffset * 18 }
         let fraction = min(1,max(0,(now-motion.start)*1000/Double(motion.milliseconds)))
-        return motion.origin + Int(Double(recordsOffset*18-motion.origin)*fraction)
+        return motion.origin + Int(Double(activeListOffset*18-motion.origin)*fraction)
     }
 
     private func moveRecordsRow(_ direction:Int, now:Double, milliseconds:Int) {
         let origin = recordsPixelOffset(now:now)
-        scrollRecords(by:direction)
-        recordsMotion = origin == recordsOffset*18 ? nil : (origin, now, milliseconds)
+        if screen == "TForm_ChooseName" { scrollNameList(by:direction) }
+        else { scrollRecords(by:direction) }
+        recordsMotion = origin == activeListOffset*18 ? nil : (origin, now, milliseconds)
     }
 
     func beginRecordsScroll(_ direction:Int, now:Double = ProcessInfo.processInfo.systemUptime) {
@@ -505,7 +490,7 @@ extension CourseView {
     }
 
     func advanceRecordsScroll(now:Double = ProcessInfo.processInfo.systemUptime) {
-        guard screen == "TForm_Records", let motion = recordsMotion else { return }
+        guard screen == "TForm_Records" || screen == "TForm_ChooseName", let motion = recordsMotion else { return }
         needsDisplay = true
         let deadline = motion.start + Double(motion.milliseconds)/1000
         guard now >= deadline else { return }
