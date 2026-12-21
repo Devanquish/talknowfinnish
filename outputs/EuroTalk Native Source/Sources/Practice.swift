@@ -312,7 +312,8 @@ extension CourseView {
     func playPractice(_ voices: [String], picture: Bool = false) {
         guard practiceOrder.indices.contains(practiceIndex) else { return }
         guard practiceRecorder == nil else { return }
-        if practicePlayer != nil { stopPracticeCapture() }
+        // Invalidate pending microphone permission callbacks even before a player exists.
+        stopPracticeCapture()
         // 004e7bea remembers explicit speaker choices for the next alternation.
         if let voice = voices.last { easyVoice = voice }
         audio?.stop(); audioGeneration += 1; audioCompletion = nil

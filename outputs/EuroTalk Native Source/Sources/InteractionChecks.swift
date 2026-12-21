@@ -62,6 +62,11 @@ extension CourseView {
             section = topic
             show("TForm_"+topic+"Practice")
             if topic == "Food" { selectFood(1,play:false) } else { selectPractice(0,play:false) }
+            // Simulate the interval before the permission callback returns.
+            let pending = practiceCaptureGeneration
+            if topic == "Food" { playFood(["f"]) } else { playPractice(["f"]) }
+            try require(practiceCaptureGeneration != pending && speakingVoice == "f",
+                        "Speaker cancels pending capture in "+topic)
             guard let url = practiceRecordingURL() else { throw NSError(domain:"PracticeReplay",code:5) }
             try FileManager.default.createDirectory(at:url.deletingLastPathComponent(),withIntermediateDirectories:true)
             try FileManager.default.copyItem(at:resources.appendingPathComponent("audio/bading.wav"),to:url)

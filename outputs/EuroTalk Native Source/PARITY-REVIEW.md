@@ -393,3 +393,7 @@ Windows component field offsets 0x374 through 0x380 identify Listen, Record, Pla
 ### Speak replay and recording indicators
 
 Play1Entry (004fa8ec) sets reel frame zero. Play2Entry (004fa974) starts a 300 ms animation spanning frames 0 through 2 and Play2Exit stops it. The native implementation follows learner playback time. The muted check activates both speaker controls, checks stationary reels during presenter audio and strip travel, and observes all three frames across four recorded fixtures. TFORM_SPEAK assigns Shape_RecBar to EtRecordWav.ProgressShape. RecordEntry and RecordExit show and hide field 0x398. The port fills this red 261 by 12 pixel area using recorder time. The fill direction and linear progression are inferred. Geometry was checked at zero, one third and beyond the allotted duration without microphone access.
+
+### Practice microphone permission race
+
+The new interaction assertion failed in Food before the fix. Requesting a presenter on the same card left a pending permission callback valid while presenter audio started. Both Practice playback paths now invalidate outstanding capture requests even when learner replay has not started. The recording bar follows recorder time over the original 7500 ms interval (004e8b90). Muted interaction checks covered all nine topics, followed by recording isolation and interruption checks. The permission callback guard was exercised through its generation state without requesting hardware access.

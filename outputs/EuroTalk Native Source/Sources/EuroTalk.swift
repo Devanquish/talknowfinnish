@@ -192,7 +192,6 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var practiceRecordingTransaction: RecordingTransaction?
     var practicePlayer: AVAudioPlayer?
     var practiceCaptureGeneration = 0
-    var practiceRecordStarted = 0.0
     var helpPanel: NSPanel?
     var menuExplanationRequested = false
     var afterHelpClosed: (() -> Void)?
@@ -1285,7 +1284,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     func playFood(_ voices: [String]) {
         guard selectedFood > 0 else { return }
         guard practiceRecorder == nil else { return }
-        if practicePlayer != nil { stopPracticeCapture() }
+        // Invalidate pending microphone permission callbacks even before a player exists.
+        stopPracticeCapture()
         // 004e7bea remembers explicit speaker choices for the next alternation.
         if let voice = voices.last { easyVoice = voice }
         audio?.stop(); audioGeneration += 1

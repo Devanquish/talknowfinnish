@@ -64,7 +64,6 @@ extension CourseView {
                     self.practiceRecorder=recorder
                     recorder.delegate=self
                     recorder.prepareToRecord()
-                    self.practiceRecordStarted=ProcessInfo.processInfo.systemUptime
                     self.root.find("DIBI_Record")?.properties["Visible"] = true
                     self.root.find("DIBI_Bar")?.properties["Visible"] = true
                     self.root.find("DIBI_Bar")?.properties["Width"] = 1
@@ -126,8 +125,8 @@ extension CourseView {
     }
 
     func updatePracticeRecordingAnimation() {
-        guard practiceRecorder != nil else { return }
-        let elapsed=ProcessInfo.processInfo.systemUptime-practiceRecordStarted
+        guard let recorder = practiceRecorder else { return }
+        let elapsed = recorder.currentTime
         root.find("DIBI_Bar")?.properties["Width"] = max(1,min(206,Int(206*elapsed/7.5)))
     }
 }
