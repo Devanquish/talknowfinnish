@@ -60,6 +60,8 @@ extension CourseView {
         }
         let fixture = resources.appendingPathComponent("audio/bading.wav")
         let bytes = try Data(contentsOf:fixture)
+        let replacement = try Data(contentsOf:resources.appendingPathComponent("audio/bing.wav"))
+        guard replacement != bytes else { throw NSError(domain:"RecordingFixtures",code:1) }
         var saved = Set<URL>()
         for index in [0,1,0] {
             selectLearner(index)
@@ -72,7 +74,16 @@ extension CourseView {
                       button.enabled == saved.contains(practice) else {
                     throw NSError(domain:"PracticeIsolation-"+topic,code:index)
                 }
+                // Keep a strong reference so deinit cannot hide missed cleanup.
+                let pendingPractice = try RecordingTransaction(destination:practice)
+                try replacement.write(to:pendingPractice.temporary)
+                practiceRecordingTransaction = pendingPractice
+                let capture = practiceCaptureGeneration
                 show("TForm_Speak")
+                guard practiceRecordingTransaction == nil, practiceCaptureGeneration != capture,
+                      !FileManager.default.fileExists(atPath:pendingPractice.temporary.path) else {
+                    throw NSError(domain:"PracticeInterrupted-"+topic,code:index)
+                }
                 speakItems = [id]; speakIndex = 0
                 guard let speak = speakRecordingURL(), speak != practice else {
                     throw NSError(domain:"SpeakIsolation-"+topic,code:index)
@@ -92,13 +103,28 @@ extension CourseView {
                         throw NSError(domain:"RecordingBytes-"+topic,code:index)
                     }
                 }
+                let pendingSpeak = try RecordingTransaction(destination:speak)
+                try replacement.write(to:pendingSpeak.temporary)
+                speakRecordingTransaction = pendingSpeak
+                speakBusy = true
+                speakRecordingPass = true
+                let generation = speakGeneration
                 show("TForm_Menu")
+                guard speakRecordingTransaction == nil, speakGeneration != generation,
+                      !speakBusy, !speakRecordingPass,
+                      !FileManager.default.fileExists(atPath:pendingSpeak.temporary.path),
+                      FileManager.default.fileExists(atPath:speak.path) == saved.contains(speak) else {
+                    throw NSError(domain:"SpeakInterrupted-"+topic,code:index)
+                }
+                if index == 0, try Data(contentsOf:speak) != bytes {
+                    throw NSError(domain:"SpeakInterruptedBytes-"+topic,code:index)
+                }
             }
             learnerProfiles.removeAll()
             currentProfileID = nil
             loadLearnerProfiles()
         }
         guard saved.count == 18 else { throw NSError(domain:"RecordingCount",code:saved.count) }
-        print("Recording isolation passed across two learners, nine topics and both recording modes.")
+        print("Recording isolation and interrupted navigation passed across two learners, nine topics and both recording modes.")
     }
 }
