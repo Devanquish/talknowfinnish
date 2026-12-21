@@ -397,3 +397,7 @@ Play1Entry (004fa8ec) sets reel frame zero. Play2Entry (004fa974) starts a 300 m
 ### Practice microphone permission race
 
 The new interaction assertion failed in Food before the fix. Requesting a presenter on the same card left a pending permission callback valid while presenter audio started. Both Practice playback paths now invalidate outstanding capture requests even when learner replay has not started. The recording bar follows recorder time over the original 7500 ms interval (004e8b90). Muted interaction checks covered all nine topics, followed by recording isolation and interruption checks. The permission callback guard was exercised through its generation state without requesting hardware access.
+
+### Full Practice sequence traversal
+
+The muted --practice-cycle-test starts each of nine topics from its initial screen with the Seq control and drives the playback completion handler for every card. All 275 selections matched catalog IDs, alternating speaker filenames and zero player volume. The check covered the Food and Shopping page boundaries, visibility within Words, Phrases and Countries lists, return to the first card and a second Seq press to stop. Completion events are simulated after pausing each clip. This checks navigation against the bundled catalog, not real-time playback or independent Windows ordering.

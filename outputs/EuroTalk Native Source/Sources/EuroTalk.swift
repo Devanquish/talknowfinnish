@@ -1882,6 +1882,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runLabelChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return
             }
+            if args.contains("--practice-cycle-test") {
+                try course.checkPracticeCycles()
+                NSApp.terminate(nil); return
+            }
             if args.contains("--interaction-test") {
                 try course.runInteractionChecks()
                 NSApp.terminate(nil); return

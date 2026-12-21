@@ -213,3 +213,53 @@ extension Delegate {
         }
     }
 }
+
+extension CourseView {
+    func checkPracticeCycles() throws {
+        func check(_ ok:Bool,_ message:String) throws {
+            if !ok { throw NSError(domain:"PracticeCycle",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
+        }
+        try check(diagnosticLaunch && playbackVolume == 0,"Muted diagnostics required")
+        var count = 0
+        for topic in sections where topic != "Quiz" {
+            section = topic
+            show("TForm_\(topic)Practice")
+            let ids = topic == "Food" ? Array(1...41) : practiceOrder
+            let prefix = topic == "Food" ? "fd" : practicePrefix
+            guard let button = root.find("DIBButton_Seq"), let first = ids.first else {
+                throw NSError(domain:"PracticeCycle-"+topic,code:2)
+            }
+            activate(button)
+            for (index,id) in (ids + [first]).enumerated() {
+                let row = index % ids.count
+                let voice = index % 2 == 0 ? "f" : "m"
+                let label = "\(topic) row \(row) item \(id)"
+                try check(sequential && practiceSelectedID == id,label+" selection")
+                guard let player = audio else { throw NSError(domain:label,code:3) }
+                try check(player.volume == 0 && speakingVoice == voice &&
+                          player.url?.lastPathComponent == "\(voice)\(prefix)\(id).aif",label+" recording")
+                switch topic {
+                case "Food": try check(pageStart == row/18*18+1,label+" page")
+                case "Shopping": try check(practiceStart == row/18*18,label+" page")
+                case "Countries","Words","Phrases":
+                    let rows = topic == "Countries" ? 5 : 7
+                    try check((practiceStart..<practiceStart+rows).contains(row),label+" viewport")
+                default: break
+                }
+                if index == ids.count { break }
+                count += 1
+                // Drive the real completion handler without waiting for each clip.
+                player.pause()
+                audioPlayerDidFinishPlaying(player,successfully:true)
+                let deadline = Date().addingTimeInterval(1)
+                while audio === player && Date() < deadline {
+                    RunLoop.current.run(until:Date().addingTimeInterval(0.003))
+                }
+            }
+            activate(button)
+            try check(!sequential && audio == nil,topic+" stop")
+            print("Practice cycle passed for \(topic), \(ids.count) cards and wraparound")
+        }
+        try check(count == 275,"Expected 275 cards, got \(count)")
+    }
+}
