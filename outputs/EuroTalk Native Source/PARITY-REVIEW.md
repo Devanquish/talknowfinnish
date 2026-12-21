@@ -373,3 +373,7 @@ The quiz menu check now reloads the diagnostic learner from disk after 18 scores
 ### ChooseName scrolling
 
 The 188 × 216 viewport at (398,143) uses the same initial delay and 100 ms acceleration steps as Records (0050c588 and 0050c5b8). 0050c718 accepts the thirteenth partial row. The two forms now share interpolation and repeat handling but keep independent list offsets. The 17-profile chooser check selects the partially visible bottom row halfway through a downward movement and checks that the Records offset is unchanged.
+
+### ChooseName confirmation
+
+0050c94c delegates Return to 0050c92c, which only invokes the enabled confirmation button. The second mouse release now follows the same path without selecting a second row. --name-entry-test sends AppKit down/up pairs over empty space and across the first row boundary (y=160 to 162). The selected learner gains one session even when the pointer crosses into the next row.

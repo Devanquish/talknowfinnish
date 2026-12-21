@@ -319,7 +319,11 @@ extension CourseView {
 
     func handleChooseNameEvent(_ event:String) -> Bool {
         switch event {
-        case "DIBI_ListClick", "DIBI_ListDblClick":
+        case "DIBI_ListDblClick":
+            // 0050c92c confirms the first click without picking a row again.
+            submitNameEntry(nil)
+            return true
+        case "DIBI_ListClick":
             let row = (Int(lastClickPoint.y-143)+recordsPixelOffset())/18
             if (143..<359).contains(lastClickPoint.y), let index = recordOrder[safe:row] {
                 nameSelectedIndex=index; nameEntry?.stringValue=""; updateNameConfirmation()

@@ -951,8 +951,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
            node.name == "DIBI_List", event.clickCount == 2 {
             // 0050c92c delegates an enabled list double-click to the same
             // confirmation handler as the name button.
-            _ = handleChooseNameEvent("DIBI_ListClick")
-            completeNameSelection()
+            _ = handleChooseNameEvent("DIBI_ListDblClick")
             return
         }
         if let node = node, chosen == node.name { activate(node) }

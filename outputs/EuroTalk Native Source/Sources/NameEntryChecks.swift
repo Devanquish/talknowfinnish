@@ -49,6 +49,23 @@ extension CourseView {
         currentProfileID = nil
         show("TForm_ChooseName")
         guard let field = nameEntry, let confirm = root.find("DIBBS_Button") else { throw NSError(domain:"NameEntryCheck",code:2) }
+        func clickRow(_ y: Double, count: Int) throws {
+            let canvas = NSImage(size:bounds.size)
+            canvas.lockFocusFlipped(true)
+            displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+            canvas.unlockFocus()
+            let point = convert(NSPoint(x:origin.x+410*canvasScale,y:origin.y+y*canvasScale),to:nil)
+            for kind in [NSEvent.EventType.leftMouseDown,.leftMouseUp] {
+                guard let e = NSEvent.mouseEvent(with:kind, location:point, modifierFlags:[], timestamp:0,
+                    windowNumber:window?.windowNumber ?? 0, context:nil, eventNumber:1, clickCount:count, pressure:1)
+                    else { throw NSError(domain:"NameEntryCheck",code:16) }
+                if kind == .leftMouseDown { mouseDown(with:e) } else { mouseUp(with:e) }
+            }
+        }
+        try clickRow(300,count:1)
+        try clickRow(300,count:2)
+        try require(screen == "TForm_ChooseName" && nameSelectedIndex == nil && !canActivate(confirm),
+                    "Empty double-click leaves disabled chooser alone")
         func type(_ value:String) {
             field.stringValue = value
             controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:field))
@@ -148,6 +165,12 @@ extension CourseView {
         activate(root.find("DIBI_List")!)
         activate(root.find("DIBBS_Button")!)
         try require(currentLearner?.id == "17" && currentLearner?.sessions == 1 && learnerProfiles.first?.sessions == 0,"Login uses the ranked learner, not its row number")
+        show("TForm_ChooseName")
+        try clickRow(160,count:1)
+        try require(nameSelectedIndex == recordOrder[0],"First click chooses profile")
+        try clickRow(162,count:2)
+        try require(screen == "TForm_Menu" && currentLearner?.id == "17" && currentLearner?.sessions == 2,
+                    "Crossing row boundary on second click must not switch learner or double count")
         print("Name-entry checks passed: empty/whitespace, selection, typing, length limit, mouse submission, duplicate handling and original TypeName position.")
     }
 }
