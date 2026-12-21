@@ -259,6 +259,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var speakItems: [Int] = []
     var speakIndex = 0
     var speakVoice = "m"
+    var speakComparing = false
     var speakBusy = false
     var speakGeneration = 0
     var speakRecorder: AVAudioRecorder?

@@ -15,6 +15,7 @@ extension CourseView {
     }
 
     func stopSpeakSession() {
+        speakComparing = false
         speakGeneration += 1
         speakRecorder?.delegate = nil
         speakRecorder?.stop(); speakRecorder = nil
@@ -260,6 +261,7 @@ extension CourseView {
 
     func playSpeakComparison() {
         guard let source = speakSourceURL() else { return }
+        speakComparing = true
         speakBusy = true; speakGeneration += 1
         root.find("DIBIS_Reels")?.properties["Visible"] = true
         speakAnimationStart = ProcessInfo.processInfo.systemUptime
@@ -292,6 +294,16 @@ extension CourseView {
     }
 
     func updateSpeakAnimation() {
+        // Windows WaitButton, Listen, Record and Play1 entries (004fa238–004fa8ec).
+        // Apply before drawing and rebuilding hit regions, including after errors.
+        if !speakBusy { speakComparing = false }
+        let ready = !speakBusy && !speakItems.isEmpty
+        root.find("DIBBS_Listen")?.properties["Visible"] = ready
+        root.find("DIBBS_Record")?.properties["Visible"] = ready
+        root.find("DIBBS_Play")?.properties["Visible"] = ready && speakHasRecordingPass
+        root.find("DIBI_Mike")?.properties["Visible"] = !speakComparing
+        root.find("DIBI_Tape")?.properties["Visible"] = speakComparing
+        root.find("DIBIS_Reels")?.properties["Visible"] = speakComparing
         if root.find("DIBIS_Reels")?.visible == true {
             let frame = Int((ProcessInfo.processInfo.systemUptime-speakAnimationStart)*8) % 3
             root.find("DIBIS_Reels")?.properties["ImageIndex"] = frame
@@ -391,6 +403,9 @@ extension CourseView {
         listenSpeakWord()
         guard let replay = speakPlayer else { throw NSError(domain:"SpeakCheck",code:4) }
         replay.pause()
+        updateSpeakAnimation()
+        try require(root.find("DIBBS_Listen")?.visible == false && root.find("DIBBS_Record")?.visible == false &&
+                    root.find("DIBI_Mike")?.visible == true && root.find("DIBI_Tape")?.visible == false,"Listen controls")
         audioPlayerDidFinishPlaying(interrupted,successfully:true)
         RunLoop.current.run(until: Date().addingTimeInterval(replay.duration + 0.25))
         try require(speakBusy && speakPlayer === replay && speakIndex == 0,"Paused replay ignores old completion and elapsed duration")
@@ -420,9 +435,15 @@ extension CourseView {
         speakIndex = 0; speakHasRecordingPass = true
         let retained = speakItems
         playSpeakComparison()
+        updateSpeakAnimation()
+        try require(root.find("DIBI_Tape")?.visible == true && root.find("DIBIS_Reels")?.visible == true &&
+                    root.find("DIBI_Mike")?.visible == false && root.find("DIBBS_Play")?.visible == false,"Comparison controls")
         let deadline = Date().addingTimeInterval(45)
         while speakBusy && Date() < deadline { RunLoop.current.run(until:Date().addingTimeInterval(0.02)) }
         try require(!speakBusy && speakIndex == 0 && speakItems == retained,"Full comparison pass finishes and retains strip")
+        updateSpeakAnimation()
+        try require(root.find("DIBI_Mike")?.visible == true && root.find("DIBI_Tape")?.visible == false &&
+                    root.find("DIBBS_Play")?.visible == true,"Restore controls after comparison")
         actors["m"]?.set("Speak",duration:1)
         stopSpeakSession()
         try require(actors["m"]?.mode == "Idle" && speakRecorder == nil && speakPlayer == nil,"Stop resets actor and audio")

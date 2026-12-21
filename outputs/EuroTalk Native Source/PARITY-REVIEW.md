@@ -385,3 +385,7 @@ The 188 × 216 viewport at (398,143) uses the same initial delay and 100 ms acce
 ### Recording isolation
 
 --recording-test now uses two temporary profiles across all nine topics. For one item per topic it commits a fixture WAV in Practice and Speak under the first profile. After reload the second learner has neither file and no enabled Practice replay. After another reload the first learner has 18 unchanged files and enabled Practice replay. This checks paths, byte preservation and Practice availability, not microphone input or audible quality.
+
+### Speak controls during listening and comparison
+
+Windows component field offsets 0x374 through 0x380 identify Listen, Record, Play and Mike. Tape and Reels occupy 0x39c and 0x3a0. WaitButtonEntry (004fa238), ListenEntry (004fa5dc), RecordEntry (004fa6c0) and Play1Entry (004fa8ec) switch these groups. The native renderer now applies these states before rebuilding clickable regions. The muted Speak check exercised 27 strip selections and inspected paused Listen, a four-card comparison and restored controls. The recording check also exercised 54 transitions with distinct pending WAV data across two profiles. Hardware capture and visual comparison against a running Windows Speak session remain unverified.
