@@ -31,18 +31,55 @@ extension CourseView {
         }
         root.find("Label_Total")?.properties["Caption"] = String(total)
         root.find("Label_Total")?.properties["Visible"] = total > 0
-        quizMenuSide = 1
-        selectQuizMenuSide(quizMenuSide)
+        quizMenuSide = -1
+        selectQuizMenuSide(1)
     }
 
     func selectQuizMenuSide(_ side: Int) {
         guard screen == "TForm_QuizMenu" else { return }
+        guard side != quizMenuSide else { return }
         quizMenuSide = side
+        quizMenuMotion = nil
+        for mode in ["Easy","Hard"] {
+            root.find("DIBIS_"+mode+"Deal")?.properties["ImageIndex"] = 5
+            root.find("DIBIS_"+mode+"Head")?.properties["ImageIndex"] = 0
+        }
+        scheduleQuizMenuIdle(now:ProcessInfo.processInfo.systemUptime)
         // FUN_0050f644: easy half hides EasyLightOff; hard half hides
         // HardLightOff.  The supplied background provides the lit artwork.
         root.find("DIBI_EasyLightOff")?.properties["Visible"] = side != 0
         root.find("DIBI_HardLightOff")?.properties["Visible"] = side != 1
         needsDisplay = true
+    }
+
+    private func scheduleQuizMenuIdle(now: Double) {
+        quizMenuNext = now + Double(Int.random(in:0..<2500))/1000
+    }
+
+    // Timer1Timer 0050f724 selects a two-second deal or a short head movement.
+    func advanceQuizMenu(now: Double = ProcessInfo.processInfo.systemUptime) {
+        guard screen == "TForm_QuizMenu", now >= quizMenuNext else { return }
+        let prefix = quizMenuSide == 0 ? "DIBIS_Easy" : "DIBIS_Hard"
+        guard let deal = root.find(prefix+"Deal"), let head = root.find(prefix+"Head") else { return }
+        if quizMenuMotion == nil {
+            quizMenuMotion = (now,Int.random(in:0..<7),deal.number("ImageIndex") != 0)
+        }
+        guard let motion = quizMenuMotion else { return }
+        let elapsed = max(0,now-motion.start)
+        if motion.choice == 0 {
+            // 0050f7d8 dispatches steps 0/9 and 1/8 to Head, 2...7 to Deal.
+            let step = min(9,Int(elapsed*9/2))
+            let index = motion.reverse ? 9-step : step
+            head.properties["ImageIndex"] = (index == 0 || index == 9) ? 0 : 1
+            deal.properties["ImageIndex"] = min(5,max(0,index-2))
+        } else {
+            head.properties["ImageIndex"] = elapsed >= 0.1 && elapsed < 0.2 ? (motion.choice <= 2 ? 1 : 2) : 0
+        }
+        needsDisplay = true
+        if elapsed >= (motion.choice == 0 ? 2 : 0.3) {
+            quizMenuMotion = nil
+            scheduleQuizMenuIdle(now:now)
+        }
     }
 
     func startQuiz(hard: Bool) {

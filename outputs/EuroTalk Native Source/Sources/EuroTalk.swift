@@ -222,6 +222,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     // TForm_QuizMenu starts focused on Hard (0050f473) and swaps the two
     // illuminated panels when the pointer crosses the centre line.
     var quizMenuSide = 1
+    var quizMenuNext = 0.0
+    var quizMenuMotion: (start: Double, choice: Int, reverse: Bool)?
     var quizCatalog: [String: [String: [String: Any]]] = [:]
     var quizPool: [QuizCard] = []
     var quizCards: [QuizCard] = []
@@ -345,6 +347,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
             guard let self = self, self.window?.isVisible == true else { return }
             self.advanceMenuIdleAnimation()
+            self.advanceQuizMenu()
             self.advanceNewUserAnimation()
             self.advanceTimePracticeFlash()
             if self.screen.hasSuffix("Practice") || self.isNativeGame || self.screen == "TForm_Speak" || self.screen == "TForm_Menu" || self.screen == "TForm_NewUser" { self.needsDisplay = true }

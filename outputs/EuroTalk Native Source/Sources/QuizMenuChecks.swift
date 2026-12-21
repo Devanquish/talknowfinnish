@@ -8,6 +8,35 @@ extension CourseView {
         }
         gameTesting = true
         defer { gameGeneration += 1; gameTesting = false }
+        show("TForm_QuizMenu")
+        try require(quizMenuSide == 1,"Initial hard side")
+        for side in [0,1] {
+            selectQuizMenuSide(side)
+            let prefix = side == 0 ? "DIBIS_Easy" : "DIBIS_Hard"
+            guard let deal = root.find(prefix+"Deal"), let head = root.find(prefix+"Head")
+            else { throw NSError(domain:"QuizMenuStrips",code:1) }
+            try require(deal.number("ImageIndex") == 5 && head.number("ImageIndex") == 0,"Reset pose")
+            for reverse in [true,false] {
+                quizMenuNext = 0
+                quizMenuMotion = (0,0,reverse)
+                for step in 0...9 {
+                    advanceQuizMenu(now:Double(step)*2/9+0.01)
+                    selectQuizMenuSide(side)
+                    let expected = [0,0,0,1,2,3,4,5,5,5][reverse ? 9-step : step]
+                    try require(deal.number("ImageIndex") == Double(expected),"Deal frame")
+                    try require(head.number("ImageIndex") == (step == 0 || step == 9 ? 0 : 1),"Head frame")
+                }
+                advanceQuizMenu(now:2)
+                try require(quizMenuMotion == nil && (2..<4.5).contains(quizMenuNext),"Menu rearm")
+            }
+            for choice in 1...6 {
+                quizMenuNext = 0
+                quizMenuMotion = (0,choice,false)
+                advanceQuizMenu(now:0.15)
+                try require(head.number("ImageIndex") == (choice <= 2 ? 1 : 2),"Idle choice")
+            }
+        }
+        try require(root.find("DIBIS_EasyHead")?.number("ImageIndex") == 0,"Side change cancels motion")
         for hard in [false, true] {
             let mode = hard ? "Hard" : "Easy"
             for buttonIndex in 1...9 {
