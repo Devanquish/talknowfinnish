@@ -47,6 +47,25 @@ extension CourseView {
         try require(screen == "TForm_Records" && recordSelectedIndex == 8 && currentProfileID == "0" && learnerProfiles.allSatisfy{$0.sessions == 2},"Flag return preserves selection and sessions")
         scrollRecords(by:-100)
         try require(recordsOffset == 0 && !canActivate(root.find("DIBBS_Up")!) && canActivate(root.find("DIBBS_Down")!),"Top scroll limit")
+        beginRecordsScroll(1,now:0)
+        try require(recordsPixelOffset(now:0.2) == 9,"Half row after 200 ms")
+        for (now,duration) in [(0.401,300),(0.701,200),(0.901,100),(1.001,100)] {
+            advanceRecordsScroll(now:now)
+            try require(recordsMotion?.milliseconds == duration,"Repeat speed")
+        }
+        endRecordsScroll()
+        advanceRecordsScroll(now:1.101)
+        try require(recordsOffset == 5 && recordsMotion == nil,"Release completes one row")
+        beginRecordsScroll(-1,now:ProcessInfo.processInfo.systemUptime-0.2)
+        endRecordsScroll()
+        lastClickPoint = NSPoint(x:240,y:255)
+        _ = handleRecordsEvent("DIBI_ListClick")
+        try require(recordSelectedIndex == recordOrder[4],"Click visible moving row")
+        lastClickPoint.y = 468
+        _ = handleRecordsEvent("DIBI_ListClick")
+        try require(recordSelectedIndex == recordOrder[16],"Partial thirteenth row")
+        show("TForm_Menu")
+        try require(recordsMotion == nil,"Navigation clears movement")
         learnerProfiles = []; currentProfileID = nil
         show("TForm_Records")
         try require(root.find("DIBI_Cover")?.visible == true && !canActivate(root.find("DIBBS_Delete")!),"Empty list")

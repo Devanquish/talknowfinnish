@@ -465,10 +465,14 @@ extension CourseView {
 
     func renderRecordsNames() {
         let paragraph = NSMutableParagraphStyle(); paragraph.lineBreakMode = .byTruncatingTail
-        let visible = recordOrder.dropFirst(recordsOffset).prefix(12)
+        let pixels = recordsPixelOffset()
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        NSRect(x:226,y:253,width:188,height:216).clip()
+        let visible = recordOrder.dropFirst(pixels / 18).prefix(13)
         for (offset,index) in visible.enumerated() {
             let profile = learnerProfiles[index]
-            let rect = NSRect(x:226,y:253+offset*18,width:188,height:18)
+            let rect = NSRect(x:226,y:253+offset*18-pixels%18,width:188,height:18)
             // 005271f0 highlights the current learner in bold red.
             let selected = index == recordSelectedIndex
             let font = NSFont(name:selected ? "Arial Bold" : "Arial",size:16) ?? NSFont.systemFont(ofSize:16)
@@ -483,27 +487,37 @@ extension CourseView {
         needsDisplay = true
     }
 
-    func beginRecordsScroll(_ direction: Int) {
-        recordsScrollDirection = direction
-        recordsScrollSerial += 1
-        let serial = recordsScrollSerial
+    func recordsPixelOffset(now: Double = ProcessInfo.processInfo.systemUptime) -> Int {
+        guard let motion = recordsMotion else { return recordsOffset * 18 }
+        let fraction = min(1,max(0,(now-motion.start)*1000/Double(motion.milliseconds)))
+        return motion.origin + Int(Double(recordsOffset*18-motion.origin)*fraction)
+    }
+
+    private func moveRecordsRow(_ direction:Int, now:Double, milliseconds:Int) {
+        let origin = recordsPixelOffset(now:now)
         scrollRecords(by:direction)
-        // The Windows handlers seed the original repeat timer with 400 ms on
-        // MouseDown.  Continue while the matching arrow remains held.
-        func repeatScroll(after delay: Double) {
-            DispatchQueue.main.asyncAfter(deadline:.now()+delay) { [weak self] in
-                guard let self, self.screen == "TForm_Records", self.recordsScrollSerial == serial,
-                      self.recordsScrollDirection == direction else { return }
-                self.scrollRecords(by:direction)
-                repeatScroll(after:0.10)
-            }
+        recordsMotion = origin == recordsOffset*18 ? nil : (origin, now, milliseconds)
+    }
+
+    func beginRecordsScroll(_ direction:Int, now:Double = ProcessInfo.processInfo.systemUptime) {
+        recordsScrollDirection = direction
+        moveRecordsRow(direction,now:now,milliseconds:400)
+    }
+
+    func advanceRecordsScroll(now:Double = ProcessInfo.processInfo.systemUptime) {
+        guard screen == "TForm_Records", let motion = recordsMotion else { return }
+        needsDisplay = true
+        let deadline = motion.start + Double(motion.milliseconds)/1000
+        guard now >= deadline else { return }
+        recordsMotion = nil
+        // 00527820 decreases the duration after each completed row.
+        if recordsScrollDirection != 0 {
+            moveRecordsRow(recordsScrollDirection,now:deadline,milliseconds:max(100,motion.milliseconds-100))
         }
-        repeatScroll(after:0.40)
     }
 
     func endRecordsScroll() {
         recordsScrollDirection = 0
-        recordsScrollSerial += 1
     }
 
     func showOriginalDeleteDialog(for index: Int) {
@@ -541,8 +555,8 @@ extension CourseView {
     func handleRecordsEvent(_ event: String) -> Bool {
         switch event {
         case "DIBI_ListClick":
-            let row = Int((lastClickPoint.y-253)/18)
-            if row >= 0 && row < 12, let index = recordOrder[safe:recordsOffset+row] {
+            let row = (Int(lastClickPoint.y-253)+recordsPixelOffset())/18
+            if (253..<469).contains(lastClickPoint.y), let index = recordOrder[safe:row] {
                 recordSelectedIndex = index
                 configureRecordsScreen()
             }

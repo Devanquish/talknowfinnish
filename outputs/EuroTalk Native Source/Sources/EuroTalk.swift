@@ -253,7 +253,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var recordOrder: [Int] = []
     var recordSelectedIndex = 0
     var recordsScrollDirection = 0
-    var recordsScrollSerial = 0
+    var recordsMotion: (origin: Int, start: Double, milliseconds: Int)?
     var lastClickPoint = NSPoint.zero
     var speakCatalog: [String: [String: Any]] = [:]
     var speakItems: [Int] = []
@@ -346,6 +346,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         chooseActor(voice:"f",number:selectedFemaleActor)
         animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 25, repeats: true) { [weak self] _ in
             guard let self = self, self.window?.isVisible == true else { return }
+            self.advanceRecordsScroll()
             self.advanceMenuIdleAnimation()
             self.advanceQuizMenu()
             self.advanceNewUserAnimation()
@@ -378,6 +379,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     func show(_ name: String) {
+        recordsMotion = nil; endRecordsScroll()
         volumeGrabOffset = nil
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
         if name == "TForm_iPod" { captureAudioExportBackdrop() }
