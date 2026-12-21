@@ -268,6 +268,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var speakRemaining: [Int] = []
     var speakStripPosition: Double?
     var speakCompletion: ((Bool) -> Void)?
+    var speakCaptureDuration: TimeInterval = 0
     var speakAnimationStart = 0.0
     var languageReturnScreen = "TForm_Menu"
     var audioExporting = false

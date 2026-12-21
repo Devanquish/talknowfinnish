@@ -389,3 +389,7 @@ The 188 × 216 viewport at (398,143) uses the same initial delay and 100 ms acce
 ### Speak controls during listening and comparison
 
 Windows component field offsets 0x374 through 0x380 identify Listen, Record, Play and Mike. Tape and Reels occupy 0x39c and 0x3a0. WaitButtonEntry (004fa238), ListenEntry (004fa5dc), RecordEntry (004fa6c0) and Play1Entry (004fa8ec) switch these groups. The native renderer now applies these states before rebuilding clickable regions. The muted Speak check exercised 27 strip selections and inspected paused Listen, a four-card comparison and restored controls. The recording check also exercised 54 transitions with distinct pending WAV data across two profiles. Hardware capture and visual comparison against a running Windows Speak session remain unverified.
+
+### Speak replay and recording indicators
+
+Play1Entry (004fa8ec) sets reel frame zero. Play2Entry (004fa974) starts a 300 ms animation spanning frames 0 through 2 and Play2Exit stops it. The native implementation follows learner playback time. The muted check activates both speaker controls, checks stationary reels during presenter audio and strip travel, and observes all three frames across four recorded fixtures. TFORM_SPEAK assigns Shape_RecBar to EtRecordWav.ProgressShape. RecordEntry and RecordExit show and hide field 0x398. The port fills this red 261 by 12 pixel area using recorder time. The fill direction and linear progression are inferred. Geometry was checked at zero, one third and beyond the allotted duration without microphone access.

@@ -217,7 +217,8 @@ extension CourseView {
                     self.root.find("DIBI_RedLight")?.properties["Visible"] = true
                     self.root.find("DIBIS_Reels")?.properties["Visible"] = true
                     self.speakAnimationStart = ProcessInfo.processInfo.systemUptime
-                    guard recorder.record(forDuration:originalDuration*1.5+1) else { throw NSError(domain:"EuroTalk",code:2) }
+                    self.speakCaptureDuration = originalDuration*1.5+1
+                    guard recorder.record(forDuration:self.speakCaptureDuration) else { throw NSError(domain:"EuroTalk",code:2) }
                 } catch {
                     self.speakBusy = false
                     self.speakRecordingPass = false
@@ -264,7 +265,6 @@ extension CourseView {
         speakComparing = true
         speakBusy = true; speakGeneration += 1
         root.find("DIBIS_Reels")?.properties["Visible"] = true
-        speakAnimationStart = ProcessInfo.processInfo.systemUptime
         playSpeakFile(source,actor:speakVoice) {
             if let recording = self.speakRecordingURL(), FileManager.default.fileExists(atPath:recording.path) {
                 self.playSpeakFile(recording,actor:nil) {
@@ -305,7 +305,10 @@ extension CourseView {
         root.find("DIBI_Tape")?.properties["Visible"] = speakComparing
         root.find("DIBIS_Reels")?.properties["Visible"] = speakComparing
         if root.find("DIBIS_Reels")?.visible == true {
-            let frame = Int((ProcessInfo.processInfo.systemUptime-speakAnimationStart)*8) % 3
+            // Play1Entry resets the reels. Only Play2Entry runs frames 0...2
+            // over 300 ms, ending on Play2Exit. Follow the actual replay clock.
+            let elapsed = speakPlayer.flatMap { $0.url == speakRecordingURL() ? $0.currentTime : nil } ?? 0
+            let frame = Int(max(0,elapsed)*10) % 3
             root.find("DIBIS_Reels")?.properties["ImageIndex"] = frame
         }
         if speakRecorder != nil {
@@ -313,7 +316,22 @@ extension CourseView {
         }
     }
 
+    // EtRecordWav.ProgressShape points to Shape_RecBar in TFORM_SPEAK.
+    func speakProgressRect(elapsed:TimeInterval, duration:TimeInterval) -> NSRect? {
+        guard duration > 0, elapsed > 0, let bar = root.find("Shape_RecBar") else { return nil }
+        return NSRect(x:bar.number("Left"), y:bar.number("Top"),
+                      width:(bar.number("Width") * min(1,elapsed/duration)).rounded(),
+                      height:bar.number("Height"))
+    }
+
     func renderSpeakStrip() {
+        if let recorder = speakRecorder, recorder.isRecording,
+           let progress = speakProgressRect(elapsed:recorder.currentTime, duration:speakCaptureDuration) {
+            NSGraphicsContext.saveGraphicsState()
+            NSColor.red.setFill()
+            progress.fill()
+            NSGraphicsContext.restoreGraphicsState()
+        }
         guard speakItems.indices.contains(speakIndex),
               let catalog = speakCatalog[section]?["items"] as? [String:[String:Any]] else { return }
         NSGraphicsContext.saveGraphicsState()
@@ -397,6 +415,14 @@ extension CourseView {
             }
         }
         section = "Words"; show("TForm_Speak"); selectSpeakStrip(4)
+        try require(speakProgressRect(elapsed:0,duration:3) == nil &&
+                    speakProgressRect(elapsed:1,duration:3) == NSRect(x:381,y:393,width:87,height:12) &&
+                    speakProgressRect(elapsed:4,duration:3) == NSRect(x:381,y:393,width:261,height:12),"Recording progress geometry")
+        for (name,voice) in [("EtCM_FemaleSpeaker","f"),("EtCM_MaleSpeaker","m")] {
+            guard let speaker = root.find(name) else { throw NSError(domain:"SpeakActor",code:1) }
+            activate(speaker)
+            try require(speakVoice == voice && speakSourceURL()?.lastPathComponent.hasPrefix(voice) == true,"Switch speaker via "+name)
+        }
         listenSpeakWord()
         guard let interrupted = speakPlayer else { throw NSError(domain:"SpeakCheck",code:3) }
         selectSpeakStrip(4)
@@ -439,7 +465,20 @@ extension CourseView {
         try require(root.find("DIBI_Tape")?.visible == true && root.find("DIBIS_Reels")?.visible == true &&
                     root.find("DIBI_Mike")?.visible == false && root.find("DIBBS_Play")?.visible == false,"Comparison controls")
         let deadline = Date().addingTimeInterval(45)
-        while speakBusy && Date() < deadline { RunLoop.current.run(until:Date().addingTimeInterval(0.02)) }
+        var replayCards = Set<Int>()
+        var movingFrames = Set<Int>()
+        while speakBusy && Date() < deadline {
+            RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+            updateSpeakAnimation()
+            let frame = Int(root.find("DIBIS_Reels")?.number("ImageIndex") ?? -1)
+            if let player = speakPlayer, player.url == speakRecordingURL() {
+                replayCards.insert(speakIndex)
+                movingFrames.insert(frame)
+            } else if speakBusy {
+                try require(frame == 0,"Reels stationary during native voice and card movement")
+            }
+        }
+        try require(replayCards == Set(retained.indices) && movingFrames == [0,1,2],"Three reel frames during learner replay")
         try require(!speakBusy && speakIndex == 0 && speakItems == retained,"Full comparison pass finishes and retains strip")
         updateSpeakAnimation()
         try require(root.find("DIBI_Mike")?.visible == true && root.find("DIBI_Tape")?.visible == false &&
