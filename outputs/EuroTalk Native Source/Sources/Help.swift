@@ -92,6 +92,7 @@ extension CourseView {
                                          y: screen.frame.midY - panel.frame.height / 2))
         } else { panel.center() }
         helpPanel = panel
+        if diagnosticLaunch && CommandLine.arguments.contains("--help-routes-test") { return }
         panel.makeKeyAndOrderFront(nil)
         // Enter from a run-loop timer: nesting runModal inside a main-queue
         // block would prevent the game's queued animation callbacks running.

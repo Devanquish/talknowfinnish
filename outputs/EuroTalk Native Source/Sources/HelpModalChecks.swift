@@ -107,3 +107,53 @@ extension CourseView {
         print("Help pages:",installedSourceIDs.count,"languages,",decoded,"decoded,",missing,"absent on disc,",unusual,"nonstandard dimensions")
     }
 }
+
+extension CourseView {
+    func checkHelpRoutes() throws {
+        guard diagnosticLaunch && playbackVolume == 0 else { throw NSError(domain:"HelpRoutes",code:1) }
+        selectedSourceLanguage = 7
+        sourceLanguageFiles.removeAll()
+        gameTesting = true
+        let canvas = NSImage(size:bounds.size)
+        var count = 0
+        func verify(_ form:String,_ page:Int) throws {
+            show("TForm_"+form)
+            canvas.lockFocusFlipped(true)
+            displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+            canvas.unlockFocus()
+            guard let (button,frame) = hitRegions.first(where:{ $0.0.string("OnClick").hasSuffix("HelpClick") }),
+                  canActivate(button),
+                  hitRegions.reversed().first(where:{ $0.1.contains(NSPoint(x:frame.midX,y:frame.midY)) && canActivate($0.0) })?.0 === button
+            else { throw NSError(domain:"HelpButton-"+form,code:page) }
+            activate(button)
+            guard let view = helpPanel?.contentView as? OriginalHelpView,
+                  let expected = helpContent(page:page)?.tiffRepresentation,
+                  view.content.tiffRepresentation == expected else {
+                throw NSError(domain:"HelpContent-"+form,code:page)
+            }
+            closeOriginalHelp()
+            stopCourseAudio()
+            count += 1
+        }
+        let topics = ["Words","Food","Colours","Phrases","Body","Numbers","Time","Shopping","Countries"]
+        for (index,topic) in topics.enumerated() {
+            section = topic
+            try verify(topic+"Menu",3)
+            try verify(topic+"Practice",10+index)
+            let game = topic == "Phrases" ? "Words" : topic
+            try verify(game+"Easy",[19,21,23,25,27,28,30,32,33][index])
+            try verify(game+"Hard",[20,22,24,26,22,29,30,22,34][index])
+            try verify("Speak",6)
+        }
+        for (form,page) in [("Start",1),("StartNew",1),("ChooseName",2),("Menu",4),
+                            ("QuizMenu",7),("QuizEasy",8),("QuizHard",9),("NewUser",35),
+                            ("Language",36),("Records",39)] {
+            try verify(form,page)
+        }
+        for records in [false,true] {
+            typeNameFromRecords = records
+            try verify("TypeName",records ? 38 : 37)
+        }
+        print("Help panel routing passed for",count,"screen and topic combinations")
+    }
+}
