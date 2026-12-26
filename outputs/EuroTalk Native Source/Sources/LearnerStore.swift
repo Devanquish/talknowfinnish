@@ -44,3 +44,54 @@ enum LearnerStore {
         print("Learner-store checks passed: missing file, Unicode/score roundtrip, corrupt load rejected and original bytes preserved.")
     }
 }
+
+extension CourseView {
+    func checkProfileRestart(reopening:Bool) throws {
+        guard diagnosticLaunch, playbackVolume == 0 else { throw NSError(domain:"ProfileRestart",code:1) }
+        if reopening {
+            guard screen == "TForm_StartNew", learnerProfiles.count == 15,
+                  currentLearner?.name == "Äiti 2", currentLearner?.sessions == 3,
+                  currentLearner?.total == 20,
+                  currentLearner?.adaptiveWeights?["Words"]?["7"] == 275 else {
+                throw NSError(domain:"ReopenedProfile",code:2)
+            }
+            show("TForm_Records")
+            guard recordOrder == Array((0..<15).reversed()), recordSelectedIndex == 2,
+                  recordsOffset == 3, root.find("Label_Name")?.string("Caption") == "Äiti 2" else {
+                throw NSError(domain:"ReopenedRecords",code:3)
+            }
+            lastClickPoint = CGPoint(x:240,y:254)
+            guard let list = root.find("DIBI_List") else { throw NSError(domain:"RecordsList",code:4) }
+            activate(list)
+            guard recordSelectedIndex == 11, currentLearner?.name == "Äiti 2",
+                  root.find("Label_Name")?.string("Caption") == "Äiti 11" else {
+                throw NSError(domain:"RecordsSelection",code:5)
+            }
+            selectLearner(11)
+            return
+        }
+        let now = Date()
+        learnerProfiles = (0..<15).map { index in
+            LearnerProfile(id:UUID().uuidString,name:"Äiti \(index)",createdAt:now,lastUsed:now,sessions:2,
+                bestScores:["TForm_WordsEasy":index*5,"TForm_FoodHard":index*5,"TForm_BodyPractice":0],
+                adaptiveWeights:["Words":["7":275]])
+        }
+        selectLearner(2)
+        guard coursePreferences.synchronize(), let binary = Bundle.main.executableURL else {
+            throw NSError(domain:"ProfilePersistence",code:6)
+        }
+        let child = Process()
+        child.executableURL = binary
+        child.arguments = ["--profile-reopen-test"]
+        child.environment = ProcessInfo.processInfo.environment.merging(["EUROTALK_REOPEN_ID":diagnosticID.uuidString]) { _,new in new }
+        try child.run()
+        child.waitUntilExit()
+        guard child.terminationStatus == 0 else { throw NSError(domain:"ProfileReopenProcess",code:7) }
+        let stored = try LearnerStore.load(learnerStoreURL)
+        guard stored.count == 15, stored[2].sessions == 3, stored[11].sessions == 3,
+              stored.enumerated().allSatisfy({ $0.element.total == $0.offset*10 }) else {
+            throw NSError(domain:"ProfileAfterReopen",code:8)
+        }
+        print("Profile restart passed across two processes with 15 ranked learners and a session change.")
+    }
+}

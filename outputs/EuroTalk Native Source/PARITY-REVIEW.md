@@ -429,3 +429,7 @@ The muted --help-routes-test rendered and activated the Help control for 57 scre
 ### Name field keyboard paths
 
 The original ChooseName Enter handler 0050c94c delegates to 0050c92c and TypeName 0050d134 checks the enabled state before confirming. The muted --name-keyboard-test sends insertNewline and cancelOperation commands through the native AppKit field editor on an isolated store. It passed first entry, returning selection, blank Records input retaining focus, adding a learner from Records, mixed Finnish and Cyrillic text truncated at 24 characters and cancellation from all three entry contexts. Escape navigation is a Mac convenience. The recovered Windows main FormKeyPress handler is empty.
+
+### Profile persistence across processes
+
+The muted --profile-restart-test saves 15 isolated profiles and starts another copy of the binary with the same temporary diagnostic UUID. The second process reads the current learner, session count, scores and adaptive weight from disk. It checks descending Records order and the last twelve visible names, then verifies selecting a row does not change the active learner. After a learner change the parent reloads the file and checks the session counters and all aggregate scores. Passed. The parent stays idle while the child runs, so this does not exercise concurrent writes.
