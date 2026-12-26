@@ -273,10 +273,13 @@ extension CourseView {
     func checkPracticePointers() throws {
         guard diagnosticLaunch && playbackVolume == 0 else { throw NSError(domain:"PracticePointer",code:1) }
         let canvas = NSImage(size:bounds.size)
-        func click(_ name:String) throws {
+        func redraw() {
             canvas.lockFocusFlipped(true)
             displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
             canvas.unlockFocus()
+        }
+        func click(_ name:String, refresh:Bool = true) throws {
+            if refresh { redraw() }
             guard let frame = hitRegions.first(where:{ $0.0.name == name })?.1 else {
                 throw NSError(domain:"Missing-"+section+"-"+name,code:2)
             }
@@ -328,6 +331,33 @@ extension CourseView {
                 guard practiceSelectedID == id, let voice = speakingVoice,
                       audio?.url?.lastPathComponent == voice+prefix+String(id)+".aif", audio?.volume == 0 else {
                     throw NSError(domain:"Pointer-"+topic+"-expected-"+String(id)+"-got-"+String(practiceSelectedID ?? -1),code:7)
+                }
+                if topic == "Countries", let cue = globeCue {
+                    // The Windows magnifier replaces the globe only after it stops.
+                    let deadline = Date().addingTimeInterval(cue[1]-cue[0]+1)
+                    while globeStarted != nil && Date() < deadline {
+                        RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+                    }
+                }
+                redraw()
+                var repeats = ["EtCM_MaleSpeaker","DIBI_Target","EtCM_FemaleSpeaker"]
+                if !["Words","Phrases"].contains(topic) { repeats.append("DIBI_Source") }
+                switch topic {
+                case "Time": break
+                case "Words","Phrases": repeats.append("DIBI_Image")
+                case "Countries": repeats.append("DIBI_Glass")
+                case "Body": repeats.append("DIBImage"+String(id))
+                default: repeats.append("DIBI_Picture")
+                }
+                for name in repeats {
+                    let before = audio
+                    let next = name == "EtCM_MaleSpeaker" ? "m" : name == "EtCM_FemaleSpeaker" ? "f" : (speakingVoice == "m" ? "f" : "m")
+                    let code = topic == "Numbers" && name == "DIBI_Picture" ? "nu" : prefix
+                    try click(name,refresh:false)
+                    guard practiceSelectedID == id, audio !== before, speakingVoice == next,
+                          audio?.url?.lastPathComponent == next+code+String(id)+".aif", audio?.volume == 0 else {
+                        throw NSError(domain:"Repeat-"+topic+"-"+String(id)+"-"+name,code:8)
+                    }
                 }
                 count += 1
             }

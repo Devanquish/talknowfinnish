@@ -413,3 +413,7 @@ Windows 00514390 calls 005143bc with the control tag on mouse entry, 005143b0 re
 ### Practice pointer coverage
 
 The muted --practice-pointer-test renders each practice screen through AppKit, sends mouse down and up at the controls and checks the selected ID and actual player filename for all 275 cards. It presses page arrows in Food and Shopping and selects hours and minutes in Time. It moves the Words, Phrases and Countries viewports programmatically and independently checks the four corners of each of the 98 visible row or flag targets against the Windows form coordinates before selecting the center. All passed. This checks native input routing, not a pixel comparison of the entire screen.
+
+### Practice replay controls
+
+Extended --practice-pointer-test with 1,265 replay presses across all 275 selected items. Each press must replace the player, keep the selected ID, choose the expected voice and file and remain muted. Numbers uses NU on the picture (00517994) and SC on labels and speakers (00517a28, 00517a5c, 00517a9c). The test waits for the globe to finish before pressing the magnifier for each of the 24 countries. All nine sections passed. This checks file routing and player replacement without evaluating pronunciation by ear.
