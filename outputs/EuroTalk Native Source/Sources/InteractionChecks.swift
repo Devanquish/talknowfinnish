@@ -40,6 +40,38 @@ extension CourseView {
             try require(pressed == nil && hovered != name && helpPanel == nil && screen == "TForm_WordsMenu",
                         "Release outside cancels activation and stale hover for "+name)
         }
+        show("TForm_BodyPractice")
+        func redrawBody() {
+            canvas.lockFocusFlipped(true)
+            displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+            canvas.unlockFocus()
+        }
+        func bodyOverlays() -> [Int] {
+            (1...18).filter { root.find("DIBImage\($0)")?.visible == true }
+        }
+        for id in 1...18 {
+            redrawBody()
+            let name = "DIBButtonStrip\(id)"
+            guard let frame = hitRegions.first(where:{ $0.0.name == name })?.1 else {
+                throw NSError(domain:"BodyHit-"+name,code:1)
+            }
+            let old = practiceSelectedID
+            let previousAudio = audio
+            mouseMoved(with:try pointer(.mouseMoved,frame.midX,frame.midY))
+            redrawBody()
+            try require(hovered == name && bodyOverlays() == [id] && practiceSelectedID == old && audio === previousAudio,
+                        "Body preview without selection "+name)
+            mouseMoved(with:try pointer(.mouseMoved,2,2))
+            try require(bodyOverlays() == (old.map { [$0] } ?? []),"Body restore "+name)
+            mouseMoved(with:try pointer(.mouseMoved,frame.midX,frame.midY))
+            redrawBody()
+            mouseDown(with:try pointer(.leftMouseDown,frame.midX,frame.midY))
+            mouseUp(with:try pointer(.leftMouseUp,frame.midX,frame.midY))
+            mouseExited(with:try pointer(.mouseMoved,2,2))
+            try require(practiceSelectedID == id && bodyOverlays() == [id] &&
+                        audio?.url?.lastPathComponent == "\(easyVoice)fg\(id).aif","Body selection "+name)
+        }
+        print("Body previews, selection and audio passed for all 18 controls.")
         let savedVolume = courseVolume
         for form in ["TForm_Menu", "TForm_Language", "TForm_Actor"] {
             show(form)

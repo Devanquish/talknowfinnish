@@ -121,7 +121,19 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var languageScrollSerial = 0
     var selectedSourceLanguage = coursePreferences.integer(forKey:"SourceLanguageID") == 0 ? 7 : coursePreferences.integer(forKey:"SourceLanguageID")
     var sourceLanguageFiles: [String:URL] = [:]
-    var hovered: String?
+    var hovered: String? {
+        didSet {
+            guard screen == "TForm_BodyPractice", oldValue != hovered else { return }
+            // 00514390 / 005143b0 preview the pointed tag and restore the
+            // selected part on leave, without changing audio or selection.
+            let button = hovered.flatMap { root.find($0) }
+            let preview = button?.string("OnMouseEnter") == "DIBButtonStripMouseEnter"
+            let selected = oldValue?.hasPrefix("DIBButtonStrip") == true
+            if preview || selected {
+                displayBodyPart(preview ? Int(button?.number("Tag") ?? 0) : practiceSelectedID)
+            }
+        }
+    }
     var pressed: String?
     var hitRegions: [(Element, NSRect)] = []
     var accessibilityButtons: [String: CourseButtonAccessibility] = [:]

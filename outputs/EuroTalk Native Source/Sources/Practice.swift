@@ -33,8 +33,13 @@ extension CourseView {
             stopPracticeAudio()
         }
     }
+    func displayBodyPart(_ id:Int?) {
+        for i in 1...18 { root.find("DIBImage\(i)")?.properties["Visible"] = i == id }
+        needsDisplay = true
+    }
     func configurePractice() {
         practiceIndex = -1; practiceStart = 0; practiceHour = 1; easyVoice = "m"
+        if section == "Body" { displayBodyPart(nil) }
         for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
         root.find("DIBButton_Record")?.properties["Enabled"] = false
         root.find("DIBButton_Play")?.properties["Enabled"] = false
@@ -179,9 +184,7 @@ extension CourseView {
             replaceAsset(section == "Countries" ? 8 : 3,a)
             for name in ["DIBI_Picture","DIBI_Image"] { root.find(name)?.properties["Visible"] = true }
         }
-        if section == "Body" {
-            for i in 1...18 { root.find("DIBImage\(i)")?.properties["Visible"] = i == id }
-        }
+        if section == "Body" { displayBodyPart(id) }
         if section == "Countries", previousIndex != index || !animateGlobe {
             startCountryGlobe(for:id,animated:animateGlobe)
         }

@@ -405,3 +405,7 @@ The muted --practice-cycle-test starts each of nine topics from its initial scre
 ### Windows Practice sequence order
 
 The earlier catalog-only traversal missed a separate Body sequence. The Delphi Seq dispatch at virtual offset 0x104 reaches 00514558, which looks up the current illustration in the 18-element table at 0054fe14. Body now follows that table while manual selections retain numeric IDs. Tools/audit_practice_sequence.py verifies handler addresses and compares the three irregular orders with executable data (Shopping 005500f8, Time 0054fe60 with stride 8, Body 0054fe14). The six regular orders use reviewed ranges for Russian. This is static evidence, not a Windows runtime capture. The muted cycle check covered all 275 selections and the visible Body overlay for each step. The separate real completion check passed wraparound in all nine topics, including Body 10 to 7 to 16.
+
+### Manual Body practice hover
+
+Windows 00514390 calls 005143bc with the control tag on mouse entry, 005143b0 restores the selected ID on exit. The loop switches visibility on exactly one of 18 illustrations. Before the fix a pointer test failed on DIBButtonStrip1. The updated interaction test passes all 18 rendered button centers, checks preview without changing selection or the current audio player, restores the prior selection on leave, then clicks and checks the selected overlay and Finnish audio filename. The pointer events are synthesized in AppKit with muted audio.
