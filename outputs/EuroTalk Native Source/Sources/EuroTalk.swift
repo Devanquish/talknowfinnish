@@ -1894,6 +1894,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runLabelChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return
             }
+            if args.contains("--practice-pointer-test") {
+                try course.checkPracticePointers()
+                NSApp.terminate(nil); return
+            }
             if args.contains("--practice-cycle-test") {
                 try course.checkPracticeCycles()
                 NSApp.terminate(nil); return

@@ -409,3 +409,7 @@ The earlier catalog-only traversal missed a separate Body sequence. The Delphi S
 ### Manual Body practice hover
 
 Windows 00514390 calls 005143bc with the control tag on mouse entry, 005143b0 restores the selected ID on exit. The loop switches visibility on exactly one of 18 illustrations. Before the fix a pointer test failed on DIBButtonStrip1. The updated interaction test passes all 18 rendered button centers, checks preview without changing selection or the current audio player, restores the prior selection on leave, then clicks and checks the selected overlay and Finnish audio filename. The pointer events are synthesized in AppKit with muted audio.
+
+### Practice pointer coverage
+
+The muted --practice-pointer-test renders each practice screen through AppKit, sends mouse down and up at the controls and checks the selected ID and actual player filename for all 275 cards. It presses page arrows in Food and Shopping and selects hours and minutes in Time. It moves the Words, Phrases and Countries viewports programmatically and independently checks the four corners of each of the 98 visible row or flag targets against the Windows form coordinates before selecting the center. All passed. This checks native input routing, not a pixel comparison of the entire screen.

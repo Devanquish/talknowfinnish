@@ -268,3 +268,72 @@ extension CourseView {
         try check(count == 275,"Expected 275 cards, got \(count)")
     }
 }
+
+extension CourseView {
+    func checkPracticePointers() throws {
+        guard diagnosticLaunch && playbackVolume == 0 else { throw NSError(domain:"PracticePointer",code:1) }
+        let canvas = NSImage(size:bounds.size)
+        func click(_ name:String) throws {
+            canvas.lockFocusFlipped(true)
+            displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+            canvas.unlockFocus()
+            guard let frame = hitRegions.first(where:{ $0.0.name == name })?.1 else {
+                throw NSError(domain:"Missing-"+section+"-"+name,code:2)
+            }
+            func pointer(_ type:NSEvent.EventType,_ x:CGFloat,_ y:CGFloat) throws -> NSEvent {
+                let p = convert(NSPoint(x:origin.x+x*canvasScale,y:origin.y+y*canvasScale),to:nil)
+                guard let e = NSEvent.mouseEvent(with:type,location:p,modifierFlags:[],timestamp:0,
+                    windowNumber:window?.windowNumber ?? 0,context:nil,eventNumber:1,clickCount:1,pressure:1)
+                else { throw NSError(domain:"PracticePointer",code:3) }
+                return e
+            }
+            if name.hasPrefix("NativePractice") {
+                let flags = section == "Countries"
+                let slot = Int(name.dropFirst("NativePractice".count))!
+                let x = flags ? 152+CGFloat(slot)*135 : 342
+                let y = flags ? 69 : 376+CGFloat(slot)*32
+                for dx in [CGFloat(0.5),flags ? 134.5 : 299.5] {
+                    for dy in [CGFloat(0.5),flags ? 79.5 : 31.5] {
+                        let event = try pointer(.mouseMoved,x+dx,y+dy)
+                        guard hit(event)?.name == name else { throw NSError(domain:"Edge-"+section+"-"+name,code:4) }
+                    }
+                }
+            }
+            let down = try pointer(.leftMouseDown,frame.midX,frame.midY)
+            guard hit(down)?.name == name else { throw NSError(domain:"Covered-"+section+"-"+name,code:5) }
+            mouseDown(with:down)
+            mouseUp(with:try pointer(.leftMouseUp,frame.midX,frame.midY))
+        }
+        var count = 0
+        for topic in sections where topic != "Quiz" {
+            show("TForm_\(topic)Practice")
+            let ids = topic == "Food" ? Array(1...41) : practiceOrder
+            let prefix = topic == "Food" ? "fd" : practicePrefix
+            for (row,id) in ids.enumerated() {
+                switch topic {
+                case "Words","Phrases","Countries":
+                    let rows = topic == "Countries" ? 5 : 7
+                    if row >= practiceStart+rows { scrollPracticeViewport(by:rows) }
+                    try click("NativePractice"+String(row-practiceStart))
+                case "Food","Shopping":
+                    if row > 0 && row % 18 == 0 { try click("DIBButton_Right") }
+                    try click("DIBButton"+String(row%18+1))
+                case "Body": try click("DIBButtonStrip"+String(id))
+                case "Time":
+                    if row%3 == 0 { try click("DIBBS_Hour"+String(row/3+1)) }
+                    guard let times = practiceTables["time"] else { throw NSError(domain:"MissingTimes",code:6) }
+                    try click("DIBBS_Min"+String(times[row*2]))
+                default: try click("DIBButton"+String(row+1))
+                }
+                guard practiceSelectedID == id, let voice = speakingVoice,
+                      audio?.url?.lastPathComponent == voice+prefix+String(id)+".aif", audio?.volume == 0 else {
+                    throw NSError(domain:"Pointer-"+topic+"-expected-"+String(id)+"-got-"+String(practiceSelectedID ?? -1),code:7)
+                }
+                count += 1
+            }
+            print("Pointer selections passed for",topic,ids.count)
+        }
+        stopPracticeSession()
+        guard count == 275 else { throw NSError(domain:"PracticePointerCount",code:count) }
+    }
+}
