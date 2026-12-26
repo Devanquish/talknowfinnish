@@ -433,3 +433,7 @@ The original ChooseName Enter handler 0050c94c delegates to 0050c92c and TypeNam
 ### Profile persistence across processes
 
 The muted --profile-restart-test saves 15 isolated profiles and starts another copy of the binary with the same temporary diagnostic UUID. The second process reads the current learner, session count, scores and adaptive weight from disk. It checks descending Records order and the last twelve visible names, then verifies selecting a row does not change the active learner. After a learner change the parent reloads the file and checks the session counters and all aggregate scores. Passed. The parent stays idle while the child runs, so this does not exercise concurrent writes.
+
+### Confirmed learner deletion
+
+Windows 00527de0 preserves the selected rank when another learner moves into that row, clears selection on deleting the last row, and moves the final viewport up one row. The native confirmation now targets the learner ID and saves the candidate list before changing the displayed rows or preferences. The panel closure holds a weak reference to avoid retaining dismissed panels. The isolated --profile-delete-test checks release after cancellation, refusal to overwrite a malformed store, confirmation after the lid delay, rank and scroll offset changes, removal of the final row and reloading an empty store. The panels are constructed offscreen.

@@ -1687,6 +1687,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runGameVoiceChecks()
                 fflush(stdout); exit(0)
             }
+            if args.contains("--profile-delete-test") {
+                try course.checkProfileDeletion()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--profile-restart-test") || args.contains("--profile-reopen-test") {
                 try course.checkProfileRestart(reopening:args.contains("--profile-reopen-test"))
                 fflush(stdout); exit(0)

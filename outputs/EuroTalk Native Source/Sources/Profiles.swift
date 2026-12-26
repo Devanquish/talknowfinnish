@@ -512,8 +512,31 @@ extension CourseView {
         recordsScrollDirection = 0
     }
 
+    func deleteConfirmedLearner(id:String) throws {
+        guard let index = learnerProfiles.firstIndex(where:{ $0.id == id }),
+              let row = recordOrder.firstIndex(of:index) else { return }
+        guard learnerStoreWritable else { throw CocoaError(.fileWriteNoPermission) }
+        var remaining = learnerProfiles
+        remaining.remove(at:index)
+        // Keep the displayed selection and preferences intact on a failed write.
+        try LearnerStore.save(remaining,to:learnerStoreURL)
+        learnerProfiles = remaining
+        refreshRecordOrder()
+        if currentProfileID == id { currentProfileID = remaining.first?.id }
+        coursePreferences.set(currentProfileID,forKey:"SelectedLearnerID")
+        // 00527de0 retains the ranked row unless it was the last one.
+        recordSelectedIndex = recordOrder[safe:row] ?? -1
+        configureRecordsScreen()
+    }
+
     func showOriginalDeleteDialog(for index: Int) {
-        guard learnerProfiles.indices.contains(index), let window else { return }
+        guard let window, let panel = makeDeletePanel(for:index) else { return }
+        window.beginSheet(panel)
+        panel.makeFirstResponder(panel.contentView)
+    }
+
+    func makeDeletePanel(for index:Int) -> NSPanel? {
+        guard learnerProfiles.indices.contains(index) else { return nil }
         guard let images = forms["TDeleteDlg"]?["imageLists"] as? [String: [[String: Any]]],
               let entries = images["DIBVIL_Delete"], entries.count == 4,
               let backgroundFile = entries[0]["file"] as? String,
@@ -524,24 +547,20 @@ extension CourseView {
               let cross = NSImage(contentsOf:resources.appendingPathComponent("assets/"+crossFile)),
               let tick = NSImage(contentsOf:resources.appendingPathComponent("assets/"+tickFile)),
               let lid = NSImage(contentsOf:resources.appendingPathComponent("assets/"+lidFile)) else {
-            return
+            return nil
         }
-        var dialog: NSPanel?
+        let learnerID = learnerProfiles[index].id
+        weak var dialog: NSPanel?
         let view = OriginalDeleteDialogView(background:background,lid:lid,tick:tick,cross:cross) { [weak self] confirmed in
             guard let self, let dialog else { return }
             dialog.sheetParent?.endSheet(dialog); dialog.orderOut(nil)
-            guard confirmed, self.learnerProfiles.indices.contains(index) else { return }
-            let row = self.recordOrder.firstIndex(of:index)
-            let deleted = self.learnerProfiles.remove(at:index)
-            self.refreshRecordOrder()
-            if self.currentProfileID == deleted.id { self.currentProfileID = self.learnerProfiles.first?.id }
-            self.recordSelectedIndex = row.flatMap { self.recordOrder[safe:$0] } ?? -1
-            self.saveLearnerProfiles(); self.configureRecordsScreen()
+            guard confirmed else { return }
+            do { try self.deleteConfirmedLearner(id:learnerID) }
+            catch { self.notice("Не удалось удалить ученика. Список сохранён без изменений. " + error.localizedDescription) }
         }
         let panel = NSPanel(contentRect:view.bounds,styleMask:[.borderless],backing:.buffered,defer:false)
         panel.isReleasedWhenClosed = false; panel.contentView = view; dialog = panel
-        window.beginSheet(panel)
-        window.makeFirstResponder(view)
+        return panel
     }
 
     func handleRecordsEvent(_ event: String) -> Bool {

@@ -54,3 +54,60 @@ extension CourseView {
         print("Modal button checks passed: four original frames, help dismissal, native button actions, Escape, accessibility and single deletion completion.")
     }
 }
+
+extension CourseView {
+    func checkProfileDeletion() throws {
+        guard diagnosticLaunch, learnerStoreURL.deletingLastPathComponent() == diagnosticDirectory else {
+            throw NSError(domain:"IsolatedDeletion",code:1)
+        }
+        let now = Date()
+        learnerProfiles = (0..<15).map { i in
+            LearnerProfile(id:String(i),name:"Test "+String(i),createdAt:now,lastUsed:now,sessions:1,
+                           bestScores:["TForm_WordsEasy":i])
+        }
+        selectLearner(1)
+        show("TForm_Records")
+        weak var closed: NSPanel?
+        try autoreleasepool {
+            guard let panel = makeDeletePanel(for:1), let view = panel.contentView as? OriginalDeleteDialogView else {
+                throw NSError(domain:"DeletePanel",code:7)
+            }
+            closed = panel
+            view.cancelOperation(nil)
+        }
+        guard closed == nil, learnerProfiles.count == 15 else { throw NSError(domain:"RetainedPanel",code:8) }
+        let bytes = try Data(contentsOf:learnerStoreURL)
+        let damaged = Data("invalid".utf8)
+        try damaged.write(to:learnerStoreURL,options:.atomic)
+        do {
+            try deleteConfirmedLearner(id:"1")
+            throw NSError(domain:"UnexpectedDelete",code:2)
+        } catch is DecodingError {}
+        guard learnerProfiles.count == 15, currentProfileID == "1", recordSelectedIndex == 1,
+              recordsOffset == 3, try Data(contentsOf:learnerStoreURL) == damaged else {
+            throw NSError(domain:"DeleteRollback",code:3)
+        }
+        try bytes.write(to:learnerStoreURL,options:.atomic)
+        guard let panel = makeDeletePanel(for:1), let view = panel.contentView as? OriginalDeleteDialogView else {
+            throw NSError(domain:"DeletePanel",code:9)
+        }
+        view.confirmDeletion()
+        withExtendedLifetime(panel) { RunLoop.current.run(until:Date().addingTimeInterval(0.35)) }
+        guard recordsOffset == 2, recordSelectedIndex == 0, currentProfileID == "0",
+              root.find("Label_Name")?.string("Caption") == "Test 0" else {
+            throw NSError(domain:"RetainRankedRow",code:4)
+        }
+        try deleteConfirmedLearner(id:"0")
+        guard recordsOffset == 1, recordSelectedIndex == -1, root.find("DIBI_Cover")?.visible == true,
+              root.find("DIBBS_Delete")?.enabled == false else {
+            throw NSError(domain:"DeleteLastRow",code:5)
+        }
+        for i in 2..<15 { try deleteConfirmedLearner(id:String(i)) }
+        loadLearnerProfiles()
+        guard learnerProfiles.isEmpty, currentProfileID == nil, recordsOffset == 0,
+              coursePreferences.string(forKey:"SelectedLearnerID") == nil else {
+            throw NSError(domain:"DeleteEmpty",code:6)
+        }
+        print("Profile deletion passed: failed write, ranked rows, scrolling, empty store and reload.")
+    }
+}
