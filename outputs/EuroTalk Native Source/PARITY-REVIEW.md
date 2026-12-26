@@ -401,3 +401,7 @@ The new interaction assertion failed in Food before the fix. Requesting a presen
 ### Full Practice sequence traversal
 
 The muted --practice-cycle-test starts each of nine topics from its initial screen with the Seq control and drives the playback completion handler for every card. All 275 selections matched catalog IDs, alternating speaker filenames and zero player volume. The check covered the Food and Shopping page boundaries, visibility within Words, Phrases and Countries lists, return to the first card and a second Seq press to stop. Completion events are simulated after pausing each clip. This checks navigation against the bundled catalog, not real-time playback or independent Windows ordering.
+
+### Windows Practice sequence order
+
+The earlier catalog-only traversal missed a separate Body sequence. The Delphi Seq dispatch at virtual offset 0x104 reaches 00514558, which looks up the current illustration in the 18-element table at 0054fe14. Body now follows that table while manual selections retain numeric IDs. Tools/audit_practice_sequence.py verifies handler addresses and compares the three irregular orders with executable data (Shopping 005500f8, Time 0054fe60 with stride 8, Body 0054fe14). The six regular orders use reviewed ranges for Russian. This is static evidence, not a Windows runtime capture. The muted cycle check covered all 275 selections and the visible Body overlay for each step. The separate real completion check passed wraparound in all nine topics, including Body 10 to 7 to 16.

@@ -20,6 +20,13 @@ extension CourseView {
         guard sequential else { return }
         if screen == "TForm_FoodPractice" {
             selectFood(selectedFood >= 41 ? 1 : selectedFood + 1)
+        } else if section == "Body" {
+            // 00514558 looks up the current illustration in the table at
+            // 0054fe14. Manual hotspots still use ordinary one-based IDs.
+            let sequence = [16, 1, 4, 12, 9, 15, 6, 18, 14, 5, 17, 13, 3, 11, 2, 8, 10, 7]
+            let position = practiceSelectedID.flatMap { sequence.firstIndex(of:$0) } ?? -1
+            let next = sequence[(position + 1) % sequence.count]
+            if let index = practiceOrder.firstIndex(of:next) { selectPractice(index) }
         } else if otherPractice, !practiceOrder.isEmpty {
             selectPractice((practiceIndex + 1) % practiceOrder.count,animateGlobe:false)
         } else {

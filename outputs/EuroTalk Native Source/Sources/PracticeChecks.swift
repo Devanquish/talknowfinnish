@@ -174,13 +174,14 @@ extension Delegate {
         func begin(_ name: String) {
             course.show("TForm_\(name)Practice")
             if name == "Food" { course.selectFood(40,play:false) }
+            else if name == "Body" { course.selectPractice(9,play:false) } // 10 -> 7 -> 16
             else { course.selectPractice(course.practiceOrder.count-2,play:false) }
             guard let button = course.root.find("DIBButton_Seq") else { failure = "Missing Seq in "+name; return }
             guard let female = course.root.find("EtCM_FemaleSpeaker") else { failure = "Missing speaker in "+name; return }
             course.activate(female)
             guard course.speakingVoice == "f" else { failure = "Manual female speaker in "+name; return }
             course.activate(button)
-            let atEnd = name == "Food" ? course.selectedFood == 41 : course.practiceIndex == course.practiceOrder.count-1
+            let atEnd = name == "Food" ? course.selectedFood == 41 : name == "Body" ? course.practiceSelectedID == 7 : course.practiceIndex == course.practiceOrder.count-1
             previousVoice = course.speakingVoice
             guard let player = course.audio else { failure = "Missing final recording in "+name; return }
             expectedEnd = ProcessInfo.processInfo.systemUptime + (player.duration - player.currentTime)
@@ -190,7 +191,7 @@ extension Delegate {
         Timer.scheduledTimer(withTimeInterval:0.025,repeats:true) { timer in
             let elapsed = ProcessInfo.processInfo.systemUptime-started
             let name = names[completed.count]
-            let first = name == "Food" ? self.course.selectedFood == 1 && self.course.pageStart == 1 : self.course.practiceIndex == 0
+            let first = name == "Food" ? self.course.selectedFood == 1 && self.course.pageStart == 1 : name == "Body" ? self.course.practiceSelectedID == 16 : self.course.practiceIndex == 0
             if first, let voice = self.course.speakingVoice, failure == nil {
                 // Includes output latency, card loading and up to one 25 ms polling interval.
                 let gap = Int(((ProcessInfo.processInfo.systemUptime - expectedEnd)*1000).rounded())
@@ -224,7 +225,8 @@ extension CourseView {
         for topic in sections where topic != "Quiz" {
             section = topic
             show("TForm_\(topic)Practice")
-            let ids = topic == "Food" ? Array(1...41) : practiceOrder
+            let ids = topic == "Food" ? Array(1...41) :
+                topic == "Body" ? [16, 1, 4, 12, 9, 15, 6, 18, 14, 5, 17, 13, 3, 11, 2, 8, 10, 7] : practiceOrder
             let prefix = topic == "Food" ? "fd" : practicePrefix
             guard let button = root.find("DIBButton_Seq"), let first = ids.first else {
                 throw NSError(domain:"PracticeCycle-"+topic,code:2)
@@ -239,6 +241,9 @@ extension CourseView {
                 try check(player.volume == 0 && speakingVoice == voice &&
                           player.url?.lastPathComponent == "\(voice)\(prefix)\(id).aif",label+" recording")
                 switch topic {
+                case "Body":
+                    let visible = (1...18).filter { root.find("DIBImage\($0)")?.visible == true }
+                    try check(visible == [id],label+" illustration")
                 case "Food": try check(pageStart == row/18*18+1,label+" page")
                 case "Shopping": try check(practiceStart == row/18*18,label+" page")
                 case "Countries","Words","Phrases":
