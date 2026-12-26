@@ -188,3 +188,59 @@ extension CourseView {
         print("Name-entry checks passed: empty/whitespace, selection, typing, length limit, mouse submission, duplicate handling and original TypeName position.")
     }
 }
+
+extension CourseView {
+    func checkNameKeyboard() throws {
+        guard diagnosticLaunch, let window else { throw NSError(domain:"NameKeyboard",code:1) }
+        func edit(_ text:String, cancel:Bool = false) throws {
+            guard let field = nameEntry, window.makeFirstResponder(field),
+                  let editor = field.currentEditor() as? NSTextView else {
+                throw NSError(domain:"FieldEditor-"+screen,code:2)
+            }
+            if !text.isEmpty { editor.insertText(text,replacementRange:NSRange(location:0,length:0)) }
+            editor.doCommand(by:cancel ? #selector(NSResponder.cancelOperation(_:)) : #selector(NSResponder.insertNewline(_:)))
+        }
+        learnerProfiles = []; currentProfileID = nil
+        requestNewLearnerName()
+        try edit("Aino")
+        guard screen == "TForm_NewUser", currentLearner?.name == "Aino" else {
+            throw NSError(domain:"FirstReturn-"+screen,code:3)
+        }
+        show("TForm_ChooseName")
+        try edit("")
+        guard screen == "TForm_Menu", currentLearner?.sessions == 2 else {
+            throw NSError(domain:"SelectedReturn-"+screen,code:4)
+        }
+        typeNameFromRecords = true
+        show("TForm_TypeName")
+        try edit("   ")
+        guard screen == "TForm_TypeName", learnerProfiles.count == 1 else {
+            throw NSError(domain:"EmptyReturn-"+screen,code:5)
+        }
+        guard nameEntry?.currentEditor() != nil else { throw NSError(domain:"DisabledReturnLostFocus",code:8) }
+        try edit("Eero")
+        guard screen == "TForm_Records", learnerProfiles.count == 2 else {
+            throw NSError(domain:"RecordsReturn-"+screen,code:6)
+        }
+        show("TForm_ChooseName")
+        try edit("Discard",cancel:true)
+        guard screen == "TForm_StartNew", learnerProfiles.count == 2 else {
+            throw NSError(domain:"CancelChoice-"+screen,code:7)
+        }
+        show("TForm_ChooseName")
+        let longName = "Ääkköset и кириллица 1234567890"
+        try edit(longName)
+        guard screen == "TForm_Menu", currentLearner?.name == String(longName.prefix(24)) else {
+            throw NSError(domain:"LongNameReturn-"+screen,code:9)
+        }
+        for records in [false,true] {
+            typeNameFromRecords = records
+            show("TForm_TypeName")
+            try edit("Discard",cancel:true)
+            guard screen == (records ? "TForm_Records" : "TForm_StartNew"), learnerProfiles.count == 3 else {
+                throw NSError(domain:"CancelTypeName-"+screen,code:10)
+            }
+        }
+        print("Name field editor checks passed for Return, whitespace, length and cancellation.")
+    }
+}

@@ -1683,6 +1683,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runGameVoiceChecks()
                 fflush(stdout); exit(0)
             }
+            if args.contains("--name-keyboard-test") {
+                try course.checkNameKeyboard()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--help-routes-test") {
                 try course.checkHelpRoutes()
                 fflush(stdout); exit(0)

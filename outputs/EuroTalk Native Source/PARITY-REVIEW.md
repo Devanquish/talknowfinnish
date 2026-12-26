@@ -425,3 +425,7 @@ THELPDLG.dfm.txt sets AutoSize=true and Stretch=false for DIBI_Help at (61,71). 
 ### Help routing through rendered controls
 
 The muted --help-routes-test rendered and activated the Help control for 57 screen and topic combinations. This includes nine submenus, nine practice screens, eighteen games, nine Speak contexts, the quiz menu and both quiz modes, both name-entry contexts and other entry screens. The test checks the topmost enabled control at the center and the image in the constructed panel before presentation. It suppresses window presentation only under this diagnostic flag. A separate RGB and dimension comparison of all 39 prepared Russian help images against sources/7source/help/helpN.png found no differences. This does not compare the appearance of an open modal window against a live Windows capture.
+
+### Name field keyboard paths
+
+The original ChooseName Enter handler 0050c94c delegates to 0050c92c and TypeName 0050d134 checks the enabled state before confirming. The muted --name-keyboard-test sends insertNewline and cancelOperation commands through the native AppKit field editor on an isolated store. It passed first entry, returning selection, blank Records input retaining focus, adding a learner from Records, mixed Finnish and Cyrillic text truncated at 24 characters and cancellation from all three entry contexts. Escape navigation is a Mac convenience. The recovered Windows main FormKeyPress handler is empty.
