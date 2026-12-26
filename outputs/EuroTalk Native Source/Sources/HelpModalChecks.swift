@@ -64,3 +64,46 @@ extension CourseView {
         print("Help modal checks passed: actual modal loop, original screen-centred geometry, close button preserved course state, and no Russian substitution for seven missing source108 help pages; nine practice sections stop auto-advance while preserving live audio.")
     }
 }
+
+extension CourseView {
+    func checkHelpPages() throws {
+        let saved = selectedSourceLanguage
+        defer { selectedSourceLanguage = saved; sourceLanguageFiles.removeAll() }
+        var decoded = 0, missing = 0, unusual = 0
+        for id in installedSourceIDs {
+            selectedSourceLanguage = id
+            sourceLanguageFiles.removeAll()
+            let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(id)source")
+            guard let files = FileManager.default.enumerator(at:folder,includingPropertiesForKeys:nil) else {
+                throw NSError(domain:"MissingSourceFolder",code:id)
+            }
+            var originals = [String:URL]()
+            for case let file as URL in files where file.deletingLastPathComponent().lastPathComponent.lowercased() == "help" {
+                originals[file.lastPathComponent.lowercased()] = file
+            }
+            for page in 1...39 {
+                try autoreleasepool {
+                    let name = "help\(page).png"
+                    let image = helpContent(page:page)
+                    guard let path = originals[name] else {
+                        guard image == nil, id == 108, (10...16).contains(page) else { throw NSError(domain:"UnexpectedHelp-\(id)",code:page) }
+                        missing += 1
+                        return
+                    }
+                    guard let image, let original = NSBitmapImageRep(data:try Data(contentsOf:path)),
+                          OriginalHelpView.contentFrame(image) == NSRect(x:61,y:71,width:original.pixelsWide,height:original.pixelsHigh),
+                          image.cgImage(forProposedRect:nil,context:nil,hints:nil) != nil else {
+                        throw NSError(domain:"HelpPage-\(id)",code:page)
+                    }
+                    if original.pixelsWide != 334 || original.pixelsHigh != 251 { unusual += 1 }
+                    decoded += 1
+                }
+            }
+            images = images.filter { !$0.key.hasPrefix("localized:\(id):") }
+        }
+        guard installedSourceIDs.count == 110, decoded == 4283, missing == 7, unusual == 6 else {
+            throw NSError(domain:"HelpPageCoverage",code:decoded)
+        }
+        print("Help pages:",installedSourceIDs.count,"languages,",decoded,"decoded,",missing,"absent on disc,",unusual,"nonstandard dimensions")
+    }
+}

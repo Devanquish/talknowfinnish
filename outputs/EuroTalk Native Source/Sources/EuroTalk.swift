@@ -1683,6 +1683,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runGameVoiceChecks()
                 fflush(stdout); exit(0)
             }
+            if args.contains("--help-pages-test") {
+                try course.checkHelpPages()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--help-modal-test") {
                 try course.runHelpModalChecks()
                 fflush(stdout); exit(0)

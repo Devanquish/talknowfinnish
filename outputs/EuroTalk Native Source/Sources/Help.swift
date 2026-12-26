@@ -9,9 +9,17 @@ final class OriginalHelpView: NSView {
         super.init(frame: NSRect(x: 0, y: 0, width: 455, height: 381))
     }
     required init?(coder: NSCoder) { fatalError("Not used") }
+    // THelpDlg.DIBI_Help has AutoSize=true and Stretch=false. Six source
+    // pages differ from the design size. PNG resolution metadata is irrelevant.
+    static func contentFrame(_ image:NSImage) -> NSRect {
+        guard let rep = image.representations.first else {
+            return NSRect(origin:NSPoint(x:61,y:71),size:image.size)
+        }
+        return NSRect(x:61,y:71,width:rep.pixelsWide,height:rep.pixelsHigh)
+    }
     override func draw(_ dirtyRect: NSRect) {
         background.draw(in: bounds, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
-        content.draw(in: NSRect(x: 61, y: 71, width: 334, height: 251), from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+        content.draw(in: Self.contentFrame(content), from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
     }
 }
 

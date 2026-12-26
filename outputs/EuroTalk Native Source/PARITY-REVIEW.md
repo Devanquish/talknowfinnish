@@ -417,3 +417,7 @@ The muted --practice-pointer-test renders each practice screen through AppKit, s
 ### Practice replay controls
 
 Extended --practice-pointer-test with 1,265 replay presses across all 275 selected items. Each press must replace the player, keep the selected ID, choose the expected voice and file and remain muted. Numbers uses NU on the picture (00517994) and SC on labels and speakers (00517a28, 00517a5c, 00517a9c). The test waits for the globe to finish before pressing the magnifier for each of the 24 countries. All nine sections passed. This checks file routing and player replacement without evaluating pronunciation by ear.
+
+### Localized Help page dimensions and resource paths
+
+THELPDLG.dfm.txt sets AutoSize=true and Stretch=false for DIBI_Help at (61,71). Six images differ from the 334 by 251 design size across source IDs 3, 9, 11, 15 and 57. Use their pixel dimensions when drawing. The muted --help-pages-test checks every installed language and page against the original PNG dimensions. It exposed a path mismatch when the resource folder was a symbolic link. File enumeration returned resolved URLs but the relative path used the unresolved prefix length. Resolve the folder first. All 4,283 available pages decoded in the linked build and the seven absent pages (108, pages 10 through 16) remained unavailable. These checks cover loading and geometry, not translation quality.

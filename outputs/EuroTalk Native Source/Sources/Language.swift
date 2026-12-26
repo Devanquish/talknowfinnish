@@ -149,7 +149,7 @@ extension CourseView {
         let key = "localized:\(selectedSourceLanguage):" + (asset["file"] as? String ?? source)
         if let cached = images[key] { return cached }
         if sourceLanguageFiles.isEmpty {
-            let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(selectedSourceLanguage)source")
+            let folder = resources.appendingPathComponent("Original Disc Data/data/sources/\(selectedSourceLanguage)source").resolvingSymlinksInPath()
             if let files = FileManager.default.enumerator(at:folder,includingPropertiesForKeys:nil) {
                 for case let url as URL in files {
                     sourceLanguageFiles[String(url.path.dropFirst(folder.path.count+1)).lowercased()] = url
