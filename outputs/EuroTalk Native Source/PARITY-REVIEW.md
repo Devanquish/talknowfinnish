@@ -457,3 +457,7 @@ The first AppKit PDF save produced an extra blank page. With explicit single-pag
 ### Printed learner names
 
 A PDF saved with 24 wide characters lost ten W characters or nine Cyrillic Ш characters. Records printing now keeps the original font for ordinary names and fits wider entries within 380 design units from x=47, before the Windows date column at x=441. The expanded --records-pdf-test checks the full names, mixed Finnish and Cyrillic text and three 1800 scores with PDFKit. Poppler bounding boxes confirmed about 7.6 PDF points of separation before the date for both widest names. The fitting policy is a native layout choice to avoid truncation.
+
+### Quiz retries
+
+Windows WrongScoreEntry (004fd2a8, 00505ed0) calls 004fb2dc with 1 and clamps the score at zero. RightScoreEntry (004fd3a0, 00506158) adds one. The native --quiz-retry-test passed Easy, Hard memory and Hard timed with normal animation delays and muted playback. Each three-card spread went from 2 to 1, 0, 0 and 1. Wrong attempts retained the target and doubled its weight only once. Additional input during feedback and selecting a removed card had no effect. This exercises the answer handler directly, without mouse hit testing or an audible listening check.

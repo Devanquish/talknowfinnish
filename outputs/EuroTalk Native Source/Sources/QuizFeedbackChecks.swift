@@ -45,3 +45,54 @@ extension CourseView {
         print("Quiz feedback checks passed: six answer routes, head frames, marker position, scoring and retained card faces.")
     }
 }
+
+extension CourseView {
+    func checkQuizRetries() throws {
+        gameTesting = false
+        for mode in 0...2 {
+            func check(_ ok: Bool, _ detail: String) throws {
+                if !ok { throw NSError(domain: "QuizRetry", code: mode,
+                    userInfo: [NSLocalizedDescriptionKey: "Quiz mode \(mode): \(detail)"]) }
+            }
+            show(mode == 0 ? "TForm_QuizEasy" : "TForm_QuizHard")
+            gameGeneration += 1
+            quizTimedMode = mode == 2
+            quizAnswerClock.reset(seconds: 30)
+            quizSpreadSize = 3
+            quizCards = Array(quizPool.prefix(3))
+            try check(quizCards.count == 3 && playbackVolume == 0, "setup")
+            quizRemaining = [0, 1, 2]
+            quizTargetSlot = 0
+            quizAttemptRecorded = false
+            quizAdaptiveWeights = [:]
+            gameScore = 2
+            gameBusy = false
+            for slot in 0...2 {
+                let card = root.find("DIBIS_Card\(slot+1)")
+                card?.properties["Visible"] = true
+                card?.properties["ImageIndex"] = slot*3 + (mode == 1 ? 0 : 2)
+                root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = mode != 1
+            }
+            for (slot, score) in [(1,1), (2,0), (1,0), (0,1)] {
+                answerQuiz(slot)
+                try check(gameBusy, "input lock")
+                answerQuiz(slot == 0 ? 1 : 0)
+                let deadline = Date().addingTimeInterval(15)
+                while gameBusy && Date() < deadline {
+                    RunLoop.current.run(until: Date().addingTimeInterval(0.02))
+                }
+                try check(!gameBusy && gameScore == score, "expected \(score), got \(gameScore), busy \(gameBusy)")
+                try check(quizCards.map { quizWeight($0) } == [200,100,100], "adaptive weights")
+                if slot != 0 {
+                    try check(quizTargetSlot == 0 && quizAttemptRecorded && quizRemaining == [0,1,2], "retry")
+                } else {
+                    try check(quizRemaining == [1,2] && quizRemaining.contains(quizTargetSlot) && !quizAttemptRecorded, "next question")
+                    answerQuiz(0)
+                    try check(!gameBusy && gameScore == 1, "removed card")
+                }
+            }
+            endQuizWait()
+            print("Quiz retry mode \(mode) passed")
+        }
+    }
+}

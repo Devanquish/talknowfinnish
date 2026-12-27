@@ -1731,6 +1731,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runGameResultChecks()
                 NSApp.terminate(nil); return
             }
+            if args.contains("--quiz-retry-test") {
+                try course.checkQuizRetries()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--quiz-save-test") {
                 try course.runQuizResultChecks()
                 NSApp.terminate(nil); return
