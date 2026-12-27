@@ -18,7 +18,7 @@ enum OriginalButtonStrip {
 // Diagnostic launches must never overwrite the learner's actor/profile choices.
 let diagnosticLaunch = CommandLine.arguments.contains { $0 == "--snapshot" || $0.hasSuffix("-test") }
 // Only the restart check shares an isolated store with a second process.
-let diagnosticID = (CommandLine.arguments.contains("--profile-reopen-test")
+let diagnosticID = (CommandLine.arguments.contains("--profile-reopen-test") || CommandLine.arguments.contains("--settings-reopen-test")
     ? ProcessInfo.processInfo.environment["EUROTALK_REOPEN_ID"].flatMap(UUID.init(uuidString:))
     : nil) ?? UUID()
 let diagnosticDirectory = FileManager.default.temporaryDirectory.appendingPathComponent("EuroTalkDiagnostic-" + diagnosticID.uuidString, isDirectory:true)
@@ -1683,6 +1683,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkSpeechCues()
                 try course.runReactionChecks()
                 fflush(stdout); exit(0)
+            }
+            if args.contains("--settings-restart-test") || args.contains("--settings-reopen-test") {
+                try course.checkSettingsRestart(reopening:args.contains("--settings-reopen-test"))
+                fflush(stdout); NSApp.terminate(nil); return
             }
             if args.contains("--actor-route-test") {
                 try course.checkActorRoutes()
