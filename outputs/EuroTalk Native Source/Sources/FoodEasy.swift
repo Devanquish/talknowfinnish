@@ -127,6 +127,20 @@ extension CourseView {
     }
     func showEasyPot() {
         gameBusy = true
+        // 00502564 hides both presenters before taking the transition snapshot.
+        let speakers = ["EtCM_MaleSpeaker","EtCM_FemaleSpeaker"]
+        for name in speakers { root.find(name)?.properties["Visible"] = false }
+        blendGameScene(0.5, change: {
+            self.configurePotScene()
+        }, done: {
+            // 0050274c restores them only once the cauldron is fully visible.
+            for name in speakers { self.root.find(name)?.properties["Visible"] = true }
+            self.needsDisplay = true
+            self.dropEasyItem(0)
+        })
+    }
+
+    private func configurePotScene() {
         for i in 1...4 { root.find("DIBI_Item\(i)")?.properties["Visible"] = false; root.find("DIBBS_Button\(i)")?.properties["Visible"] = false }
         for i in 1...10 {
             root.find("DIBI_Shelf\(i)")?.properties["Visible"] = false
@@ -136,7 +150,6 @@ extension CourseView {
         root.find("DIBIS_Doors")?.properties["Visible"] = false
         root.find("DIBI_Pot")?.properties["Visible"] = true
         if let a = easyAssets["potBackground"] { replaceAsset(0,a) }
-        needsDisplay = true; dropEasyItem(0)
     }
     func dropEasyItem(_ index: Int) {
         guard index < 10 else { finishHardGame(); return }
@@ -150,13 +163,17 @@ extension CourseView {
             let endStep = max(1, Int(sqrt(768-130-y).rounded()))
             let dx = 512-x-62
             let spin = Int(dx*15/300)
+            // The original Drop controls auto-size to their current bitmap.
+            // Keep the 125x130 shelf anchor, including for FD41 (125x107).
+            let w = self.asset(item)?["width"] as? Double ?? 125
+            let h = self.asset(item)?["height"] as? Double ?? 130
             item.properties["AutoSize"] = false
             self.animateNative(0.5, update: { t in
                 let step = Int((Double(endStep)*t).rounded())
                 let angle = Double(((spin*step)%360+360)%360)
                 let radians = angle * .pi/180
-                let width = ceil(abs(125*cos(radians))+abs(130*sin(radians)))
-                let height = ceil(abs(125*sin(radians))+abs(130*cos(radians)))
+                let width = ceil(abs(w*cos(radians))+abs(h*sin(radians))-1e-9)
+                let height = ceil(abs(w*sin(radians))+abs(h*cos(radians))-1e-9)
                 item.properties["Width"] = width; item.properties["Height"] = height
                 item.properties["NativeRotation"] = angle
                 item.properties["Left"] = x-width+125+Double(Int(dx)*step/endStep)

@@ -517,3 +517,9 @@ Disc Config.txt sets Weights=100,100,800,29,1. Windows 00549384 and 005493c8 use
 The 13 Windows NoEntry handlers use 004fb2dc with a two-point penalty. Numbers Easy uses the equivalent chip count in 005230e8. Words Hard 004ff804 hides rejected pictures and 004ff88c sets five score increments on success.
 
 --lesson-retry-test passed all 18 lesson games with AppKit mouse events at three view sizes. Each round included two errors at zero, three more to take 5 to 3 to 1 to 0, and one error each on questions five and ten. The check verifies the target and score before each retry, first-attempt learning history, and hidden Words/Phrases Hard pictures. All 306 clicks yielded 41 points per game, 738 in total, retained with learning history after profile reload. These are accelerated native rounds checked against recovered Windows rules. They do not compare live Windows animation timing or audio.
+
+### Food Easy cauldron transition and drop geometry
+
+Windows 00502564 hides both presenters and runs a 500 ms scene transition. 0050274c restores them before the first prompt. Added the missing blend. The native window could stall for over 650 ms while compositing a translucent full-screen frame. GameBlend now combines both scenes in an opaque 1024 by 768 bitmap. The debug run observed seven distinct progress samples through the half-second transition.
+
+Drop controls auto-size to the original image, while callback 005028dc uses the fixed 125 by 130 anchor. The FD41 bitmap measures 125 by 107. Its rotating bounds and rendered dimensions now use the actual image size. --food-pot-test enters via the last correct answer, checks the presenter visibility, intermediate blend, all ten rotating heights, order and disappearance, and the final score state. Optional EUROTALK_POT_AUDIT captures the transition frames. This does not establish exact Windows rotation rasterization.

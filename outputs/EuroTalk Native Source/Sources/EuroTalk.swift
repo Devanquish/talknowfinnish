@@ -536,7 +536,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         render(root, offset: .zero, isRoot: true)
         if let previous = gameBlendImage {
             previous.draw(in:NSRect(x:0,y:0,width:1024,height:768),from:.zero,
-                          operation:.sourceOver,fraction:1-gameBlendProgress,respectFlipped:true,hints:nil)
+                          operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
         }
         if screen == "TForm_Records" { renderRecordsNames() }
         if screen == "TForm_ChooseName" { renderChooseNameList() }
@@ -689,7 +689,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                         if let rotation = node.properties["NativeRotation"] as? Double {
                             let motion = NSAffineTransform(); motion.translateX(by:frame.midX,yBy:frame.midY)
                             motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
-                            spriteFrame = NSRect(x:frame.midX-62.5,y:frame.midY-65,width:125,height:130)
+                            spriteFrame = NSRect(x:frame.midX-sprite.size.width/2, y:frame.midY-sprite.size.height/2,
+                                                 width:sprite.size.width, height:sprite.size.height)
                         }
                         // The language chooser stores all flags and labels in
                         // one tall strip.  The Windows control clips that
@@ -1661,6 +1662,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             let args = CommandLine.arguments
             if args.contains("--game-feedback-test") {
                 try course.runGameFeedbackChecks()
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--food-pot-test") {
+                try course.checkFoodPot()
                 fflush(stdout); exit(0)
             }
             if args.contains("--food-feedback-test") {
