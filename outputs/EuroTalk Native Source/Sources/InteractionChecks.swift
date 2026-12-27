@@ -77,17 +77,33 @@ extension CourseView {
             show(form)
             try require(volumeGrabOffset == nil, "Navigation cancels slider drag")
             updateVolumeSlider(0.5)
-            beginVolumeDrag(at: sliderMinimumX + 81)
-            dragVolume(to: sliderMinimumX + 81)
-            try require(courseVolume == 0.5 && volumeGrabOffset == 6, "Preserve slider grab point on "+form)
-            for x in 0...150 {
-                dragVolume(to: sliderMinimumX + CGFloat(x + 6))
-                let left = root.find("DIBI_Slider")?.properties["Left"] as? Double
-                try require(left == Double(sliderMinimumX) + Double(x) && courseVolume == Float(x)/150, "Slider position on "+form)
+            let minimum: CGFloat = form == "TForm_Menu" ? 432 : 427
+            guard let slider = root.find("DIBI_Slider") else { throw NSError(domain:"Slider",code:1) }
+            let y = CGFloat(slider.number("Top")) + 11
+            func redraw() {
+                canvas.lockFocusFlipped(true)
+                displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+                canvas.unlockFocus()
             }
-            dragVolume(to: sliderMinimumX - 20)
+            redraw()
+            mouseDown(with:try pointer(.leftMouseDown,minimum+81,y))
+            try require(courseVolume == 0.5 && abs((volumeGrabOffset ?? -1)-6) < 0.001, "Preserve slider grab point on "+form)
+            for x in 0...150 {
+                mouseDragged(with:try pointer(.leftMouseDragged,minimum+CGFloat(x+6),y))
+                try require(slider.number("Left") == Double(minimum)+Double(x) && courseVolume == Float(x)/150 &&
+                            playbackVolume == 0, "Silent slider position on "+form+" at "+String(x))
+            }
+            mouseDragged(with:try pointer(.leftMouseDragged,minimum-20,y))
             try require(courseVolume == 1, "Ignore out-of-range movement")
+            mouseUp(with:try pointer(.leftMouseUp,minimum-20,y))
+            try require(volumeGrabOffset == nil && pressed == nil, "Release outside slider on "+form)
+            redraw()
+            mouseDown(with:try pointer(.leftMouseDown,minimum+154,y))
+            mouseDragged(with:try pointer(.leftMouseDragged,minimum+4,y))
+            try require(courseVolume == 0 && volumeGrabOffset != nil, "Grab at maximum on "+form)
+            // Leave this last drag active to exercise cancellation on navigation.
         }
+        print("Slider mouse events passed at 151 positions on Menu, Language and Actor.")
         guard diagnosticLaunch else { throw NSError(domain:"PracticeReplay",code:4) }
         updateVolumeSlider(0)
         for topic in ["Food","Words","Phrases","Colours","Body","Numbers","Time","Shopping","Countries"] {
