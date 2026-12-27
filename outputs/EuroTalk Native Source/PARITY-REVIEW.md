@@ -495,3 +495,13 @@ Tools/check_presenter_movies.py now covers both disc AVI sources at 25 fps as we
 ### Presenter settings after relaunch
 
 --settings-restart-test launches five successive processes using a new diagnostic preferences suite and normal AppKit termination without a forced preferences flush. A fresh launch selected the two human presenters. After four exits the actor chooser restored m1/f2, m1/f1, m2/f1 and m2/f2, including portrait visibility and video folders. The source language alternated between IDs 1 and 7. The in-app volume slider restored 0, 37, 75 and 150 of 150. Diagnostic playback stayed muted. The separate 15-learner profile restart check also passed. This exercises the native preferences lifecycle, without attempting to read or overwrite the user's own settings.
+
+### Windows question filters for First Words and mixed Quiz
+
+The previous source-92 check covered only the conditional "1617" suffix. Windows 00545e52 and 00545ed3 first pass "0405060711" into Words Easy/Hard. The two-digit deletion loops at 00500254 and 004fef77 exclude IDs 4, 5, 6, 7 and 11 from the game, including distractors. Both Quiz catalog builders (004fc198, 00504a60) remove those IDs too. Practice, Speak and print retain their own source-specific lists.
+
+Only the mixed Quiz recurses with extra flags (004fc1ee and 00504ab6). Zulu source 32 excludes Colours 2, 3 and 12 there. Swahili source 33 excludes Body 3 and 6 there. Standalone categories get zero flags (004fc435 and 00504d03). Russian uses 39 First Words game IDs and 239 mixed cards. Source 92 uses 37 and 237.
+
+--quiz-menu-test compares exact membership, category isolation, uniqueness and maximum spreads for both levels, all nine routes and five source IDs. Tools/check_quiz_catalog.py reads both Windows category tables, prefixes, counts and exclusion constants. All 244 raw card images and corresponding male recordings matched the disc in the release resources. Raw catalog size includes cards omitted at draw time.
+
+After the filter fix, the release full-score run passed 1,080 simulated answers, 36 saved results and 1,800 points after reload with accelerated transitions. Detached install checks passed for the self-test, interactions and export.

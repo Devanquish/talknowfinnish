@@ -4,7 +4,14 @@ import AppKit
 // TForm_WordsEasy 005003ec–00500c58. The original bitmaps and recordings
 // are supplied by the same resource catalogue as Words Practice.
 extension CourseView {
-    var wordsOrder: [Int] { practiceOrder }
+    // 00545e52 / 00545ed3 pass "0405060711" to the game constructors.
+    // These five entries remain available in Practice, Speak and print.
+    func excludedGameWord(_ id:Int) -> Bool {
+        (4...7).contains(id) || id == 11 || excludesFirstWord(id)
+    }
+    var wordsOrder: [Int] {
+        section == "Words" ? practiceOrder.filter { !excludedGameWord($0) } : practiceOrder
+    }
     func wordsItem(_ id: Int) -> [String:Any] {
         (practice[section]?["items"] as? [String:[String:Any]])?[String(id)] ?? [:]
     }

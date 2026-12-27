@@ -144,7 +144,13 @@ extension CourseView {
         let categories = quizCategory == 0 ? Array(1...8) : [quizCategory]
         return categories.flatMap { category in
             (quizCatalog[String(category)] ?? [:]).keys.compactMap { key -> QuizCard? in
-                guard let id = Int(key), !(category == 1 && excludesFirstWord(id)) else { return nil }
+                guard let id = Int(key), !(category == 1 && excludedGameWord(id)) else { return nil }
+                // 004fc198 / 00504a60 set these flags only on recursive mixed draws.
+                // Standalone Colours must retain all 12 cards for the 11-card finale.
+                if quizCategory == 0 {
+                    if selectedSourceLanguage == 32 && category == 3 && [2,3,12].contains(id) { return nil }
+                    if selectedSourceLanguage == 33 && category == 4 && [3,6].contains(id) { return nil }
+                }
                 return QuizCard(category:category,id:id)
             }
         }
