@@ -539,3 +539,7 @@ Before d927f01, Words alone used TForm_WordsEasy and TForm_WordsHard. The shared
 ### Quiz replay across the Bronze threshold
 
 --quiz-menu-test combines the 18 quiz route results after a zero replay (65 points) with 835 seeded lesson points. Replacing the Easy category 1 result of 3 with 2 reduces the quiz subtotal to 64. After reloading each saved state the Records label and completed Award animation showed 900 then 899. The Records medal and Award print permission switched off together. This muted test injects result values and uses the normal game exit, persistence and award animation paths.
+
+### Release control alignment
+
+Re-captured all 18 first questions from the installed bac9f64 build using --game-layout-test. Tools/compare_games.py tested 49 integer translations per Windows/native pair in each of five crops (score, progress, help, replay, exit) at 1024 × 768. All 90 crops minimized mean absolute RGB difference at (0,0). See game-control-alignment.csv. This measures local alignment within ±3 pixels, not pixel identity, randomized question content or subsequent game states.

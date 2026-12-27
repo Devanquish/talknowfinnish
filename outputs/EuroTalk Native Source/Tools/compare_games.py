@@ -11,6 +11,18 @@ regions = dict(score=(926,34,978,99), progress=(39,30,380,86),
 sheet = Image.new("RGB",(3*780,6*222),"#191928")
 draw = ImageDraw.Draw(sheet)
 rows = []
+alignments = []
+def alignment(win, mac, box):
+    # Inset so all candidate offsets stay inside the same control crop.
+    left, top, right, bottom = box
+    ref = win.crop((left+3, top+3, right-3, bottom-3))
+    def error(dx, dy):
+        candidate = mac.crop((left+3+dx, top+3+dy, right-3+dx, bottom-3+dy))
+        return sum(ImageStat.Stat(ImageChops.difference(ref,candidate)).mean)/3
+    best, _, x, y = min((error(i,j), abs(i)+abs(j), i,j)
+                        for i in range(-3,4) for j in range(-3,4))
+    return x,y,round(error(0,0),3),round(best,3)
+
 for topic in "Words Phrases Food Body Shopping Countries Colours Numbers Time".split():
     for mode in ("Easy","Hard"):
         key = topic+"-"+mode
@@ -21,6 +33,8 @@ for topic in "Words Phrases Food Body Shopping Countries Colours Numbers Time".s
             a = win.crop((704,378,2752,1914)).convert("RGB").resize((1024,768))
         with Image.open(folder / (key+".png")) as mac:
             b = mac.convert("RGB").resize(a.size)
+        for control, box in regions.items():
+            alignments.append([key,control,*alignment(a,b,box)])
         diff = ImageChops.difference(a,b)
         x,y = len(rows)%3*780,len(rows)//3*222
         draw.text((x+4,y+3),key+"   Windows / macOS / RGB difference",fill="white")
@@ -30,3 +44,5 @@ for topic in "Words Phrases Food Body Shopping Countries Colours Numbers Time".s
 sheet.save(folder/"comparison.png")
 with (folder/"controls.csv").open("w",newline="") as out:
     csv.writer(out).writerows([["game",*regions],*rows])
+with (folder/"alignment.csv").open("w",newline="") as out:
+    csv.writer(out).writerows([["game","control","mac_dx","mac_dy","initial","best"],*alignments])
