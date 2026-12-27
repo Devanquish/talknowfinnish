@@ -49,7 +49,7 @@ extension CourseView {
             self.easyPause { self.revealCountry(slot+1) }
         }
     }
-    func lowerCountryScreen(destinations: [Int] = Array(0..<4).shuffled()) {
+    func lowerCountryScreen(destinations: [Int] = Array(0..<4).shuffled(), onArrival: (() -> Void)? = nil) {
         guard let screen = root.find("DIBI_Screen") else { return }
         let positions = [138.0,342,546,750]
         for sourceSlot in 0..<4 {
@@ -63,7 +63,7 @@ extension CourseView {
             }
         }, done: {
             self.root.find("DIBI_Map")?.properties["Visible"] = true
-            self.sayCountryQuestion()
+            onArrival?(); self.sayCountryQuestion()
         })
     }
     func sayCountryQuestion(_ voice: String? = nil) {

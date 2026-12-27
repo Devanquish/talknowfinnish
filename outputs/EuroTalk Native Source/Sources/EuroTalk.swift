@@ -1664,6 +1664,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runGameFeedbackChecks()
                 fflush(stdout); exit(0)
             }
+            if args.contains("--shuffle-motion-test") {
+                try course.checkShuffleMotion()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--food-pot-test") {
                 try course.checkFoodPot()
                 fflush(stdout); exit(0)

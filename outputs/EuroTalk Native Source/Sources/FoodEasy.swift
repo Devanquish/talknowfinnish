@@ -46,7 +46,7 @@ extension CourseView {
         }
         tick()
     }
-    func shuffleEasyItems(destinations: [Int] = Array(0..<4).shuffled()) {
+    func shuffleEasyItems(destinations: [Int] = Array(0..<4).shuffled(), onArrival: (() -> Void)? = nil) {
         let starts = [115.0,338,561,784]
         let positions = destinations.map { starts[$0] }
         for source in 0..<4 {
@@ -54,7 +54,7 @@ extension CourseView {
         }
         animateNative(0.25, update: { t in
             for i in 0..<4 { self.root.find("DIBI_Item\(i+1)")?.properties["Left"] = starts[i] + (positions[i]-starts[i])*t }
-        }, done: { self.sayEasyQuestion() })
+        }, done: { onArrival?(); self.sayEasyQuestion() })
     }
     func sayEasyQuestion(_ voice: String? = nil) {
         guard gameQuestion < 10 else { return }; gameBusy = true
