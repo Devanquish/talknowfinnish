@@ -1,6 +1,16 @@
 # EuroTalk Finnish native reconstruction — development log
 
-## Current implementation state — 2026-10-31
+## Open comparison plan
+
+Use PARITY-REVIEW.md for the evidence behind these items. Older entries below are historical and include issues since resolved.
+
+- [ ] Compare complete Windows and Mac rounds across all nine topics and both levels. Track wrong answers, retries, hints, early exits and result animations separately. First-question layouts and the native 1,080-answer run do not establish full Windows parity.
+- [ ] Compare Quiz selection across categories and saved learning histories, including repeat visits. Check animation timing against Windows captures. The score floor, retries, memory-to-timed transition and five consecutive timeouts already have targeted checks.
+- [ ] Check presenter changes across practice and game screens and compare speech timing with PC video cues. Separate silent playback checks from microphone capture and listening quality. Keep automated runs muted.
+- [ ] Compare remaining profile, Records, award, help and language screens against Windows. Track localized layout, document output and transitions separately from file coverage.
+- [ ] On the final detached installation, exercise a clean first launch, study, games, saved progress, quit and relaunch in one isolated profile. Record the build and results. Keep microphone and listening checks separately identified if unavailable.
+
+## Historical implementation state — 2026-10-31
 - The current source and DMG contain all recovered course sections, 18 native game routes, Quiz Easy/Hard, profiles and persisted scores, actor selection, Speak and learner recording, original help, printing, awards, language/volume screens, start/document/link dialogs, and native MP3/M4A export.
 - The package is Apple Silicon native and self-contained: no Wine, Rosetta, Windows executable or emulator is used; the MP3 encoder is bundled under `Resources/bin`.
 - Current evidence: all 69 non-modal forms snapshot successfully; the full native self-test passes from the read-only DMG, including 77 loaded forms, 2060 actor frames and 234 additional practice entries.

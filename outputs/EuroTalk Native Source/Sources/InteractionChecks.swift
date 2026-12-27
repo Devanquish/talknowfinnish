@@ -72,6 +72,45 @@ extension CourseView {
                         audio?.url?.lastPathComponent == "\(easyVoice)fg\(id).aif","Body selection "+name)
         }
         print("Body previews, selection and audio passed for all 18 controls.")
+        let savedActors = (selectedMaleActor, selectedFemaleActor)
+        chooseActor(voice:"m",number:2)
+        chooseActor(voice:"f",number:2)
+        show("TForm_Actor")
+        func pick(_ index:Int) throws {
+            canvas.lockFocusFlipped(true)
+            displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+            canvas.unlockFocus()
+            try require(images["chooseact-2thumbs.png"] != nil, "Two-pair portrait background missing")
+            for x in [218,689] {
+                let center = CGFloat(x+(index-1)*109)
+                mouseDown(with:try pointer(.leftMouseDown,center,520))
+                mouseUp(with:try pointer(.leftMouseUp,center,520))
+            }
+            try require(selectedMaleActor == index && selectedFemaleActor == index, "Actor thumbnail hit regions")
+        }
+        for index in [1,2,1] {
+            if index == 2 { try pick(2); try pick(1) }
+            try pick(index)
+            for side in ["L","R"] {
+                try require(root.find("DIBI_"+side+"Pic1")?.visible == true &&
+                            root.find("DIBI_"+side+"Pic2")?.visible == true, "Both portrait layers visible")
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.27))
+            for (side,voice,left,person) in [("L","m",165.0,"male"),("R","f",644.0,"female")] {
+                guard let picture = root.find("DIBI_\(side)Pic\(index)") else { throw NSError(domain:"Portrait",code:1) }
+                try require(picture.visible && picture.number("Left") == left && picture.number("Top") == 101 &&
+                    picture.number("Width") == 213 && picture.number("Height") == 255 &&
+                    root.find("DIBI_\(side)Pic\(3-index)")?.visible == false, "Portrait destination "+side)
+                try require(asset(picture)?["source"] as? String == "video\(voice)/\(person)\(index)/actor.png" &&
+                    actors[voice] === actors[voice+String(index)], "Portrait and actor binding "+side)
+            }
+            if let folder = ProcessInfo.processInfo.environment["EUROTALK_ACTOR_AUDIT"] {
+                try exportSnapshot(to: folder+"/actor-\(index).png")
+            }
+        }
+        chooseActor(voice:"m",number:savedActors.0)
+        chooseActor(voice:"f",number:savedActors.1)
+        print("Actor selection, rapid reversal, portraits and video bindings passed.")
         let savedVolume = courseVolume
         for form in ["TForm_Menu", "TForm_Language", "TForm_Actor"] {
             show(form)

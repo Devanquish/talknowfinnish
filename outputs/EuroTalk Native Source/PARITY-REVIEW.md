@@ -477,3 +477,11 @@ The native strip renderer ignored design-time ImageIndexX and ImageIndexY when n
 ### Volume slider mouse handling
 
 The Windows DIBI_SliderMouseMove handlers accept x=432…582 in Menu and 427…577 in Language and Actor. --interaction-test now renders each screen and uses AppKit mouse events for all 453 slider positions, including a grab away from the center, dragging beyond the track, release outside, grabbing again at maximum and navigation during a drag. These checks passed with diagnostic playback volume held at zero. The test checks app state and event routing only.
+
+### Actor chooser layout and animation
+
+Windows FormCreate 00508fc6 loads the grid for the installed performer count. The Finnish disc has two choices per side. The port had retained the eight-slot grid, design-time thumbnail positions and offset portrait layers. The chooser now loads 2thumbs.png and uses the two-performer coordinates from 0050932e and 00508e50, with highlights tracking each thumbnail. Both layers move between thumbnail and PB_LTarget or PB_RTarget over 200 ms (00508df4). Reversing the selection invalidates the previous animation for that side.
+
+The interaction test sends mouse events to all four thumbnails and checks rapid reversal, destination rectangles, asset paths and selected video objects. Set EUROTALK_ACTOR_AUDIT to an existing directory to export both pairs. Tools/check_actor_screen.py compares those images to disc portraits, thumbnails and exposed grid pixels with color management and a tolerance for resampling. This checks settled frames, not the exact intermediate Windows easing curve. The release --game-voice-test passed 58 repeat or speaker actions and 18 score prompts with output muted.
+
+Both chooser snapshots from the detached installation passed the 14 image comparisons. The largest mean absolute channel difference was 5.18/255. The package self-test, interaction and export checks passed.

@@ -1011,8 +1011,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             if event == "DIBButton_PlayClick" || event == "PaintBox1Click" || event.contains("SpeakerClick") { if !gameBusy { sayQuizTarget() }; return }
         }
         if screen == "TForm_Actor" {
-            if event == "DIBI_LThumbClick" { chooseActor(voice:"m",number:Int(node.number("Tag"))); configureActorScreen(); return }
-            if event == "DIBI_RThumbClick" { chooseActor(voice:"f",number:Int(node.number("Tag"))); configureActorScreen(); return }
+            if event == "DIBI_LThumbClick" { switchPortrait(side:"L", number:Int(node.number("Tag"))); return }
+            if event == "DIBI_RThumbClick" { switchPortrait(side:"R", number:Int(node.number("Tag"))); return }
         }
         if ["TForm_Actor","TForm_Award"].contains(screen), event.contains("ExitClick") { show("TForm_Menu"); return }
         let startScreen = ["TForm_Start", "TForm_StartNew", "TForm_MultiStart"].contains(screen)
