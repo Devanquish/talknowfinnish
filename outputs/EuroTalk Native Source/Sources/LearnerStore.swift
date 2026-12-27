@@ -80,13 +80,33 @@ extension CourseView {
         guard coursePreferences.synchronize(), let binary = Bundle.main.executableURL else {
             throw NSError(domain:"ProfilePersistence",code:6)
         }
+        let upgrade = CommandLine.arguments.contains("--profile-upgrade-test")
+        defer {
+            coursePreferences.removePersistentDomain(forName:"EuroTalkDiagnostic."+diagnosticID.uuidString)
+            try? FileManager.default.removeItem(at:diagnosticDirectory)
+        }
         let child = Process()
-        child.executableURL = binary
+        if upgrade {
+            // The installed release reads the fixture and switches to learner 11.
+            guard let path = ProcessInfo.processInfo.environment["EUROTALK_PREVIOUS_APP"] else {
+                throw NSError(domain:"MissingPreviousApp",code:9)
+            }
+            child.executableURL = URL(fileURLWithPath:path).appendingPathComponent("Contents/MacOS/EuroTalk")
+        } else { child.executableURL = binary }
         child.arguments = ["--profile-reopen-test"]
         child.environment = ProcessInfo.processInfo.environment.merging(["EUROTALK_REOPEN_ID":diagnosticID.uuidString]) { _,new in new }
         try child.run()
         child.waitUntilExit()
         guard child.terminationStatus == 0 else { throw NSError(domain:"ProfileReopenProcess",code:7) }
+        if upgrade {
+            let next = Process()
+            next.executableURL = binary
+            next.arguments = ["--profile-updated-test"]
+            next.environment = child.environment
+            try next.run()
+            next.waitUntilExit()
+            guard next.terminationStatus == 0 else { throw NSError(domain:"ProfileUpgrade",code:10) }
+        }
         let stored = try LearnerStore.load(learnerStoreURL)
         guard stored.count == 15, stored[2].sessions == 3, stored[11].sessions == 3,
               stored.enumerated().allSatisfy({ $0.element.total == $0.offset*10 }) else {

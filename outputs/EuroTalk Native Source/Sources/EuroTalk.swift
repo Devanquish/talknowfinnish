@@ -18,7 +18,7 @@ enum OriginalButtonStrip {
 // Diagnostic launches must never overwrite the learner's actor/profile choices.
 let diagnosticLaunch = CommandLine.arguments.contains { $0 == "--snapshot" || $0.hasSuffix("-test") }
 // Only the restart check shares an isolated store with a second process.
-let diagnosticID = (CommandLine.arguments.contains("--profile-reopen-test") || CommandLine.arguments.contains("--settings-reopen-test")
+let diagnosticID = (CommandLine.arguments.contains("--profile-updated-test") || CommandLine.arguments.contains("--profile-reopen-test") || CommandLine.arguments.contains("--settings-reopen-test")
     ? ProcessInfo.processInfo.environment["EUROTALK_REOPEN_ID"].flatMap(UUID.init(uuidString:))
     : nil) ?? UUID()
 let diagnosticDirectory = FileManager.default.temporaryDirectory.appendingPathComponent("EuroTalkDiagnostic-" + diagnosticID.uuidString, isDirectory:true)
@@ -1721,7 +1721,17 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkProfileDeletion()
                 fflush(stdout); exit(0)
             }
-            if args.contains("--profile-restart-test") || args.contains("--profile-reopen-test") {
+            if args.contains("--profile-updated-test") {
+                guard course.playbackVolume == 0, course.learnerProfiles.count == 15,
+                      course.currentLearner?.name == "Äiti 11", course.currentLearner?.sessions == 3,
+                      course.currentLearner?.total == 110,
+                      course.currentLearner?.adaptiveWeights?["Words"]?["7"] == 275 else {
+                    throw NSError(domain:"UpdatedProfile",code:11)
+                }
+                print("Updated app restored selected learner, scores, sessions and weights")
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--profile-upgrade-test") || args.contains("--profile-restart-test") || args.contains("--profile-reopen-test") {
                 try course.checkProfileRestart(reopening:args.contains("--profile-reopen-test"))
                 fflush(stdout); exit(0)
             }

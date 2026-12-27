@@ -527,3 +527,7 @@ Drop controls auto-size to the original image, while callback 005028dc uses the 
 ### Easy shuffle motion and map reveal
 
 --shuffle-motion-test reverses four slots and samples layer order, button tags, in-flight positions, flag landing and map visibility. Windows 00501f54 specifies 250 ms for Food. 00516364 moves flags for 250 ms while lowering the screen for 500 ms. Three muted debug runs measured 265–279 ms and 505–539 ms respectively at the animation completion callback. Prompt startup and return to the test loop added 93–97 ms and 12–19 ms. These are native callback measurements, not displayed frame timestamps or live Windows measurements. The 80 ms scheduling tolerance is a regression guard only.
+
+### Profile handoff across builds
+
+Tools/check_upgrade.sh copies the packaged release to a temporary installation, detaches the image, verifies its signature and compares the executable with the local release. The debug build seeds 15 isolated profiles. The installed release opens Records and changes the active learner from Äiti 2 to Äiti 11. A fresh process of the candidate build restored Äiti 11, 110 points, three sessions and Words item 7 weight 275. All 15 totals survived. The same-build restart check also passed. macOS logged a sandbox extension warning but both child processes succeeded. This covers the current schema in isolated storage, not historical schema migration or an in-place replacement in Applications.
