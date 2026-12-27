@@ -555,3 +555,7 @@ The 66 × 55 game bubble now scales the 5 vertically from 34 to 35 pixels around
 ### Topic menu routing and alignment
 
 --topic-menu-test uses fixed Windows submenu coordinates for seven controls across nine topics. AppKit down/up events reached the expected Practice, Speak, Easy, Hard, Help and Quit destinations (54 routes). Print was checked for hit, handler and catalog only, without invoking the system print panel. Set EUROTALK_MENU_CAPTURES to the same directory as the game frames and run Tools/compare_games.py. All 63 control crops had minimum RGB error at zero integer offset within ±3 pixels. This check covers the icon areas, not the localized captions.
+
+### Russian topic menu captions
+
+Tools/compare_menu_captions.py verifies the installed form references against the original 7source/general/submenu.png digest and compares 45 caption areas at 2048 × 1536. For both directions, every pixel darker than 120 had a corresponding pixel below 220 at the same coordinate. At threshold 155 the bounds match exactly for 36 labels. The nine Speak captions differ by one physical pixel on the left. The CSV measures thresholded ink overlap and unmatched pixels after one-pixel dilation. These differences in stroke intensity remain. No evidence of clipped dark strokes in this Russian set.
