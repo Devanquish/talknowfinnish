@@ -46,3 +46,19 @@ with (folder/"controls.csv").open("w",newline="") as out:
     csv.writer(out).writerows([["game",*regions],*rows])
 with (folder/"alignment.csv").open("w",newline="") as out:
     csv.writer(out).writerows([["game","control","mac_dx","mac_dy","initial","best"],*alignments])
+
+# EUROTALK_ROUND_CAPTURES points to the same folder during --full-score-test.
+if any(folder.glob("complete-*.png")):
+    with (folder/"rounds.csv").open("w",newline="") as out:
+        report = csv.writer(out)
+        report.writerow(["question","score","control","mac_dx","mac_dy","initial","best"])
+        for question in range(1,11):
+            name = f"complete-{question}.png"
+            with Image.open(refs / ("win-"+name)) as original:
+                if original.size != (3456,2168):
+                    raise ValueError(f"Unexpected Windows frame {name}")
+                a = original.crop((704,378,2752,1914)).convert("RGB").resize((1024,768))
+            with Image.open(folder / name) as native:
+                b = native.convert("RGB").resize(a.size)
+            for control in ("progress","score"):
+                report.writerow([question,5*(question-1),control,*alignment(a,b,regions[control])])

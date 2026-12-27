@@ -543,3 +543,7 @@ Before d927f01, Words alone used TForm_WordsEasy and TForm_WordsHard. The shared
 ### Release control alignment
 
 Re-captured all 18 first questions from the installed bac9f64 build using --game-layout-test. Tools/compare_games.py tested 49 integer translations per Windows/native pair in each of five crops (score, progress, help, replay, exit) at 1024 × 768. All 90 crops minimized mean absolute RGB difference at (0,0). See game-control-alignment.csv. This measures local alignment within ±3 pixels, not pixel identity, randomized question content or subsequent game states.
+
+### Words Hard ten-question sequence
+
+Set EUROTALK_ROUND_CAPTURES to the game capture folder while running --full-score-test, then run Tools/compare_games.py against win-complete-1 through 10. All ten progress strips aligned at zero offset. Score references show 0 through 45 in increments of five. At red minus green thresholds 120 and 165, the five trailing 5 glyphs span y=48…82 on Windows versus 49…82 on macOS. Their baselines agree, so moving the entire label would misalign the bottom. This one-pixel font difference remains. The accelerated run passed 1080 answers and 1800 points after reload.

@@ -40,6 +40,10 @@ extension CourseView {
                 let slot = quiz ? quizTargetSlot : (gameChoices.firstIndex(of:gameAnswer) ?? -1)
                 let topic = quiz ? categories[quizCards[slot].category] : section
                 let id = quiz ? quizCards[slot].id : gameAnswer
+                if !retries && screen == "TForm_WordsHard" && section == "Words",
+                   let dir = ProcessInfo.processInfo.environment["EUROTALK_ROUND_CAPTURES"] {
+                    try exportSnapshot(to:URL(fileURLWithPath:dir).appendingPathComponent("complete-\(gameQuestion+1).png").path)
+                }
                 let prior = history[topic]?[id] ?? 100
                 if retries {
                     guard round < 10, gameQuestion == round, gameScore == score,
