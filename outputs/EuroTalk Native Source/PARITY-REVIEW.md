@@ -547,3 +547,7 @@ Re-captured all 18 first questions from the installed bac9f64 build using --game
 ### Words Hard ten-question sequence
 
 Set EUROTALK_ROUND_CAPTURES to the game capture folder while running --full-score-test, then run Tools/compare_games.py against win-complete-1 through 10. All ten progress strips aligned at zero offset. Score references show 0 through 45 in increments of five. At red minus green thresholds 120 and 165, the five trailing 5 glyphs span y=48…82 on Windows versus 49…82 on macOS. Their baselines agree, so moving the entire label would misalign the bottom. This one-pixel font difference remains. The accelerated run passed 1080 answers and 1800 points after reload.
+
+### Round score glyph correction
+
+The 66 × 55 game bubble now scales the 5 vertically from 34 to 35 pixels around its baseline without moving the adjacent digit. The release repeated the ten Words Hard captures. All five trailing 5 glyphs now span y=48…82 at red minus green >120. Score crop mean absolute RGB differences fell from 6.351–8.199 to 4.319–6.088 for the five affected frames, with unchanged errors for the others. All twenty score and progress regions align at zero offset. The full 1080-answer run and detached installation checks passed.

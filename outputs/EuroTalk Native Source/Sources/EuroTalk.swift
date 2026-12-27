@@ -730,7 +730,29 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             paragraph.alignment = (node.string("Alignment") == "taCenter" || node.name == "Label_EndScore") ? .center : (node.string("Alignment") == "taRightJustify" ? .right : .left)
             paragraph.lineBreakMode = .byTruncatingTail
             let color: NSColor = ["clRed": NSColor.red, "clWhite": .white, "clYellow": .yellow][node.string("Font.Color")] ?? .black
-            title.draw(in: layout.frame, withAttributes: [.font: font, .foregroundColor: color, .paragraphStyle: paragraph])
+            let attributes: [NSAttributedString.Key:Any] = [.font:font, .foregroundColor:color, .paragraphStyle:paragraph]
+            if isNativeGame && node.name == "Label_Score" && frame.width == 66 && frame.height == 55 && title.count <= 2 && title.contains("5") {
+                // In the 48 pt Arial score, AppKit places the flat top of 5 below
+                // the Windows raster. Adjust its optical alignment independently.
+                let ctx = NSGraphicsContext.current!.cgContext
+                let split = layout.frame.midX
+                let baseline = layout.frame.minY + 43
+                for (index,digit) in title.enumerated() {
+                    ctx.saveGState()
+                    if title.count == 2 {
+                        ctx.clip(to:NSRect(x:index == 0 ? split-33 : split,y:layout.frame.minY,width:33,height:55))
+                    }
+                    if digit == "5" {
+                        ctx.translateBy(x:0,y:baseline)
+                        ctx.scaleBy(x:1,y:35.0/34.0)
+                        ctx.translateBy(x:0,y:-baseline)
+                    }
+                    title.draw(in:layout.frame,withAttributes:attributes)
+                    ctx.restoreGState()
+                }
+            } else {
+                title.draw(in:layout.frame,withAttributes:attributes)
+            }
         } else if node.kind == "TPanel" && screen == "TForm_iPod" {
             NSColor(calibratedWhite:0.95,alpha:1).setFill(); frame.fill()
             NSColor.darkGray.setStroke(); NSBezierPath(rect:frame).stroke()

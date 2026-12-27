@@ -62,3 +62,16 @@ if any(folder.glob("complete-*.png")):
                 b = native.convert("RGB").resize(a.size)
             for control in ("progress","score"):
                 report.writerow([question,5*(question-1),control,*alignment(a,b,regions[control])])
+            if question % 2 == 0:
+                # The last digit is 5 on these five Windows frames. Exclude
+                # the tens digit and the orange rim from the red ink mask.
+                def five_extent(frame):
+                    x = 931 if question == 2 else 953
+                    red, green, _ = frame.crop((x,40,978,90)).split()
+                    ink = ImageChops.subtract(red,green).point(lambda v: 255 if v > 120 else 0)
+                    bounds = ink.getbbox()
+                    if not bounds:
+                        raise ValueError(f"No score ink in {name}")
+                    return bounds[1]+40, bounds[3]+39
+                if five_extent(a) != five_extent(b):
+                    raise ValueError(f"{name} Windows {five_extent(a)} vs Mac {five_extent(b)}")
