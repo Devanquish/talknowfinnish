@@ -485,3 +485,9 @@ Windows FormCreate 00508fc6 loads the grid for the installed performer count. Th
 The interaction test sends mouse events to all four thumbnails and checks rapid reversal, destination rectangles, asset paths and selected video objects. Set EUROTALK_ACTOR_AUDIT to an existing directory to export both pairs. Tools/check_actor_screen.py compares those images to disc portraits, thumbnails and exposed grid pixels with color management and a tolerance for resampling. This checks settled frames, not the exact intermediate Windows easing curve. The release --game-voice-test passed 58 repeat or speaker actions and 18 score prompts with output muted.
 
 Both chooser snapshots from the detached installation passed the 14 image comparisons. The largest mean absolute channel difference was 5.18/255. The package self-test, interaction and export checks passed.
+
+### Presenter selection across lessons and games
+
+Windows 0050993c passes the two choices to 00548a90 and 005489d4 independently. --actor-route-test exercised the chooser and Exit handlers for m1/f2, m1/f1, m2/f1 and m2/f2. Each pair retained both choices in isolated preferences and through nine practice topics and 18 game routes. The muted run checked 72 practice prompts, 232 repeat/speaker actions and 72 score recording names. Practice and repeat checks require a decoded frame from the selected video folder and an active silent player. This covers selection within a session, not across relaunches or every frame during each word.
+
+Tools/check_presenter_movies.py now covers both disc AVI sources at 25 fps as well as both human WMV sources. All 1,475 RGB frames, 16 cue intervals and transparent corner checks passed. The release video manifest and 1,475 PNG files matched the inspected resources byte for byte. No audible quality assessment was performed.

@@ -1,4 +1,4 @@
-"""Compare the two human presenters with the Windows video and cue files."""
+"""Compare all four presenters with the Windows video and cue files."""
 import hashlib
 import json
 import subprocess
@@ -16,10 +16,11 @@ def seconds(code):
     return h * 3600 + m * 60 + s + ticks / 30
 
 
-for key, name in (("m2", "Male"), ("f2", "Female")):
-    folder = root.parent / "EuroTalk Data/Disc/data" / ("video" + key[0]) / (name.lower() + "2")
-    movie = folder / (name + ".wmv")
-    timing = folder / ("PC" + name + ".txt")
+for key, name in (("m1", "Male"), ("f1", "Female"), ("m2", "Male"), ("f2", "Female")):
+    human = key.endswith("2")
+    folder = root.parent / "EuroTalk Data/Disc/data" / ("video" + key[0]) / (name.lower() + key[1])
+    movie = folder / (name + ".wmv" if human else name.lower() + ".avi")
+    timing = folder / (("PC" if human else "") + name + ".txt")
     entry = catalog[key]
     assert hashlib.sha256(movie.read_bytes()).hexdigest() == entry["sourceSHA256"]
     assert entry["fps"] == 25
@@ -30,12 +31,14 @@ for key, name in (("m2", "Male"), ("f2", "Female")):
         assert 0 <= seconds(start) < seconds(end) <= (entry["count"] + 1) / 25
     assert cues == entry["cues"]
     assert set(cues) == {"Idle", "Speak", "Yes", "No"}
+    rate = ["-fps_mode", "passthrough"] if human else ["-vf", "fps=25"]
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(movie),
-                                   "-fps_mode", "passthrough", "-pix_fmt", "rgb24",
+                                   *rate, "-pix_fmt", "rgb24",
                                    "-f", "rawvideo", "-"])
     size = 240 * 284 * 3
-    assert len(raw) == (entry["count"] + 1) * size
-    assert max(raw[-size:]) < 10
+    assert len(raw) == (entry["count"] + int(human)) * size
+    if human:
+        assert max(raw[-size:]) < 10
     for i in range(entry["count"]):
         path = video / key / f"{i:04d}.png"
         with Image.open(path) as frame:
@@ -46,4 +49,4 @@ for key, name in (("m2", "Male"), ("f2", "Female")):
             assert not alpha.crop((180, 0, 240, 100)).getbbox(), path
             if key == "m2":
                 assert alpha.crop((76, 120, 125, 138)).getextrema() == (255, 255), path
-    print(name, entry["count"], "frames and four Windows cues verified")
+    print(key, entry["count"], "frames and four Windows cues verified")

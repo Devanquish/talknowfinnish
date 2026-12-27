@@ -28,6 +28,7 @@ extension CourseView {
                     try require(gameAnswer == answer && gameQuestion == question && gameScore == score && !gameHasAnswered,
                                 "Voice controls do not change the question/result")
                     guard let actor = actors[expected], let player = audio else { throw NSError(domain:"GameVoiceCheck",code:4) }
+                    try checkSelectedPresenter(expected)
                     try require(actor.mode == "Speak" && actors[expected == "m" ? "f" : "m"]?.mode == "Idle", "Only selected actor speaks")
                     // Simulate an early wall-clock start without delaying playback.
                     actor.began -= 2
@@ -107,5 +108,62 @@ extension CourseView {
             }
         }
         print("16 reactions, \(samples) frame samples, \(longerMovies) movies longer than audio")
+    }
+}
+
+extension CourseView {
+    private func checkSelectedPresenter(_ voice:String) throws {
+        let key = voice + String(voice == "m" ? selectedMaleActor : selectedFemaleActor)
+        guard let actor = actors[voice], actor === actors[key], actor.folder.lastPathComponent == key,
+              actor.mode == "Speak", actor.image() != nil, speakingVoice == voice,
+              audio?.isPlaying == true, audio?.volume == 0,
+              audio?.url?.lastPathComponent.hasPrefix(voice) == true else {
+            throw NSError(domain:"ActorRoute",code:1,userInfo:[NSLocalizedDescriptionKey:
+                "Expected \(key) speaking on \(screen), got \(actors[voice]?.folder.lastPathComponent ?? "-") \(actors[voice]?.mode ?? "-")"])
+        }
+    }
+
+    func checkActorRoutes() throws {
+        guard diagnosticLaunch && playbackVolume == 0 else { throw NSError(domain:"ActorRoute",code:2) }
+        func press(_ name:String) throws {
+            guard let node = root.find(name), canActivate(node) else {
+                throw NSError(domain:"ActorRoute",code:3,userInfo:[NSLocalizedDescriptionKey:"Missing \(name) on \(screen)"])
+            }
+            activate(node)
+        }
+        for (male,female) in [(1,2),(1,1),(2,1),(2,2)] {
+            show("TForm_Menu")
+            try press("DIBBS_Actor")
+            try press("DIBI_LThumb\(male)")
+            try press("DIBI_RThumb\(female)")
+            try press("DIBBS_Exit")
+            func verifySelection() throws {
+                guard selectedMaleActor == male && selectedFemaleActor == female &&
+                    coursePreferences.integer(forKey:"SelectedMaleActor") == male &&
+                    coursePreferences.integer(forKey:"SelectedFemaleActor") == female else {
+                    throw NSError(domain:"ActorRoute",code:4,userInfo:[NSLocalizedDescriptionKey:"Selection lost on \(screen)"])
+                }
+            }
+            try verifySelection()
+            guard screen == "TForm_Menu" else { throw NSError(domain:"ActorRoute",code:5) }
+            for topic in sections where topic != "Quiz" {
+                section = topic
+                show("TForm_\(topic)Menu")
+                try press("DIBBS_Practice")
+                guard screen.hasSuffix("Practice") else { throw NSError(domain:"ActorRoute",code:6) }
+                if topic == "Food" { selectFood(1,play:false) }
+                else { selectPractice(0,play:false,animateGlobe:false) }
+                for voice in ["f","m"] {
+                    if topic == "Food" { playFood([voice]) } else { playPractice([voice]) }
+                    try verifySelection()
+                    try checkSelectedPresenter(voice)
+                }
+                stopCourseAudio()
+            }
+            try runGameVoiceChecks()
+            try verifySelection()
+            print("Passed m\(male)/f\(female) in practice and games")
+            fflush(stdout)
+        }
     }
 }
