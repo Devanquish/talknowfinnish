@@ -453,3 +453,7 @@ Windows 00527de0 preserves the selected rank when another learner moves into tha
 ### Certificate PDF layout and text
 
 The first AppKit PDF save produced an extra blank page. With explicit single-page pagination the old text drawing still printed 180 for 1800 and only 18 of 24 wide W characters. The certificate now fits single-line score and learner text within the original TFORM_CERTIFICATE label boxes. --certificate-pdf-test uses the same page factory as Print, checks the 00524154 thresholds (899 blocked, 900 bronze, 1200 silver, 1500 gold), verifies one page per certificate and reads back the score and full name through PDFKit. Independent pdftotext extraction confirmed all eight PDFs. No physical printer was used.
+
+### Printed learner names
+
+A PDF saved with 24 wide characters lost ten W characters or nine Cyrillic Ш characters. Records printing now keeps the original font for ordinary names and fits wider entries within 380 design units from x=47, before the Windows date column at x=441. The expanded --records-pdf-test checks the full names, mixed Finnish and Cyrillic text and three 1800 scores with PDFKit. Poppler bounding boxes confirmed about 7.6 PDF points of separation before the date for both widest names. The fitting policy is a native layout choice to avoid truncation.

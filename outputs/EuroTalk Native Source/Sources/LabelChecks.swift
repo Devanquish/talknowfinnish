@@ -115,6 +115,17 @@ extension CourseView {
             let pdf = try saveDiagnosticPDF(view,to:url,expected:max(1,(count+27)/28))
             print("Records PDF",count,"learners,",pdf.numberOfPages,"pages")
         }
+        let wideNames = [String(repeating:"W",count:24),String(repeating:"Ш",count:24),"Ääkköset и кириллица"]
+        let learners = wideNames.map { name in
+            LearnerProfile(id:name,name:name,createdAt:date,lastUsed:date,sessions:1,bestScores:["TForm_WordsEasy":1800])
+        }
+        let view = EuroTalkRecordsPrintView(resources:resources,images:learnerRecordsPrintImages(),learners:learners)
+        let url = directory.appendingPathComponent("wide-names.pdf")
+        _ = try saveDiagnosticPDF(view,to:url,expected:1)
+        guard let text = PDFDocument(url:url)?.string, wideNames.allSatisfy({ text.contains($0) }),
+              text.components(separatedBy:"1800").count == 4 else {
+            throw NSError(domain:"RecordsPDFText",code:1)
+        }
     }
 }
 

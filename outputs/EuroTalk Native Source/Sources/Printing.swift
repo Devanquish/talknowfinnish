@@ -129,8 +129,6 @@ final class EuroTalkRecordsPrintView: NSView {
         let yOffset=(pageHeight-originalHeight*scale)/2
         let date = DateFormatter();date.dateStyle = .short;date.timeStyle = .none
         let rowFont = NSFont(name:"Arial-ItalicMT",size:24*scale) ?? NSFont.systemFont(ofSize:24*scale)
-        let rowStyle = NSMutableParagraphStyle()
-        rowStyle.lineBreakMode = .byTruncatingTail
         for page in 0..<pageCount {
             let pageRect=NSRect(x:0,y:CGFloat(page)*pageHeight,width:pageWidth,height:pageHeight)
             guard dirtyRect.intersects(pageRect) else { continue }
@@ -153,7 +151,15 @@ final class EuroTalkRecordsPrintView: NSView {
             original(2,at:rect(457,1412,169,28))
             for (row,learner) in learners.dropFirst(page*28).prefix(28).enumerated() {
                 let y=CGFloat(317+row*36)
-                learner.name.draw(in:rect(47,y,350,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black,.paragraphStyle:rowStyle])
+                // Keep all 24 characters and leave a gap before LastUsed at x=441.
+                let nameBox = rect(47,y,380,24)
+                let width = learner.name.size(withAttributes:[.font:rowFont]).width
+                let font = width > nameBox.width
+                    ? NSFontManager.shared.convert(rowFont,toSize:rowFont.pointSize*nameBox.width/width)
+                    : rowFont
+                let offset = (rowFont.ascender - font.ascender)
+                learner.name.draw(at:NSPoint(x:nameBox.minX,y:nameBox.minY+offset),
+                                  withAttributes:[.font:font,.foregroundColor:NSColor.black])
                 date.string(from:learner.lastUsed).draw(in:rect(441,y,180,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
                 String(learner.total).draw(in:rect(667,y,120,24),withAttributes:[.font:rowFont,.foregroundColor:NSColor.black])
                 // 0052648c draws each earned medal in its own column.
