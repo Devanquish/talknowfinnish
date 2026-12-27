@@ -1732,8 +1732,8 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runHelpModalChecks()
                 fflush(stdout); exit(0)
             }
-            if args.contains("--full-score-test") {
-                try course.checkFullScore()
+            if args.contains("--full-score-test") || args.contains("--lesson-retry-test") {
+                try course.checkFullScore(retries:args.contains("--lesson-retry-test"))
                 fflush(stdout); exit(0)
             }
             if args.contains("--game-result-test") {

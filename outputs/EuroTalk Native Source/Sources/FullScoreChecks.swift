@@ -1,7 +1,7 @@
 import AppKit
 
 extension CourseView {
-    func checkFullScore() throws {
+    func checkFullScore(retries:Bool = false) throws {
         guard diagnosticLaunch, learnerProfiles.isEmpty else { throw NSError(domain:"TestProfile",code:1) }
         courseVolume = 0
         gameTesting = true
@@ -27,6 +27,12 @@ extension CourseView {
             let form = screen
             let deadline = Date().addingTimeInterval(90)
             let before = answers
+            let count = quiz ? expected : (retries ? 17 : 10)
+            var round = 0, attempt = 0, score = 0
+            var retryTarget: Int?
+            var hiddenTags = Set<Int>()
+            // Zero, then a 5 -> 3 -> 1 -> 0 penalty chain, then two later errors.
+            let mistakes = [2,3,0,0,1,0,0,0,0,1]
             while !gameShowingResult && Date() < deadline {
                 RunLoop.current.run(until: Date().addingTimeInterval(0.002))
                 if gameShowingResult || gameBusy { continue }
@@ -35,10 +41,46 @@ extension CourseView {
                 let topic = quiz ? categories[quizCards[slot].category] : section
                 let id = quiz ? quizCards[slot].id : gameAnswer
                 let prior = history[topic]?[id] ?? 100
-                history[topic,default:[:]][id] = max(1,prior*71/100)
+                if retries {
+                    guard round < 10, gameQuestion == round, gameScore == score,
+                          retryTarget == nil || retryTarget == id else {
+                        throw NSError(domain:"\(key) expected round \(round) score \(score) got \(gameQuestion) score \(gameScore) target \(id)",code:attempt)
+                    }
+                }
+                // 004ff804 removes each mistaken picture until the next question.
+                for tag in hiddenTags {
+                    guard root.find("DIBImage\(tag)")?.visible == false else {
+                        throw NSError(domain:key+" wrong picture still visible",code:tag)
+                    }
+                }
+                let wrong = retries && attempt < mistakes[round]
+                if attempt == 0 {
+                    history[topic,default:[:]][id] = wrong ? min(800,prior*2) : max(1,prior*71/100)
+                }
                 let direct = ["TForm_ColoursHard","TForm_NumbersHard"].contains(form)
                 guard slot >= 0 || direct else { throw NSError(domain:key+" missing answer",code:gameAnswer) }
-                let tag = direct ? gameAnswer : slot + (form == "TForm_WordsEasy" ? 5 : 1)
+                var tag = direct ? gameAnswer : slot + (form == "TForm_WordsEasy" ? 5 : 1)
+                if wrong {
+                    if direct {
+                        tag = (gameAnswer+attempt) % (form == "TForm_ColoursHard" ? 12 : 20) + 1
+                    } else {
+                        let options = gameChoices.indices.filter { gameChoices[$0] != gameAnswer }
+                        guard !options.isEmpty else {
+                            throw NSError(domain:key+" missing distractor",code:round)
+                        }
+                        tag = options[attempt % options.count] + (form == "TForm_WordsEasy" ? 5 : 1)
+                    }
+                    if form == "TForm_WordsHard" { hiddenTags.insert(tag) }
+                    retryTarget = id
+                    score = max(0, score-2)
+                    attempt += 1
+                } else {
+                    hiddenTags.removeAll()
+                    retryTarget = nil
+                    score += 5
+                    round += 1
+                    attempt = 0
+                }
                 try autoreleasepool {
                     let sizes = [NSSize(width:640,height:500), NSSize(width:1024,height:768), NSSize(width:1536,height:1152)]
                     frame.size = sizes[answers % sizes.count]
@@ -69,10 +111,10 @@ extension CourseView {
                     mouseUp(with:try event(.leftMouseUp))
                 }
                 answers += 1
-                guard answers-before <= (quiz ? expected : 10) else { throw NSError(domain:key+" extra click",code:answers) }
+                guard answers-before <= count else { throw NSError(domain:key+" extra click",code:answers) }
             }
             results[key] = expected
-            guard gameShowingResult, gameScore == expected, answers-before == (quiz ? expected : 10),
+            guard gameShowingResult, gameScore == expected, answers-before == count,
                   currentLearner?.bestScores == results else {
                 throw NSError(domain:"\(key) score \(gameScore) answers \(answers-before) busy \(gameBusy)",code:gameQuestion)
             }
@@ -88,8 +130,18 @@ extension CourseView {
                 guard let button = root.find("DIBBS_"+mode) else { throw NSError(domain:topic,code:1) }
                 activate(button)
                 let key = ["Words","Phrases"].contains(topic) ? "TForm_Words"+mode+"-"+topic : "TForm_"+topic+mode
-                try play(50,key:key,quiz:false)
+                try play(retries ? 41 : 50,key:key,quiz:false)
             }
+        }
+        if retries {
+            learnerProfiles.removeAll()
+            currentProfileID = nil
+            loadLearnerProfiles()
+            try verifyHistory("retry reload")
+            guard answers == 306, results.count == 18, currentLearner?.total == 738,
+                  currentLearner?.bestScores == results else { throw NSError(domain:"Retry totals",code:answers) }
+            print("18 lesson games passed 126 wrong and 180 correct clicks, 738 points and learning history after reload")
+            return
         }
         for mode in ["Easy","Hard"] {
             for index in 1...9 {

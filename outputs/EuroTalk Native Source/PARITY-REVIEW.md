@@ -511,3 +511,9 @@ After the filter fix, the release full-score run passed 1,080 simulated answers,
 Disc Config.txt sets Weights=100,100,800,29,1. Windows 00549384 and 005493c8 use integer percentage changes and clamp the result. The enhanced --full-score-test recorded each requested word before the simulated click and independently calculated its next weight. All topic dictionaries matched after each of 36 saved results and a profile reload (1,080 correct answers, 1,800 points).
 
 --quiz-learning-test also passed four runs of an Easy mistake in each of eight topics, followed by a correct mixed Quiz response on that same word and a disk reload into the corresponding Hard game. Each requested word moved from 100 to 200 to 142. The test deliberately selects that word from the eligible pool to isolate history transfer. It does not measure random draw frequencies in Windows.
+
+### Full lesson rounds with repeated mistakes
+
+The 13 Windows NoEntry handlers use 004fb2dc with a two-point penalty. Numbers Easy uses the equivalent chip count in 005230e8. Words Hard 004ff804 hides rejected pictures and 004ff88c sets five score increments on success.
+
+--lesson-retry-test passed all 18 lesson games with AppKit mouse events at three view sizes. Each round included two errors at zero, three more to take 5 to 3 to 1 to 0, and one error each on questions five and ten. The check verifies the target and score before each retry, first-attempt learning history, and hidden Words/Phrases Hard pictures. All 306 clicks yielded 41 points per game, 738 in total, retained with learning history after profile reload. These are accelerated native rounds checked against recovered Windows rules. They do not compare live Windows animation timing or audio.
