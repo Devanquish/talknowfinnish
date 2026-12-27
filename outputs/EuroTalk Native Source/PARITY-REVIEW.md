@@ -449,3 +449,7 @@ Windows 00527de0 preserves the selected rank when another learner moves into tha
 ### Study sheets saved through AppKit
 
 --study-pdf-test saves all nine Russian study sections through the AppKit PDF save job. Tools/check_study_pdfs.py checks page numbering and image order with Poppler, compares embedded pictures and both labels against prepared images after compositing on white and checks original disc file hashes. All 31 pages, 274 cards and 822 image entries passed. NumbersPrint 00512154 sets its count to 20, unlike the 21 items in Practice. The PDF asset check does not establish exact printer positioning or physical margins.
+
+### Certificate PDF layout and text
+
+The first AppKit PDF save produced an extra blank page. With explicit single-page pagination the old text drawing still printed 180 for 1800 and only 18 of 24 wide W characters. The certificate now fits single-line score and learner text within the original TFORM_CERTIFICATE label boxes. --certificate-pdf-test uses the same page factory as Print, checks the 00524154 thresholds (899 blocked, 900 bronze, 1200 silver, 1500 gold), verifies one page per certificate and reads back the score and full name through PDFKit. Independent pdftotext extraction confirmed all eight PDFs. No physical printer was used.

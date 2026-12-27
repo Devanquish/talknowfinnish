@@ -1687,6 +1687,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runGameVoiceChecks()
                 fflush(stdout); exit(0)
             }
+            if let i = args.firstIndex(of:"--certificate-pdf-test"), args.count > i+1 {
+                try course.checkCertificatePDF(in:URL(fileURLWithPath:args[i+1]))
+                fflush(stdout); exit(0)
+            }
             if let i = args.firstIndex(of:"--study-pdf-test"), args.count > i+1 {
                 try course.checkStudyPDF(in:URL(fileURLWithPath:args[i+1]))
                 fflush(stdout); exit(0)

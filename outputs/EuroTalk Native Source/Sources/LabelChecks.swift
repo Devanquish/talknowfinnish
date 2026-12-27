@@ -1,4 +1,5 @@
 import AppKit
+import PDFKit
 
 extension CourseView {
     func runLabelChecks(to folder:URL) throws {
@@ -151,6 +152,29 @@ extension CourseView {
             guard view.items.count == count else { throw NSError(domain:topic,code:2) }
             let pdf = try saveDiagnosticPDF(view,to:directory.appendingPathComponent(topic+".pdf"),expected:(count+9)/10)
             print(topic,count,"cards,",pdf.numberOfPages,"pages")
+        }
+    }
+}
+
+extension CourseView {
+    func checkCertificatePDF(in directory:URL) throws {
+        try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+        selectedSourceLanguage = 7
+        for score in [899,900,999,1000,1199,1200,1499,1500,1800] {
+            let name = score == 900 ? "Aino" : String(repeating:"W",count:24)
+            let profile = LearnerProfile(id:"test",name:name,createdAt:Date(),lastUsed:Date(),sessions:1,
+                                         bestScores:["TForm_WordsEasy":score])
+            let medal = score >= 1500 ? "gold" : score >= 1200 ? "silver" : "bronze"
+            guard let view = certificatePage(for:profile) else {
+                if score == 899 { continue }
+                throw NSError(domain:"MissingCertificate",code:score)
+            }
+            guard score >= 900, view.medal == medal else { throw NSError(domain:"CertificateMedal",code:score) }
+            let url = directory.appendingPathComponent("certificate-\(score).pdf")
+            _ = try saveDiagnosticPDF(view,to:url,expected:1)
+            guard let text = PDFDocument(url:url)?.string, text.contains(String(score)), text.contains(name) else {
+                throw NSError(domain:"CertificateText",code:score)
+            }
         }
     }
 }

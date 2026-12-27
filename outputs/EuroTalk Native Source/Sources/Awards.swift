@@ -17,6 +17,14 @@ final class EuroTalkCertificateView: NSView {
         super.init(frame:NSRect(x:0,y:0,width:595,height:842))
     }
     required init?(coder: NSCoder) { fatalError("Not used") }
+    // Certificate is a single Windows print canvas. AppKit's automatic
+    // pagination can otherwise spill the final fraction of a point onto page 2.
+    override func knowsPageRange(_ range:NSRangePointer) -> Bool {
+        range.pointee = NSRange(location:1,length:1)
+        return true
+    }
+    override func rectForPage(_ page:Int) -> NSRect { bounds }
+
     func drawAsset(_ key: String, at rect: NSRect) {
         guard let file = assets[key]?["file"] as? String,
               let fallback = NSImage(contentsOf:resources.appendingPathComponent("assets/"+file)),
@@ -41,9 +49,18 @@ final class EuroTalkCertificateView: NSView {
         rect(812,1200,209,155).fill()
         drawAsset(medal,at:rect(393,149,633,603))
         drawAsset("score",at:rect(498,752,192,190))
-        let centered = NSMutableParagraphStyle(); centered.alignment = .center
+        // Keep the entire value on one line inside the original label.
+        func drawLabel(_ text:String, in box:NSRect, font:NSFont, color:NSColor) {
+            guard !text.isEmpty else { return }
+            let size = text.size(withAttributes:[.font:font])
+            let ratio = min(1,box.width/max(1,size.width),box.height/max(1,size.height))
+            let fitted = NSFontManager.shared.convert(font,toSize:font.pointSize*ratio)
+            let label = NSAttributedString(string:text,attributes:[.font:fitted,.foregroundColor:color])
+            let measured = label.size()
+            label.draw(at:NSPoint(x:box.midX-measured.width/2,y:box.midY-measured.height/2))
+        }
         let scoreFont = NSFont(name:"Arial",size:56*scale) ?? NSFont.systemFont(ofSize:56*scale)
-        String(learner.total).draw(in:rect(531,812,108,56),withAttributes:[.font:scoreFont,.foregroundColor:NSColor.white,.paragraphStyle:centered])
+        drawLabel(String(learner.total),in:rect(531,812,108,56),font:scoreFont,color:.white)
         drawAsset("toplogo",at:rect(243,135,182,157))
         drawAsset("botlogo",at:rect(417,1285,339,57))
         drawAsset("leftsig",at:rect(155,1200,209,155))
@@ -53,7 +70,7 @@ final class EuroTalkCertificateView: NSView {
         let key = medal == "bronze" ? "batext" : (medal == "silver" ? "satext" : "gatext")
         drawAsset(key,at:rect(130,934,916,281))
         let nameFont = NSFont(name:"TimesNewRomanPS-BoldItalicMT",size:56*scale) ?? NSFont.boldSystemFont(ofSize:56*scale)
-        learner.name.draw(in:rect(130,984,916,54),withAttributes:[.font:nameFont,.foregroundColor:NSColor.black,.paragraphStyle:centered])
+        drawLabel(learner.name,in:rect(130,984,916,54),font:nameFont,color:.black)
     }
 }
 
@@ -204,11 +221,16 @@ extension CourseView {
         }
     }
 
-    func printAward() {
-        guard let learner = currentLearner, learner.total >= 900 else { return }
+    func certificatePage(for learner:LearnerProfile) -> EuroTalkCertificateView? {
+        guard learner.total >= 900 else { return nil }
         let medal = learner.total >= 1500 ? "gold" : (learner.total >= 1200 ? "silver" : "bronze")
         let page = EuroTalkCertificateView(resources:resources,assets:awardResources(),learner:learner,medal:medal)
         page.localize = { [weak self] in self?.localizedSourceImage($0,fallback:$1) }
+        return page
+    }
+
+    func printAward() {
+        guard let learner = currentLearner, let page = certificatePage(for:learner) else { return }
         let info = NSPrintInfo.shared.copy() as! NSPrintInfo
         info.paperSize = NSSize(width:595,height:842)
         info.leftMargin = 0; info.rightMargin = 0; info.topMargin = 0; info.bottomMargin = 0
