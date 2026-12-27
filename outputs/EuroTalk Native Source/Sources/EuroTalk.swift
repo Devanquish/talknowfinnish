@@ -631,7 +631,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                 var nx = max(1, Int(node.number("NumImagesX", 1)))
                 let ny = max(1, Int(node.number("NumImagesY", 1)))
                 if node.kind == "TDIBButtonStrip" { nx = 4 }
-                var index = Int(node.number("ImageIndex", 0))
+                // Runtime animation frames override the original two-axis strip position.
+                var index = Int(node.number("ImageIndex", node.number("ImageIndexY") * Double(nx) + node.number("ImageIndexX")))
                 if node.kind == "TDIBButtonStrip" { index = OriginalButtonStrip.frame(enabled:canActivate(node),pressed:pressed == node.name,hovered:hovered == node.name) }
                 // The original SectMouseEnter/SectClick handlers set frame 9.
                 if node.string("OnMouseEnter") == "SectMouseEnter" && hovered == node.name { index = 9 }
@@ -1783,8 +1784,8 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runQuizLearningChecks()
                 NSApp.terminate(nil); return
             }
-            if args.contains("--quiz-timeout-test") {
-                try course.checkTimedSpreads()
+            if args.contains("--quiz-timeout-test") || args.contains("--quiz-change-test") {
+                try course.checkTimedSpreads(checkTransition: args.contains("--quiz-change-test"))
                 fflush(stdout); exit(0)
             }
             if args.contains("--quiz-clock-test") {

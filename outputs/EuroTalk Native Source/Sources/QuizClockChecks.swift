@@ -128,7 +128,7 @@ extension CourseView {
 }
 
 extension CourseView {
-    func checkTimedSpreads() throws {
+    func checkTimedSpreads(checkTransition: Bool) throws {
         func require(_ ok: Bool, _ message: String) throws {
             if !ok { throw NSError(domain: "QuizTimeout", code: quizSpreadSize,
                 userInfo: [NSLocalizedDescriptionKey: "Spread \(quizSpreadSize): \(message)"]) }
@@ -145,6 +145,39 @@ extension CourseView {
         quizCategory = 0
         show("TForm_QuizHard")
         gameGeneration += 1
+        if checkTransition {
+            quizSpreadSize = 6
+            gameScore = 10
+            gameHasAnswered = true
+            startQuizRound()
+            func faceUp() -> Set<Int> {
+                Set((0..<11).filter { root.find("DIBI_Pic\($0+1)")?.visible == true })
+            }
+            try waitFor("no memory preview") { self.quizPreviewCounting }
+            try require(faceUp() == Set(0..<6) && gameBusy, "incomplete preview")
+            let preview = ProcessInfo.processInfo.systemUptime
+            try waitFor("preview stuck") { !self.quizPreviewCounting }
+            try require(ProcessInfo.processInfo.systemUptime - preview >= 5.9, "short memory preview")
+            var solved = Set<Int>()
+            for turn in 0..<5 {
+                try waitFor("memory input locked") { !self.gameBusy }
+                try require(faceUp() == solved && !quizClockHasStarted && !quizTimedMode &&
+                            gameScore == 10+turn && quizRemaining == Set(0..<6).subtracting(solved),
+                            "memory turn \(turn)")
+                try require(solved.insert(quizTargetSlot).inserted, "duplicate target")
+                answerQuiz(quizTargetSlot)
+            }
+            try waitFor("no change signal") {
+                self.audio?.url?.lastPathComponent == "dingding.wav" && self.audio?.isPlaying == true
+            }
+            try require(quizTimedMode && quizSpreadSize == 7 && gameBusy && gameScore == 15 &&
+                        faceUp().isEmpty && audio?.volume == 0, "change signal state")
+            try waitFor("no timed question") { !self.gameBusy }
+            try require(quizClockHasStarted && !quizPreviewCounting && faceUp() == Set(0..<7) &&
+                        quizRemaining == Set(0..<7) && gameScore == 15, "first timed question")
+            print("Quiz memory to timed transition passed")
+            return
+        }
         quizTimedMode = true
         quizSpreadSize = 7
         gameScore = 12

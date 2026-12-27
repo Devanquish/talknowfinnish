@@ -75,6 +75,12 @@ extension CourseView {
         for lamp in 1...45 {
             try require(root.find("DIBIS_Light"+String(lamp))?.visible == (lamp%5 == 0),"Only print lights should be on")
         }
+        if let folder = ProcessInfo.processInfo.environment["EUROTALK_LAMP_AUDIT"] {
+            for lamp in 1...45 {
+                root.find("DIBIS_Light"+String(lamp))?.properties["Visible"] = true
+            }
+            try exportSnapshot(to: folder + "/lights.png")
+        }
         print("Quiz learning checks passed: weighted draws, first attempts, category isolation, bounds, persisted weights and fresh round pools.")
         print("All 45 lamps passed simulated print completion, cancellation and quiz isolation checks.")
     }
