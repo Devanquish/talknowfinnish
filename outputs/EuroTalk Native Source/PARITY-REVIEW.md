@@ -437,3 +437,7 @@ The muted --profile-restart-test saves 15 isolated profiles and starts another c
 ### Confirmed learner deletion
 
 Windows 00527de0 preserves the selected rank when another learner moves into that row, clears selection on deleting the last row, and moves the final viewport up one row. The native confirmation now targets the learner ID and saves the candidate list before changing the displayed rows or preferences. The panel closure holds a weak reference to avoid retaining dismissed panels. The isolated --profile-delete-test checks release after cancellation, refusal to overwrite a malformed store, confirmation after the lid delay, rank and scroll offset changes, removal of the final row and reloading an empty store. The panels are constructed offscreen.
+
+### Records medal boundaries
+
+00527b2c, 00527b40 and 00527b54 set each medal visible at or above 900, 1200 and 1500. Comparisons through 00527c37 choose the highest earned large medal. The expanded --label-test checks the original artwork paths, thresholds and return from 1800 to 899. Comparing 11 rendered Retina snapshots at the Windows control rectangles showed four distinct large medal states and exactly two states for each small medal. Their first differences from the zero-score image occurred at 900, 1200 and 1500 respectively.

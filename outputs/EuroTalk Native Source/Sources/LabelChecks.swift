@@ -69,6 +69,26 @@ extension CourseView {
         learnerProfiles = []; currentProfileID = nil
         show("TForm_Records")
         try require(root.find("DIBI_Cover")?.visible == true && !canActivate(root.find("DIBBS_Delete")!),"Empty list")
+        // 00527b2c..00527c37 uses inclusive thresholds for the three small
+        // medals and picks only the highest earned medal for DIBI_BigAward.
+        learnerProfiles = [LearnerProfile(id:"threshold",name:"Test",createdAt:now,lastUsed:now,sessions:1,bestScores:[:])]
+        currentProfileID = "threshold"
+        show("TForm_Records")
+        for score in [0,899,900,901,1199,1200,1201,1499,1500,1501,1800,899] {
+            learnerProfiles[0].bestScores = ["TForm_FoodEasy":score]
+            configureRecordsScreen()
+            let medals = ["bronze","silver","gold"]
+            let earned = [900,1200,1500].filter { score >= $0 }.count
+            for (index,medal) in medals.enumerated() {
+                try require(root.find("DIBI_"+medal.capitalized)?.visible == (index < earned),"Small medal at "+String(score))
+            }
+            guard let big = root.find("DIBI_BigAward") else { throw NSError(domain:"LabelCheck",code:4) }
+            try require(big.visible == (earned > 0),"Large medal visibility at "+String(score))
+            if earned > 0 {
+                try require(asset(big)?["source"] as? String == "interface/records/"+medals[earned-1]+".png","Medal artwork at "+String(score))
+            }
+            try exportSnapshot(to:folder.appendingPathComponent("threshold-"+String(score)+".png").path)
+        }
         print("Records checks passed: active learner, scroll limits, language round trip, sessions and medals.")
         print("Label checks passed: date, 5-digit session count, 6-digit score, original bold font and fixed-width long name.")
     }
