@@ -75,3 +75,22 @@ if any(folder.glob("complete-*.png")):
                     return bounds[1]+40, bounds[3]+39
                 if five_extent(a) != five_extent(b):
                     raise ValueError(f"{name} Windows {five_extent(a)} vs Mac {five_extent(b)}")
+
+# EUROTALK_MENU_CAPTURES points to this folder during --topic-menu-test.
+if any(folder.glob("*Menu.png")):
+    buttons = dict(practice=(399,232,484,312), speak=(538,248,643,315),
+                   easy=(366,342,515,425), hard=(541,346,638,420),
+                   print=(465,454,569,527), help=regions["help"], quit=regions["exit"])
+    with (folder/"menus.csv").open("w",newline="") as out:
+        report = csv.writer(out)
+        report.writerow(["topic","control","mac_dx","mac_dy","initial","best"])
+        for topic in "Words Phrases Food Body Shopping Countries Colours Numbers Time".split():
+            name = topic+"Menu.png"
+            with Image.open(refs / ("win-"+name)) as original:
+                if original.size != (3456,2168):
+                    raise ValueError(f"Unexpected Windows frame {name}")
+                a = original.crop((704,378,2752,1914)).convert("RGB").resize((1024,768))
+            with Image.open(folder / name) as native:
+                b = native.convert("RGB").resize(a.size)
+            for control,box in buttons.items():
+                report.writerow([topic,control,*alignment(a,b,box)])

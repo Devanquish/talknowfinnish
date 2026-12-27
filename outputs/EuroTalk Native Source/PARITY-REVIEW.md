@@ -551,3 +551,7 @@ Set EUROTALK_ROUND_CAPTURES to the game capture folder while running --full-scor
 ### Round score glyph correction
 
 The 66 × 55 game bubble now scales the 5 vertically from 34 to 35 pixels around its baseline without moving the adjacent digit. The release repeated the ten Words Hard captures. All five trailing 5 glyphs now span y=48…82 at red minus green >120. Score crop mean absolute RGB differences fell from 6.351–8.199 to 4.319–6.088 for the five affected frames, with unchanged errors for the others. All twenty score and progress regions align at zero offset. The full 1080-answer run and detached installation checks passed.
+
+### Topic menu routing and alignment
+
+--topic-menu-test uses fixed Windows submenu coordinates for seven controls across nine topics. AppKit down/up events reached the expected Practice, Speak, Easy, Hard, Help and Quit destinations (54 routes). Print was checked for hit, handler and catalog only, without invoking the system print panel. Set EUROTALK_MENU_CAPTURES to the same directory as the game frames and run Tools/compare_games.py. All 63 control crops had minimum RGB error at zero integer offset within ±3 pixels. This check covers the icon areas, not the localized captions.

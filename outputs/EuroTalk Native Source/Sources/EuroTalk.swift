@@ -1825,6 +1825,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runModalButtonChecks()
                 NSApp.terminate(nil); return
             }
+            if args.contains("--topic-menu-test") {
+                try course.checkTopicMenus()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--quiz-menu-test") {
                 try course.runQuizMenuChecks()
                 NSApp.terminate(nil); return
