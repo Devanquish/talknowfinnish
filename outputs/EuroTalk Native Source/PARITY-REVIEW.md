@@ -535,3 +535,7 @@ Tools/check_upgrade.sh copies the packaged release to a temporary installation, 
 ### Legacy Words results
 
 Before d927f01, Words alone used TForm_WordsEasy and TForm_WordsHard. The shared Phrases routes introduced section suffixes. Bare scores still counted in Records but disappeared from the menu and could count twice after replay. Load now maps the two keys in memory and keeps an existing section-specific result, including zero. The detached installation passed legacy and mixed JSON round trips, unchanged bytes before save, corrupt file protection and the 15-learner restart check. These tests use synthetic records matching the historical schema.
+
+### Quiz replay across the Bronze threshold
+
+--quiz-menu-test combines the 18 quiz route results after a zero replay (65 points) with 835 seeded lesson points. Replacing the Easy category 1 result of 3 with 2 reduces the quiz subtotal to 64. After reloading each saved state the Records label and completed Award animation showed 900 then 899. The Records medal and Award print permission switched off together. This muted test injects result values and uses the normal game exit, persistence and award animation paths.

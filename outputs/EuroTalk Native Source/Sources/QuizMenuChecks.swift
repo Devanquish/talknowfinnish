@@ -107,6 +107,46 @@ extension CourseView {
         try capture("records")
         show("TForm_QuizMenu")
         try checkTotal(expectedTotal - 17)
+        // Combine the actual quiz replay with 835 lesson points, then lose
+        // one quiz point. Records and Award must cross Bronze together.
+        try require(playbackVolume == 0 && expectedTotal - 17 == 65,"Muted threshold fixture")
+        var lessons = [String]()
+        for topic in sections.dropLast() {
+            for mode in ["Easy","Hard"] {
+                lessons.append(["Words","Phrases"].contains(topic) ? "TForm_Words"+mode+"-"+topic : "TForm_"+topic+mode)
+            }
+        }
+        try require(Set(lessons).count == 18,"Lesson keys")
+        for (i,key) in lessons.prefix(17).enumerated() {
+            learnerProfiles[0].bestScores[key] = i == 16 ? 35 : 50
+        }
+        saveLearnerProfiles()
+        for score in [900,899] {
+            if score == 899 {
+                quizCategory = 1
+                show("TForm_QuizEasy")
+                gameGeneration += 1
+                gameHasAnswered = true
+                gameScore = 2
+                show("TForm_QuizMenu")
+            }
+            loadLearnerProfiles()
+            show("TForm_QuizMenu")
+            try checkTotal(score-835)
+            show("TForm_Records")
+            try require(root.find("Label_Score")?.string("Caption") == String(score) &&
+                        root.find("DIBI_BigAward")?.visible == (score >= 900),"Records threshold at \(score)")
+            show("TForm_Award")
+            let deadline = Date().addingTimeInterval((awardScalePlayer?.duration ?? 0)+3)
+            while awardScalePlayer?.isPlaying == true || audio == nil {
+                try require(Date() < deadline,"Award timeout at \(score)")
+                RunLoop.current.run(until:Date().addingTimeInterval(0.02))
+            }
+            try require(root.find("Label_Score")?.string("Caption") == String(score) &&
+                        root.find("DIBBS_Print")?.enabled == (score >= 900),"Award threshold at \(score)")
+            stopCourseAudio()
+        }
+        print("Quiz replay crossed Bronze from 900 to 899 in Records and Award")
         let priorLanguage = selectedSourceLanguage
         defer { selectedSourceLanguage = priorLanguage; sourceLanguageFiles.removeAll() }
         for language in [92,7,2,32,33] {
