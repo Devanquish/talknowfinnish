@@ -11,6 +11,18 @@ extension CourseView {
         let initialFrame = frame
         defer { frame = initialFrame }
         var answers = 0
+        // Keep an independent ledger from the requested cards before each click.
+        var history = [String:[Int:Int]]()
+        let categories = ["", "Words", "Food", "Colours", "Body", "Numbers", "Time", "Shopping", "Countries"]
+        func verifyHistory(_ step:String) throws {
+            for topic in sections where topic != "Quiz" {
+                let actual = restoredAdaptiveWeights(for:topic)
+                let expected = history[topic] ?? [:]
+                if let id = Set(actual.keys).union(expected.keys).sorted().first(where:{ actual[$0] != expected[$0] }) {
+                    throw NSError(domain:"History at \(step) \(topic) #\(id) expected \(expected[id] ?? -1) got \(actual[id] ?? -1)",code:answers)
+                }
+            }
+        }
         func play(_ expected: Int, key: String, quiz: Bool) throws {
             let form = screen
             let deadline = Date().addingTimeInterval(90)
@@ -20,6 +32,10 @@ extension CourseView {
                 if gameShowingResult || gameBusy { continue }
                 if quiz && !quizRemaining.contains(quizTargetSlot) { continue }
                 let slot = quiz ? quizTargetSlot : (gameChoices.firstIndex(of:gameAnswer) ?? -1)
+                let topic = quiz ? categories[quizCards[slot].category] : section
+                let id = quiz ? quizCards[slot].id : gameAnswer
+                let prior = history[topic]?[id] ?? 100
+                history[topic,default:[:]][id] = max(1,prior*71/100)
                 let direct = ["TForm_ColoursHard","TForm_NumbersHard"].contains(form)
                 guard slot >= 0 || direct else { throw NSError(domain:key+" missing answer",code:gameAnswer) }
                 let tag = direct ? gameAnswer : slot + (form == "TForm_WordsEasy" ? 5 : 1)
@@ -60,6 +76,7 @@ extension CourseView {
                   currentLearner?.bestScores == results else {
                 throw NSError(domain:"\(key) score \(gameScore) answers \(answers-before) busy \(gameBusy)",code:gameQuestion)
             }
+            try verifyHistory(key)
             completeGameFinale()
             print(key, gameScore, currentLearner?.total ?? -1)
             fflush(stdout)
@@ -86,6 +103,8 @@ extension CourseView {
         learnerProfiles.removeAll()
         currentProfileID = nil
         loadLearnerProfiles()
+        try verifyHistory("profile reload")
+        print("Verified per-word learning history for all 36 results and profile reload")
         guard answers == 1080, results.count == 36, currentLearner?.total == 1800,
               currentLearner?.bestScores == results else { throw NSError(domain:"Saved total",code:answers) }
         checkingFullScore = false

@@ -505,3 +505,9 @@ Only the mixed Quiz recurses with extra flags (004fc1ee and 00504ab6). Zulu sour
 --quiz-menu-test compares exact membership, category isolation, uniqueness and maximum spreads for both levels, all nine routes and five source IDs. Tools/check_quiz_catalog.py reads both Windows category tables, prefixes, counts and exclusion constants. All 244 raw card images and corresponding male recordings matched the disc in the release resources. Raw catalog size includes cards omitted at draw time.
 
 After the filter fix, the release full-score run passed 1,080 simulated answers, 36 saved results and 1,800 points after reload with accelerated transitions. Detached install checks passed for the self-test, interactions and export.
+
+### Per-word learning history across modes
+
+Disc Config.txt sets Weights=100,100,800,29,1. Windows 00549384 and 005493c8 use integer percentage changes and clamp the result. The enhanced --full-score-test recorded each requested word before the simulated click and independently calculated its next weight. All topic dictionaries matched after each of 36 saved results and a profile reload (1,080 correct answers, 1,800 points).
+
+--quiz-learning-test also passed four runs of an Easy mistake in each of eight topics, followed by a correct mixed Quiz response on that same word and a disk reload into the corresponding Hard game. Each requested word moved from 100 to 200 to 142. The test deliberately selects that word from the eligible pool to isolate history transfer. It does not measure random draw frequencies in Windows.

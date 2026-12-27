@@ -81,6 +81,52 @@ extension CourseView {
             }
             try exportSnapshot(to: folder + "/lights.png")
         }
+        // A mistake in a lesson must affect the same word in a mixed Quiz.
+        // Confirm that the updated Quiz result survives disk reload back into Hard.
+        learnerProfiles = [LearnerProfile(id:"transfer",name:"Transfer",createdAt:now,
+                                          lastUsed:now,sessions:1,bestScores:[:])]
+        currentProfileID = "transfer"
+        let transferTopics = ["Words","Food","Colours","Body","Numbers","Time","Shopping","Countries"]
+        let handlers: [(Int) -> Void] = [answerWordsEasy,answerEasyGame,answerColoursEasy,answerBodyEasy,
+                                         answerNumbersEasy,answerTimeEasy,answerShoppingEasy,answerCountriesEasy]
+        for (index,topic) in transferTopics.enumerated() {
+            section = topic
+            show("TForm_"+topic+"Menu")
+            guard let easy = root.find("DIBBS_Easy") else { throw NSError(domain:topic,code:1) }
+            activate(easy)
+            let id = gameAnswer
+            guard let wrong = gameChoices.firstIndex(where:{ $0 != id }) else {
+                throw NSError(domain:topic+" distractor",code:2)
+            }
+            handlers[index](wrong)
+            try require(gameHasAnswered,"Wrong answer accepted in "+topic)
+            show("TForm_QuizMenu")
+            try require(restoredAdaptiveWeights(for:topic) == [id:200],"Lesson mistake in "+topic)
+            quizCategory = 0
+            show("TForm_QuizEasy")
+            gameGeneration += 1
+            let target = QuizCard(category:index+1,id:id)
+            try require(quizPool.contains(target) && quizWeight(target) == 200,"Mixed Quiz transfer "+topic)
+            quizCards = [target] + Array(quizPool.filter { $0 != target }.prefix(2))
+            quizRemaining = [0,1,2]
+            quizTargetSlot = 0
+            quizAttemptRecorded = false
+            gameBusy = false
+            answerQuiz(0)
+            try require(gameHasAnswered && quizWeight(target) == 142,"Quiz correction in "+topic)
+            show("TForm_QuizMenu")
+            learnerProfiles.removeAll()
+            loadLearnerProfiles()
+            section = topic
+            show("TForm_"+topic+"Menu")
+            guard let hard = root.find("DIBBS_Hard") else { throw NSError(domain:topic,code:3) }
+            activate(hard)
+            let active = [wordsWeights,self.weights,coloursWeights,bodyWeights,numberWeights,timeWeights,
+                          shoppingWeights,countriesWeights][index]
+            try require(active == [id:142],"Restored Quiz learning in "+topic+" Hard")
+            show("TForm_Menu")
+        }
+        print("Easy mistake to mixed Quiz correction to reloaded Hard passed for eight topics.")
         print("Quiz learning checks passed: weighted draws, first attempts, category isolation, bounds, persisted weights and fresh round pools.")
         print("All 45 lamps passed simulated print completion, cancellation and quiz isolation checks.")
     }
