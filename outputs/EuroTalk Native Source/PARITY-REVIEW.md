@@ -441,3 +441,7 @@ Windows 00527de0 preserves the selected rank when another learner moves into tha
 ### Records medal boundaries
 
 00527b2c, 00527b40 and 00527b54 set each medal visible at or above 900, 1200 and 1500. Comparisons through 00527c37 choose the highest earned large medal. The expanded --label-test checks the original artwork paths, thresholds and return from 1800 to 899. Comparing 11 rendered Retina snapshots at the Windows control rectangles showed four distinct large medal states and exactly two states for each small medal. Their first differences from the zero-score image occurred at 900, 1200 and 1500 respectively.
+
+### Records PDF pagination
+
+--records-pdf-test uses the AppKit save job with temporary learners and no print dialog. Windows 005267a6 and 005269a7 use 28 rows per page. For 0, 1, 27, 28, 29, 56 and 57 learners, PDF page counts were 1, 1, 1, 1, 2, 2 and 3. Independent pdftotext extraction confirmed all 198 names in ranked order, including ties. Raster checks at 144 dpi verified medal presence or absence in all 594 cells at TFORM_RECORDSPRINT positions 865, 900 and 934. Physical printer margins were not tested.

@@ -93,3 +93,38 @@ extension CourseView {
         print("Label checks passed: date, 5-digit session count, 6-digit score, original bold font and fixed-width long name.")
     }
 }
+
+extension CourseView {
+    func checkRecordsPDF(in directory:URL) throws {
+        guard diagnosticLaunch else { throw NSError(domain:"RecordsPDF",code:1) }
+        try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+        selectedSourceLanguage = 7
+        let date = Date(timeIntervalSince1970:1700000000)
+        let thresholds = [899,900,1199,1200,1499,1500]
+        for count in [0,1,27,28,29,56,57] {
+            learnerProfiles = (0..<count).map { index in
+                LearnerProfile(id:String(index),name:String(format:"Student%03d",index),
+                    createdAt:date,lastUsed:date,sessions:1,bestScores:["TForm_WordsEasy":thresholds[index%6]])
+            }
+            refreshRecordOrder()
+            let view = EuroTalkRecordsPrintView(resources:resources,images:learnerRecordsPrintImages(),
+                                                learners:recordOrder.map { learnerProfiles[$0] })
+            view.localize = { self.localizedSourceImage($0,fallback:$1) }
+            let url = directory.appendingPathComponent("records-\(count).pdf")
+            guard !FileManager.default.fileExists(atPath:url.path) else { throw CocoaError(.fileWriteFileExists) }
+            let info = NSPrintInfo.shared.copy() as! NSPrintInfo
+            info.paperSize = NSSize(width:595,height:842)
+            info.leftMargin = 0; info.rightMargin = 0; info.topMargin = 0; info.bottomMargin = 0
+            info.jobDisposition = .save
+            info.dictionary()[NSPrintInfo.AttributeKey.jobSavingURL] = url
+            let operation = NSPrintOperation(view:view,printInfo:info)
+            operation.showsPrintPanel = false
+            operation.showsProgressPanel = false
+            guard operation.printInfo.jobDisposition == .save, operation.run(),
+                  let pdf = CGPDFDocument(url as CFURL), pdf.numberOfPages == max(1,(count+27)/28) else {
+                throw NSError(domain:"RecordsPDF",code:count)
+            }
+            print("Records PDF",count,"learners,",pdf.numberOfPages,"pages")
+        }
+    }
+}
