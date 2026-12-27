@@ -1783,6 +1783,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runQuizLearningChecks()
                 NSApp.terminate(nil); return
             }
+            if args.contains("--quiz-timeout-test") {
+                try course.checkTimedSpreads()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--quiz-clock-test") {
                 try course.runQuizClockChecks()
                 NSApp.terminate(nil); return

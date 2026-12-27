@@ -9,6 +9,9 @@ extension CourseView {
         func wait(_ seconds: Double) {
             RunLoop.current.run(until: Date().addingTimeInterval(seconds))
         }
+        // TalkNow.exe 0054fcf4, indexed by number of cards on the table.
+        try require(Self.quizCoverAngles == [0,42,73,99,127,162,203,238,265,290,320,359],
+                    "Quiz cover angles differ from the Windows table")
         var clock = QuizAnswerClock()
         clock.reset(seconds: 5)
         clock.resume(now: 10)
@@ -121,5 +124,53 @@ extension CourseView {
         print("Quiz clock checks passed: repeat, correct/wrong feedback, shared budget, timeout and stale callbacks.")
         print("Quiz undeal checks passed: original arm pose, ordered removal, number counter and Easy cover.")
         try runQuizFeedbackChecks()
+    }
+}
+
+extension CourseView {
+    func checkTimedSpreads() throws {
+        func require(_ ok: Bool, _ message: String) throws {
+            if !ok { throw NSError(domain: "QuizTimeout", code: quizSpreadSize,
+                userInfo: [NSLocalizedDescriptionKey: "Spread \(quizSpreadSize): \(message)"]) }
+        }
+        func waitFor(_ message: String, _ condition: () -> Bool) throws {
+            let end = Date().addingTimeInterval(22)
+            while !condition() && Date() < end {
+                RunLoop.current.run(until: Date().addingTimeInterval(0.02))
+            }
+            try require(condition(), message)
+        }
+        try require(playbackVolume == 0, "diagnostic mute missing")
+        gameTesting = false
+        quizCategory = 0
+        show("TForm_QuizHard")
+        gameGeneration += 1
+        quizTimedMode = true
+        quizSpreadSize = 7
+        gameScore = 12
+        gameHasAnswered = true
+        let weights = quizAdaptiveWeights
+        startQuizRound()
+        for size in 7...11 {
+            try waitFor("no question") { !self.gameBusy && self.quizClockHasStarted }
+            try require(quizSpreadSize == size && quizRemaining.count == size, "unexpected deal")
+            let target = quizTargetSlot
+            let budget = Double(Int(Self.quizCoverAngles[size])*1000/31)/1000
+            try require(abs(quizAnswerClock.remaining()-budget) < 0.2, "wrong initial budget")
+            RunLoop.current.run(until: Date().addingTimeInterval(0.4))
+            let left = quizAnswerClock.remaining()
+            sayQuizTarget()
+            try require(gameBusy && audio?.volume == 0, "repeat did not lock input silently")
+            try waitFor("repeat stuck") { !self.gameBusy }
+            try require(quizTargetSlot == target && abs(quizAnswerClock.remaining()-left) < 0.2, "repeat changed target or time")
+            try waitFor("no timeout signal") { self.audio?.url?.lastPathComponent == "gong.wav" && self.audio?.isPlaying == true }
+            try require(gameBusy && audio?.volume == 0 && displayedQuizCoverAngle < 1, "timeout state")
+            answerQuiz(target)
+            try waitFor("undeal stuck") { self.quizSpreadSize != size }
+            try require(quizSpreadSize == size+1 && quizRemaining.isEmpty && gameScore == 12 && quizAdaptiveWeights == weights, "timeout changed progress")
+            try require(quizShowingResult == (size == 11), "wrong result transition")
+            print("Timed spread \(size) passed")
+            fflush(stdout)
+        }
     }
 }

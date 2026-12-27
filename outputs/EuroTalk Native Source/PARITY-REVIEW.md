@@ -461,3 +461,9 @@ A PDF saved with 24 wide characters lost ten W characters or nine Cyrillic Ш ch
 ### Quiz retries
 
 Windows WrongScoreEntry (004fd2a8, 00505ed0) calls 004fb2dc with 1 and clamps the score at zero. RightScoreEntry (004fd3a0, 00506158) adds one. The native --quiz-retry-test passed Easy, Hard memory and Hard timed with normal animation delays and muted playback. Each three-card spread went from 2 to 1, 0, 0 and 1. Wrong attempts retained the target and doubled its weight only once. Additional input during feedback and selecting a removed card had no effect. This exercises the answer handler directly, without mouse hit testing or an audible listening check.
+
+### Timed Hard Quiz from seven through eleven cards
+
+Checked the 12 cover angles against TalkNow.exe 0054fcf4 and the 31 degrees per second conversion in 005058a0. Timeout follows 00505b58 and 00506010. The bundled gong.wav matches the disc's memory/hard/gong.wav byte for byte. UndealCardExit at 00506388 advances the spread and routes to ShowScore after eleven cards.
+
+--quiz-timeout-test ran five consecutive full timed spreads with normal deal, speech, gong and removal delays at zero output volume. Each repeat preserved the target and remaining time within 200 ms. Attempts during the gong left the seeded score of 12 and adaptive weights unchanged. Only the last timeout entered results. This starts directly at seven cards and does not check the preceding memory phase transition. --quiz-clock-test also passed with an independent Windows angle table assertion.
