@@ -111,20 +111,46 @@ extension CourseView {
                                                 learners:recordOrder.map { learnerProfiles[$0] })
             view.localize = { self.localizedSourceImage($0,fallback:$1) }
             let url = directory.appendingPathComponent("records-\(count).pdf")
-            guard !FileManager.default.fileExists(atPath:url.path) else { throw CocoaError(.fileWriteFileExists) }
-            let info = NSPrintInfo.shared.copy() as! NSPrintInfo
-            info.paperSize = NSSize(width:595,height:842)
-            info.leftMargin = 0; info.rightMargin = 0; info.topMargin = 0; info.bottomMargin = 0
-            info.jobDisposition = .save
-            info.dictionary()[NSPrintInfo.AttributeKey.jobSavingURL] = url
-            let operation = NSPrintOperation(view:view,printInfo:info)
-            operation.showsPrintPanel = false
-            operation.showsProgressPanel = false
-            guard operation.printInfo.jobDisposition == .save, operation.run(),
-                  let pdf = CGPDFDocument(url as CFURL), pdf.numberOfPages == max(1,(count+27)/28) else {
-                throw NSError(domain:"RecordsPDF",code:count)
-            }
+            let pdf = try saveDiagnosticPDF(view,to:url,expected:max(1,(count+27)/28))
             print("Records PDF",count,"learners,",pdf.numberOfPages,"pages")
+        }
+    }
+}
+
+extension CourseView {
+    private func saveDiagnosticPDF(_ view:NSView,to url:URL,expected:Int) throws -> CGPDFDocument {
+        guard diagnosticLaunch else { throw NSError(domain:"DiagnosticPDF",code:1) }
+        guard !FileManager.default.fileExists(atPath:url.path) else { throw CocoaError(.fileWriteFileExists) }
+        let info = NSPrintInfo.shared.copy() as! NSPrintInfo
+        info.paperSize = NSSize(width:595,height:842)
+        info.leftMargin = 0; info.rightMargin = 0; info.topMargin = 0; info.bottomMargin = 0
+        info.jobDisposition = .save
+        info.dictionary()[NSPrintInfo.AttributeKey.jobSavingURL] = url
+        let operation = NSPrintOperation(view:view,printInfo:info)
+        operation.showsPrintPanel = false
+        operation.showsProgressPanel = false
+        guard operation.printInfo.jobDisposition == .save, operation.run(),
+              let pdf = CGPDFDocument(url as CFURL), pdf.numberOfPages == expected else {
+            throw NSError(domain:"PDF-"+url.lastPathComponent,code:expected)
+        }
+        return pdf
+    }
+
+    func checkStudyPDF(in directory:URL) throws {
+        try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+        selectedSourceLanguage = 7
+        let catalog = safePrintCatalog()
+        for (topic,count) in [("Words",44),("Food",41),("Colours",12),("Phrases",30),("Body",18),
+                              ("Numbers",20),("Time",36),("Shopping",49),("Countries",24)] {
+            let form = forms["TForm_Print"] ?? forms["TForm_\(topic)Print"]
+            guard let item = catalog[topic], let lists = form?["imageLists"] as? [String:Any],
+                  let raw = lists["DIBVIL_General"] as? [Any] else { throw NSError(domain:topic,code:1) }
+            let view = EuroTalkStudyPrintView(resources:resources,layout:raw.compactMap { $0 as? [String:Any] },
+                                               catalog:item,section:topic)
+            view.localize = { self.localizedSourceImage($0,fallback:$1) }
+            guard view.items.count == count else { throw NSError(domain:topic,code:2) }
+            let pdf = try saveDiagnosticPDF(view,to:directory.appendingPathComponent(topic+".pdf"),expected:(count+9)/10)
+            print(topic,count,"cards,",pdf.numberOfPages,"pages")
         }
     }
 }

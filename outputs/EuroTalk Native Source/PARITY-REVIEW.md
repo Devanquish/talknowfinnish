@@ -445,3 +445,7 @@ Windows 00527de0 preserves the selected rank when another learner moves into tha
 ### Records PDF pagination
 
 --records-pdf-test uses the AppKit save job with temporary learners and no print dialog. Windows 005267a6 and 005269a7 use 28 rows per page. For 0, 1, 27, 28, 29, 56 and 57 learners, PDF page counts were 1, 1, 1, 1, 2, 2 and 3. Independent pdftotext extraction confirmed all 198 names in ranked order, including ties. Raster checks at 144 dpi verified medal presence or absence in all 594 cells at TFORM_RECORDSPRINT positions 865, 900 and 934. Physical printer margins were not tested.
+
+### Study sheets saved through AppKit
+
+--study-pdf-test saves all nine Russian study sections through the AppKit PDF save job. Tools/check_study_pdfs.py checks page numbering and image order with Poppler, compares embedded pictures and both labels against prepared images after compositing on white and checks original disc file hashes. All 31 pages, 274 cards and 822 image entries passed. NumbersPrint 00512154 sets its count to 20, unlike the 21 items in Practice. The PDF asset check does not establish exact printer positioning or physical margins.
