@@ -13,7 +13,18 @@ enum LearnerStore {
         let data:Data
         do { data = try Data(contentsOf:url) }
         catch let error as NSError where error.domain == NSCocoaErrorDomain && error.code == NSFileReadNoSuchFileError { return [] }
-        return try JSONDecoder().decode([LearnerProfile].self,from:data)
+        var profiles = try JSONDecoder().decode([LearnerProfile].self,from:data)
+        // fb5edf1 used the bare form names exclusively for Words. Later builds
+        // share those forms with Phrases. A newer result (even zero) wins.
+        for i in profiles.indices {
+            for old in ["TForm_WordsEasy", "TForm_WordsHard"] {
+                if let score = profiles[i].bestScores.removeValue(forKey:old),
+                   profiles[i].bestScores[old+"-Words"] == nil {
+                    profiles[i].bestScores[old+"-Words"] = score
+                }
+            }
+        }
+        return profiles
     }
     static func save(_ profiles:[LearnerProfile],to url:URL) throws {
         // A damaged or unreadable store must never be mistaken for no learners.
@@ -27,6 +38,19 @@ enum LearnerStore {
         guard weights == [1:1,2:800] else { throw NSError(domain:"LearnerStoreCheck",code:6) }
         let url = folder.appendingPathComponent("learners.json")
         guard try load(url).isEmpty else { throw NSError(domain:"LearnerStoreCheck",code:1) }
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        let legacy = Data(#"[{"id":"old","name":"Äiti","createdAt":1,"lastUsed":2,"sessions":3,"bestScores":{"TForm_WordsEasy":45,"TForm_WordsHard":50}},{"id":"mixed","name":"Иван","createdAt":3,"lastUsed":4,"sessions":5,"bestScores":{"TForm_WordsEasy":40,"TForm_WordsEasy-Words":0,"TForm_WordsEasy-Phrases":25,"TForm_QuizHard-1":80}}]"#.utf8)
+        try legacy.write(to:url)
+        let migrated = try load(url)
+        guard migrated.count == 2, migrated[0].total == 95, migrated[1].total == 105,
+              migrated[0].bestScores == ["TForm_WordsEasy-Words":45,"TForm_WordsHard-Words":50],
+              migrated[1].bestScores == ["TForm_WordsEasy-Words":0,"TForm_WordsEasy-Phrases":25,"TForm_QuizHard-1":80],
+              try Data(contentsOf:url) == legacy else { throw NSError(domain:"LegacyWords",code:1) }
+        try save(migrated,to:url)
+        guard try load(url).map({$0.bestScores}) == migrated.map({$0.bestScores}) else {
+            throw NSError(domain:"LegacyWords",code:2)
+        }
+        print("Legacy Words and mixed score migration passed")
         let now = Date()
         let profile = LearnerProfile(id:"store-test",name:"Тест äö",createdAt:now,lastUsed:now,sessions:2,bestScores:["TForm_FoodEasy":45])
         try save([profile],to:url)

@@ -30,6 +30,8 @@ cd "$stage/install"
 binary="$installed/Contents/MacOS/EuroTalk"
 "$binary" --self-test "$stage/checks"
 "$binary" --interaction-test
+"$binary" --learner-store-test "$stage/legacy-store"
+"$binary" --profile-restart-test
 "$binary" --export-test "$stage/export"
 cd "$out"
 mv "$stage/release.dmg" "$out/$name.dmg"

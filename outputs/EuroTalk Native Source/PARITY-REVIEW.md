@@ -531,3 +531,7 @@ Drop controls auto-size to the original image, while callback 005028dc uses the 
 ### Profile handoff across builds
 
 Tools/check_upgrade.sh copies the packaged release to a temporary installation, detaches the image, verifies its signature and compares the executable with the local release. The debug build seeds 15 isolated profiles. The installed release opens Records and changes the active learner from Äiti 2 to Äiti 11. A fresh process of the candidate build restored Äiti 11, 110 points, three sessions and Words item 7 weight 275. All 15 totals survived. The same-build restart check also passed. macOS logged a sandbox extension warning but both child processes succeeded. This covers the current schema in isolated storage, not historical schema migration or an in-place replacement in Applications.
+
+### Legacy Words results
+
+Before d927f01, Words alone used TForm_WordsEasy and TForm_WordsHard. The shared Phrases routes introduced section suffixes. Bare scores still counted in Records but disappeared from the menu and could count twice after replay. Load now maps the two keys in memory and keeps an existing section-specific result, including zero. The detached installation passed legacy and mixed JSON round trips, unchanged bytes before save, corrupt file protection and the 15-learner restart check. These tests use synthetic records matching the historical schema.
