@@ -13,15 +13,10 @@ forms = json.loads((resources/"forms.json").read_text())
 source = "sources/7source/general/submenu.png"
 original = resources/"Original Disc Data/data"/source
 digest = hashlib.sha256(original.read_bytes()).hexdigest()
-labels = dict(practice=(380,314,497,336), speak=(502,314,672,336),
-              easy=(390,424,492,446), hard=(531,424,643,446), print=(406,531,617,552))
-
-def mask(im, threshold=155):
-    return im.convert("L").point(lambda x:255 if x<threshold else 0)
-
-def count(im):
-    return im.histogram()[255]
-
+# Split the actual non-white disc pixels, excluding nearby button shadows.
+art = Image.open(original).convert("RGB").resize((604,480),Image.Resampling.NEAREST)
+labels = dict(practice=(0,0,270,120), speak=(270,0,604,120),
+              easy=(0,120,270,330), hard=(270,120,604,330), print=(0,330,604,480))
 rows = []
 for topic in "Words Phrases Food Body Shopping Countries Colours Numbers Time".split():
     name = topic+"Menu"
@@ -33,20 +28,20 @@ for topic in "Words Phrases Food Body Shopping Countries Colours Numbers Time".s
             raise ValueError(name+" capture scale")
         win = w.crop((704,378,2752,1914)).convert("RGB")
         mac = m.convert("RGB")
+        # These two forms override the common caption position.
+        x,y = {"Colours":(738,634),"Countries":(732,612)}.get(topic,(730,620))
         for label,box in labels.items():
-            crops = [im.crop(tuple(2*x for x in box)) for im in (win,mac)]
-            a,b = map(mask,crops)
-            # Verify dark strokes survive, allowing lighter antialiased edges.
-            for src,dst in (crops,crops[::-1]):
-                if ImageChops.subtract(mask(src,120),mask(dst,220)).getbbox():
-                    raise ValueError(f"{name} {label} stroke absent at corresponding pixel")
-            if not a.getbbox() or not b.getbbox():
-                raise ValueError(name+" missing "+label)
-            delta = max(abs(x-y) for x,y in zip(a.getbbox(),b.getbbox()))
-            overlap = count(ImageChops.darker(a,b))/count(ImageChops.lighter(a,b))
-            missing = count(ImageChops.subtract(a,b.filter(ImageFilter.MaxFilter(3))))
-            extra = count(ImageChops.subtract(b,a.filter(ImageFilter.MaxFilter(3))))
-            rows.append([topic,label,delta,round(overlap,4),missing,extra])
+            left,top,right,bottom = box
+            area = (x+left,y+top,x+right,y+bottom)
+            ref = art.crop(box)
+            ink = ref.convert("L").point(lambda v:255 if v < 255 else 0)
+            count = ink.histogram()[255]
+            def error(frame):
+                diff = ImageChops.difference(frame.crop(area),ref)
+                return max(ImageChops.multiply(channel,ink).getextrema()[1] for channel in diff.split())
+            rows.append([topic,label,count,error(win),error(mac)])
 with (folder/"captions.csv").open("w",newline="") as out:
-    csv.writer(out).writerows([["topic","caption","max_edge_delta_2x","ink_iou","missing_beyond_1px","extra_beyond_1px"],*rows])
-print(len(rows),max(r[2] for r in rows),min(r[3] for r in rows))
+    csv.writer(out).writerows([["topic","caption","ink_pixels","windows_max_rgb_error","mac_max_rgb_error"],*rows])
+if any(not count or w > 1 or m > 1 for _,_,count,w,m in rows):
+    raise ValueError("Check caption artwork and positioning in captions.csv")
+print(len(rows),"labels,",sum(row[2] for row in rows),"ink pixels checked")

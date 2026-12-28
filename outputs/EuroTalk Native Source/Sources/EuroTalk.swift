@@ -707,7 +707,18 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                         if node.name == "DIBI_Cover", ["TForm_QuizHard", "TForm_QuizEasy"].contains(screen) {
                             drawQuizClock(frame: spriteFrame)
                         } else {
-                            sprite.draw(in: spriteFrame, from: sourceRect, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: NSImageInterpolation.high])
+                            // Submenu captions are already antialiased by the disc artwork.
+                            // Preserve its pixel grid at integral backing scales.
+                            var interpolation = NSImageInterpolation.high
+                            if node.name == "DIBImage_Captions", screen.hasSuffix("Menu"),
+                               let device = NSGraphicsContext.current?.cgContext.convertToDeviceSpace(spriteFrame) {
+                                let sx = device.width / CGFloat(crop.width)
+                                let sy = device.height / CGFloat(crop.height)
+                                if sx >= 1 && sy >= 1 && sx == sx.rounded() && sy == sy.rounded() {
+                                    interpolation = .none
+                                }
+                            }
+                            sprite.draw(in: spriteFrame, from: sourceRect, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: interpolation])
                         }
                         if node.name == "DIBI_Score" && isNativeGame {
                             let text = String(gameScore)

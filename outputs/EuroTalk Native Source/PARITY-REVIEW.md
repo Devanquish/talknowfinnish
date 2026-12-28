@@ -559,3 +559,7 @@ The 66 × 55 game bubble now scales the 5 vertically from 34 to 35 pixels around
 ### Russian topic menu captions
 
 Tools/compare_menu_captions.py verifies the installed form references against the original 7source/general/submenu.png digest and compares 45 caption areas at 2048 × 1536. For both directions, every pixel darker than 120 had a corresponding pixel below 220 at the same coordinate. At threshold 155 the bounds match exactly for 36 labels. The nine Speak captions differ by one physical pixel on the left. The CSV measures thresholded ink overlap and unmatched pixels after one-pixel dilation. These differences in stroke intensity remain. No evidence of clipped dark strokes in this Russian set.
+
+### Preserve submenu bitmap lettering at integral scales
+
+Replaced double smoothing of DIBImage_Captions with nearest sampling at integer device scales. Fractional scales retain the existing interpolation. The release ran --topic-menu-test and compared all 104,148 non-white disc pixels at 2× against the Windows and Mac captures using the distinct Colours and Countries origins. All 45 Windows captions matched the disc exactly. The Mac matched 40 exactly and the five Words captions differed by at most one RGB level. This supersedes the earlier thresholded edge comparison. The DMG passed detached installation checks.
