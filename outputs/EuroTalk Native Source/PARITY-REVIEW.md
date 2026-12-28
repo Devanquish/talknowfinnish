@@ -571,3 +571,7 @@ Replaced double smoothing of DIBImage_Captions with nearest sampling at integer 
 ### Colours Hard missing presenter
 
 Windows win-Colours-Hard.png shows the woman on the right. 0051021c ends with 004faeb0(0) and 004fae84(1). The inherited female speaker has DIBButton_PlayClick. Both the visibility assertion and paired screenshots failed before the fix. Start now explicitly enables the female speaker and hides the male. Kept the transparent matte instead of copying the studio rectangle. The rebuilt app passed 59 voice actions and 18 score announcements. Run --game-layout-test with EUROTALK_COMPARE_SPEAKERS=1 and pass the output folder to Tools/check_answer_visibility.py. All 18 paired first-question frames showed presenter changes outside the 122 sampled answer rectangles, with no change inside. Random scene selection affects the number of rectangles. Detached DMG checks passed.
+
+### Presenter and replay pointer routing
+
+--game-voice-test now draws each question before sending AppKit mouse events to control centres. It uses both skeleton PaintBox targets in Body Easy and the visible DIBButton_PlayClick speaker on all seven single-presenter routes. All 36 replay and 29 presenter clicks started the expected file at zero volume. Releasing outside first cancelled each of those 65 presses without replacing audio or changing the answer, voice or score. The 18 score announcement checks also passed. Direct handler calls alone did not establish these hit targets.

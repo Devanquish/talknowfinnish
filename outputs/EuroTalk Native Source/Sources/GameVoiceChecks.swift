@@ -17,10 +17,36 @@ extension CourseView {
                 let form = screen, answer = gameAnswer, question = gameQuestion, score = gameScore
                 let fixed: String? = form == "TForm_WordsEasy" ? "m" :
                     (["TForm_TimeEasy","TForm_ColoursHard","TForm_FoodHard","TForm_BodyHard","TForm_ShoppingHard"].contains(form) ? "f" : nil)
+                let canvas = NSImage(size:bounds.size)
+                canvas.lockFocusFlipped(true)
+                displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+                canvas.unlockFocus()
                 func click(_ name: String, expected: String) throws {
                     guard let button = root.find(name) else { throw NSError(domain:"GameVoiceCheck",code:3,userInfo:[NSLocalizedDescriptionKey:name+" in "+form]) }
                     let generation = audioGeneration
-                    activate(button)
+                    guard let rect = hitRegions.first(where:{ $0.0 === button })?.1 else {
+                        throw NSError(domain:form+" missing hit region "+name,code:5)
+                    }
+                    let location = convert(NSPoint(x:origin.x+rect.midX*canvasScale,y:origin.y+rect.midY*canvasScale),to:nil)
+                    func pointer(_ type:NSEvent.EventType) throws -> NSEvent {
+                        guard let e = NSEvent.mouseEvent(with:type,location:location,modifierFlags:[],timestamp:0,
+                            windowNumber:window?.windowNumber ?? 0,context:nil,eventNumber:1,clickCount:1,pressure:1),
+                            hit(e) === button else { throw NSError(domain:form+" blocked "+name,code:6) }
+                        return e
+                    }
+                    let outside = convert(NSPoint(x:origin.x+5*canvasScale,y:origin.y+5*canvasScale),to:nil)
+                    guard let release = NSEvent.mouseEvent(with:.leftMouseUp,location:outside,modifierFlags:[],timestamp:0,
+                        windowNumber:window?.windowNumber ?? 0,context:nil,eventNumber:1,clickCount:1,pressure:0),
+                        hit(release) !== button else { throw NSError(domain:"Outside release",code:7) }
+                    let priorAudio = audio
+                    let priorVoice = easyVoice
+                    mouseDown(with:try pointer(.leftMouseDown))
+                    mouseUp(with:release)
+                    try require(pressed == nil && audioGeneration == generation && audio === priorAudio &&
+                                easyVoice == priorVoice && screen == form && gameScore == score && gameAnswer == answer,
+                                "Cancelled replay changed state in "+form+" "+name)
+                    mouseDown(with:try pointer(.leftMouseDown))
+                    mouseUp(with:try pointer(.leftMouseUp))
                     let file = expected + prefixes[topic]! + String(answer) + ".aif"
                     try require(audioGeneration > generation && audio?.url?.lastPathComponent == file,
                                 "\(form) \(name) expected \(file), got \(audio?.url?.lastPathComponent ?? "no audio")")
@@ -39,15 +65,17 @@ extension CourseView {
                 for _ in 0..<2 {
                     try click("DIBButton_Play",expected:fixed ?? (easyVoice == "m" ? "f" : "m"))
                 }
-                if form == "TForm_ColoursHard" {
-                    try require(root.find("EtCM_FemaleSpeaker")?.visible == true &&
-                                root.find("EtCM_MaleSpeaker")?.visible == false,
-                                "Colours Hard requires the female presenter at question time")
-                    try click("EtCM_FemaleSpeaker",expected:"f")
-                }
-                if fixed == nil {
-                    try click("EtCM_MaleSpeaker",expected:"m")
-                    try click("EtCM_FemaleSpeaker",expected:"f")
+                if let fixed {
+                    let speaker = fixed == "m" ? "EtCM_MaleSpeaker" : "EtCM_FemaleSpeaker"
+                    let other = fixed == "m" ? "EtCM_FemaleSpeaker" : "EtCM_MaleSpeaker"
+                    try require(root.find(speaker)?.visible == true && root.find(other)?.visible == false &&
+                                root.find(speaker)?.string("OnClick") == "DIBButton_PlayClick",
+                                "Single presenter visibility or handler in "+form)
+                    try click(speaker,expected:fixed)
+                } else {
+                    let prefix = form == "TForm_BodyEasy" ? "PaintBox_" : "EtCM_"
+                    try click(prefix+"MaleSpeaker",expected:"m")
+                    try click(prefix+"FemaleSpeaker",expected:"f")
                 }
                 let scoreVoice = fixed ?? (easyVoice == "m" ? "f" : "m")
                 gameScore = 42
@@ -69,7 +97,8 @@ extension CourseView {
                 stopCourseAudio()
             }
         }
-        print("Game voice checks passed: \(checked) real repeat/speaker actions and 18 score announcements select the expected original recording without changing answers or scores.")
+        try require(checked == 65,"Expected 36 replay and 29 presenter clicks")
+        print("Game voice checks passed: \(checked) cancelled and 65 completed repeat/speaker actions and 18 score announcements select the expected original recording without changing answers or scores.")
     }
 }
 
