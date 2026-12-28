@@ -287,10 +287,37 @@ extension CourseView {
         let stored = try LearnerStore.load(learnerStoreURL)
         try require(stored.first?.bestScores.count == topics.count && stored.first?.total == 0,"Nine persisted participation marks without points")
         print("Practice credit passed for nine topics, empty exits, zero, lamps and saved results.")
-        section = "Food"
-        show("TForm_Speak"); selectSpeakStrip(4); keyDown(with:escape)
-        try require(screen == "TForm_FoodMenu" && currentLearner?.bestScores["TForm_Speak-Food"] == 0,"Escape saves Speak participation")
-        try require(root.find("DIBI_SpeakTick")?.visible == true,"Speak tick true on "+screen)
+        for (index,topic) in topics.enumerated() {
+            section = topic
+            let key = "TForm_Speak-"+topic
+            for action in ["selection","listen","cue","record"] {
+                show("TForm_Speak")
+                selectSpeakStrip(4)
+                if action == "listen" { activate(root.find("DIBBS_Listen")!) }
+                if action == "cue" || action == "record" {
+                    activate(root.find("DIBBS_Record")!)
+                    guard let cue = speakPlayer, cue.url?.lastPathComponent == "click.wav" else {
+                        throw NSError(domain:"MissingRecordCue",code:index)
+                    }
+                    if action == "record" {
+                        cue.stop()
+                        audioPlayerDidFinishPlaying(cue,successfully:true)
+                        selectSpeakStrip(8)
+                    }
+                }
+                try require(currentLearner?.bestScores[key] == nil,"Speak credit before quit "+topic)
+                keyDown(with:escape)
+                let credited = action == "record"
+                try require(screen == "TForm_"+topic+"Menu" && currentLearner?.bestScores[key] == (credited ? 0 : nil),
+                            "Speak credit after "+action+" "+topic)
+                try require(root.find("DIBI_SpeakTick")?.visible == credited,"Speak tick "+topic)
+                show("TForm_Menu")
+                try require(root.find("DIBIS_Light"+String(index*5+2))?.visible == credited,"Speak light "+topic)
+            }
+        }
+        let afterSpeak = try LearnerStore.load(learnerStoreURL)
+        try require(afterSpeak.first?.bestScores.count == 18 && afterSpeak.first?.total == 0,"Saved Speak marks")
+        print("Speak progress passed for 36 exits across nine topics")
         show("TForm_Menu"); keyDown(with:escape)
         try require(screen == "TForm_Menu","Escape at root menu is inert")
         var deletion:Bool?

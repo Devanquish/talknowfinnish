@@ -287,6 +287,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var languageReturnScreen = "TForm_Menu"
     var audioExporting = false
     var audioExportProgress = 0.0
+    var speakEnteredRecord = false
     var speakRecordingPass = false
     var speakHasRecordingPass = false
     var audioExportCancellation: AudioExportCancellation?

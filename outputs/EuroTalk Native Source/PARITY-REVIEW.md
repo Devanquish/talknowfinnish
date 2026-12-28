@@ -607,3 +607,7 @@ Windows 0050de54 consumes +CB8 on that menu creation. The native request previou
 ### Speak recovery after missing or damaged learner audio
 
 --comparison-recovery-test removes the first learner WAV from a four-card fixture and supplies a truncated second file. The first card advanced and the second reported an error, restoring controls without overwriting the damaged file. After replacing both fixtures, a simulated playback failure restored controls again. A final muted pass paired all four cards and rewound. This tests Mac recovery using isolated files and injected completion events. Windows error dialogs and physical microphone input were not compared.
+
+### Speak progress requires RecordEntry
+
+Windows QuitClick at 004fa071 tests byte +0x3f8 before writing the type-1 progress mark. The only write in the Speak methods is 004fa6c4 at RecordEntry, after the click cue. The previous native test incorrectly expected credit on strip selection. It failed with the revised expectation before the fix. Track this flag per Speak visit, retain it across replacement strips and save only on exit. Existing stored marks are left intact. Detached installation passed 36 exit scenarios across all nine topics, checking selection, Listen, cancelled cue and RecordEntry followed by strip replacement. Diagnostics stop before microphone access unless the dedicated capture test is explicitly invoked. The 198 comparison pairs and error recovery checks also passed.

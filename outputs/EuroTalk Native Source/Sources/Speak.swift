@@ -5,6 +5,7 @@ import AVFoundation
 // four, eight or ten CD words, hear one, record yourself, then compare both.
 extension CourseView {
     func startSpeak() {
+        speakEnteredRecord = false
         speakRemaining = []; speakItems = []; speakIndex = 0; speakVoice = "m"; speakBusy = false
         speakRecorder = nil; speakPlayer = nil; speakGeneration += 1
         for name in ["DIBBS_Listen","DIBBS_Record","DIBBS_Play","DIBI_RedLight","DIBIS_Reels","DIBI_Mike"] {
@@ -32,10 +33,8 @@ extension CourseView {
         if event == "EtCM_MaleSpeakerClick" { speakVoice = "m"; return true }
         if event == "EtCM_FemaleSpeakerClick" { speakVoice = "f"; return true }
         if event == "DIBButton_QuitClick" {
-            // The original stop handler writes the type-1 matrix cell only
-            // when the Speak state has actually been entered, not when the
-            // form is merely opened.
-            if !speakItems.isEmpty { recordSpeakProgress() }
+            // QuitClick 004fa071 tests +0x3f8, set only by RecordEntry.
+            if speakEnteredRecord { recordSpeakProgress() }
             show("TForm_\(section)Menu"); return true
         }
         guard event == "ButtonClick" else { return false }
@@ -192,6 +191,14 @@ extension CourseView {
 
     func recordSpeakWord() {
         guard let source = speakSourceURL(), let output = speakRecordingURL() else { return }
+        // 004fa6c4 marks participation after ClickEntry and before capture.
+        // Selecting another strip within this visit preserves that mark.
+        speakEnteredRecord = true
+        if diagnosticLaunch && !CommandLine.arguments.contains("--microphone-capture-test") {
+            speakBusy = false
+            speakRecordingPass = false
+            return
+        }
         speakBusy = true; speakGeneration += 1
         let generation = speakGeneration
         AVCaptureDevice.requestAccess(for:.audio) { [weak self] granted in
