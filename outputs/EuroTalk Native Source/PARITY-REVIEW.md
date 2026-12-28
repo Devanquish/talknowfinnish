@@ -575,3 +575,7 @@ Windows win-Colours-Hard.png shows the woman on the right. 0051021c ends with 00
 ### Presenter and replay pointer routing
 
 --game-voice-test now draws each question before sending AppKit mouse events to control centres. It uses both skeleton PaintBox targets in Body Easy and the visible DIBButton_PlayClick speaker on all seven single-presenter routes. All 36 replay and 29 presenter clicks started the expected file at zero volume. Releasing outside first cancelled each of those 65 presses without replacing audio or changing the answer, voice or score. The 18 score announcement checks also passed. Direct handler calls alone did not establish these hit targets.
+
+### Interrupted prompt and immediate restart
+
+--game-exit-test now starts a real muted two-file course queue on each of 20 routes. It injects a completion before Escape and a late failure after a second player starts. Easy routes reopen the same game and Hard routes switch through the main menu to the next topic, including Countries to Quiz and Quiz to Words. Both runs preserved the prior score on unanswered exit, detached the old player, kept the new voice and queue intact and stopped playback on return. The injected delegate events simulate races. The test does not measure Windows transition timing.
