@@ -48,11 +48,22 @@ extension CourseView {
         closeOriginalHelp()
         try require(opened && screen == "TForm_Menu","Help 35 opens Menu directly")
         RunLoop.current.run(until:Date().addingTimeInterval(0.1))
-        try require(audio?.url?.lastPathComponent == "7help3.mp3" && !menuExplanationRequested,"Requested menu explanation plays once")
+        try require(audio?.url?.lastPathComponent == "7help3.mp3","Requested menu explanation plays once")
         try completeRecording()
         show("TForm_Menu")
         RunLoop.current.run(until:Date().addingTimeInterval(0.1))
         try require(audio == nil,"Help request consumed")
+        // Leave Menu before its scheduled explanation can start. The next
+        // unrelated visit must not inherit the one-shot NewUser help request.
+        show("TForm_NewUser")
+        activate(root.find("DIBBS_Help")!)
+        closeOriginalHelp()
+        try require(screen == "TForm_Menu","NewUser help returned to menu")
+        activate(root.find("DIBIS_Sect1")!)
+        try require(screen == "TForm_WordsMenu","Immediate jump to Words")
+        navigateBack()
+        RunLoop.current.run(until:Date().addingTimeInterval(0.2))
+        try require(screen == "TForm_Menu" && audio == nil,"Stale help replay after fast menu exit")
         for (form,key,file) in [("TForm_StartNew","IntroNarrationPlayed","7help1.mp3"),
                                 ("TForm_Menu","MenuIntroNarrationPlayedV2","7help3.mp3")] {
             coursePreferences.removeObject(forKey:key)

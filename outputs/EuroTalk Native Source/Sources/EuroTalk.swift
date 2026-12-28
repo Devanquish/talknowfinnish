@@ -209,7 +209,6 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var practicePlayer: AVAudioPlayer?
     var practiceCaptureGeneration = 0
     var helpPanel: NSPanel?
-    var menuExplanationRequested = false
     var afterHelpClosed: (() -> Void)?
     var gameFinaleFinished = false
     var easyVoice = "m"
@@ -393,7 +392,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         show("TForm_StartNew")
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
-    func show(_ name: String) {
+    func show(_ name: String, explainMenu: Bool = false) {
         recordsMotion = nil; endRecordsScroll()
         volumeGrabOffset = nil
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
@@ -507,7 +506,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             let generation = audioGeneration
             DispatchQueue.main.async { [weak self] in
                 guard let self, self.screen == name, self.audioGeneration == generation else { return }
-                self.playIntroNarrationIfNeeded()
+                self.playIntroNarrationIfNeeded(explainMenu:explainMenu)
             }
         }
     }
@@ -904,7 +903,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         audio?.stop(); audioGeneration += 1; audioQueue = [name]; audioCompletion = nil
         playNextAudio()
     }
-    func playIntroNarrationIfNeeded() {
+    func playIntroNarrationIfNeeded(explainMenu: Bool = false) {
         guard !diagnosticLaunch || CommandLine.arguments.contains("--narration-test") else { return }
         let recording:String, preference:String
         switch screen {
@@ -917,13 +916,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         // 00507f7c sets +CB8 after sheet 35. Menu FormCreate consumes it
         // independently of the automatic first-launch welcome.
-        let requested = screen == "TForm_Menu" && menuExplanationRequested
+        let requested = screen == "TForm_Menu" && explainMenu
         guard requested || !coursePreferences.bool(forKey:preference), audioCompletion == nil, audio?.isPlaying != true,
               let recordingURL = sourceInstructionAudio(recording),
               FileManager.default.fileExists(atPath:recordingURL.path) else { return }
         stopCourseAudio()
         let generation = audioGeneration
-        if requested { menuExplanationRequested = false }
         audioQueue = [recording]
         audioCompletion = { [weak self] in
             guard let self, self.audioGeneration == generation else { return }
@@ -1130,8 +1128,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             showHelp(page:35)
             if helpPanel != nil {
                 afterHelpClosed = { [weak self] in
-                    self?.menuExplanationRequested = true
-                    self?.show("TForm_Menu")
+                    self?.show("TForm_Menu",explainMenu:true)
                 }
             }
             return
