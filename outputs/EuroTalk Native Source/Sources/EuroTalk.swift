@@ -2043,6 +2043,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkRecordingIsolation()
                 NSApp.terminate(nil); return
             }
+            if args.contains("--comparison-recovery-test") {
+                try course.checkComparisonRecovery()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--comparison-strips-test") {
                 try course.checkComparisonStrips()
                 fflush(stdout); exit(0)

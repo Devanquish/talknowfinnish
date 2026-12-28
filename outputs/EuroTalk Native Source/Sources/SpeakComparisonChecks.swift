@@ -92,3 +92,80 @@ extension CourseView {
         try check(pairs == 198,"comparison count")
     }
 }
+
+extension CourseView {
+    func checkComparisonRecovery() throws {
+        func check(_ ok:Bool,_ message:String) throws {
+            if !ok { throw NSError(domain:"ComparisonRecovery",code:speakIndex,userInfo:[NSLocalizedDescriptionKey:message]) }
+        }
+        try check(diagnosticLaunch && playbackVolume == 0 && learnerStoreURL.deletingLastPathComponent() == diagnosticDirectory,"Isolated storage")
+        let owner = window
+        owner?.contentView = nil
+        defer {
+            stopSpeakSession()
+            pendingNotice = nil
+            owner?.contentView = self
+            try? FileManager.default.removeItem(at:diagnosticDirectory)
+        }
+        section = "Words"
+        show("TForm_Speak")
+        selectSpeakStrip(4)
+        let cards = speakItems
+        let valid = try Data(contentsOf:resources.appendingPathComponent("audio/bing.wav"))
+        let damaged = Data("RIFF".utf8)
+        var paths = [URL]()
+        for i in cards.indices {
+            speakIndex = i
+            guard let path = speakRecordingURL() else { throw NSError(domain:"MissingPath",code:i) }
+            try FileManager.default.createDirectory(at:path.deletingLastPathComponent(),withIntermediateDirectories:true)
+            paths.append(path)
+            if i != 0 { try (i == 1 ? damaged : valid).write(to:path) }
+        }
+        speakIndex = 0
+        speakHasRecordingPass = true
+        func start() throws {
+            updateSpeakAnimation()
+            try check(root.find("DIBBS_Play")?.visible == true,"Replay unavailable")
+            activate(root.find("DIBBS_Play")!)
+        }
+        func finish(_ index:Int,learner:Bool = false,success:Bool = true) throws {
+            let deadline = Date().addingTimeInterval(2)
+            while speakStripPosition != nil && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.005))
+            }
+            guard let player = speakPlayer, player.isPlaying, player.volume == 0 else {
+                throw NSError(domain:"ExpectedPlayer",code:index)
+            }
+            try check(speakIndex == index && player.url == (learner ? paths[index] : speakSourceURL()),"Unexpected recording")
+            player.stop()
+            audioPlayerDidFinishPlaying(player,successfully:success)
+        }
+        func verifyRecovery() throws {
+            updateSpeakAnimation()
+            try check(pendingNotice != nil && speakPlayer == nil && !speakBusy && !speakComparing &&
+                      root.find("DIBBS_Listen")?.visible == true && root.find("DIBBS_Record")?.visible == true &&
+                      root.find("DIBIS_Reels")?.visible == false && speakItems == cards,"Controls after failure")
+            pendingNotice = nil
+        }
+        try start()
+        try finish(0)
+        try finish(1)
+        try verifyRecovery()
+        try check(!FileManager.default.fileExists(atPath:paths[0].path),"Missing recording created")
+        let original = try Data(contentsOf:paths[1])
+        try check(original == damaged,"Corrupt fixture overwritten")
+        for path in paths.prefix(2) { try valid.write(to:path) }
+        try start()
+        try finish(0)
+        try finish(0,learner:true,success:false)
+        try verifyRecovery()
+        try start()
+        for index in cards.indices {
+            try finish(index)
+            try finish(index,learner:true)
+        }
+        RunLoop.current.run(until:Date().addingTimeInterval(0.4))
+        try check(speakIndex == 0 && !speakBusy && speakItems == cards && pendingNotice == nil,"Repaired comparison pass")
+        print("Speak recovery passed: missing, truncated and interrupted WAV, repaired four-card replay")
+    }
+}

@@ -603,3 +603,7 @@ Windows 0050de54 consumes +CB8 on that menu creation. The native request previou
 ### Playback after switching learners
 
 --recording-test now gives two temporary learners different WAV fixtures for the same card in all nine topics. After reopening each practice form and switching profiles 2 → 1 → 2, the Play controls started the expected file and matched its bytes across 54 muted playbacks in Practice and Speak. Leaving stopped both players. The comparison uses a simulated end of the course recording. Reopening after fixture creation is intentional because Numbers skips imports on same-number replay, while normal recorder completion updates Play directly.
+
+### Speak recovery after missing or damaged learner audio
+
+--comparison-recovery-test removes the first learner WAV from a four-card fixture and supplies a truncated second file. The first card advanced and the second reported an error, restoring controls without overwriting the damaged file. After replacing both fixtures, a simulated playback failure restored controls again. A final muted pass paired all four cards and rewound. This tests Mac recovery using isolated files and injected completion events. Windows error dialogs and physical microphone input were not compared.
