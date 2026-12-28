@@ -1909,6 +1909,18 @@ final class Delegate: NSObject, NSApplicationDelegate {
                                 throw NSError(domain:"GameLayout.\(topic).\(mode).\(node.name).blockedBy.\(hit?.name ?? "none")",code:3)
                             }
                         }
+                        if ProcessInfo.processInfo.environment["EUROTALK_COMPARE_SPEAKERS"] == "1" {
+                            let speakers = ["EtCM_MaleSpeaker","EtCM_FemaleSpeaker"].compactMap { course.root.find($0) }.filter { $0.visible }
+                            let base = folder.appendingPathComponent(topic+"-"+mode)
+                            let areas = answers.map { node,r in
+                                [node.name,String(Double(r.minX)),String(Double(r.minY)),String(Double(r.maxX)),String(Double(r.maxY))]
+                            }
+                            try JSONEncoder().encode(areas).write(to:base.appendingPathExtension("json"))
+                            for speaker in speakers { speaker.properties["Visible"] = false }
+                            defer { for speaker in speakers { speaker.properties["Visible"] = true } }
+                            try course.exportSnapshot(to:base.path+"-hidden.png")
+                            print(topic,mode,speakers.map { $0.name })
+                        }
                         if mode == "Easy" && ["Food","Countries"].contains(topic) {
                             let pictures = answers.map { $0.0 }.filter { $0.name.hasPrefix("DIBI_") }
                             let buttons = answers.map { $0.0 }.filter { $0.name.hasPrefix("DIBBS_") }.sorted { $0.number("Left") < $1.number("Left") }

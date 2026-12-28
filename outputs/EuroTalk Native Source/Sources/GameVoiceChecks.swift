@@ -39,6 +39,12 @@ extension CourseView {
                 for _ in 0..<2 {
                     try click("DIBButton_Play",expected:fixed ?? (easyVoice == "m" ? "f" : "m"))
                 }
+                if form == "TForm_ColoursHard" {
+                    try require(root.find("EtCM_FemaleSpeaker")?.visible == true &&
+                                root.find("EtCM_MaleSpeaker")?.visible == false,
+                                "Colours Hard requires the female presenter at question time")
+                    try click("EtCM_FemaleSpeaker",expected:"f")
+                }
                 if fixed == nil {
                     try click("EtCM_MaleSpeaker",expected:"m")
                     try click("EtCM_FemaleSpeaker",expected:"f")

@@ -567,3 +567,7 @@ Replaced double smoothing of DIBImage_Captions with nearest sampling at integer 
 ### Presenter overlap in Words and Phrases Easy
 
 --actor-overlay-test now captures each preview and prompt with the current presenter both shown and hidden. Tools/check_actor_text.py compared ten pairs. No visible text row changed. The union of alpha masks across 1,475 packaged frames also clears every active label rectangle for the respective presenter. The male shoulder can touch the fourth left row only after the cover hides it. These checks cover Easy previews and prompts, not all game states. Fixed the separate --topic-menu-test to render before hit testing even without a snapshot directory. Two consecutive runs passed without saving captures.
+
+### Colours Hard missing presenter
+
+Windows win-Colours-Hard.png shows the woman on the right. 0051021c ends with 004faeb0(0) and 004fae84(1). The inherited female speaker has DIBButton_PlayClick. Both the visibility assertion and paired screenshots failed before the fix. Start now explicitly enables the female speaker and hides the male. Kept the transparent matte instead of copying the studio rectangle. The rebuilt app passed 59 voice actions and 18 score announcements. Run --game-layout-test with EUROTALK_COMPARE_SPEAKERS=1 and pass the output folder to Tools/check_answer_visibility.py. All 18 paired first-question frames showed presenter changes outside the 122 sampled answer rectangles, with no change inside. Random scene selection affects the number of rectangles. Detached DMG checks passed.

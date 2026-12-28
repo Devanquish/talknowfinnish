@@ -6,6 +6,9 @@ extension CourseView {
     func startColoursHard() {
         section = "Colours"; gameQuestion = 0; gameScore = 0; gameBusy = true
         gameAsked = []; gameOrder = []
+        // 0051021c ends with male off, female on. Her click replays the prompt.
+        root.find("EtCM_MaleSpeaker")?.properties["Visible"] = false
+        root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = true
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Score", "DIBI_Big", "DIBI_Camera"] {
             root.find(name)?.properties["Visible"] = false
         }
