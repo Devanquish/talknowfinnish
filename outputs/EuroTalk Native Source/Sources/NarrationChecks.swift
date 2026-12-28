@@ -64,6 +64,39 @@ extension CourseView {
         navigateBack()
         RunLoop.current.run(until:Date().addingTimeInterval(0.2))
         try require(screen == "TForm_Menu" && audio == nil,"Stale help replay after fast menu exit")
+        // Interrupt welcome in Russian and menu help in English, then
+        // change languages through each form's own selector.
+        for (form,button,key,track,from,to) in [
+            ("TForm_StartNew","DIBBS_ChangeLang","IntroNarrationPlayed",1,7,2),
+            ("TForm_Menu","DIBBS_Language","MenuIntroNarrationPlayedV2",3,2,7)
+        ] {
+            coursePreferences.removeObject(forKey:key)
+            show(form)
+            playIntroNarrationIfNeeded()
+            guard let previous = audio, previous.isPlaying, previous.volume == 0,
+                  previous.url?.lastPathComponent == "\(from)help\(track).mp3",
+                  let change = root.find(button) else { throw NSError(domain:"IntroLanguage."+form,code:5) }
+            activate(change)
+            try require(screen == "TForm_Language" && !previous.isPlaying &&
+                        !coursePreferences.bool(forKey:key),"Language interrupts unfinished introduction")
+            guard let row = installedSourceIDs.firstIndex(of:to), let list = root.find("DIBI_List") else {
+                throw NSError(domain:"IntroLanguageList",code:6)
+            }
+            scrollLanguages(by:row-languageScrollRow)
+            lastClickPoint = NSPoint(x:450,y:407)
+            activate(list)
+            try require(selectedSourceLanguage == to && coursePreferences.integer(forKey:"SourceLanguageID") == to &&
+                        audio?.url == sourceGreetingURL(for:to),"Selected greeting and stored language")
+            navigateBack()
+            RunLoop.current.run(until:Date().addingTimeInterval(0.15))
+            try require(screen == form && audio?.isPlaying == true && audio?.volume == 0 &&
+                        audio?.url?.lastPathComponent == "\(to)help\(track).mp3","Localized intro on return to "+form)
+            audioPlayerDidFinishPlaying(previous,successfully:true)
+            try require(!coursePreferences.bool(forKey:key),"Old language completion cannot mark the new track")
+            try completeRecording()
+            try require(coursePreferences.bool(forKey:key),"Localized completion saved")
+        }
+        print("Language change during welcome and menu narration passed")
         for (form,key,file) in [("TForm_StartNew","IntroNarrationPlayed","7help1.mp3"),
                                 ("TForm_Menu","MenuIntroNarrationPlayedV2","7help3.mp3")] {
             coursePreferences.removeObject(forKey:key)

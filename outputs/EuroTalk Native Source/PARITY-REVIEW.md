@@ -587,3 +587,7 @@ Windows 0050de54 consumes +CB8 on that menu creation. The native request previou
 ### Narration persistence across process exits
 
 --narration-restart-test runs four child processes sharing only an isolated preferences domain. The first exited while the welcome was playing. The second finished the welcome naturally and exited during the menu explanation. The third skipped the welcome and finished the menu explanation. The fourth skipped both. All players had zero volume. Startup used the actual initial screen and the check explicitly opened the menu. This verifies native persistence without changing production narration behavior.
+
+### Language changes during narration
+
+--narration-test now interrupts Russian help1 from StartNew and English help3 from Menu via their own language controls. Selecting the new row saved the expected preference and resolved the greeting file. Returning started the localized track at zero output volume. A stale completion from the old player did not mark the replacement as heard. The check simulates completion of the replacement, then separately waits for natural Russian welcome and menu completion. Greeting playback itself is disabled in this diagnostic.
