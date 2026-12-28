@@ -11,12 +11,13 @@ extension CourseView {
             try require(Self.greetingSuffix(secondsSinceMidnight: seconds) == suffix, "Original greeting time boundary")
         }
         for id in installedSourceIDs {
-            for hour in [9,14,20] {
-                let date = Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 17, hour: hour))!
+            for (seconds,expected) in [(0,"gm"),(43199,"gm"),(43200,"ga"),(64799,"ga"),(64800,"ge"),(86399,"ge")] {
+                let hour = seconds / 3600
+                let date = Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 17, hour: hour, minute: seconds/60%60, second: seconds%60))!
                 guard let url = sourceGreetingURL(for: id, at: date) else {
                     throw NSError(domain: "LanguageGreetingCheck", code: 2)
                 }
-                try require(url.lastPathComponent.lowercased().hasPrefix("\(id)g"), "Selected-language recording")
+                try require(url.deletingPathExtension().lastPathComponent.lowercased() == "\(id)"+expected, "Wrong greeting for \(id) at second \(seconds)")
                 let player = try AVAudioPlayer(contentsOf: url)
                 try require(player.duration > 0, "Original greeting must decode")
             }
@@ -32,7 +33,25 @@ extension CourseView {
         let firstPlayer = audio
         selectLanguageRow()
         try require(audio === firstPlayer, "Repeated selection must not restart greeting")
+        // The chooser only prepares players in diagnostics. Start the selected
+        // player at zero volume so switching rows must stop an active greeting.
+        try require(playbackVolume == 0 && firstPlayer?.volume == 0 && firstPlayer?.play() == true,
+                    "Muted greeting must start")
+        for id in [2,102,7] {
+            let previous = audio
+            scrollLanguages(by:installedSourceIDs.firstIndex(of:id)! - languageScrollRow)
+            lastClickPoint = NSPoint(x:410,y:CGFloat(407+30*(installedSourceIDs.firstIndex(of:id)!-languageScrollRow)))
+            selectLanguageRow()
+            try require(previous?.isPlaying == false && previous?.delegate == nil &&
+                        selectedSourceLanguage == id && audio?.url == sourceGreetingURL(for:id) &&
+                        audio?.volume == 0 && audio?.play() == true,"Switching live greeting for \(id)")
+            let current = audio
+            selectLanguageRow()
+            try require(audio === current && current?.isPlaying == true,"Reselection interrupted greeting")
+        }
+        let finalGreeting = audio
         show("TForm_Menu")
+        try require(finalGreeting?.isPlaying == false,"Greeting left running after menu exit")
         try require(audio == nil, "Leaving the chooser stops its greeting")
         for id in installedSourceIDs {
             selectSourceLanguage(id)

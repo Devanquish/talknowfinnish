@@ -591,3 +591,7 @@ Windows 0050de54 consumes +CB8 on that menu creation. The native request previou
 ### Language changes during narration
 
 --narration-test now interrupts Russian help1 from StartNew and English help3 from Menu via their own language controls. Selecting the new row saved the expected preference and resolved the greeting file. Returning started the localized track at zero output volume. A stale completion from the old player did not mark the replacement as heard. The check simulates completion of the replacement, then separately waits for natural Russian welcome and menu completion. Greeting playback itself is disabled in this diagnostic.
+
+### Greeting time boundaries and interruption
+
+--language-greeting-test resolves the exact recording stem for all 110 installed IDs at local 00:00:00, 11:59:59, 12:00:00, 17:59:59, 18:00:00 and 23:59:59. Muted AVAudioPlayers were started explicitly in the diagnostic and switched through IDs 7, 2, 102 and 7. A new selection stopped the last player, reselection kept it running and leaving stopped the final greeting. Tools/check_intro_audio.py now includes all three greetings and praise. All 769 available tracks matched the disc bytes and decoded with ffmpeg. Only 153help2 was absent on both.
