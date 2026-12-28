@@ -599,3 +599,7 @@ Windows 0050de54 consumes +CB8 on that menu creation. The native request previou
 ### Speak comparisons and mid-pass strip changes
 
 --comparison-strips-test verified 198 source/fixture pairs across 4, 8 and 10 cards in all nine topics. Checks cover original file selection, correct per-card WAV paths, reel visibility and rewind. The 27 replacement cases activate the Windows strip buttons during source playback, fixture replay or slide animation. Stale callbacks did not advance replacement strips or expose the previous Play button. The test starts muted players, simulates their end notifications and waits for real strip movement. It uses click.wav in isolated storage and does not assess microphone input or recording quality.
+
+### Playback after switching learners
+
+--recording-test now gives two temporary learners different WAV fixtures for the same card in all nine topics. After reopening each practice form and switching profiles 2 → 1 → 2, the Play controls started the expected file and matched its bytes across 54 muted playbacks in Practice and Speak. Leaving stopped both players. The comparison uses a simulated end of the course recording. Reopening after fixture creation is intentional because Numbers skips imports on same-number replay, while normal recorder completion updates Play directly.

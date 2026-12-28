@@ -125,6 +125,61 @@ extension CourseView {
             loadLearnerProfiles()
         }
         guard saved.count == 18 else { throw NSError(domain:"RecordingCount",code:saved.count) }
+        // Both profiles now have a different recording for the same card.
+        // Confirm the players actually open the selected learner's bytes.
+        for index in [1,0,1] {
+            selectLearner(index)
+            let owner = learnerProfiles[index].id
+            let expected = index == 0 ? bytes : replacement
+            for topic in sections.dropLast() {
+                section = topic
+                show("TForm_\(topic)Practice")
+                func chooseFirst() {
+                    if topic == "Food" { selectFood(1,play:false) } else { selectPractice(0,play:false) }
+                }
+                chooseFirst()
+                guard let id = practiceSelectedID, let practice = practiceRecordingURL() else {
+                    throw NSError(domain:"PracticeCard."+topic,code:index)
+                }
+                let speak = diagnosticDirectory.appendingPathComponent("Recordings/\(owner)/\(topic)-\(id).wav")
+                for path in [practice,speak] where !saved.contains(path) {
+                    let transaction = try RecordingTransaction(destination:path)
+                    try expected.write(to:transaction.temporary)
+                    try transaction.commit()
+                    saved.insert(path)
+                }
+                // Reopen after fixture creation to load saved controls.
+                show("TForm_\(topic)Practice")
+                chooseFirst()
+                activate(root.find("DIBButton_Play")!)
+                guard let player = practicePlayer, player.isPlaying, player.volume == 0,
+                      let url = player.url, url.path == practice.path, try Data(contentsOf:url) == expected else {
+                    throw NSError(domain:"PracticePlayback."+topic,code:index)
+                }
+                show("TForm_Speak")
+                guard !player.isPlaying else { throw NSError(domain:"PracticeStop."+topic,code:index) }
+                speakItems = [id]; speakIndex = 0; speakHasRecordingPass = true
+                updateSpeakAnimation()
+                activate(root.find("DIBBS_Play")!)
+                guard let source = speakPlayer, source.isPlaying, source.volume == 0 else {
+                    throw NSError(domain:"SourcePlayback."+topic,code:index)
+                }
+                source.stop()
+                audioPlayerDidFinishPlaying(source,successfully:true)
+                guard let comparison = speakPlayer, comparison.isPlaying, comparison.volume == 0,
+                      let file = comparison.url, file.path == speak.path, try Data(contentsOf:file) == expected else {
+                    throw NSError(domain:"SpeakPlayback."+topic,code:index)
+                }
+                show("TForm_Menu")
+                guard !comparison.isPlaying else { throw NSError(domain:"SpeakStop."+topic,code:index) }
+            }
+            learnerProfiles.removeAll()
+            currentProfileID = nil
+            loadLearnerProfiles()
+            guard currentProfileID == owner else { throw NSError(domain:"PlaybackOwner",code:index) }
+        }
+        guard saved.count == 36 else { throw NSError(domain:"RecordingCount",code:saved.count) }
+        print("Verified 54 muted learner playbacks with distinct WAV fixtures and profile reloads.")
         print("Recording isolation and interrupted navigation passed across two learners, nine topics and both recording modes.")
     }
 }
