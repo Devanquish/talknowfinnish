@@ -84,3 +84,60 @@ extension CourseView {
         print("Narration checks passed: natural welcome and menu completion, help 35 replay, correct screen recordings, interruption, completion, duplicate callbacks, legacy preference and one-time menu explanation.")
     }
 }
+
+extension CourseView {
+    func checkNarrationRestart(reopening:Bool) throws {
+        func check(_ ok:Bool,_ message:String) throws {
+            if !ok { throw NSError(domain:"NarrationRestart",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
+        }
+        try check(diagnosticLaunch && playbackVolume == 0,"Muted diagnostic required")
+        if !reopening {
+            let id = UUID().uuidString
+            defer { coursePreferences.removePersistentDomain(forName:"EuroTalkDiagnostic."+id) }
+            for step in 0...3 {
+                let child = Process()
+                child.executableURL = Bundle.main.executableURL
+                child.arguments = ["--narration-reopen-test","--narration-test"]
+                var env = ProcessInfo.processInfo.environment
+                env["EUROTALK_REOPEN_ID"] = id
+                env["EUROTALK_NARRATION_STEP"] = String(step)
+                child.environment = env
+                try child.run()
+                child.waitUntilExit()
+                try check(child.terminationStatus == 0,"Narration step \(step) failed")
+            }
+            print("Narration restart passed across four isolated launches")
+            return
+        }
+        let env = ProcessInfo.processInfo.environment
+        guard let step = Int(env["EUROTALK_NARRATION_STEP"] ?? ""), (0...3).contains(step),
+              env["EUROTALK_REOPEN_ID"] == diagnosticID.uuidString else {
+            throw NSError(domain:"NarrationRestart",code:2)
+        }
+        func checkTrack(_ file:String,_ key:String,completed:Bool,interrupt:Bool) throws {
+            try check(coursePreferences.bool(forKey:key) == completed,"Wrong persisted flag for "+file)
+            RunLoop.current.run(until:Date().addingTimeInterval(0.25))
+            if completed {
+                try check(audio == nil && audioCompletion == nil,"Unexpected replay "+file)
+                return
+            }
+            guard let player = audio, player.isPlaying, player.volume == 0,
+                  player.url?.lastPathComponent == file else { throw NSError(domain:file,code:step) }
+            if interrupt {
+                print("Exiting during "+file)
+                return
+            }
+            let deadline = Date().addingTimeInterval(player.duration+3)
+            while !coursePreferences.bool(forKey:key) && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.05))
+            }
+            try check(coursePreferences.bool(forKey:key) && !player.isPlaying,"Incomplete "+file)
+            print("Finished "+file)
+        }
+        try check(screen == "TForm_StartNew","Unexpected startup screen")
+        try checkTrack("7help1.mp3","IntroNarrationPlayed",completed:step>=2,interrupt:step==0)
+        if step == 0 { return }
+        show("TForm_Menu")
+        try checkTrack("7help3.mp3","MenuIntroNarrationPlayedV2",completed:step==3,interrupt:step==1)
+    }
+}

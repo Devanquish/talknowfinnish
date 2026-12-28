@@ -583,3 +583,7 @@ Windows win-Colours-Hard.png shows the woman on the right. 0051021c ends with 00
 ### One-shot explanation after NewUser help
 
 Windows 0050de54 consumes +CB8 on that menu creation. The native request previously survived if a learner entered Words before the queued callback ran. --narration-test reproduced the unexpected help3 replay on return. Passing the request to that specific show call prevents leakage. The release passed the immediate exit case and natural muted help1 and help3 completion. Tools/check_intro_audio.py requires ffmpeg. It verified all 329 available help1/2/3 recordings across 110 source IDs byte-for-byte against the disc and decoded them to a null sink. ID 153 lacks help2 on both. Detached installation checks passed.
+
+### Narration persistence across process exits
+
+--narration-restart-test runs four child processes sharing only an isolated preferences domain. The first exited while the welcome was playing. The second finished the welcome naturally and exited during the menu explanation. The third skipped the welcome and finished the menu explanation. The fourth skipped both. All players had zero volume. Startup used the actual initial screen and the check explicitly opened the menu. This verifies native persistence without changing production narration behavior.

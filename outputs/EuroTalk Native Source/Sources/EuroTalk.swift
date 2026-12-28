@@ -18,7 +18,7 @@ enum OriginalButtonStrip {
 // Diagnostic launches must never overwrite the learner's actor/profile choices.
 let diagnosticLaunch = CommandLine.arguments.contains { $0 == "--snapshot" || $0.hasSuffix("-test") }
 // Only the restart check shares an isolated store with a second process.
-let diagnosticID = (CommandLine.arguments.contains("--profile-updated-test") || CommandLine.arguments.contains("--profile-reopen-test") || CommandLine.arguments.contains("--settings-reopen-test")
+let diagnosticID = (CommandLine.arguments.contains("--narration-reopen-test") || CommandLine.arguments.contains("--profile-updated-test") || CommandLine.arguments.contains("--profile-reopen-test") || CommandLine.arguments.contains("--settings-reopen-test")
     ? ProcessInfo.processInfo.environment["EUROTALK_REOPEN_ID"].flatMap(UUID.init(uuidString:))
     : nil) ?? UUID()
 let diagnosticDirectory = FileManager.default.temporaryDirectory.appendingPathComponent("EuroTalkDiagnostic-" + diagnosticID.uuidString, isDirectory:true)
@@ -1860,6 +1860,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             if let i = args.firstIndex(of:"--quiz-round-test"), args.count > i+1 {
                 try course.runQuizRoundChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return
+            }
+            if args.contains("--narration-restart-test") || args.contains("--narration-reopen-test") {
+                try course.checkNarrationRestart(reopening:args.contains("--narration-reopen-test"))
+                fflush(stdout); exit(0)
             }
             if args.contains("--narration-test") {
                 try course.runNarrationChecks()
