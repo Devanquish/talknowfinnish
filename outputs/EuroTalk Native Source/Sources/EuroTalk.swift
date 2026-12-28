@@ -2043,6 +2043,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkRecordingIsolation()
                 NSApp.terminate(nil); return
             }
+            if args.contains("--comparison-strips-test") {
+                try course.checkComparisonStrips()
+                fflush(stdout); exit(0)
+            }
             if let i = args.firstIndex(of:"--speak-test"), args.count > i+1 {
                 try course.runSpeakChecks(to:URL(fileURLWithPath:args[i+1]))
                 NSApp.terminate(nil); return

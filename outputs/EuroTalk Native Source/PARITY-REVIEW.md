@@ -595,3 +595,7 @@ Windows 0050de54 consumes +CB8 on that menu creation. The native request previou
 ### Greeting time boundaries and interruption
 
 --language-greeting-test resolves the exact recording stem for all 110 installed IDs at local 00:00:00, 11:59:59, 12:00:00, 17:59:59, 18:00:00 and 23:59:59. Muted AVAudioPlayers were started explicitly in the diagnostic and switched through IDs 7, 2, 102 and 7. A new selection stopped the last player, reselection kept it running and leaving stopped the final greeting. Tools/check_intro_audio.py now includes all three greetings and praise. All 769 available tracks matched the disc bytes and decoded with ffmpeg. Only 153help2 was absent on both.
+
+### Speak comparisons and mid-pass strip changes
+
+--comparison-strips-test verified 198 source/fixture pairs across 4, 8 and 10 cards in all nine topics. Checks cover original file selection, correct per-card WAV paths, reel visibility and rewind. The 27 replacement cases activate the Windows strip buttons during source playback, fixture replay or slide animation. Stale callbacks did not advance replacement strips or expose the previous Play button. The test starts muted players, simulates their end notifications and waits for real strip movement. It uses click.wav in isolated storage and does not assess microphone input or recording quality.

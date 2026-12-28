@@ -1,0 +1,94 @@
+import AppKit
+import AVFoundation
+
+extension CourseView {
+    func checkComparisonStrips() throws {
+        func check(_ ok:Bool,_ message:String) throws {
+            if !ok { throw NSError(domain:"SpeakComparison",code:speakIndex,userInfo:[NSLocalizedDescriptionKey:section+" "+message]) }
+        }
+        try check(diagnosticLaunch && playbackVolume == 0 && learnerStoreURL.deletingLastPathComponent() == diagnosticDirectory,"isolated storage")
+        defer { stopSpeakSession(); try? FileManager.default.removeItem(at:diagnosticDirectory) }
+        let prefixes = ["Words":"fw","Phrases":"use","Food":"fd","Colours":"co","Body":"fg","Numbers":"sc","Time":"t","Shopping":"sh","Countries":"cy"]
+        var pairs = 0
+        for topic in sections.dropLast() {
+            section = topic
+            show("TForm_Speak")
+            for count in [4,8,10] {
+                selectSpeakStrip(count)
+                let cards = speakItems
+                try check(cards.count == count,"strip length")
+                for i in cards.indices {
+                    speakIndex = i
+                    guard let path = speakRecordingURL() else { throw NSError(domain:"No recording path",code:i) }
+                    try FileManager.default.createDirectory(at:path.deletingLastPathComponent(),withIntermediateDirectories:true)
+                    // Real WAV fixture, never open the microphone.
+                    try Data(contentsOf:resources.appendingPathComponent("audio/click.wav")).write(to:path)
+                }
+                speakIndex = 0
+                speakVoice = count == 8 ? "f" : "m"
+                speakHasRecordingPass = true
+                updateSpeakAnimation()
+                activate(root.find("DIBBS_Play")!)
+                for index in cards.indices {
+                    let deadline = Date().addingTimeInterval(2)
+                    while speakStripPosition != nil && Date() < deadline {
+                        RunLoop.current.run(until:Date().addingTimeInterval(0.005))
+                    }
+                    updateSpeakAnimation()
+                    let expected = speakVoice + prefixes[topic]! + String(cards[index]) + ".aif"
+                    try check(speakBusy && speakComparing && speakIndex == index && speakItems == cards &&
+                              root.find("DIBIS_Reels")?.visible == true && root.find("DIBBS_Play")?.visible == false,"comparison controls")
+                    guard let source = speakPlayer, source.isPlaying, source.volume == 0,
+                          source.url?.lastPathComponent == expected else { throw NSError(domain:"Missing "+expected,code:index) }
+                    source.stop()
+                    audioPlayerDidFinishPlaying(source,successfully:true)
+                    guard let learner = speakPlayer, learner.isPlaying, learner.volume == 0,
+                          learner.url?.lastPathComponent == topic+"-"+String(cards[index])+".wav" else {
+                        throw NSError(domain:"Wrong learner file "+topic,code:index)
+                    }
+                    audioPlayerDidFinishPlaying(source,successfully:true)
+                    try check(speakPlayer === learner && speakIndex == index,"late source callback")
+                    learner.stop()
+                    audioPlayerDidFinishPlaying(learner,successfully:true)
+                    pairs += 1
+                }
+                let deadline = Date().addingTimeInterval(2)
+                while speakBusy && Date() < deadline { RunLoop.current.run(until:Date().addingTimeInterval(0.01)) }
+                updateSpeakAnimation()
+                try check(speakIndex == 0 && speakItems == cards && speakPlayer == nil && !speakBusy &&
+                          root.find("DIBBS_Play")?.visible == true && root.find("DIBIS_Reels")?.visible == false,"rewind")
+
+                // Switch during the original, the learner WAV, or the slide.
+                activate(root.find("DIBBS_Play")!)
+                guard let first = speakPlayer else { throw NSError(domain:"RestartComparison",code:count) }
+                if count != 4 {
+                    first.stop()
+                    audioPlayerDidFinishPlaying(first,successfully:true)
+                }
+                guard let pending = speakPlayer, let completion = speakCompletion else {
+                    throw NSError(domain:"PendingComparison",code:count)
+                }
+                if count == 10 {
+                    pending.stop()
+                    audioPlayerDidFinishPlaying(pending,successfully:true)
+                    try check(speakStripPosition != nil,"movement started")
+                }
+                let replacement = count == 4 ? 8 : (count == 8 ? 10 : 4)
+                activate(root.find("DIBBS_"+String(replacement))!)
+                let newCards = speakItems
+                try check(newCards.count == replacement && !pending.isPlaying &&
+                          speakPlayer == nil && !speakHasRecordingPass,"strip change stopped comparison")
+                completion(true)
+                audioPlayerDidFinishPlaying(pending,successfully:true)
+                let readyBy = Date().addingTimeInterval(2)
+                while speakBusy && Date() < readyBy { RunLoop.current.run(until:Date().addingTimeInterval(0.01)) }
+                updateSpeakAnimation()
+                try check(speakItems == newCards && speakIndex == 0 && !speakBusy && speakPlayer == nil &&
+                          speakStripPosition == nil && root.find("DIBBS_Play")?.visible == false &&
+                          root.find("DIBBS_Listen")?.visible == true,"late completion changed replacement strip")
+            }
+            print(topic,pairs); fflush(stdout)
+        }
+        try check(pairs == 198,"comparison count")
+    }
+}
