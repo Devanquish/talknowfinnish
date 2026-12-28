@@ -1981,6 +1981,12 @@ final class Delegate: NSObject, NSApplicationDelegate {
                         else { throw NSError(domain:"WordsLayout."+topic,code:captured+1) }
                         let phase = question ? "question" : (captured == 3 ? "preview" : "preview-\(captured+1)")
                         try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-"+phase+".png").path)
+                        if args[i] == "--actor-overlay-test" {
+                            let speaker = course.root.find(question ? "EtCM_MaleSpeaker" : "EtCM_FemaleSpeaker")!
+                            speaker.properties["Visible"] = false
+                            defer { speaker.properties["Visible"] = true }
+                            try course.exportSnapshot(to:folder.appendingPathComponent(topic+"-"+phase+"-hidden.png").path)
+                        }
                         if topic == "Words" && captured >= 3 && args[i] == "--actor-overlay-test" {
                             try course.exportSnapshot(to:folder.appendingPathComponent(voice+"-words-easy.png").path)
                         }

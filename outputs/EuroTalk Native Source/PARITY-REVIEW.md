@@ -563,3 +563,7 @@ Tools/compare_menu_captions.py verifies the installed form references against th
 ### Preserve submenu bitmap lettering at integral scales
 
 Replaced double smoothing of DIBImage_Captions with nearest sampling at integer device scales. Fractional scales retain the existing interpolation. The release ran --topic-menu-test and compared all 104,148 non-white disc pixels at 2× against the Windows and Mac captures using the distinct Colours and Countries origins. All 45 Windows captions matched the disc exactly. The Mac matched 40 exactly and the five Words captions differed by at most one RGB level. This supersedes the earlier thresholded edge comparison. The DMG passed detached installation checks.
+
+### Presenter overlap in Words and Phrases Easy
+
+--actor-overlay-test now captures each preview and prompt with the current presenter both shown and hidden. Tools/check_actor_text.py compared ten pairs. No visible text row changed. The union of alpha masks across 1,475 packaged frames also clears every active label rectangle for the respective presenter. The male shoulder can touch the fourth left row only after the cover hides it. These checks cover Easy previews and prompts, not all game states. Fixed the separate --topic-menu-test to render before hit testing even without a snapshot directory. Two consecutive runs passed without saving captures.

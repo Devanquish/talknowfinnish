@@ -16,7 +16,10 @@ extension CourseView {
                 if action == "Practice", let dir = ProcessInfo.processInfo.environment["EUROTALK_MENU_CAPTURES"] {
                     try exportSnapshot(to:URL(fileURLWithPath:dir).appendingPathComponent(topic+"Menu.png").path)
                 }
-                display()
+                let canvas = NSImage(size:bounds.size)
+                canvas.lockFocusFlipped(true)
+                displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+                canvas.unlockFocus()
                 let location = convert(NSPoint(x:origin.x+CGFloat(x)*canvasScale,y:origin.y+CGFloat(y)*canvasScale),to:nil)
                 func event(_ type:NSEvent.EventType) throws -> NSEvent {
                     guard let e = NSEvent.mouseEvent(with:type,location:location,modifierFlags:[],timestamp:0,
