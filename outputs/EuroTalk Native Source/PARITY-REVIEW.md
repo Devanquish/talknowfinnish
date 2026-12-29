@@ -661,3 +661,7 @@ Run Tools/check_hard_art.py and Tools/check_easy_labels.py on EUROTALK_LESSON_CA
 ### Countries flag and map readback
 
 Tools/check_countries.py reads the 24 pin positions at file offset 0x14e838 in this disc's TalkNow.exe. All matched country-pins.json. Two independent lesson capture sets yielded 160 flags from 40 Mac questions and 20 Easy map prompts, with a matching choice for each map. Both Windows starts were checked too. In each Hard round the nine successive changes in the map matched 15×29 pins at distinct coordinates for a flag from the preceding question. The tenth placement has no subsequent question screenshot. The separate --lesson-retry-test checked all ten visible pin controls against the successful answers at result time, including the last. The 18 games passed 126 incorrect and 180 correct clicks and retained 738 points after reload.
+
+### Time face readback
+
+Tools/check_clock_faces.py reads the 36 indices from Windows file offset 1370024 and locates hands using the disc's 106×111 masks. Eight Windows first-question faces and 240 native faces from three runs aligned at zero offset. All four displayed choices were distinct and Easy used only whole hours. In the --time-rounds-test run the 80 visual IDs matched the four choice IDs in order, and each of the 20 prompt IDs occurred exactly once. The test checks the actual muted audio URL and writes the IDs alongside each screenshot. Verified 55 reward positions and delayed reveal. The two older runs contain no prompt metadata.

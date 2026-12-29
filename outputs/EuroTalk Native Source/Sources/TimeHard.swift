@@ -119,6 +119,8 @@ extension CourseView {
                 gameTesting = false
                 if hard { sayTimeHardQuestion() } else { sayTimeEasyQuestion() }
                 try check(audio?.url?.lastPathComponent == "\(easyVoice)t\(gameAnswer).aif","Time prompt recording")
+                let sample = gameChoices + [gameAnswer]
+                try JSONEncoder().encode(sample).write(to:folder.appendingPathComponent(mode+"-\(round).json"))
                 stopCourseAudio(); gameTesting = true
                 let slot = gameChoices.firstIndex(of:gameAnswer)!
                 activate(root.find("DIBIS_Hands\(slot+1)")!)
