@@ -1866,6 +1866,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.runQuizMenuChecks()
                 NSApp.terminate(nil); return
             }
+            if args.contains("--quiz-reentry-test") {
+                try course.checkQuizReentry()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--quiz-learning-test") {
                 try course.runQuizLearningChecks()
                 NSApp.terminate(nil); return

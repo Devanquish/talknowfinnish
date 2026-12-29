@@ -131,3 +131,78 @@ extension CourseView {
         print("All 45 lamps passed simulated print completion, cancellation and quiz isolation checks.")
     }
 }
+
+extension CourseView {
+    // Exercise repeated visits with opposing stored histories. Enumerate the
+    // complete ticket intervals independently of the random draw order.
+    func checkQuizReentry() throws {
+        guard diagnosticLaunch, playbackVolume == 0 else { throw NSError(domain:"Muted test",code:1) }
+        let oldLanguage = selectedSourceLanguage
+        let oldProfiles = learnerProfiles, oldID = currentProfileID
+        defer {
+            gameGeneration += 1; gameTesting = false; stopCourseAudio()
+            selectedSourceLanguage = oldLanguage
+            learnerProfiles = oldProfiles; currentProfileID = oldID
+        }
+        let topics = ["","Words","Food","Colours","Body","Numbers","Time","Shopping","Countries"]
+        let counts = [0,44,41,12,18,20,36,49,24]
+        let url = diagnosticDirectory.appendingPathComponent("two-quiz-profiles.json")
+        let profiles = [1,800].map { weight -> LearnerProfile in
+            var history = [String:[String:Int]]()
+            for c in 1...8 { history[topics[c]] = ["1":weight,"2":c*17] }
+            return LearnerProfile(id:"learner-\(weight)",name:"Test \(weight)",createdAt:Date(),
+                                  lastUsed:Date(),sessions:1,bestScores:[:],adaptiveWeights:history)
+        }
+        try LearnerStore.save(profiles,to:url)
+        gameTesting = true
+        var visits = 0
+        for language in [7,32,33,92] {
+            selectedSourceLanguage = language
+            for category in 0...8 {
+                var expected = Set<QuizCard>()
+                for c in 1...8 where category == 0 || category == c {
+                    for id in 1...counts[c] {
+                        if c == 1 && ([4,5,6,7,11].contains(id) || (language == 92 && [16,17].contains(id))) { continue }
+                        if category == 0 && language == 32 && c == 3 && [2,3,12].contains(id) { continue }
+                        if category == 0 && language == 33 && c == 4 && [3,6].contains(id) { continue }
+                        expected.insert(QuizCard(category:c,id:id))
+                    }
+                }
+                for hard in [false,true] {
+                    for weight in [800,1,800] {
+                        learnerProfiles = try LearnerStore.load(url)
+                        currentProfileID = "learner-\(weight)"
+                        quizCategory = category
+                        show(hard ? "TForm_QuizHard" : "TForm_QuizEasy")
+                        gameGeneration += 1
+                        let context = "Quiz \(language)/\(category)/\(hard)/\(weight)"
+                        guard Set(quizPool) == expected, quizPool.count == expected.count else {
+                            throw NSError(domain:context+" catalog",code:quizPool.count)
+                        }
+                        let weights = quizPool.map { quizWeight($0) }
+                        var start = 0
+                        for (index,card) in quizPool.enumerated() {
+                            let width = card.id == 1 ? weight : (card.id == 2 ? card.category*17 : 100)
+                            guard weights[index] == width,
+                                  Self.quizWeightedIndex(weights,ticket:start) == index,
+                                  Self.quizWeightedIndex(weights,ticket:start+width-1) == index else {
+                                throw NSError(domain:context+" weights",code:card.id)
+                            }
+                            start += width
+                        }
+                        quizSpreadSize = hard ? 11 : 10
+                        quizTimedMode = hard
+                        startQuizRound(); gameGeneration += 1
+                        guard Set(quizCards).count == quizSpreadSize,
+                              quizPool.count + quizCards.count == expected.count,
+                              Set(quizPool+quizCards) == expected else {
+                            throw NSError(domain:context+" deal",code:quizCards.count)
+                        }
+                        visits += 1
+                    }
+                }
+            }
+        }
+        print("Quiz reentry passed",visits,"visits")
+    }
+}

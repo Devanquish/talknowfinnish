@@ -681,3 +681,7 @@ Tools/check_colour_rounds.py compares EUROTALK_LESSON_CAPTURES with the two Wind
 ### Shuffled Food, Shopping and Body prompts
 
 Run --scene-rounds-test with a capture directory and then Tools/check_scene_choices.py on it. The expanded run checked 30 Easy questions, 120 shuffled hit centres, Food button tags, 30 muted recording paths and the resulting scores. All 120 rendered choices matched the nearest disc template after colour conversion, with one matching target per question. Shopping 00521354 and 0052146c take 0x52 characters of two-digit IDs for both pools, so only 41 of 49 pictures belong to Easy. Hard passed 30 scenes, 163 mappings against game.ini, 815 hit probes and 133 wrong-answer retries. The diagnostic accelerates transitions.
+
+### Quiz reentry across learners and source filters
+
+Tools/check_quiz_catalog.py verified the two Windows tables, exclusion lists and 244 image/audio pairs. The muted --quiz-reentry-test loaded two synthetic profiles from disk in A/B/A order across source IDs 7, 32, 33 and 92, all eight categories and mixed, both levels. All 216 visits matched the expected filtered sets. Checked both ticket boundaries for every candidate with stored weights 800 or 1 for the first item, category-specific second items and default remaining items. Each direct final-size draw partitioned the catalog without duplicate cards. --quiz-learning-test also passed the eight actual mistake → mixed correction → Hard reload routes. These are native draws against recovered rules, not identical random sequences or Windows timing measurements.
