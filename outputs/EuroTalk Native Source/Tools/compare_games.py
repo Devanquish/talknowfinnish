@@ -64,6 +64,16 @@ with (folder/"alignment.csv").open("w",newline="") as out:
 
 # EUROTALK_ROUND_CAPTURES points to the same folder during --full-score-test.
 if any(folder.glob("complete-*.png")):
+    def score_mask(frame):
+        red, green, _ = frame.crop((915,40,975,92)).split()
+        return ImageChops.subtract(red, green).point(lambda v: 255 if v > 120 else 0)
+
+    def similarity(x, y):
+        union = ImageChops.lighter(x,y).histogram()[255]
+        return ImageChops.darker(x,y).histogram()[255] / max(1,union)
+
+    score_templates = {}
+    observed = {}
     with (folder/"rounds.csv").open("w",newline="") as out:
         report = csv.writer(out)
         report.writerow(["question","score","control","mac_dx","mac_dy","initial","best"])
@@ -75,6 +85,12 @@ if any(folder.glob("complete-*.png")):
                 a = original.crop((704,378,2752,1914)).convert("RGB").resize((1024,768))
             with Image.open(folder / name) as native:
                 b = native.convert("RGB").resize(a.size)
+            score_templates[5*(question-1)] = score_mask(a)
+            observed[question] = score_mask(b)
+            for label, frame in (("Windows",a),("Mac",b)):
+                active = [i for i in range(10) if frame.getpixel((57+i*32,57))[0] < 195]
+                if active != list(range(question)):
+                    raise ValueError(f"{label} {name} progress lights {active}")
             for control in ("progress","score"):
                 report.writerow([question,5*(question-1),control,*alignment(a,b,regions[control])])
             if question % 2 == 0:
@@ -90,6 +106,17 @@ if any(folder.glob("complete-*.png")):
                     return bounds[1]+40, bounds[3]+39
                 if five_extent(a) != five_extent(b):
                     raise ValueError(f"{name} Windows {five_extent(a)} vs Mac {five_extent(b)}")
+
+    with (folder/"score-readback.csv").open("w",newline="") as out:
+        report = csv.writer(out)
+        report.writerow(["question","expected","closest_score","overlap","second_best"])
+        for question, mask in observed.items():
+            ranked = sorted(((similarity(mask,ref),value) for value,ref in score_templates.items()), reverse=True)
+            overlap, score = ranked[0]
+            expected = 5*(question-1)
+            report.writerow([question,expected,score,round(overlap,4),round(ranked[1][0],4)])
+            if score != expected or overlap < 0.75 or overlap == ranked[1][0]:
+                raise ValueError(f"Question {question} expected {expected}, matches {ranked[:2]}")
 
 # EUROTALK_MENU_CAPTURES points to this folder during --topic-menu-test.
 if any(folder.glob("*Menu.png")):

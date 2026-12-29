@@ -641,3 +641,7 @@ The 18 first-question pairs retained zero translation for 90 common control crop
 Restored hidden controls. Both counts dropped to zero, with mean absolute differences of 0.000 and 0.077. All 54 side/base crops had zero pixels over threshold in the second run. --game-voice-test verifies the absence of the hidden controls in hit testing and clicks both skeleton PaintBoxes. All 65 cancelled and 65 completed voice actions and 18 score announcements passed.
 
 Mounted the published DMG read-only, compared its executable with the local release, verified the signature and recaptured all 18 layouts directly from the image. All 90 control translations were zero. The new Body Easy margin regression check rejected the pre-fix capture (297 pixels on the left) and passed the DMG capture (zero on both sides). The 24-pixel threshold allows isolated rendering noise.
+
+### Words Hard score readback
+
+Repeated --full-score-test on the release with ten captures. Verified 1,080 answers, 36 results and 1,800 points after reload plus the award. Tools/compare_games.py checks all ten indicator positions per question in both versions and matches the red score mask against all ten Windows examples. All scores from 0 to 45 matched, with intersection over union 0.7991–0.8752. All 90 incorrect pairings scored at most 0.6525. Threshold 0.75 separates these captures. All 20 translations minimized at zero. Some horizontal digit extents differ by one pixel. This covers the pre-answer Words Hard scores only.
