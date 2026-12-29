@@ -208,3 +208,53 @@ extension CourseView {
         }
     }
 }
+
+extension CourseView {
+    func checkSpeechClock() throws {
+        guard diagnosticLaunch && playbackVolume == 0 else { throw NSError(domain:"SpeechClock",code:1) }
+        // Speak rows in Male.txt, PCMale.txt, Female.txt and PCFemale.txt.
+        // The text uses ticks of 1/30 s and the decoded movies use 25 fps.
+        for (voice,number,first,last) in [("m",1,0,152),("m",2,82,117),("f",1,0,154),("f",2,102,171)] {
+            chooseActor(voice:voice,number:number)
+            guard let actor = actors[voice], actor === actors[voice+String(number)] else {
+                throw NSError(domain:"SpeechClock selection",code:2)
+            }
+            for file in voice == "m" ? ["mfd13.aif","mt17.aif"] : ["ffw11.aif","ft27.aif"] {
+                stopCourseAudio()
+                audioQueue = [file]
+                playNextAudio()
+                let label = voice+String(number)+" "+file
+                guard let player = audio, player.volume == 0, player.url?.lastPathComponent == file,
+                      actor.mode == "Speak" else { throw NSError(domain:label,code:3) }
+                let end = Double(last)/30
+                let start = max(Double(first)/30,end-player.duration)
+                let deadline = Date().addingTimeInterval(player.duration+2)
+                var samples = 0, earliest = player.duration, latest = 0.0
+                while actor.mode == "Speak" && Date() < deadline {
+                    if player.isPlaying {
+                        let time = player.currentTime
+                        let index = actor.currentFrameIndex
+                        let after = player.currentTime
+                        if player.isPlaying && after >= time {
+                            let low = Int(min(end,start+time)*25)
+                            let high = Int(min(end,start+after)*25)
+                            guard (low...high).contains(index) else {
+                                throw NSError(domain:label+" expected \(low)...\(high)",code:index)
+                            }
+                            earliest = min(earliest,time)
+                            latest = max(latest,after)
+                            samples += 1
+                        }
+                    }
+                    RunLoop.current.run(until:Date().addingTimeInterval(0.008))
+                }
+                guard samples > 5, earliest < 0.08, latest > player.duration-0.08,
+                      actor.mode == "Idle", speakingVoice == nil else {
+                    throw NSError(domain:label+" coverage \(earliest)...\(latest) / \(player.duration)",code:samples)
+                }
+                print(label,player.duration,samples,"samples, returned to Idle")
+                fflush(stdout)
+            }
+        }
+    }
+}

@@ -1753,6 +1753,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkSettingsRestart(reopening:args.contains("--settings-reopen-test"))
                 fflush(stdout); NSApp.terminate(nil); return
             }
+            if args.contains("--speech-clock-test") {
+                try course.checkSpeechClock()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--actor-route-test") {
                 try course.checkActorRoutes()
                 fflush(stdout); exit(0)

@@ -707,3 +707,7 @@ Tools/quick_check.py --journey-test passed in a diagnostic build using release r
 ### Packaged cold restart with Start screen Quit
 
 Release 1.0, DMG SHA-256 a31e020110e2c4e162e5f9d3a027d81830075bf4a59e60cb36b15b1d5b15b90a. Tools/package_dmg.sh now runs --journey-test after detaching the image and verifying the installed signature. Both sessions activated StartNew DIBBS_Quit and emitted NSApplication.willTerminateNotification before clean process exit, without explicit preferences synchronization. The second session restored all 27 marks, 738 points and exact learning history. This verifies the diagnostic journey above with direct setup of topic and Start screens. It does not cover every navigation click, normal-speed playback or Windows equivalence.
+
+### Live speech clock against Windows cue ticks
+
+--speech-clock-test sampled 1,317 positions in eight muted playbacks (mfd13, mt17, ffw11, ft27 on both presenter sets). Expected 25 fps frame indices came from the four Speak rows in Male.txt, PCMale.txt, Female.txt and PCFemale.txt and audio timestamps bracketing the index read. All matched, including long recordings spanning the shorter human speech segments. First and last samples were within 80 ms of the clip boundaries and each actor returned to Idle. This measures native frame selection, not display latency, phonemes or a running Windows player.
