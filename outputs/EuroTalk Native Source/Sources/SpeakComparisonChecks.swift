@@ -48,7 +48,18 @@ extension CourseView {
                     }
                     audioPlayerDidFinishPlaying(source,successfully:true)
                     try check(speakPlayer === learner && speakIndex == index,"late source callback")
-                    learner.stop()
+                    if index == 0 {
+                        for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                            guard let event = NSEvent.mouseEvent(with:type,location:.zero,modifierFlags:[],
+                                timestamp:0,windowNumber:window?.windowNumber ?? 0,context:nil,
+                                eventNumber:1,clickCount:1,pressure:1) else {
+                                throw NSError(domain:"ComparisonClick",code:index)
+                            }
+                            if type == .leftMouseDown { mouseDown(with:event) } else { mouseUp(with:event) }
+                        }
+                        try check(!learner.isPlaying && speakPlayer == nil && speakStripPosition != nil,
+                                  "Click skips learner reply")
+                    } else { learner.stop() }
                     audioPlayerDidFinishPlaying(learner,successfully:true)
                     pairs += 1
                 }

@@ -611,3 +611,9 @@ Windows 0050de54 consumes +CB8 on that menu creation. The native request previou
 ### Speak progress requires RecordEntry
 
 Windows QuitClick at 004fa071 tests byte +0x3f8 before writing the type-1 progress mark. The only write in the Speak methods is 004fa6c4 at RecordEntry, after the click cue. The previous native test incorrectly expected credit on strip selection. It failed with the revised expectation before the fix. Track this flag per Speak visit, retain it across replacement strips and save only on exit. Existing stored marks are left intact. Detached installation passed 36 exit scenarios across all nine topics, checking selection, Listen, cancelled cue and RecordEntry followed by strip replacement. Diagnostics stop before microphone access unless the dedicated capture test is explicitly invoked. The 198 comparison pairs and error recovery checks also passed.
+
+### Speak clicks during capture and comparison
+
+Windows Record (004fa7a6–004fa7d5) consumes a left press and calls 004e87bc, reaching the waveInReset import via 004e587c. Play2 (004faa3a–004faa69) consumes it and calls 004e8778. The native capture now stops through the recorder delegate. A click during the learner reply ends that reply and starts Next. The same press cannot activate the underlying control. The Record lamp stays lit during capture and the reels remain hidden.
+
+Muted --interaction-test simulated stopping over Quit in nine topics, without microphone access. --comparison-strips-test covered 198 pairs, clicking the first learner reply of each of 27 strips and injecting a late callback. --comparison-recovery-test also passed. Hardware capture still needs verification. RecordEntry uses integer milliseconds at 004fa73a; the native floating-point duration still needs a rounding check.

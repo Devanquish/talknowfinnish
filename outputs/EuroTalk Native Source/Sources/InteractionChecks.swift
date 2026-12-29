@@ -302,7 +302,18 @@ extension CourseView {
                     if action == "record" {
                         cue.stop()
                         audioPlayerDidFinishPlaying(cue,successfully:true)
+                        var stops = 0
+                        speakBusy = true
+                        finishSpeakCapture = { stops += 1 }
+                        updateSpeakAnimation()
+                        try require(root.find("DIBI_RedLight")?.visible == true &&
+                                    root.find("DIBIS_Reels")?.visible == false,"Capture indicators "+topic)
+                        mouseDown(with:try pointer(.leftMouseDown,978,728))
+                        mouseUp(with:try pointer(.leftMouseUp,978,728))
+                        try require(stops == 1 && finishSpeakCapture == nil && screen == "TForm_Speak",
+                                    "Finish recording without activating Quit "+topic)
                         selectSpeakStrip(8)
+                        try require(root.find("DIBI_RedLight")?.visible == false,"Clear record lamp "+topic)
                     }
                 }
                 try require(currentLearner?.bestScores[key] == nil,"Speak credit before quit "+topic)

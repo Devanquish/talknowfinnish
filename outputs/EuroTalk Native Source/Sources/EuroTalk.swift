@@ -283,7 +283,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var speakStripPosition: Double?
     var speakCompletion: ((Bool) -> Void)?
     var speakCaptureDuration: TimeInterval = 0
-    var speakAnimationStart = 0.0
+    var finishSpeakCapture: (() -> Void)?
     var languageReturnScreen = "TForm_Menu"
     var audioExporting = false
     var audioExportProgress = 0.0
@@ -942,6 +942,21 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         hovered = nil; needsDisplay = true
     }
     override func mouseDown(with event: NSEvent) {
+        // Speak Record callback 004fa7a6 consumes WM_LBUTTONDOWN.
+        if screen == "TForm_Speak", let finish = finishSpeakCapture {
+            pressed = nil
+            finishSpeakCapture = nil
+            finish()
+            return
+        }
+        // Play2Entry installs 004faa1c only during the learner's reply.
+        if screen == "TForm_Speak", speakComparing, let player = speakPlayer,
+           let reply = speakRecordingURL(), player.url == reply {
+            pressed = nil
+            player.stop()
+            audioPlayerDidFinishPlaying(player,successfully:true)
+            return
+        }
         pressed = hit(event)?.name
         if screen == "TForm_Language", let direction = pressed == "DIBBS_Up" ? -1 : (pressed == "DIBBS_Down" ? 1 : 0), direction != 0 {
             beginLanguageScroll(direction)

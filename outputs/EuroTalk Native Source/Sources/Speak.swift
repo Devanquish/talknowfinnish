@@ -18,6 +18,7 @@ extension CourseView {
     func stopSpeakSession() {
         speakComparing = false
         speakGeneration += 1
+        finishSpeakCapture = nil
         speakRecorder?.delegate = nil
         speakRecorder?.stop(); speakRecorder = nil
         speakRecordingTransaction?.discard(); speakRecordingTransaction = nil
@@ -222,10 +223,9 @@ extension CourseView {
                     recorder.prepareToRecord()
                     self.root.find("DIBI_Mike")?.properties["Visible"] = true
                     self.root.find("DIBI_RedLight")?.properties["Visible"] = true
-                    self.root.find("DIBIS_Reels")?.properties["Visible"] = true
-                    self.speakAnimationStart = ProcessInfo.processInfo.systemUptime
                     self.speakCaptureDuration = originalDuration*1.5+1
                     guard recorder.record(forDuration:self.speakCaptureDuration) else { throw NSError(domain:"EuroTalk",code:2) }
+                    self.finishSpeakCapture = { [weak recorder] in recorder?.stop() }
                 } catch {
                     self.speakBusy = false
                     self.speakRecordingPass = false
@@ -245,6 +245,7 @@ extension CourseView {
             practiceRecordingFinished(recorder,success:flag); return
         }
         guard recorder === speakRecorder, screen == "TForm_Speak" else { return }
+        finishSpeakCapture = nil
         speakRecorder = nil
         root.find("DIBI_Mike")?.properties["Visible"] = false
         root.find("DIBI_RedLight")?.properties["Visible"] = false
@@ -318,8 +319,9 @@ extension CourseView {
             let frame = Int(max(0,elapsed)*10) % 3
             root.find("DIBIS_Reels")?.properties["ImageIndex"] = frame
         }
-        if speakRecorder != nil {
-            root.find("DIBI_RedLight")?.properties["Visible"] = Int((ProcessInfo.processInfo.systemUptime-speakAnimationStart)*4) % 2 == 0
+        // ClickEntry lights the lamp. RecordExit clears it, with no blink timer.
+        if finishSpeakCapture != nil {
+            root.find("DIBI_RedLight")?.properties["Visible"] = true
         }
     }
 
