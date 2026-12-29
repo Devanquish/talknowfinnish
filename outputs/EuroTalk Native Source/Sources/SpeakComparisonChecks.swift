@@ -106,6 +106,21 @@ extension CourseView {
 
 extension CourseView {
     func checkComparisonRecovery() throws {
+        var limits = [TimeInterval]()
+        for (topic, catalog) in speakCatalog {
+            let prefix = topic == "Numbers" ? "sc" : (catalog["prefix"] as? String ?? "")
+            for id in catalog["order"] as? [Int] ?? [] {
+                for voice in ["m","f"] {
+                    let path = resources.appendingPathComponent("audio/\(voice)\(prefix)\(id).aif")
+                    let limit = try speakRecordingLimit(path)
+                    let ms = floor(try AVAudioPlayer(contentsOf:path).duration * 1000)
+                    try check(limit == (1000 + floor(ms * 1.5)) / 1000, path.lastPathComponent)
+                    limits.append(limit)
+                }
+            }
+        }
+        try check(limits.count == 548 && limits.min() == 1.591 && limits.max() == 4.927,
+                  "Speak recording limits across both voices")
         func check(_ ok:Bool,_ message:String) throws {
             if !ok { throw NSError(domain:"ComparisonRecovery",code:speakIndex,userInfo:[NSLocalizedDescriptionKey:message]) }
         }

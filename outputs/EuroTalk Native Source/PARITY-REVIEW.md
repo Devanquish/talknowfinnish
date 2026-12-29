@@ -617,3 +617,9 @@ Windows QuitClick at 004fa071 tests byte +0x3f8 before writing the type-1 progre
 Windows Record (004fa7a6–004fa7d5) consumes a left press and calls 004e87bc, reaching the waveInReset import via 004e587c. Play2 (004faa3a–004faa69) consumes it and calls 004e8778. The native capture now stops through the recorder delegate. A click during the learner reply ends that reply and starts Next. The same press cannot activate the underlying control. The Record lamp stays lit during capture and the reels remain hidden.
 
 Muted --interaction-test simulated stopping over Quit in nine topics, without microphone access. --comparison-strips-test covered 198 pairs, clicking the first learner reply of each of 27 strips and injecting a late callback. --comparison-recovery-test also passed. Hardware capture still needs verification. RecordEntry uses integer milliseconds at 004fa73a; the native floating-point duration still needs a rounding check.
+
+### Speak recording duration
+
+004e7d00 → 004e8678 → 004bde6c → 004bdddc converts PCM length to integer milliseconds. RecordEntry 004fa73a multiplies by 150, divides by 100 with integer truncation, then adds 1000 ms. Practice independently requests 7500 ms at 004e8bd7. Speak now computes from file frames and sample rate. Unreadable sources take the existing error path instead of assuming two seconds.
+
+Compared 548 AIFFs byte for byte with Disc/data/targets/target13 and checked COMM frame counts at 22050 Hz. NewStripEntry 004fa3e4 starts at 01, excluding Numbers zero from the 274 Speak cards. Limits span 1591 ms (ffw11) to 4927 ms (ft27). Maximum old excess was 1.973 ms rounded. --comparison-recovery-test independently checks all 548 computed limits against player durations. This measures the requested interval, not hardware latency.

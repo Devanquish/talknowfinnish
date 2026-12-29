@@ -190,6 +190,15 @@ extension CourseView {
         }
     }
 
+    // AIFF duration in whole ms (004bdddc), then RecordEntry 004fa73a.
+    func speakRecordingLimit(_ source: URL) throws -> TimeInterval {
+        let file = try AVAudioFile(forReading:source)
+        let rate = Int64(file.fileFormat.sampleRate)
+        guard rate > 0, file.length > 0 else { throw CocoaError(.fileReadCorruptFile) }
+        let milliseconds = file.length * 1000 / rate
+        return Double(milliseconds * 150 / 100 + 1000) / 1000
+    }
+
     func recordSpeakWord() {
         guard let source = speakSourceURL(), let output = speakRecordingURL() else { return }
         // 004fa6c4 marks participation after ClickEntry and before capture.
@@ -208,7 +217,7 @@ extension CourseView {
                 guard granted else { self.speakBusy = false; self.speakRecordingPass = false; self.notice("Разрешите доступ к микрофону в настройках macOS."); return }
                 do {
                     try FileManager.default.createDirectory(at:output.deletingLastPathComponent(),withIntermediateDirectories:true)
-                    let originalDuration = (try? AVAudioPlayer(contentsOf:source).duration) ?? 2
+                    let limit = try self.speakRecordingLimit(source)
                     let settings: [String:Any] = [
                         AVFormatIDKey:Int(kAudioFormatLinearPCM),
                         AVSampleRateKey:44100,
@@ -223,7 +232,7 @@ extension CourseView {
                     recorder.prepareToRecord()
                     self.root.find("DIBI_Mike")?.properties["Visible"] = true
                     self.root.find("DIBI_RedLight")?.properties["Visible"] = true
-                    self.speakCaptureDuration = originalDuration*1.5+1
+                    self.speakCaptureDuration = limit
                     guard recorder.record(forDuration:self.speakCaptureDuration) else { throw NSError(domain:"EuroTalk",code:2) }
                     self.finishSpeakCapture = { [weak recorder] in recorder?.stop() }
                 } catch {
