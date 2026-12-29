@@ -665,3 +665,7 @@ Tools/check_countries.py reads the 24 pin positions at file offset 0x14e838 in t
 ### Time face readback
 
 Tools/check_clock_faces.py reads the 36 indices from Windows file offset 1370024 and locates hands using the disc's 106×111 masks. Eight Windows first-question faces and 240 native faces from three runs aligned at zero offset. All four displayed choices were distinct and Easy used only whole hours. In the --time-rounds-test run the 80 visual IDs matched the four choice IDs in order, and each of the 20 prompt IDs occurred exactly once. The test checks the actual muted audio URL and writes the IDs alongside each screenshot. Verified 55 reward positions and delayed reveal. The two older runs contain no prompt metadata.
+
+### Numbers choices after shuffle
+
+--number-rounds-test writes screenshots and cell IDs for ten questions per level. Tools/check_number_faces.py matched 40 shuffled Easy digits to the disc and 200 Hard cell crops to Windows with the form's row-order tags. Maximum mean absolute RGB differences were 9.52 and 2.43 or less respectively. The native diagnostic verified the muted SC recording path per question, 2,160 hit probes in 240 cells and scores after activating the 20 correct controls. The shuffle and feedback use accelerated test timing.
