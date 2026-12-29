@@ -668,6 +668,13 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                             motion.rotate(byDegrees:rotation); motion.translateX(by:-frame.midX,yBy:-frame.midY); motion.concat()
                         }
                         var spriteFrame = frame
+                        // Windows Words Hard samples the artwork one design pixel
+                        // farther in on both axes. Preserve the frame and hit box.
+                        if screen == "TForm_WordsHard" && node.string("OnClick") == "ImageClick" {
+                            frame.clip()
+                            NSColor.white.setFill(); frame.fill()
+                            spriteFrame = frame.offsetBy(dx:-1, dy:-1)
+                        }
                         // These Windows strips draw unscaled from the top left.
                         // Preserve the larger design-time hit areas.
                         if let path = a["source"] as? String,

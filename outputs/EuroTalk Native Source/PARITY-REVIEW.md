@@ -649,3 +649,7 @@ Repeated --full-score-test on the release with ten captures. Verified 1,080 answ
 ### Shared lesson header across 180 captures
 
 Set EUROTALK_LESSON_CAPTURES to an existing directory inside WindowsReview during --full-score-test. Run Tools/check_lesson_hud.py on that directory. Verified all 18 Windows starting headers against Words Hard zero, then classified all 180 Mac pre-answer scores against the ten Windows Words Hard masks. All 1,800 light states matched. One-point sampling falsely detected the inactive 7 in Colours, Numbers and Time, also on the corresponding Windows starts. The check now averages the interior. This establishes shared header behavior, not independent full-round Windows captures for every topic. The run completed with 1,080 answers, 36 results, saved per-word history and 1,800 points after reload.
+
+### Artwork inside Words and Phrases Hard cards
+
+Tools/check_hard_art.py matches each inner crop to the closest disc illustration, checks for ten distinct matches and searches offsets separately from the outer card border. All 100 Windows Words crops and ten Phrases crops matched a (1,1) sampling offset. Old native crops matched (0,0). Render the picture one pixel up and left inside its original clipped white area, preserving hit regions. The regression check failed on the old release and passed all 20 cards of the rebuilt native first questions. The 18 layout checks passed. This checks registration, not identical scaling filters or random selections.
