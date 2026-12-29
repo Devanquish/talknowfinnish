@@ -677,3 +677,7 @@ Tools/check_colour_rounds.py compares EUROTALK_LESSON_CAPTURES with the two Wind
 ### Colours Hard tenth photograph
 
 --colour-finale-test accelerates the first nine answers, then runs the last answer in real time at zero volume. Windows 005105c0 moves the camera over 500 ms, 005107a4 hides it and sets five increments, 0051086c requests a 500 ms flight and 00510894 reveals the album entry and hides the large photo. Two native runs detected camera.wav 622/616 ms after starting observation (including audio startup), all scores 45 through 50, monotonically shrinking photo widths over 513/501 ms and 12 occupied slots at result entry. These are native observations against Windows code, not live Windows timing measurements.
+
+### Shuffled Food, Shopping and Body prompts
+
+Run --scene-rounds-test with a capture directory and then Tools/check_scene_choices.py on it. The expanded run checked 30 Easy questions, 120 shuffled hit centres, Food button tags, 30 muted recording paths and the resulting scores. All 120 rendered choices matched the nearest disc template after colour conversion, with one matching target per question. Shopping 00521354 and 0052146c take 0x52 characters of two-digit IDs for both pools, so only 41 of 49 pictures belong to Easy. Hard passed 30 scenes, 163 mappings against game.ini, 815 hit probes and 133 wrong-answer retries. The diagnostic accelerates transitions.

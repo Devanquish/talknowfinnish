@@ -62,6 +62,57 @@ extension CourseView {
                 try check(gameScore == score && gameQuestion == round+1 && gameShowingResult == (round == 9),"advance")
             }
         }
+        try checkShuffledSceneItems(in:folder)
         print("30 scenes, \(buttons) button mappings, \(buttons*5) hit points and \(retries) retries checked")
+    }
+}
+
+extension CourseView {
+    func checkShuffledSceneItems(in folder:URL) throws {
+        guard diagnosticLaunch, playbackVolume == 0 else { throw NSError(domain:"Muted test required",code:1) }
+        gameTesting = true
+        defer { stopCourseAudio(); gameTesting = false; gameGeneration += 1 }
+        for (topic,prefix) in [("Food","fd"),("Body","fg"),("Shopping","sh")] {
+            section = topic
+            show("TForm_"+topic+"Menu")
+            activate(root.find("DIBBS_Easy")!)
+            var seen = Set<Int>()
+            for round in 1...10 {
+                let name = topic+"-Easy-"+String(round)
+                guard gameQuestion == round-1, !gameBusy, seen.insert(gameAnswer).inserted,
+                      Set(gameChoices).count == 4 else { throw NSError(domain:name,code:round) }
+                try exportSnapshot(to:folder.appendingPathComponent(name+".png").path)
+                var items = [[Int]]()
+                var correct: Element?
+                for (slot,id) in gameChoices.enumerated() {
+                    let node = root.find("DIBI_Item"+String(slot+1))!
+                    guard let rect = hitRegions.first(where:{ $0.0 === node })?.1,
+                          Int(node.number("Tag")) == slot+1 else { throw NSError(domain:name+" item",code:id) }
+                    let mid = NSPoint(x:rect.midX,y:rect.midY)
+                    guard hitRegions.reversed().first(where:{ $0.1.contains(mid) && canActivate($0.0) })?.0 === node
+                    else { throw NSError(domain:name+" covered",code:id) }
+                    items.append([id,Int(rect.minX),Int(rect.minY),Int(rect.width),Int(rect.height)])
+                    if id == gameAnswer { correct = node }
+                    if topic == "Food" {
+                        let button = root.find("DIBBS_Button"+String(1+Int((rect.minX-115)/223)))!
+                        guard Int(button.number("Tag")) == slot+1 else { throw NSError(domain:name+" button",code:id) }
+                    }
+                }
+                gameTesting = false
+                switch topic {
+                case "Food": sayEasyQuestion()
+                case "Body": sayBodyEasyQuestion()
+                default: sayShoppingEasyQuestion()
+                }
+                guard let correct, let player = audio, player.volume == 0, player.isPlaying,
+                      player.url?.lastPathComponent == easyVoice+prefix+String(gameAnswer)+".aif"
+                else { throw NSError(domain:name+" prompt",code:gameAnswer) }
+                stopCourseAudio(); gameTesting = true
+                try JSONEncoder().encode(items+[[gameAnswer]]).write(to:folder.appendingPathComponent(name+".json"))
+                activate(correct)
+                guard gameScore == round*5 else { throw NSError(domain:name+" points",code:gameScore) }
+            }
+            print(topic,"40 shuffled items and 10 prompts passed")
+        }
     }
 }
