@@ -216,7 +216,7 @@ extension Delegate {
 }
 
 extension CourseView {
-    func checkPracticeCycles() throws {
+    func checkPracticeCycles(save:Bool = false) throws {
         func check(_ ok:Bool,_ message:String) throws {
             if !ok { throw NSError(domain:"PracticeCycle",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
         }
@@ -263,6 +263,12 @@ extension CourseView {
             }
             activate(button)
             try check(!sequential && audio == nil,topic+" stop")
+            if save {
+                let key = screen
+                guard let quit = root.find("DIBButton_Quit") else { throw NSError(domain:key+" quit",code:1) }
+                activate(quit)
+                try check(currentLearner?.bestScores[key] == 0,key+" practice mark")
+            }
             print("Practice cycle passed for \(topic), \(ids.count) cards and wraparound")
         }
         try check(count == 275,"Expected 275 cards, got \(count)")

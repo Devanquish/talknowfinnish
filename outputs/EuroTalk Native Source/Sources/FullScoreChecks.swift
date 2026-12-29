@@ -1,13 +1,13 @@
 import AppKit
 
 extension CourseView {
-    func checkFullScore(retries:Bool = false) throws {
-        guard diagnosticLaunch, learnerProfiles.isEmpty else { throw NSError(domain:"TestProfile",code:1) }
+    func checkFullScore(retries:Bool = false, practice:[String:Int] = [:]) throws {
+        guard diagnosticLaunch, practice.isEmpty ? learnerProfiles.isEmpty : currentLearner?.bestScores == practice else { throw NSError(domain:"TestProfile",code:1) }
         courseVolume = 0
         gameTesting = true
         checkingFullScore = true
         defer { checkingFullScore = false; gameTesting = false; gameGeneration += 1 }
-        var results = [String:Int]()
+        var results = practice
         let initialFrame = frame
         defer { frame = initialFrame }
         var answers = 0
@@ -158,7 +158,7 @@ extension CourseView {
             currentProfileID = nil
             loadLearnerProfiles()
             try verifyHistory("retry reload")
-            guard answers == 306, results.count == 18, currentLearner?.total == 738,
+            guard answers == 306, results.count == 18 + practice.count, currentLearner?.total == 738,
                   currentLearner?.bestScores == results else { throw NSError(domain:"Retry totals",code:answers) }
             print("18 lesson games passed 126 wrong and 180 correct clicks, 738 points and learning history after reload")
             return
@@ -200,5 +200,68 @@ extension CourseView {
             try JSONEncoder().encode(results).write(to:folder.appendingPathComponent("results.json"))
         }
         print("1080 answers, 36 saved results, 1800 points after reload")
+    }
+}
+
+extension CourseView {
+    func checkJourney(reopening:Bool) throws {
+        func check(_ ok:Bool,_ step:String) throws {
+            if !ok { throw NSError(domain:"Journey "+step+" "+screen,code:1) }
+        }
+        func click(_ key:String) throws {
+            guard let button = root.find(key), canActivate(button) else { throw NSError(domain:screen+key,code:2) }
+            activate(button)
+        }
+        try check(diagnosticLaunch && playbackVolume == 0 && screen == "TForm_StartNew","start")
+        let name = "Алексей Ää"
+        let snapshot = diagnosticDirectory.appendingPathComponent("journey.json")
+        if reopening {
+            let expected = try JSONDecoder().decode(LearnerProfile.self,from:Data(contentsOf:snapshot))
+            try click("DIBBS_Start")
+            try check(screen == "TForm_ChooseName" && nameSelectedIndex == 0,"choose")
+            try click("DIBBS_Button")
+            try check(screen == "TForm_Menu" && learnerProfiles.count == 1,"menu")
+            try check(currentLearner?.id == expected.id && currentLearner?.name == name && currentLearner?.sessions == 2,"identity")
+            try check(currentLearner?.bestScores == expected.bestScores && currentLearner?.total == 738,"scores")
+            try check(currentLearner?.adaptiveWeights == expected.adaptiveWeights,"history")
+            print("Journey restored 27 marks, 738 points and history in session 2")
+            return
+        }
+        try check(learnerProfiles.isEmpty,"clean")
+        try click("DIBBS_Start")
+        guard let field = nameEntry else { throw NSError(domain:"Journey name",code:3) }
+        field.stringValue = name
+        controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:field))
+        submitNameEntry(nil)
+        try check(screen == "TForm_NewUser" && currentLearner?.name == name,"created")
+        try click("DIBBS_Help")
+        closeOriginalHelp()
+        try check(screen == "TForm_Menu","help")
+        try checkPracticeCycles(save:true)
+        let practice = Dictionary(uniqueKeysWithValues:sections.filter{$0 != "Quiz"}.map{("TForm_"+$0+"Practice",0)})
+        try check(currentLearner?.bestScores == practice,"nine marks")
+        try checkFullScore(retries:true,practice:practice)
+        guard let learner = currentLearner, learner.sessions == 1, learner.adaptiveWeights?.isEmpty == false,
+              coursePreferences.synchronize() else { throw NSError(domain:"Journey save",code:4) }
+        try JSONEncoder().encode(learner).write(to:snapshot)
+    }
+
+    func runJourneyProcesses() throws {
+        guard diagnosticLaunch, let binary = Bundle.main.executableURL else { throw NSError(domain:"Journey binary",code:5) }
+        let id = UUID().uuidString
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("EuroTalkDiagnostic-"+id)
+        defer {
+            UserDefaults(suiteName:"EuroTalkDiagnostic."+id)?.removePersistentDomain(forName:"EuroTalkDiagnostic."+id)
+            try? FileManager.default.removeItem(at:folder)
+        }
+        for flag in ["--journey-first-test","--journey-reopen-test"] {
+            let child = Process()
+            child.executableURL = binary
+            child.arguments = [flag]
+            child.environment = ProcessInfo.processInfo.environment.merging(["EUROTALK_REOPEN_ID":id]) { _,new in new }
+            try child.run()
+            child.waitUntilExit()
+            guard child.terminationReason == .exit, child.terminationStatus == 0 else { throw NSError(domain:flag,code:6) }
+        }
     }
 }

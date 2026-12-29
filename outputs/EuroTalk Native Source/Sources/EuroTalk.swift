@@ -18,7 +18,7 @@ enum OriginalButtonStrip {
 // Diagnostic launches must never overwrite the learner's actor/profile choices.
 let diagnosticLaunch = CommandLine.arguments.contains { $0 == "--snapshot" || $0.hasSuffix("-test") }
 // Only the restart check shares an isolated store with a second process.
-let diagnosticID = (CommandLine.arguments.contains("--narration-reopen-test") || CommandLine.arguments.contains("--profile-updated-test") || CommandLine.arguments.contains("--profile-reopen-test") || CommandLine.arguments.contains("--settings-reopen-test")
+let diagnosticID = (CommandLine.arguments.contains("--journey-first-test") || CommandLine.arguments.contains("--journey-reopen-test") || CommandLine.arguments.contains("--narration-reopen-test") || CommandLine.arguments.contains("--profile-updated-test") || CommandLine.arguments.contains("--profile-reopen-test") || CommandLine.arguments.contains("--settings-reopen-test")
     ? ProcessInfo.processInfo.environment["EUROTALK_REOPEN_ID"].flatMap(UUID.init(uuidString:))
     : nil) ?? UUID()
 let diagnosticDirectory = FileManager.default.temporaryDirectory.appendingPathComponent("EuroTalkDiagnostic-" + diagnosticID.uuidString, isDirectory:true)
@@ -1773,6 +1773,14 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkRecordsPDF(in:URL(fileURLWithPath:args[i+1]))
                 fflush(stdout); exit(0)
             }
+            if args.contains("--journey-test") {
+                try course.runJourneyProcesses()
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--journey-first-test") || args.contains("--journey-reopen-test") {
+                try course.checkJourney(reopening:args.contains("--journey-reopen-test"))
+                fflush(stdout); exit(0)
+            }
             if args.contains("--profile-delete-test") {
                 try course.checkProfileDeletion()
                 fflush(stdout); exit(0)
@@ -2459,6 +2467,6 @@ final class Delegate: NSObject, NSApplicationDelegate {
     @objc func selectScreen(_ sender: NSMenuItem) { if let name = sender.representedObject as? String { course.show(name) } }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         // The narration check closes its help panel before the main window is shown.
-        !CommandLine.arguments.contains("--narration-test")
+        !CommandLine.arguments.contains("--narration-test") && !CommandLine.arguments.contains("--journey-first-test")
     }
 }
