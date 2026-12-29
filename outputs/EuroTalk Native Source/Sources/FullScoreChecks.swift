@@ -44,6 +44,11 @@ extension CourseView {
                    let dir = ProcessInfo.processInfo.environment["EUROTALK_ROUND_CAPTURES"] {
                     try exportSnapshot(to:URL(fileURLWithPath:dir).appendingPathComponent("complete-\(gameQuestion+1).png").path)
                 }
+                if !quiz && !retries, let dir = ProcessInfo.processInfo.environment["EUROTALK_LESSON_CAPTURES"] {
+                    let mode = form.hasSuffix("Hard") ? "Hard" : "Easy"
+                    let name = "\(section)-\(mode)-\(gameQuestion+1).png"
+                    try exportSnapshot(to:URL(fileURLWithPath:dir).appendingPathComponent(name).path)
+                }
                 let prior = history[topic]?[id] ?? 100
                 if retries {
                     guard round < 10, gameQuestion == round, gameScore == score,

@@ -645,3 +645,7 @@ Mounted the published DMG read-only, compared its executable with the local rele
 ### Words Hard score readback
 
 Repeated --full-score-test on the release with ten captures. Verified 1,080 answers, 36 results and 1,800 points after reload plus the award. Tools/compare_games.py checks all ten indicator positions per question in both versions and matches the red score mask against all ten Windows examples. All scores from 0 to 45 matched, with intersection over union 0.7991–0.8752. All 90 incorrect pairings scored at most 0.6525. Threshold 0.75 separates these captures. All 20 translations minimized at zero. Some horizontal digit extents differ by one pixel. This covers the pre-answer Words Hard scores only.
+
+### Shared lesson header across 180 captures
+
+Set EUROTALK_LESSON_CAPTURES to an existing directory inside WindowsReview during --full-score-test. Run Tools/check_lesson_hud.py on that directory. Verified all 18 Windows starting headers against Words Hard zero, then classified all 180 Mac pre-answer scores against the ten Windows Words Hard masks. All 1,800 light states matched. One-point sampling falsely detected the inactive 7 in Colours, Numbers and Time, also on the corresponding Windows starts. The check now averages the interior. This establishes shared header behavior, not independent full-round Windows captures for every topic. The run completed with 1,080 answers, 36 results, saved per-word history and 1,800 points after reload.
