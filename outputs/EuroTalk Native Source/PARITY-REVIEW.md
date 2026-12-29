@@ -703,3 +703,7 @@ The installed binary passed --narration-restart-test (four launches), --practice
 ### One learner across two non-overlapping processes
 
 Tools/quick_check.py --journey-test passed in a diagnostic build using release resources. A fresh store went through Start, typed name, NewUser help, nine practice cycles (275 items), practice exits and 18 scored games (126 errors, 180 correct). After the first process exited, the next opened Start and confirmed ChooseName. Session 2 restored the same ID, name, 27 marks, 738 points and exact adaptive history. Topic entry uses direct form setup and accelerated callbacks. This still needs a packaged run and normal UI quit coverage.
+
+### Packaged cold restart with Start screen Quit
+
+Release 1.0, DMG SHA-256 a31e020110e2c4e162e5f9d3a027d81830075bf4a59e60cb36b15b1d5b15b90a. Tools/package_dmg.sh now runs --journey-test after detaching the image and verifying the installed signature. Both sessions activated StartNew DIBBS_Quit and emitted NSApplication.willTerminateNotification before clean process exit, without explicit preferences synchronization. The second session restored all 27 marks, 738 points and exact learning history. This verifies the diagnostic journey above with direct setup of topic and Start screens. It does not cover every navigation click, normal-speed playback or Windows equivalence.

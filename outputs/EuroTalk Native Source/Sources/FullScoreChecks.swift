@@ -212,6 +212,15 @@ extension CourseView {
             guard let button = root.find(key), canActivate(button) else { throw NSError(domain:screen+key,code:2) }
             activate(button)
         }
+        func quitFromStart() throws {
+            show("TForm_StartNew")
+            let marker = diagnosticDirectory.appendingPathComponent(reopening ? "second.quit" : "first.quit")
+            _ = NotificationCenter.default.addObserver(forName:NSApplication.willTerminateNotification,object:NSApp,queue:nil) { _ in
+                try? Data("quit".utf8).write(to:marker)
+            }
+            fflush(stdout)
+            try click("DIBBS_Quit")
+        }
         try check(diagnosticLaunch && playbackVolume == 0 && screen == "TForm_StartNew","start")
         let name = "Алексей Ää"
         let snapshot = diagnosticDirectory.appendingPathComponent("journey.json")
@@ -225,6 +234,7 @@ extension CourseView {
             try check(currentLearner?.bestScores == expected.bestScores && currentLearner?.total == 738,"scores")
             try check(currentLearner?.adaptiveWeights == expected.adaptiveWeights,"history")
             print("Journey restored 27 marks, 738 points and history in session 2")
+            try quitFromStart()
             return
         }
         try check(learnerProfiles.isEmpty,"clean")
@@ -241,9 +251,9 @@ extension CourseView {
         let practice = Dictionary(uniqueKeysWithValues:sections.filter{$0 != "Quiz"}.map{("TForm_"+$0+"Practice",0)})
         try check(currentLearner?.bestScores == practice,"nine marks")
         try checkFullScore(retries:true,practice:practice)
-        guard let learner = currentLearner, learner.sessions == 1, learner.adaptiveWeights?.isEmpty == false,
-              coursePreferences.synchronize() else { throw NSError(domain:"Journey save",code:4) }
+        guard let learner = currentLearner, learner.sessions == 1, learner.adaptiveWeights?.isEmpty == false else { throw NSError(domain:"Journey save",code:4) }
         try JSONEncoder().encode(learner).write(to:snapshot)
+        try quitFromStart()
     }
 
     func runJourneyProcesses() throws {
@@ -261,6 +271,8 @@ extension CourseView {
             child.environment = ProcessInfo.processInfo.environment.merging(["EUROTALK_REOPEN_ID":id]) { _,new in new }
             try child.run()
             child.waitUntilExit()
+            let marker = folder.appendingPathComponent(flag == "--journey-first-test" ? "first.quit" : "second.quit")
+            guard (try? Data(contentsOf:marker)) == Data("quit".utf8) else { throw NSError(domain:flag+" missing quit",code:7) }
             guard child.terminationReason == .exit, child.terminationStatus == 0 else { throw NSError(domain:flag,code:6) }
         }
     }
