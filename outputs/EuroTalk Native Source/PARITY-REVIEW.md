@@ -669,3 +669,7 @@ Tools/check_clock_faces.py reads the 36 indices from Windows file offset 1370024
 ### Numbers choices after shuffle
 
 --number-rounds-test writes screenshots and cell IDs for ten questions per level. Tools/check_number_faces.py matched 40 shuffled Easy digits to the disc and 200 Hard cell crops to Windows with the form's row-order tags. Maximum mean absolute RGB differences were 9.52 and 2.43 or less respectively. The native diagnostic verified the muted SC recording path per question, 2,160 hit probes in 240 cells and scores after activating the 20 correct controls. The shuffle and feedback use accelerated test timing.
+
+### Colours palette and gallery readback
+
+Tools/check_colour_rounds.py compares EUROTALK_LESSON_CAPTURES with the two Windows starts and disc images. Convert embedded display profiles to sRGB before matching paint, otherwise red can falsely classify as brown. Two runs passed 80 Easy choices, 20 distinct-within-round covered car prompts and 18 gallery transitions. Each Hard run starts with two occupied slots. Every next question shows the previous car in its designated slot. Non-hovered buttons match the Windows start. The final reveal after question ten is outside these pre-answer snapshots.
