@@ -653,3 +653,7 @@ Set EUROTALK_LESSON_CAPTURES to an existing directory inside WindowsReview durin
 ### Artwork inside Words and Phrases Hard cards
 
 Tools/check_hard_art.py matches each inner crop to the closest disc illustration, checks for ten distinct matches and searches offsets separately from the outer card border. All 100 Windows Words crops and ten Phrases crops matched a (1,1) sampling offset. Old native crops matched (0,0). Render the picture one pixel up and left inside its original clipped white area, preserving hit regions. The regression check failed on the old release and passed all 20 cards of the rebuilt native first questions. The 18 layout checks passed. This checks registration, not identical scaling filters or random selections.
+
+### Words and Phrases answer content
+
+Run Tools/check_hard_art.py and Tools/check_easy_labels.py on EUROTALK_LESSON_CAPTURES with Russian as the source language. On the rebuilt release all 200 hard illustrations matched the disc at the corrected offset. Each of the 20 Finnish prompts matched exactly one of ten distinct picture IDs. Neither round repeated a target. The same checks passed for ten Windows Words questions and one Phrases question. All 80 Mac and eight Windows Easy text choices matched Russian source bitmaps with four different IDs per screen. None of the excluded Words entries appeared. These checks identify rendered assets, not the spoken content or translation quality. The 180 shared header captures passed again.
