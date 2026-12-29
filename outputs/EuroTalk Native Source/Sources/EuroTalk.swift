@@ -94,8 +94,10 @@ final class ActorFrames {
         }
         return frameIndex(elapsed: ProcessInfo.processInfo.systemUptime - began)
     }
+    var frameProbe: ((Int) -> Void)?
     func image() -> NSImage? {
         let index = currentFrameIndex
+        frameProbe?(index)
         if let image = cache.object(forKey: NSNumber(value: index)) { return image }
         guard let image = NSImage(contentsOf: folder.appendingPathComponent(String(format: "%04d.png", index))) else { return nil }
         cache.setObject(image, forKey: NSNumber(value: index)); return image
@@ -1752,6 +1754,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             if args.contains("--settings-restart-test") || args.contains("--settings-reopen-test") {
                 try course.checkSettingsRestart(reopening:args.contains("--settings-reopen-test"))
                 fflush(stdout); NSApp.terminate(nil); return
+            }
+            if args.contains("--presenter-render-test") {
+                try course.checkPresenterRender()
+                fflush(stdout); exit(0)
             }
             if args.contains("--speech-clock-test") {
                 try course.checkSpeechClock()

@@ -711,3 +711,7 @@ Release 1.0, DMG SHA-256 a31e020110e2c4e162e5f9d3a027d81830075bf4a59e60cb36b15b1
 ### Live speech clock against Windows cue ticks
 
 --speech-clock-test sampled 1,317 positions in eight muted playbacks (mfd13, mt17, ffw11, ft27 on both presenter sets). Expected 25 fps frame indices came from the four Speak rows in Male.txt, PCMale.txt, Female.txt and PCFemale.txt and audio timestamps bracketing the index read. All matched, including long recordings spanning the shorter human speech segments. First and last samples were within 80 ms of the clip boundaries and each actor returned to Idle. This measures native frame selection, not display latency, phonemes or a running Windows player.
+
+### Presenter drawing cost
+
+--presenter-render-test requested full TimePractice draws every 40 ms into an offscreen NSImage while playing muted mt17 and ft27. A display request can cause multiple image lookups, so the probe records the final frame per requested draw. The m1/f1/m2/f2 runs made 58/67/58/67 requests, with 56/66/29/57 distinct nondecreasing frame indices. All returned to Idle. Shorter Speak segments plateau during the longer recordings. The 95th percentile draw costs were 34.35/33.59/33.33/33.76 ms and none exceeded 40 ms in this run. This samples AppKit drawing after initial layout, not actual on-screen presentation or a guarantee against skipped frames.

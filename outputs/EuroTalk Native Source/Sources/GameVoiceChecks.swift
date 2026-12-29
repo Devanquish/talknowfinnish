@@ -258,3 +258,57 @@ extension CourseView {
         }
     }
 }
+
+extension CourseView {
+    func checkPresenterRender() throws {
+        guard diagnosticLaunch && playbackVolume == 0 else { throw NSError(domain:"Presenter render",code:1) }
+        let canvas = NSImage(size:bounds.size)
+        canvas.lockFocusFlipped(true)
+        defer { canvas.unlockFocus() }
+        guard let context = NSGraphicsContext.current else { throw NSError(domain:"Render context",code:2) }
+        func paint() {
+            displayIgnoringOpacity(bounds,in:context)
+        }
+        let now = { ProcessInfo.processInfo.systemUptime }
+        for number in 1...2 {
+            for voice in ["m","f"] {
+                chooseActor(voice:voice,number:number)
+                section = "Time"
+                show("TForm_TimePractice")
+                paint()
+                let label = voice+String(number)
+                let file = voice == "m" ? "mt17.aif" : "ft27.aif"
+                stopCourseAudio()
+                audioQueue = [file]
+                playNextAudio()
+                guard let actor = actors[label], let player = audio, player.volume == 0,
+                      player.url?.lastPathComponent == file else { throw NSError(domain:label,code:3) }
+                var frames = [Int](), costs = [Double]()
+                let deadline = now()+player.duration+2
+                var next = now()
+                while actor.mode == "Speak" && now() < deadline {
+                    if now() >= next && player.isPlaying {
+                        let start = now()
+                        // AppKit can run an extra layout pass during one display request.
+                        var lastFrame: Int?
+                        actor.frameProbe = { lastFrame = $0 }
+                        paint()
+                        actor.frameProbe = nil
+                        if let index = lastFrame { frames.append(index) }
+                        costs.append((now()-start)*1000)
+                        repeat { next += 0.04 } while next < now()
+                    }
+                    RunLoop.current.run(until:Date().addingTimeInterval(min(0.005,max(0.001,next-now()))))
+                }
+                let distinct = Set(frames).count
+                let ordered = costs.sorted()
+                guard costs.count > 10, frames.count == costs.count, distinct > 10,
+                      frames == frames.sorted(), actor.mode == "Idle" else {
+                    throw NSError(domain:label+" mode \(actor.mode) count \(frames.count) draws \(costs.count) frames \(frames)",code:4)
+                }
+                print(label,"draws",costs.count,"distinct",distinct,"p95 ms",ordered[ordered.count*95/100],"over 40 ms",costs.filter{$0>40}.count)
+                fflush(stdout)
+            }
+        }
+    }
+}
