@@ -269,3 +269,49 @@ extension CourseView {
         }
     }
 }
+
+extension CourseView {
+    func checkMemoryTurns() throws {
+        guard diagnosticLaunch, playbackVolume == 0 else { throw NSError(domain:"Mute required",code:1) }
+        defer { stopCourseAudio(); endQuizWait(); gameGeneration += 1 }
+        func now() -> Double { ProcessInfo.processInfo.systemUptime }
+        func require(_ value:Bool,_ label:String) throws {
+            if !value { throw NSError(domain:"Memory "+label,code:quizSpreadSize) }
+        }
+        func wait(_ condition: () -> Bool) throws {
+            let end = now()+10
+            while !condition() && now()<end { RunLoop.current.run(until:Date().addingTimeInterval(0.004)) }
+            try require(condition(),"timeout")
+        }
+        quizCategory = 0
+        for size in 2...6 {
+            show("TForm_QuizHard"); gameGeneration += 1
+            quizSpreadSize = size
+            startQuizRound()
+            try wait { self.quizPreviewCounting }
+            let start = now()
+            let faces = (1...size).map { root.find("DIBI_Pic"+String($0))! }
+            let cards = (1...size).map { root.find("DIBIS_Card"+String($0))! }
+            try require(faces.allSatisfy { $0.visible } && gameBusy,"preview")
+            activate(cards[0])
+            try require(!gameHasAnswered && quizRemaining.count == size,"early input")
+            try wait { !self.quizPreviewCounting }
+            let first = now()
+            try require(first-start >= Double(size)-0.05 && quizCoverAngle == 0,"preview duration")
+            for slot in 0..<size {
+                try wait { !faces[slot].visible }
+                try require(faces.indices.allSatisfy { faces[$0].visible == ($0 > slot) } && gameBusy,"turn order")
+                try wait { cards[slot].number("ImageIndex") == Double(slot*3+1) }
+                activate(cards[slot])
+                try require(!gameHasAnswered && gameScore == 0,"turn input")
+                try wait { cards[slot].number("ImageIndex") == Double(slot*3) }
+            }
+            let turned = now()
+            try require(turned-first >= Double(size)*0.1-0.02,"turn duration")
+            try require(audio?.url?.lastPathComponent == quizCards[quizTargetSlot].sound && audio?.volume == 0,"prompt")
+            try wait { !self.gameBusy }
+            try require(!quizClockHasStarted && !quizTimedMode && quizRemaining.count == size,"answer state")
+            print("Memory",size,first-start,turned-first); fflush(stdout)
+        }
+    }
+}

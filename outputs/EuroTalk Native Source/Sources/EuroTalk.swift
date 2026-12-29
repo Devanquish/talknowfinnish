@@ -1879,6 +1879,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkTimedSpreads(checkTransition: args.contains("--quiz-change-test"))
                 fflush(stdout); exit(0)
             }
+            if args.contains("--quiz-memory-turn-test") {
+                try course.checkMemoryTurns()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--quiz-deal-test") {
                 try course.checkQuizDealTiming()
                 fflush(stdout); exit(0)

@@ -689,3 +689,7 @@ Tools/check_quiz_catalog.py verified the two Windows tables, exclusion lists and
 ### Quiz full-size deal timing
 
 --quiz-deal-test starts the ten-card Easy and eleven-card timed Hard spreads directly with muted audio and normal delays. The first polling approach measured 268 ms on card two because it began timing after the event loop returned. Timestamping entry and exit inside dealQuizCard instead measured 300.2–304.3 ms across 21 cards (Windows 004fcbc0 / 005054bc request 300 ms). Checked arm selection and pose from 0054fbc0/0054fbec and 0054fc98/0054fcc4, three card states, number visibility, cover progression, Easy prompt paths and Hard inter-card pauses. Measures internal transitions, not display presentation times.
+
+### Quiz Hard memory preview
+
+Muted --quiz-memory-turn-test checked sizes 2 through 6 against Windows 00505710, 0050575c and 005057d8. Preview lasted 2.05, 3.05, 4.04, 5.00 and 6.05 seconds respectively. Verified sequential face hiding, intermediate frames, ignored early answers and first prompt selection before accepting answers. These are native event loop observations, not live Windows captures.
