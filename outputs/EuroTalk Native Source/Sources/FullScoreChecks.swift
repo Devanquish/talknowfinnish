@@ -29,6 +29,7 @@ extension CourseView {
             let before = answers
             let count = quiz ? expected : (retries ? 17 : 10)
             var round = 0, attempt = 0, score = 0
+            var pinAnswers = [Int]()
             var retryTarget: Int?
             var hiddenTags = Set<Int>()
             // Zero, then a 5 -> 3 -> 1 -> 0 penalty chain, then two later errors.
@@ -90,6 +91,7 @@ extension CourseView {
                     round += 1
                     attempt = 0
                 }
+                if form == "TForm_CountriesHard" && !wrong { pinAnswers.append(id) }
                 try autoreleasepool {
                     let sizes = [NSSize(width:640,height:500), NSSize(width:1024,height:768), NSSize(width:1536,height:1152)]
                     frame.size = sizes[answers % sizes.count]
@@ -121,6 +123,15 @@ extension CourseView {
                 }
                 answers += 1
                 guard answers-before <= count else { throw NSError(domain:key+" extra click",code:answers) }
+            }
+            if form == "TForm_CountriesHard" {
+                guard Set(pinAnswers).count == 10 else { throw NSError(domain:"Country pin count",code:pinAnswers.count) }
+                for (offset,answer) in pinAnswers.enumerated() {
+                    guard let pin = root.find("DIBI_Pin\(offset+1)"), pin.visible,
+                          countryPins[String(answer)] == [Int(pin.number("Left")),Int(pin.number("Top"))]
+                    else { throw NSError(domain:"Misplaced country pin",code:offset+1) }
+                }
+                print("All ten country pins match the successful answers")
             }
             results[key] = expected
             guard gameShowingResult, gameScore == expected, answers-before == count,
