@@ -9,10 +9,30 @@ extension CourseView {
         try check(diagnosticLaunch && playbackVolume == 0 && learnerStoreURL.deletingLastPathComponent() == diagnosticDirectory,"isolated storage")
         defer { stopSpeakSession(); try? FileManager.default.removeItem(at:diagnosticDirectory) }
         let prefixes = ["Words":"fw","Phrases":"use","Food":"fd","Colours":"co","Body":"fg","Numbers":"sc","Time":"t","Shopping":"sh","Countries":"cy"]
+        // 004fac04/0c change only the voice flag. Play1 reads it at 004fa94b.
+        let canvas = NSImage(size:bounds.size)
+        func clickVoice(_ voice:String) throws {
+            let name = voice == "m" ? "EtCM_MaleSpeaker" : "EtCM_FemaleSpeaker"
+            canvas.lockFocusFlipped(true)
+            displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+            canvas.unlockFocus()
+            guard let (_,rect) = hitRegions.last(where: { $0.0.name == name }) else {
+                throw NSError(domain:"Missing presenter "+name,code:speakIndex)
+            }
+            let point = convert(NSPoint(x:origin.x+rect.midX*canvasScale,y:origin.y+rect.midY*canvasScale),to:nil)
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                guard let event = NSEvent.mouseEvent(with:type,location:point,modifierFlags:[],timestamp:0,
+                    windowNumber:window?.windowNumber ?? 0,context:nil,eventNumber:1,clickCount:1,pressure:1),
+                    hit(event)?.name == name else { throw NSError(domain:"Covered presenter "+name,code:speakIndex) }
+                if type == .leftMouseDown { mouseDown(with:event) } else { mouseUp(with:event) }
+            }
+        }
         var pairs = 0
         for topic in sections.dropLast() {
             section = topic
             show("TForm_Speak")
+            try check(speakVoice == "m","Initial voice")
+            var nextVoice = "m"
             for count in [4,8,10] {
                 selectSpeakStrip(count)
                 let cards = speakItems
@@ -25,7 +45,7 @@ extension CourseView {
                     try Data(contentsOf:resources.appendingPathComponent("audio/click.wav")).write(to:path)
                 }
                 speakIndex = 0
-                speakVoice = count == 8 ? "f" : "m"
+                try check(speakVoice == nextVoice,"Strip retained voice")
                 speakHasRecordingPass = true
                 updateSpeakAnimation()
                 activate(root.find("DIBBS_Play")!)
@@ -35,11 +55,21 @@ extension CourseView {
                         RunLoop.current.run(until:Date().addingTimeInterval(0.005))
                     }
                     updateSpeakAnimation()
-                    let expected = speakVoice + prefixes[topic]! + String(cards[index]) + ".aif"
+                    let expected = nextVoice + prefixes[topic]! + String(cards[index]) + ".aif"
                     try check(speakBusy && speakComparing && speakIndex == index && speakItems == cards &&
                               root.find("DIBIS_Reels")?.visible == true && root.find("DIBBS_Play")?.visible == false,"comparison controls")
                     guard let source = speakPlayer, source.isPlaying, source.volume == 0,
                           source.url?.lastPathComponent == expected else { throw NSError(domain:"Missing "+expected,code:index) }
+                    let currentVoice = nextVoice
+                    try check(actors[currentVoice]?.mode == "Speak" &&
+                              actors[currentVoice == "m" ? "f" : "m"]?.mode == "Idle","Wrong active presenter")
+                    if index < cards.count - 1 {
+                        nextVoice = nextVoice == "m" ? "f" : "m"
+                        try clickVoice(nextVoice)
+                        try check(speakVoice == nextVoice && speakPlayer === source && source.isPlaying &&
+                                  speakIndex == index && actors[currentVoice]?.mode == "Speak" &&
+                                  actors[nextVoice]?.mode == "Idle","Switch interrupted current presenter")
+                    }
                     source.stop()
                     audioPlayerDidFinishPlaying(source,successfully:true)
                     guard let learner = speakPlayer, learner.isPlaying, learner.volume == 0,
@@ -48,17 +78,13 @@ extension CourseView {
                     }
                     audioPlayerDidFinishPlaying(source,successfully:true)
                     try check(speakPlayer === learner && speakIndex == index,"late source callback")
+                    try check(actors["m"]?.mode == "Idle" && actors["f"]?.mode == "Idle",
+                              "Presenter still speaking over learner")
                     if index == 0 {
-                        for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
-                            guard let event = NSEvent.mouseEvent(with:type,location:.zero,modifierFlags:[],
-                                timestamp:0,windowNumber:window?.windowNumber ?? 0,context:nil,
-                                eventNumber:1,clickCount:1,pressure:1) else {
-                                throw NSError(domain:"ComparisonClick",code:index)
-                            }
-                            if type == .leftMouseDown { mouseDown(with:event) } else { mouseUp(with:event) }
-                        }
-                        try check(!learner.isPlaying && speakPlayer == nil && speakStripPosition != nil,
-                                  "Click skips learner reply")
+                        // Play2 consumes the press before the underlying actor receives it.
+                        try clickVoice(currentVoice)
+                        try check(!learner.isPlaying && speakPlayer == nil && speakStripPosition != nil &&
+                                  speakVoice == nextVoice,"Reply skip changed voice")
                     } else { learner.stop() }
                     audioPlayerDidFinishPlaying(learner,successfully:true)
                     pairs += 1
