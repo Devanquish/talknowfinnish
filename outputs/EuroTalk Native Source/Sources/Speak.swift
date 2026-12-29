@@ -447,12 +447,17 @@ extension CourseView {
         listenSpeakWord()
         guard let replay = speakPlayer else { throw NSError(domain:"SpeakCheck",code:4) }
         replay.pause()
+        replay.currentTime = replay.duration / 3
+        guard let pausedActor = actors[speakVoice] else { throw NSError(domain:"SpeakActor",code:2) }
+        let heldFrame = pausedActor.frameIndex(elapsed:replay.currentTime)
+        try require(pausedActor.currentFrameIndex == heldFrame,"Paused presenter follows audio")
         updateSpeakAnimation()
         try require(root.find("DIBBS_Listen")?.visible == false && root.find("DIBBS_Record")?.visible == false &&
                     root.find("DIBI_Mike")?.visible == true && root.find("DIBI_Tape")?.visible == false,"Listen controls")
         audioPlayerDidFinishPlaying(interrupted,successfully:true)
         RunLoop.current.run(until: Date().addingTimeInterval(replay.duration + 0.25))
         try require(speakBusy && speakPlayer === replay && speakIndex == 0,"Paused replay ignores old completion and elapsed duration")
+        try require(pausedActor.currentFrameIndex == heldFrame,"Paused presenter held frame")
         try require(replay.play(),"Resume Listen")
         let listenDeadline = Date().addingTimeInterval(replay.duration + 2)
         while speakBusy && Date() < listenDeadline { RunLoop.current.run(until:Date().addingTimeInterval(0.02)) }

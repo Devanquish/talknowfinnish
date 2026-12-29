@@ -411,8 +411,12 @@ extension CourseView {
             }
             stems += ids.map { prefix + String($0) }
         }
-        for voice in ["m", "f"] {
-            guard let actor = actors[voice + "2"], let cue = actor.cues["Speak"] else {
+        guard Set(stems).count == 275 else { throw NSError(domain:"SpeechCue",code:3) }
+        // Numbers uses SC for standalone Listen, NU for the numbered catalog.
+        stems = Array(Set(stems + (0...20).map { "sc" + String($0) })).sorted()
+        for key in ["m1","f1","m2","f2"] {
+            let voice = String(key.prefix(1))
+            guard let actor = actors[key], let cue = actor.cues["Speak"] else {
                 throw NSError(domain:"SpeechCue",code:1)
             }
             defer { actor.set("Idle") }
@@ -423,6 +427,10 @@ extension CourseView {
                 let url = resources.appendingPathComponent("audio/" + name)
                 let player = try AVAudioPlayer(contentsOf:url)
                 actor.set("Speak", duration:player.duration, player:player)
+                player.currentTime = player.duration / 3
+                guard actor.currentFrameIndex == actor.frameIndex(elapsed:player.currentTime) else {
+                    throw NSError(domain:"Paused speech "+key+" "+name,code:5)
+                }
                 let offset = span - min(span,player.duration)
                 if player.duration >= span { full += 1 }
                 guard abs(actor.start - cue[0] - offset) < 0.000001,
@@ -431,8 +439,7 @@ extension CourseView {
                     throw NSError(domain:name,code:2)
                 }
             }
-            guard Set(stems).count == 275 else { throw NSError(domain:"SpeechCue",code:3) }
-            print(voice, stems.count, "speech cues checked,", full, "full-length cues")
+            print(key, stems.count, "speech cues checked,", full, "full-length cues")
         }
     }
 }

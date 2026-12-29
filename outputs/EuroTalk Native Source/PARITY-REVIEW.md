@@ -627,3 +627,9 @@ Compared 548 AIFFs byte for byte with Disc/data/targets/target13 and checked COM
 ### Presenter switching during Speak comparison
 
 Windows 004fa02c initializes the male voice, 004fac04/004fac0c set the selection byte, and 004fa94b reads it on each Play1 entry. The Play2 callback consumes left presses at 004faa3a–004faa69. The expanded --comparison-strips-test passed 198 source/fixture pairs in all nine topics. It rendered hit regions and sent 171 presenter clicks during source playback, checking player identity, both actor modes and the next file independently of the selected voice. Another 27 clicks on presenters during learner replies skipped the reply without changing the selection. New strips retained the selection and reopening the form restored the male voice. Muted with simulated playback completions. No frame-by-frame Windows timing comparison.
+
+### Paused presenter frames
+
+Tools/check_presenter_movies.py rechecked 1,475 frames and 16 original cue ranges against the disc. A new position check failed on m1/mco1.aif because a nonplaying player always selected the end frame. Speech now follows currentTime while paused. The finish delegate returns the presenter to Idle.
+
+--reaction-test checked 296 files per presenter across m1/f1/m2/f2 (275 course stems plus 21 standalone SC numbers) and 978 samples across 16 responses. --speak-test verified that a paused Listen held the one-third frame beyond the original duration and resumed to completion. --game-voice-test covered 65 cancelled and 65 completed actions and 18 score announcements. These muted checks compare media and playback state. They do not measure Windows display scheduling or hardware interruptions.

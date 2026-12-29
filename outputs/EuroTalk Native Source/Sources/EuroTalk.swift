@@ -88,7 +88,9 @@ final class ActorFrames {
     var currentFrameIndex: Int {
         // Only speech follows the audio clock. Yes/No may outlast the recording.
         if let player = speechPlayer {
-            return frameIndex(elapsed: player.isPlaying ? player.currentTime : player.duration)
+            // Pauses and interruptions retain the audio position. The finish
+            // delegate ends the speech animation, not a change in isPlaying.
+            return frameIndex(elapsed: player.currentTime)
         }
         return frameIndex(elapsed: ProcessInfo.processInfo.systemUptime - began)
     }
