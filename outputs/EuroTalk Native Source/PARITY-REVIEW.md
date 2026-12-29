@@ -673,3 +673,7 @@ Tools/check_clock_faces.py reads the 36 indices from Windows file offset 1370024
 ### Colours palette and gallery readback
 
 Tools/check_colour_rounds.py compares EUROTALK_LESSON_CAPTURES with the two Windows starts and disc images. Convert embedded display profiles to sRGB before matching paint, otherwise red can falsely classify as brown. Two runs passed 80 Easy choices, 20 distinct-within-round covered car prompts and 18 gallery transitions. Each Hard run starts with two occupied slots. Every next question shows the previous car in its designated slot. Non-hovered buttons match the Windows start. The final reveal after question ten is outside these pre-answer snapshots.
+
+### Colours Hard tenth photograph
+
+--colour-finale-test accelerates the first nine answers, then runs the last answer in real time at zero volume. Windows 005105c0 moves the camera over 500 ms, 005107a4 hides it and sets five increments, 0051086c requests a 500 ms flight and 00510894 reveals the album entry and hides the large photo. Two native runs detected camera.wav 622/616 ms after starting observation (including audio startup), all scores 45 through 50, monotonically shrinking photo widths over 513/501 ms and 12 occupied slots at result entry. These are native observations against Windows code, not live Windows timing measurements.

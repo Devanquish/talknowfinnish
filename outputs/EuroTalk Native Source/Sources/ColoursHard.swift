@@ -100,3 +100,50 @@ extension CourseView {
         })
     }
 }
+
+extension CourseView {
+    func checkColourFinale() throws {
+        guard diagnosticLaunch, playbackVolume == 0 else { throw NSError(domain:"Muted test required",code:1) }
+        defer { stopCourseAudio(); gameTesting = false; gameGeneration += 1 }
+        gameTesting = true
+        section = "Colours"; show("TForm_ColoursMenu")
+        activate(root.find("DIBBS_Hard")!)
+        func filled() -> Set<Int> {
+            Set((1...12).filter { root.find("DIBImage\($0)")?.visible == true })
+        }
+        var expected = Set(1...12).subtracting(gameOrder)
+        for q in 0..<10 {
+            guard filled() == expected, gameQuestion == q, gameScore == 5*q, !gameBusy,
+                  !expected.contains(gameAnswer) else { throw NSError(domain:"Gallery before answer",code:q) }
+            expected.insert(gameAnswer)
+            if q == 9 { gameTesting = false }
+            activate(root.find("DIBButton\(gameAnswer)")!)
+        }
+        let start = ProcessInfo.processInfo.systemUptime
+        let photo = root.find("DIBI_Big")!, camera = root.find("DIBI_Camera")!
+        var shrink:Double?, shutter:Double?, widths = [Double](), scores = [Int]()
+        while !gameShowingResult && ProcessInfo.processInfo.systemUptime-start < 12 {
+            let time = ProcessInfo.processInfo.systemUptime-start
+            if let player = audio {
+                guard player.volume == 0 else { throw NSError(domain:"Unexpected sound",code:1) }
+                if player.url?.lastPathComponent == "camera.wav", shutter == nil { shutter = time }
+            }
+            if scores.last != gameScore { scores.append(gameScore) }
+            guard camera.visible || gameScore > 45, filled().count == 11, photo.visible else {
+                throw NSError(domain:"Premature reveal",code:gameScore)
+            }
+            if photo.number("Width") < 367 {
+                guard gameScore == 50, !camera.visible else { throw NSError(domain:"Fly before score",code:gameScore) }
+                if shrink == nil { shrink = time }
+                widths.append(Double(photo.number("Width")))
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.005))
+        }
+        let elapsed = ProcessInfo.processInfo.systemUptime-start
+        guard let shutter, shutter >= 0.48, let shrink, elapsed-shrink >= 0.43,
+              widths.count > 2, widths == widths.sorted(by:>), scores == Array(45...50),
+              gameShowingResult, filled() == expected, !photo.visible, !camera.visible
+        else { throw NSError(domain:"Colour finale scores \(scores) samples \(widths.count)",code:gameScore) }
+        print("12 album slots, scores",scores,"shutter",shutter,"fly",elapsed-shrink)
+    }
+}
