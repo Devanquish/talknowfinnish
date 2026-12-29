@@ -207,3 +207,65 @@ extension CourseView {
         }
     }
 }
+
+extension CourseView {
+    func checkQuizDealTiming() throws {
+        guard diagnosticLaunch, playbackVolume == 0 else { throw NSError(domain:"Muted test",code:1) }
+        defer { quizDealProbe = nil; gameGeneration += 1; stopCourseAudio(); endQuizWait() }
+        // Signed pose numbers from the Easy/Hard Windows arm tables.
+        let poses = [1,-1,2,3,-2,4,-3,5,-4,6,-5]
+        for hard in [false,true] {
+            quizCategory = 0
+            show(hard ? "TForm_QuizHard" : "TForm_QuizEasy")
+            gameGeneration += 1
+            quizSpreadSize = hard ? 11 : 10
+            quizTimedMode = hard
+            func now() -> Double { ProcessInfo.processInfo.systemUptime }
+            func wait(_ condition: () -> Bool) throws {
+                let deadline = now()+6
+                while !condition() && now()<deadline {
+                    RunLoop.current.run(until:Date().addingTimeInterval(0.005))
+                }
+                if !condition() { throw NSError(domain:"Deal timeout",code:quizSpreadSize) }
+            }
+            var durations = [Double]()
+            var starts = [Int:Double](), finishes = [Int:Double]()
+            quizDealProbe = { slot,done in
+                if done { finishes[slot] = now() } else { starts[slot] = now() }
+            }
+            var prior = now()
+            startQuizRound()
+            for slot in 0..<quizSpreadSize {
+                let suffix = String(slot+1)
+                let back = root.find("DIBIS_Card"+suffix)!
+                let face = root.find("DIBI_Pic"+suffix)!
+                let num = root.find("DIBIS_Num"+suffix)!
+                let right = root.find("DIBIS_RArm")!, left = root.find("DIBIS_LArm")!
+                try wait { back.visible }
+                guard let began = starts[slot] else { throw NSError(domain:"Missing deal entry",code:slot) }
+                guard !face.visible, !num.visible, back.number("ImageIndex") == Double(slot*3),
+                      right.number("ImageIndex") == Double(max(0,poses[slot])),
+                      left.number("ImageIndex") == Double(max(0,-poses[slot])),
+                      !hard || slot == 0 || began-prior >= 0.299 else {
+                    throw NSError(domain:"Initial pose",code:slot)
+                }
+                try wait { back.number("ImageIndex") == Double(slot*3+1) }
+                try wait { face.visible }
+                guard let finish = finishes[slot] else { throw NSError(domain:"Missing deal exit",code:slot) }
+                prior = finish
+                durations.append(prior-began)
+                guard prior-began >= 0.299, num.visible, back.number("ImageIndex") == Double(slot*3+2),
+                      left.number("ImageIndex") == 0, right.number("ImageIndex") == 0,
+                      quizCoverAngle == Self.quizCoverAngles[slot+1] else {
+                    throw NSError(domain:"Deal exit",code:slot)
+                }
+                if !hard {
+                    guard audio?.url?.lastPathComponent == quizCards[slot].sound, audio?.volume == 0 else {
+                        throw NSError(domain:"Deal recording",code:slot)
+                    }
+                }
+            }
+            print("Deal",hard,durations); fflush(stdout)
+        }
+    }
+}

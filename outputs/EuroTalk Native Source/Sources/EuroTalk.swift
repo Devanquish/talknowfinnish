@@ -258,6 +258,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var quizAdaptiveWeights: [Int: [Int: Int]] = [:]
     var quizAttemptRecorded = false
     var gameHasAnswered = false
+    var quizDealProbe: ((Int,Bool) -> Void)?
     var quizCoverAngle: Double = 0
     var quizPreviewClock = QuizAnswerClock()
     var quizPreviewCounting = false
@@ -1876,6 +1877,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             }
             if args.contains("--quiz-timeout-test") || args.contains("--quiz-change-test") {
                 try course.checkTimedSpreads(checkTransition: args.contains("--quiz-change-test"))
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--quiz-deal-test") {
+                try course.checkQuizDealTiming()
                 fflush(stdout); exit(0)
             }
             if args.contains("--quiz-clock-test") {

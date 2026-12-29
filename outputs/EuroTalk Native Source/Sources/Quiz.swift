@@ -177,6 +177,7 @@ extension CourseView {
         root.find("DIBI_Pic\(slot+1)")?.properties["Visible"] = false
         setQuizArm(slot, extended: true)
         needsDisplay = true
+        quizDealProbe?(slot,false)
         // DealCardEntry animates the three card frames over 300 ms.
         later(0.15) { back?.properties["ImageIndex"] = slot*3+1; self.needsDisplay = true }
         later(0.3) {
@@ -186,6 +187,7 @@ extension CourseView {
             self.quizCoverAngle = Self.quizCoverAngles[slot+1]
             self.root.find("DIBIS_Num\(slot+1)")?.properties["Visible"] = true
             self.needsDisplay = true
+            self.quizDealProbe?(slot,true)
             // Easy enters SayWord; Hard enters a silent 300 ms Deal2.
             if self.quizHard { self.later(0.3) { self.dealQuizCard(slot+1) } }
             else { self.gameAudio([card.sound]) { self.dealQuizCard(slot+1) } }

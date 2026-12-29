@@ -685,3 +685,7 @@ Run --scene-rounds-test with a capture directory and then Tools/check_scene_choi
 ### Quiz reentry across learners and source filters
 
 Tools/check_quiz_catalog.py verified the two Windows tables, exclusion lists and 244 image/audio pairs. The muted --quiz-reentry-test loaded two synthetic profiles from disk in A/B/A order across source IDs 7, 32, 33 and 92, all eight categories and mixed, both levels. All 216 visits matched the expected filtered sets. Checked both ticket boundaries for every candidate with stored weights 800 or 1 for the first item, category-specific second items and default remaining items. Each direct final-size draw partitioned the catalog without duplicate cards. --quiz-learning-test also passed the eight actual mistake → mixed correction → Hard reload routes. These are native draws against recovered rules, not identical random sequences or Windows timing measurements.
+
+### Quiz full-size deal timing
+
+--quiz-deal-test starts the ten-card Easy and eleven-card timed Hard spreads directly with muted audio and normal delays. The first polling approach measured 268 ms on card two because it began timing after the event loop returned. Timestamping entry and exit inside dealQuizCard instead measured 300.2–304.3 ms across 21 cards (Windows 004fcbc0 / 005054bc request 300 ms). Checked arm selection and pose from 0054fbc0/0054fbec and 0054fc98/0054fcc4, three card states, number visibility, cover progression, Easy prompt paths and Hard inter-card pauses. Measures internal transitions, not display presentation times.
