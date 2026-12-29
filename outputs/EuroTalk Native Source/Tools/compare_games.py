@@ -109,3 +109,9 @@ if any(folder.glob("*Menu.png")):
                 b = native.convert("RGB").resize(a.size)
             for control,box in buttons.items():
                 report.writerow([topic,control,*alignment(a,b,box)])
+
+# The outer 12 px at the two skeletons are empty in win-Body-Easy.png.
+# Allow isolated interpolation noise but catch a returning presenter base.
+for game, area, mean, changed, *extent in frame_rows:
+    if game == "Body-Easy" and area in ("left", "right") and changed >= 24:
+        raise SystemExit(f"{game} {area} margin differs in {changed} pixels at {extent}")
