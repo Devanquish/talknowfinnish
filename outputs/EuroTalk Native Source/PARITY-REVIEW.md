@@ -693,3 +693,9 @@ Tools/check_quiz_catalog.py verified the two Windows tables, exclusion lists and
 ### Quiz Hard memory preview
 
 Muted --quiz-memory-turn-test checked sizes 2 through 6 against Windows 00505710, 0050575c and 005057d8. Preview lasted 2.05, 3.05, 4.04, 5.00 and 6.05 seconds respectively. Verified sequential face hiding, intermediate frames, ignored early answers and first prompt selection before accepting answers. These are native event loop observations, not live Windows captures.
+
+### Detached DMG copy, version 1.0
+
+Mounted the release read-only, copied with ditto to a temporary directory, ejected the disk and verified the copy with codesign --verify --deep --strict. Executable SHA-256 fdb0ad236b31c0a8ca3f217d5f73c017a8509ff935ab0c2581028ff811a46fa0.
+
+The installed binary passed --narration-restart-test (four launches), --practice-cycle-test (nine topics including wraparound), --game-result-test (18 non-Quiz routes), --profile-restart-test (15 learners) and --settings-restart-test (four restarts). macOS logged sandbox_extension_issue_file_to_process warnings on temporary bundle launches. All five diagnostics completed successfully. These runs used separate diagnostic stores. A single learner journey through study, actual scoring and relaunch remains open.
