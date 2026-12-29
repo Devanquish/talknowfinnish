@@ -21,6 +21,12 @@ extension CourseView {
                 canvas.lockFocusFlipped(true)
                 displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
                 canvas.unlockFocus()
+                if form == "TForm_BodyEasy" {
+                    for name in ["EtCM_MaleSpeaker","EtCM_FemaleSpeaker"] {
+                        try require(root.find(name)?.visible == false && !hitRegions.contains { $0.0.name == name },
+                                    "Body Easy leaked a presenter onto the stage: "+name)
+                    }
+                }
                 func click(_ name: String, expected: String) throws {
                     guard let button = root.find(name) else { throw NSError(domain:"GameVoiceCheck",code:3,userInfo:[NSLocalizedDescriptionKey:name+" in "+form]) }
                     let generation = audioGeneration

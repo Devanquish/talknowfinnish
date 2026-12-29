@@ -633,3 +633,9 @@ Windows 004fa02c initializes the male voice, 004fac04/004fac0c set the selection
 Tools/check_presenter_movies.py rechecked 1,475 frames and 16 original cue ranges against the disc. A new position check failed on m1/mco1.aif because a nonplaying player always selected the end frame. Speech now follows currentTime while paused. The finish delegate returns the presenter to Idle.
 
 --reaction-test checked 296 files per presenter across m1/f1/m2/f2 (275 course stems plus 21 standalone SC numbers) and 978 samples across 16 responses. --speak-test verified that a paused Listen held the one-third frame beyond the original duration and resumed to completion. --game-voice-test covered 65 cancelled and 65 completed actions and 18 score announcements. These muted checks compare media and playback state. They do not measure Windows display scheduling or hardware interruptions.
+
+### Body Easy side strips
+
+The 18 first-question pairs retained zero translation for 90 common control crops. New frame.csv reports per-edge absolute differences and bounds for pixels with any channel more than 48 levels apart. Headers can contain randomized objects and are diagnostic only. At 1024 × 768 the two 12 px side crops of Body Easy had 297 and 294 such pixels at y=653–677 and 676–701. The native start code forced both hidden 240 px media controls visible at x=-221 and 1006. Their purple bases crossed the black margin. Windows win-Body-Easy.png has no such strips.
+
+Restored hidden controls. Both counts dropped to zero, with mean absolute differences of 0.000 and 0.077. All 54 side/base crops had zero pixels over threshold in the second run. --game-voice-test verifies the absence of the hidden controls in hit testing and clicks both skeleton PaintBoxes. All 65 cancelled and 65 completed voice actions and 18 score announcements passed.

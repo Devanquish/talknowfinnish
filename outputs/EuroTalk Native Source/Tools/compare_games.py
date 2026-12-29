@@ -12,6 +12,11 @@ sheet = Image.new("RGB",(3*780,6*222),"#191928")
 draw = ImageDraw.Draw(sheet)
 rows = []
 alignments = []
+# The centre varies by draw and the presenters move independently. Compare
+# fixed frame areas, including the corners outside the common button crops.
+frame_boxes = dict(header=(0,0,1024,113),left=(0,113,12,768),
+                   right=(1012,113,1024,768),base=(0,754,1024,768))
+frame_rows = []
 def alignment(win, mac, box):
     # Inset so all candidate offsets stay inside the same control crop.
     left, top, right, bottom = box
@@ -36,11 +41,21 @@ for topic in "Words Phrases Food Body Shopping Countries Colours Numbers Time".s
         for control, box in regions.items():
             alignments.append([key,control,*alignment(a,b,box)])
         diff = ImageChops.difference(a,b)
+        for side, box in frame_boxes.items():
+            patch = diff.crop(box)
+            peak = ImageChops.lighter(ImageChops.lighter(patch.getchannel(0),patch.getchannel(1)),patch.getchannel(2))
+            mask = peak.point(lambda value: 255 if value > 48 else 0)
+            bounds = mask.getbbox()
+            extent = (tuple(v+box[i%2] for i,v in enumerate(bounds)) if bounds else ("",)*4)
+            frame_rows.append([key, side, round(sum(ImageStat.Stat(patch).mean)/3,3),
+                               mask.histogram()[255], *extent])
         x,y = len(rows)%3*780,len(rows)//3*222
         draw.text((x+4,y+3),key+"   Windows / macOS / RGB difference",fill="white")
         for i,img in enumerate((a,b,diff)):
             sheet.paste(img.resize((256,192)),(x+4+i*258,y+21))
         rows.append([key]+[round(sum(ImageStat.Stat(diff.crop(r)).mean)/3,3) for r in regions.values()])
+with (folder/"frame.csv").open("w", newline="") as out:
+    csv.writer(out).writerows([["game","area","mean","pixels_over_48","x0","y0","x1","y1"],*frame_rows])
 sheet.save(folder/"comparison.png")
 with (folder/"controls.csv").open("w",newline="") as out:
     csv.writer(out).writerows([["game",*regions],*rows])

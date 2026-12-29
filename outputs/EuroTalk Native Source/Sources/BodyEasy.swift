@@ -10,7 +10,9 @@ extension CourseView {
             root.find(name)?.properties["Visible"] = false
         }
         for i in 1...10 { root.find("DIBI_Part\(i)")?.properties["Visible"] = false }
-        for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = true }
+        // The skeleton PaintBoxes select the voices. Keep the form's media
+        // controls hidden: their frames extend 19 and 18 px onto the stage.
+        for name in ["EtCM_MaleSpeaker", "EtCM_FemaleSpeaker"] { root.find(name)?.properties["Visible"] = false }
         easyPause { self.nextBodyEasyQuestion() }
     }
     func weightedBody(_ candidates: [Int]) -> Int {
