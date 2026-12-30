@@ -135,6 +135,11 @@ extension CourseView {
                 fflush(stdout)
             }
         }
+        try checkWipeMask(forward:false)
+        try checkWipeMask(forward:true)
+    }
+
+    private func checkWipeMask(forward:Bool) throws {
         let size = NSSize(width:1024,height:768)
         let old = NSImage(size:size)
         old.lockFocusFlipped(true)
@@ -143,12 +148,57 @@ extension CourseView {
         let frame = NSImage(size:size)
         frame.lockFocusFlipped(true)
         NSRect(origin:.zero,size:size).fill(using:.clear)
-        drawMenuWipe(old,elapsed:0.25)
+        drawMenuWipe(old,elapsed:0.25,forward:forward)
         frame.unlockFocus()
         guard let data = frame.tiffRepresentation, let rep = NSBitmapImageRep(data:data) else { throw NSError(domain:"Wipe image",code:5) }
         for (x,expected) in [(0,1.0),(486,1),(512,0.5),(538,0),(1023,0)] {
             let value = rep.colorAt(x:x*rep.pixelsWide/1024,y:200)?.alphaComponent ?? -1
-            guard abs(value-expected)<0.06 else { throw NSError(domain:"Wipe pixel \(value)",code:x) }
+            guard abs(value-(forward ? 1-expected : expected))<0.06 else { throw NSError(domain:"Wipe pixel \(value)",code:x) }
+        }
+    }
+}
+
+extension CourseView {
+    func checkLessonWipes() throws {
+        func click(_ key:String) throws {
+            guard let button = root.find(key), canActivate(button) else { throw NSError(domain:screen+" missing "+key,code:1) }
+            activate(button)
+        }
+        var count = 0
+        func wait(_ forward:Bool,_ destination:String) throws {
+            guard let wipe = menuWipe, wipe.forward == forward, screen == destination else {
+                throw NSError(domain:"Wipe to "+destination+" got "+screen,code:2)
+            }
+            while menuWipe != nil && ProcessInfo.processInfo.systemUptime-wipe.start < 2 {
+                guard audio?.isPlaying != true else { throw NSError(domain:"Early sound "+screen,code:3) }
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            guard menuWipe == nil && screen == destination else { throw NSError(domain:"Wipe blocked "+screen,code:4) }
+            count += 1
+        }
+        show("TForm_Menu")
+        for (index,topic) in sections.enumerated() {
+            try click("DIBIS_Sect\(index+1)")
+            let menu = "TForm_"+topic+"Menu"
+            try wait(true,menu)
+            if topic != "Quiz" {
+                for part in ["Practice","Speak"] {
+                    try click("DIBBS_"+part)
+                    try wait(true,part == "Speak" ? "TForm_Speak" : "TForm_"+topic+part)
+                    navigateBack()
+                    try wait(false,menu)
+                }
+            }
+            for level in ["Easy","Hard"] {
+                if topic == "Quiz" { selectQuizMenuSide(level == "Hard" ? 1 : 0) }
+                try click("DIBBS_"+level+(topic == "Quiz" ? "1" : ""))
+                try wait(true,"TForm_"+(topic == "Phrases" ? "Words" : topic)+level)
+                navigateBack()
+                try wait(false,menu)
+            }
+            navigateBack()
+            try wait(false,"TForm_Menu")
+            print("Lesson wipes",topic,count); fflush(stdout)
         }
     }
 }

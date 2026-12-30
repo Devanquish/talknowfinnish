@@ -13,6 +13,7 @@ extension CourseView {
         NSGraphicsContext.current = NSGraphicsContext(cgContext:context,flipped:true)
         NSColor.black.setFill(); NSRect(x:0,y:0,width:1024,height:768).fill()
         render(root,offset:.zero,isRoot:true)
+        if screen == "TForm_Speak" { renderSpeakStrip() }
         return context.makeImage()
     }
 
@@ -45,8 +46,8 @@ extension CourseView {
 extension CourseView {
     // All game Stop handlers post 0x8000 with transition 2. Main 005455f0
     // selects TWipeTransition at 005456cf (500 ms, BandWidth 50, direction 2).
-    func beginMenuWipe(_ previous:CGImage) {
-        menuWipe = (NSImage(cgImage:previous,size:NSSize(width:1024,height:768)),ProcessInfo.processInfo.systemUptime)
+    func beginMenuWipe(_ previous:CGImage,forward:Bool) {
+        menuWipe = (NSImage(cgImage:previous,size:NSSize(width:1024,height:768)),ProcessInfo.processInfo.systemUptime,forward)
         let generation = gameGeneration
         func tick() {
             guard generation == self.gameGeneration, let wipe = self.menuWipe else { return }
@@ -60,19 +61,22 @@ extension CourseView {
         tick()
     }
 
-    func drawMenuWipe(_ image:NSImage,elapsed:Double) {
+    func drawMenuWipe(_ image:NSImage,elapsed:Double,forward:Bool = false) {
         let edge = 1024 - 1074 * min(1,max(0,elapsed/0.5))
         guard edge > -50, let context = NSGraphicsContext.current?.cgContext,
               let gradient = CGGradient(colorsSpace:CGColorSpaceCreateDeviceRGB(),
                 colors:[NSColor.black.cgColor,NSColor.clear.cgColor] as CFArray,locations:nil) else { return }
         context.saveGState()
         defer { context.restoreGState() }
-        context.clip(to:CGRect(x:0,y:0,width:edge+50,height:768))
+        // Main 00545682 uses direction 1 on entry. Reverse only the mask.
+        let left = forward ? 1024-edge-50 : 0
+        context.clip(to:CGRect(x:left,y:0,width:edge+50,height:768))
         context.beginTransparencyLayer(auxiliaryInfo:nil)
         image.draw(in:NSRect(x:0,y:0,width:1024,height:768),from:.zero,operation:.sourceOver,
                    fraction:1,respectFlipped:true,hints:nil)
         context.setBlendMode(.destinationIn)
-        context.drawLinearGradient(gradient,start:CGPoint(x:edge,y:0),end:CGPoint(x:edge+50,y:0),
+        let start = forward ? 1024-edge : edge
+        context.drawLinearGradient(gradient,start:CGPoint(x:start,y:0),end:CGPoint(x:start+(forward ? -50 : 50),y:0),
                                    options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])
         context.endTransparencyLayer()
     }

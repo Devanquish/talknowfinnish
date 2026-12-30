@@ -747,3 +747,9 @@ The native start overlay left DIBBS_Quit and DIBBS_Help active behind Informatio
 All 16 recovered game Stop methods post transition 2 via 00542934. Main handler 005455f0 dispatches to 005456cf (TWipeTransition, 500 ms, BandWidth 50, direction 2). Tools/check_menu_wipe.py estimates 51.8 pixels from Windows Words Hard win-final6/7/9, with the old scene on the left. The native renderer now reveals the submenu from right to left. Input is gated during the transition without drawing disabled buttons.
 
 --menu-wipe-test checks 20 routes and the midpoint alpha ramp, independently of display colour conversion. The detached release measured 532–563 ms until the polling loop observed input unlock, including scheduling and polling. No live Windows timing comparison. --game-exit-test now waits for unlock before reopening a game. Game results, Quiz persistence, exit/reentry checks and detached package checks passed. DMG SHA-256 397896b59907f4eca167fcbdb1565be2a7de464af64d78a4082e745b89a6efd0.
+
+### Menu, practice, Speak and game entry transitions
+
+0050e4e0 and topic menu Practice/Speak/Easy/Hard handlers select 1, including 0050f594/0050f5d4. Submenu, Practice and Speak exits select 2. Main 00545682 sets the opposite direction with the same 500 ms duration and 50-unit band. Reverse the mask only. Preserve the Speak strip when capturing the previous scene. Delay pending game callbacks until entry completes.
+
+The detached release passed --lesson-wipe-test across 96 control-driven entries and exits in ten topics with no early prompt observed. --menu-wipe-test checked midpoint alpha in both directions. The normal route animation runs in the dedicated diagnostic and user launches. Other diagnostics retain immediate entry for fixture setup. This does not measure live Windows display latency. DMG SHA-256 fbc2eeea67a7f74a5a9e260fe5c8ce0843097ea2e8af727630de6305f2de847f.
