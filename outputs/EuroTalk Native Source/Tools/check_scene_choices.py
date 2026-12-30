@@ -13,6 +13,9 @@ for topic, pattern, count in [("Food","food/smallimages/fd{}.png",41),
     templates = {}
     for i in range(1,count+1):
         art = Image.open(disc/pattern.format(i)).convert("RGB")
+        # TFORM_FOODEASY.DIBI_Item1..4 have Stretch=true. fd41 is 125x107.
+        if topic == "Food":
+            art = art.resize((125,130))
         templates[i] = art, art.convert("L").point(lambda x:255 if x<245 else 0)
     scores = []
     for q in range(1,11):

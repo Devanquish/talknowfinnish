@@ -126,3 +126,22 @@ for index in range(7):
                    art.crop((10,9,42,22)).tobytes() for j in range(-4,6)):
             raise ValueError(('Top chip not visible',heap,index))
 print('All seven safe images match exactly, five complete heaps clear on frame six')
+
+# NextEntry 00523410 hides all four number tiles before Safe1. The
+# reveal and dismissal must therefore blend directly with the empty table.
+for phase,first,last in [(1,None,0),(3,5,6),(4,6,None)]:
+    progress = float((folder/f'Blend-{phase}.txt').read_text())
+    actual = Image.open(folder/f'Blend-{phase}.png').convert('RGB')
+    def endpoint(index):
+        return background if index is None else Image.open(folder/f'Safe-{index}.png').convert('RGB')
+    a,b = endpoint(first),endpoint(last)
+    boxes = [(420,217,682,381)]
+    if phase == 3:
+        boxes.append(area)
+    for box in boxes:
+        channels = zip(a.crop(box).tobytes(),b.crop(box).tobytes(),actual.crop(box).tobytes())
+        errors = [abs(round(x+(y-x)*progress)-z) for x,y,z in channels]
+        print('Blend',phase,box,round(progress,3),'max channel difference',max(errors),
+              'channels outside tolerance',sum(e>2 for e in errors))
+        if max(errors) > 2:
+            raise ValueError(('Unexpected intermediate pixels',phase,box))

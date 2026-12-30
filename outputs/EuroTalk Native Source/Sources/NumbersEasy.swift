@@ -22,6 +22,16 @@ extension CourseView {
         easyPause { self.nextNumbersEasyQuestion() }
     }
     func nextNumbersEasyQuestion() {
+        // 00523410 NextEntry clears the four tiles even on the last
+        // round, before 00523478 decides whether to open the safe.
+        let positions: [(Double,Double)] = [(439,234),(542,234),(427,318),(554,318)]
+        for i in 0..<4 {
+            let item = root.find("DIBI_Item\(i+1)")
+            item?.properties["Left"] = positions[i].0; item?.properties["Top"] = positions[i].1
+            item?.properties["Visible"] = false
+            item?.properties["Width"] = 43
+            item?.properties["Height"] = 29
+        }
         guard gameQuestion < 10 else { finishNumbersEasy(); return }
         let remaining = Array(1...20).filter { !gameAsked.contains($0) }
         let answerSlot = lessonRandom.draw(in:0..<4)
@@ -29,11 +39,7 @@ extension CourseView {
         gameChoices = lessonRandom.choices(pool:Array(1...20), answer:gameAnswer, slot:answerSlot, count:4)
         firstAttempt = true; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross"] { root.find(name)?.properties["Visible"] = false }
-        let positions: [(Double,Double)] = [(439,234),(542,234),(427,318),(554,318)]
         for i in 0..<4 {
-            let item = root.find("DIBI_Item\(i+1)")
-            item?.properties["Left"] = positions[i].0; item?.properties["Top"] = positions[i].1
-            item?.properties["Visible"] = false
             if let image = numbersEasyAssets[String(gameChoices[i])] { replaceAsset(i+1,image) }
         }
         updateGameScore(); revealNumber(0)

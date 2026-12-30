@@ -24,6 +24,13 @@ extension CourseView {
         return candidates.last!
     }
     func nextBodyEasyQuestion() {
+        // 0051c4a4 clears the choices before NextExit, including round ten.
+        let positions = [312.0,412,512,612]
+        for i in 0..<4 {
+            let item = root.find("DIBI_Item\(i+1)")
+            item?.properties["Left"] = positions[i]; item?.properties["Top"] = 119
+            item?.properties["Visible"] = false
+        }
         guard gameQuestion < 10 else { finishBodyEasy(); return }
         let unused = Array(1...10).filter { !gameAsked.contains($0) }
         let answerSlot = lessonRandom.draw(in:0..<4)
@@ -31,11 +38,7 @@ extension CourseView {
         gameChoices = lessonRandom.choices(pool:Array(1...10), answer:gameAnswer, slot:answerSlot, count:4)
         firstAttempt = true; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross"] { root.find(name)?.properties["Visible"] = false }
-        let positions = [312.0,412,512,612]
         for i in 0..<4 {
-            let item = root.find("DIBI_Item\(i+1)")
-            item?.properties["Left"] = positions[i]; item?.properties["Top"] = 119
-            item?.properties["Visible"] = false
             if let image = bodyEasyAssets[String(gameChoices[i])] { replaceAsset(i+3,image) }
         }
         updateGameScore(); revealBodyJar(0)
@@ -92,12 +95,26 @@ extension CourseView {
         }
     }
 
+    // SparkEntry 0051c550 registers a 100 ms timer for the two-row strip.
+    func startBodySpark(_ spark: Element) {
+        spark.properties["Visible"] = true
+        spark.properties["ImageIndex"] = 0
+        needsDisplay = true
+        func advance() {
+            guard spark.visible else { return }
+            spark.properties["ImageIndex"] = 1 - Int(spark.number("ImageIndex"))
+            self.needsDisplay = true
+            self.later(0.1,advance)
+        }
+        later(0.1,advance)
+    }
+
     func finishBodyEasy() {
         gameBusy = true
         guard let spark = root.find("DIBIS_Spark"), let frank = root.find("EtCM_Frank") else {
             finishHardGame(); return
         }
-        spark.properties["Visible"] = true
+        startBodySpark(spark)
         gameAudio(["sparkfx.wav"]) {
             spark.properties["Visible"] = false
             frank.properties["Visible"] = true

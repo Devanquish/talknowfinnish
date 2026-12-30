@@ -76,6 +76,25 @@ extension CourseView {
             section = topic
             show("TForm_"+topic+"Menu")
             activate(root.find("DIBBS_Easy")!)
+            if topic == "Body" {
+                guard let spark = root.find("DIBIS_Spark"), spark.number("NumImagesY") == 2 else {
+                    throw NSError(domain:"Body spark strip",code:1)
+                }
+                startBodySpark(spark)
+                for frame in [0,1,0,1] {
+                    let deadline = Date().addingTimeInterval(0.4)
+                    while spark.number("ImageIndex") != Double(frame), Date() < deadline {
+                        RunLoop.current.run(until: Date().addingTimeInterval(0.01))
+                    }
+                    guard spark.visible, spark.number("ImageIndex") == Double(frame) else {
+                        throw NSError(domain:"Body spark frame",code:frame)
+                    }
+                }
+                spark.properties["Visible"] = false
+                RunLoop.current.run(until: Date().addingTimeInterval(0.15))
+                guard spark.number("ImageIndex") == 1 else { throw NSError(domain:"Body spark exit",code:1) }
+                print("Body spark 0/1/0/1 and stop passed")
+            }
             var seen = Set<Int>()
             for round in 1...10 {
                 let name = topic+"-Easy-"+String(round)
@@ -111,6 +130,17 @@ extension CourseView {
                 try JSONEncoder().encode(items+[[gameAnswer]]).write(to:folder.appendingPathComponent(name+".json"))
                 activate(correct)
                 guard gameScore == round*5 else { throw NSError(domain:name+" points",code:gameScore) }
+            }
+            for i in 1...4 {
+                guard let tile = root.find("DIBI_Item\(i)"), !tile.visible else {
+                    throw NSError(domain:topic+" item remained in finale",code:i)
+                }
+                if topic == "Food" || topic == "Body" {
+                    let x = topic == "Food" ? 115+(i-1)*223 : 312+(i-1)*100
+                    guard tile.number("Left") == Double(x), tile.number("Top") == (topic == "Food" ? 174 : 119) else {
+                        throw NSError(domain:topic+" finale item position",code:i)
+                    }
+                }
             }
             print(topic,"40 shuffled items and 10 prompts passed")
         }

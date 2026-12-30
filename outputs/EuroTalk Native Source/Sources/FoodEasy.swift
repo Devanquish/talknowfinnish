@@ -13,6 +13,13 @@ extension CourseView {
         return candidates.last!
     }
     func nextEasyQuestion() {
+        // 005024b8 clears the choices before NextExit, including round ten.
+        for i in 0..<4 {
+            let item = root.find("DIBI_Item\(i+1)")!
+            item.properties["Left"] = 115 + i * 223; item.properties["Top"] = 174
+            item.properties["Width"] = 125; item.properties["Height"] = 130
+            item.properties["Visible"] = false; item.properties["Tag"] = i + 1
+        }
         guard gameQuestion < 10 else { showEasyPot(); return }
         let answerSlot = lessonRandom.draw(in:0..<4)
         gameAnswer = weightedFood((1...41).filter { !gameAsked.contains($0) })
@@ -21,10 +28,6 @@ extension CourseView {
         firstAttempt = true; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross"] { root.find(name)?.properties["Visible"] = false }
         for i in 0..<4 {
-            let item = root.find("DIBI_Item\(i+1)")!
-            item.properties["Left"] = 115 + i * 223; item.properties["Top"] = 174
-            item.properties["Width"] = 125; item.properties["Height"] = 130
-            item.properties["Visible"] = false; item.properties["Tag"] = i + 1
             if let asset = easyAssets[String(gameChoices[i])]?["small"] { replaceAsset(i+3, asset) }
             root.find("DIBBS_Button\(i+1)")?.properties["Visible"] = true
         }

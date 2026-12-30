@@ -64,6 +64,7 @@ extension CourseView {
         let start = ProcessInfo.processInfo.systemUptime
         var snapshots = [Int:CGImage]()
         var seen = [Int]()
+        var blends = [Int:(Double,CGImage)]()
         var milestones = [Double]()
         var scores = [Int]()
         while !gameShowingResult && ProcessInfo.processInfo.systemUptime - start < 20 {
@@ -88,6 +89,14 @@ extension CourseView {
                 // the 100 ms frames could itself cause skipped frames.
                 if snapshots[frame] == nil { snapshots[frame] = captureGameScene() }
             } else if milestones.count == 3 { milestones.append(time) }
+            if let blend = gameBlendImage, [1,3,4].contains(milestones.count) {
+                let phase = milestones.count
+                let progress = gameBlendProgress
+                if abs(progress-0.5) < abs((blends[phase]?.0 ?? 0)-0.5),
+                   let image = blend.cgImage(forProposedRect:nil,context:nil,hints:nil) {
+                    blends[phase] = (progress,image)
+                }
+            }
             RunLoop.current.run(until:Date().addingTimeInterval(0.005))
         }
         milestones.append(ProcessInfo.processInfo.systemUptime - start)
@@ -97,6 +106,15 @@ extension CourseView {
               seen == [0,1,0,1,0,1,0,1,0,1,2,3,4,5,6], durations.count == 4,
               zip(durations,[0.5,1.4,2.0,0.5]).allSatisfy({ abs($0-$1) < 0.25 }) else {
             throw NSError(domain:"Safe finale",code:seen.count)
+        }
+        guard blends.count == 3 else { throw NSError(domain:"Missing safe blend",code:blends.count) }
+        for (phase,(progress,image)) in blends {
+            guard abs(progress-0.5) < 0.15,
+                  let png = NSBitmapImageRep(cgImage:image).representation(using:.png,properties:[:]) else {
+                throw NSError(domain:"Safe blend capture",code:phase)
+            }
+            try png.write(to:folder.appendingPathComponent("Blend-\(phase).png"))
+            try String(progress).write(to:folder.appendingPathComponent("Blend-\(phase).txt"),atomically:true,encoding:.utf8)
         }
         for (frame,image) in snapshots {
             guard let png = NSBitmapImageRep(cgImage:image).representation(using:.png,properties:[:]) else {
