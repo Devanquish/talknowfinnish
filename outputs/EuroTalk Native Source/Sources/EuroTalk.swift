@@ -2129,6 +2129,17 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 }
                 let folder = URL(fileURLWithPath:args[i+1])
                 try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                course.selectSourceLanguage(1)
+                course.show("TForm_Language")
+                try require(course.languagePixelOffset == 0 && course.root.find("DIBI_Cursor")?.number("Top") == 392,"American first row")
+                try course.exportSnapshot(to:folder.appendingPathComponent("language-american.png").path)
+                let lastPage = course.installedSourceIDs.count - 7
+                try require(lastPage == 103,"Finnish disc language count")
+                for row in Array(stride(from:7,through:lastPage,by:7)) + [lastPage] {
+                    course.scrollLanguages(by:row-course.languageScrollRow)
+                    try require(course.languagePixelOffset == row*30,"Language row offset")
+                    try course.exportSnapshot(to:folder.appendingPathComponent("language-row-\(row).png").path)
+                }
                 course.selectSourceLanguage(2)
                 try require(course.selectedSourceLanguage == 2,"English source language selected")
                 course.show("TForm_Language")

@@ -723,3 +723,7 @@ Tools/quick_check.py --name-entry-test now supplies the required output director
 ### NewUser help against the original Windows dialog
 
 --name-entry-test activates NewUser Help, captures the complete panel including the exit control, then activates that control and requires Menu with one learner session. Tools/check_name_layout.py compares the captured panel against win-post-help.png at (568,670), independent of the main canvas. Mean absolute RGB errors on the 0–255 scale were 1.503 for the 455×381 dialog, 1.360 for page 35 and 3.108 for the 48×50 exit strip. The test captures the view before entering the modal loop. It does not compare the absolute desktop position or narration timing.
+
+### Language screen against Windows and all 110 disc rows
+
+Run Tools/quick_check.py --language-test then pass the printed snapshot directory to Tools/check_language_layout.py. The American first page compared to win-language.png had a mean absolute RGB error of 0.518/255. Across 16 viewports all 110 flag and text rows matched the expected disc strip position better than available offsets of ±1 and ±30 pixels. The first row excludes the green border. Comparing raw 1× strip pixels to downsampled Retina output initially exceeded the 6-unit threshold on rows 0 and 90. Applying equivalent 2× sampling and reduction to the reference yielded a worst row mean of 2.872 and 1.412 on the last 25-pixel row. Only the first viewport has a live Windows reference here.

@@ -44,9 +44,9 @@ subprocess.run(["xcrun", "swiftc", "-Onone", "-incremental", "-j4",
                 *sources, "-o", binary], check=True)
 print(f"Debug build {time.monotonic()-start:.2f}s", flush=True)
 for test in tests:
-    if test == "--name-entry-test":
-        folder = cache / "name-entry"
+    if test in {"--name-entry-test", "--language-test"}:
+        folder = cache / test[2:-5]
         subprocess.run([binary, test, folder], check=True)
-        print(f"Name entry snapshots: {folder}", flush=True)
+        print(f"{test} snapshots: {folder}", flush=True)
     else:
         subprocess.run([binary, test], check=True)
