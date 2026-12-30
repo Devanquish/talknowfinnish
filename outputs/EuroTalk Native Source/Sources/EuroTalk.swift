@@ -117,6 +117,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     override var isFlipped: Bool { true }
     override var acceptsFirstResponder: Bool { true }
     let resources: URL
+    let introEffect: MenuEffect
     var forms: [String: [String: Any]]
     var root: Element!
     var screen = "TForm_Menu"
@@ -325,6 +326,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
 
     init(resources: URL) throws {
         self.resources = resources
+        let config = resources.appendingPathComponent("Original Disc Data/Config.txt")
+        let bytesConfig = (try? Data(contentsOf:config)) ?? Data()
+        self.introEffect = MenuEffect.introEffect(config:String(decoding:bytesConfig,as:UTF8.self))
         let bytes = try Data(contentsOf: resources.appendingPathComponent("forms.json"))
         guard let decoded = try JSONSerialization.jsonObject(with: bytes) as? [String: [String: Any]] else {
             throw NSError(domain: "EuroTalk", code: 1, userInfo: [NSLocalizedDescriptionKey: "Не удалось прочитать экраны курса."])
@@ -413,7 +417,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         let backward = (screen == topicMenu && name == "TForm_Menu") || (lesson(screen) && name == topicMenu)
         let animateRoute = !diagnosticLaunch || CommandLine.arguments.contains("--lesson-wipe-test") ||
             CommandLine.arguments.contains("--panel-transition-test") || CommandLine.arguments.contains("--login-transition-test")
-        let effect: MenuEffect? = forward ? .right : backward ? .left : MenuEffect.panel(from:screen,to:name)
+        let effect: MenuEffect? = forward ? .right : backward ? .left : MenuEffect.panel(from:screen,to:name,intro:introEffect)
         let outgoing = root != nil && !gameTesting && effect != nil && (gameReturn || animateRoute) ? captureGameScene() : nil
         if name == "TForm_iPod" { captureAudioExportBackdrop() }
         else { audioExportBackdrop = nil; audioExportBackdropLists = [:] }

@@ -230,6 +230,16 @@ extension CourseView {
             print("Panel",button,destination,effect); fflush(stdout)
         }
         if CommandLine.arguments.contains("--login-transition-test") {
+            for (file,expected) in [("",MenuEffect.radial),("[Defaults]\r\nFancy=1",.radial),
+                                    ("[defaults]\r\n FANCY = 0\r\n",.right),
+                                    ("[Defaults]\nFancy=invalid",.radial),
+                                    ("[Defaults]\n[Name]\nFancy=0",.radial)] {
+                let setting = MenuEffect.introEffect(config:file)
+                guard MenuEffect.panel(from:"TForm_NewUser",to:"TForm_Menu",intro:setting) == expected,
+                      MenuEffect.panel(from:"TForm_ChooseName",to:"TForm_Menu",intro:setting) == .right else {
+                    throw NSError(domain:"Disc intro setting",code:20)
+                }
+            }
             try follow("DIBBS_Start","TForm_TypeName",.right)
             try follow("DIBBS_Exit","TForm_StartNew",.left)
             try follow("DIBBS_Start","TForm_TypeName",.right)
@@ -239,7 +249,7 @@ extension CourseView {
             guard let help = root.find("DIBBS_Help") else { throw NSError(domain:"Intro help",code:13) }
             activate(help)
             (helpPanel?.contentView?.subviews.first as? OriginalStripButton)?.performClick(nil)
-            guard let reveal = menuWipe, reveal.effect == .radial,
+            guard let reveal = menuWipe, reveal.effect == introEffect,
                   let exitButton = root.find("DIBBS_Exit"), !canActivate(exitButton) else {
                 throw NSError(domain:"Intro reveal missing or interactive",code:16)
             }
@@ -247,10 +257,10 @@ extension CourseView {
                 RunLoop.current.run(until:Date().addingTimeInterval(0.01))
             }
             let elapsed = ProcessInfo.processInfo.systemUptime-reveal.start
-            guard elapsed >= 2, menuWipe == nil, canActivate(exitButton) else {
+            guard elapsed >= introEffect.duration, menuWipe == nil, canActivate(exitButton) else {
                 throw NSError(domain:"Intro reveal duration",code:17)
             }
-            print("Intro radial reveal",elapsed)
+            print("Intro reveal",introEffect,elapsed)
             guard screen == "TForm_Menu", currentLearner?.sessions == 1 else {
                 throw NSError(domain:"First login",code:14)
             }

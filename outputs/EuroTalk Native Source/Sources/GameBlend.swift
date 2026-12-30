@@ -107,9 +107,27 @@ enum MenuEffect {
 
     var duration: TimeInterval { self == .radial ? 2 : 0.5 }
 
-    static func panel(from:String,to:String) -> MenuEffect? {
+    // 00542b54 reads an integer from the disc Config.txt. The caller at
+    // 00543c15 supplies 1 if Defaults/Fancy is missing or malformed.
+    static func introEffect(config:String) -> MenuEffect {
+        var defaults = false
+        for line in config.split(whereSeparator: { $0.isNewline }) {
+            let item = line.trimmingCharacters(in:.whitespaces).lowercased()
+            if item.hasPrefix("[") {
+                defaults = item == "[defaults]"
+                continue
+            }
+            guard defaults, let equals = item.firstIndex(of:"="),
+                  item[..<equals].trimmingCharacters(in:.whitespaces) == "fancy" else { continue }
+            let value = item[item.index(after:equals)...].trimmingCharacters(in:.whitespaces)
+            return Int32(value) == 0 ? .right : .radial
+        }
+        return .radial
+    }
+
+    static func panel(from:String,to:String,intro:MenuEffect) -> MenuEffect? {
         switch (from,to) {
-        case ("TForm_NewUser","TForm_Menu"): return .radial
+        case ("TForm_NewUser","TForm_Menu"): return intro
         case ("TForm_StartNew","TForm_TypeName"), ("TForm_StartNew","TForm_ChooseName"),
              ("TForm_TypeName","TForm_NewUser"), ("TForm_ChooseName","TForm_Menu"): return .right
         case ("TForm_TypeName","TForm_StartNew"), ("TForm_ChooseName","TForm_StartNew"),
