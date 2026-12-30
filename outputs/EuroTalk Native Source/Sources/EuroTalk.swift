@@ -180,7 +180,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var numberPrizeHomes: [[Double]] = []
     var numbersEasyAssets: [String:[String:Any]] = [:]
     var numberChips: [Element] = []
-    var menuWipe: (image:NSImage, start:TimeInterval, forward:Bool)?
+    var menuWipe: (image:NSImage, start:TimeInterval, effect:MenuEffect)?
     var gameBlendImage: NSImage?
     var gameBlendProgress = 1.0
     var bodyEasyAssets: [String:[String:Any]] = [:]
@@ -411,8 +411,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         let forward = (screen == "TForm_Menu" && name == topicMenu) || (screen == topicMenu && lesson(name))
         let backward = (screen == topicMenu && name == "TForm_Menu") || (lesson(screen) && name == topicMenu)
-        let animateRoute = !diagnosticLaunch || CommandLine.arguments.contains("--lesson-wipe-test")
-        let outgoing = !gameTesting && (gameReturn || (animateRoute && (forward || backward))) ? captureGameScene() : nil
+        let animateRoute = !diagnosticLaunch || CommandLine.arguments.contains("--lesson-wipe-test") ||
+            CommandLine.arguments.contains("--panel-transition-test")
+        let effect: MenuEffect? = forward ? .right : backward ? .left : MenuEffect.panel(from:screen,to:name)
+        let outgoing = !gameTesting && effect != nil && (gameReturn || animateRoute) ? captureGameScene() : nil
         if name == "TForm_iPod" { captureAudioExportBackdrop() }
         else { audioExportBackdrop = nil; audioExportBackdropLists = [:] }
         // Every original game form writes its current score from
@@ -494,7 +496,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if ["TForm_FoodEasy","TForm_FoodHard","TForm_WordsEasy","TForm_WordsHard","TForm_ColoursEasy","TForm_ColoursHard","TForm_CountriesEasy","TForm_CountriesHard","TForm_NumbersEasy","TForm_NumbersHard","TForm_TimeEasy","TForm_TimeHard","TForm_BodyEasy","TForm_BodyHard","TForm_ShoppingEasy","TForm_ShoppingHard"].contains(name) {
             restoreAdaptiveWeights(for:section)
         }
-        if let outgoing { beginMenuWipe(outgoing,forward:forward) }
+        if let outgoing, let effect { beginMenuWipe(outgoing,effect:effect) }
         if name == "TForm_FoodHard" { startHardGame(sectionName:"Food") }
         if name == "TForm_BodyHard" { startHardGame(sectionName:"Body") }
         if name == "TForm_ShoppingHard" { startHardGame(sectionName:"Shopping") }
@@ -555,14 +557,14 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             previous.draw(in:NSRect(x:0,y:0,width:1024,height:768),from:.zero,
                           operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
         }
-        if let wipe = menuWipe {
-            drawMenuWipe(wipe.image,elapsed:ProcessInfo.processInfo.systemUptime-wipe.start,forward:wipe.forward)
-            hitRegions.removeAll()
-        }
         if screen == "TForm_Records" { renderRecordsNames() }
         if screen == "TForm_ChooseName" { renderChooseNameList() }
         if screen == "TForm_Speak" { renderSpeakStrip() }
         if screen == "TForm_Award" { renderAwardScores() }
+        if let wipe = menuWipe {
+            drawTransition(wipe.image,elapsed:ProcessInfo.processInfo.systemUptime-wipe.start,effect:wipe.effect)
+            hitRegions.removeAll()
+        }
         NSGraphicsContext.restoreGraphicsState()
         if let window = window {
             var children: [CourseButtonAccessibility] = []
@@ -1545,7 +1547,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         let generation = gameGeneration
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             guard let self = self, self.isNativeGame, self.gameGeneration == generation else { return }
-            if let wipe = self.menuWipe, wipe.forward {
+            if let wipe = self.menuWipe, wipe.effect == .right {
                 let left = 0.5 - (ProcessInfo.processInfo.systemUptime - wipe.start)
                 if left > 0 { self.later(left, action); return }
                 self.menuWipe = nil
@@ -1869,6 +1871,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             }
             if args.contains("--full-score-test") || args.contains("--lesson-retry-test") {
                 try course.checkFullScore(retries:args.contains("--lesson-retry-test"))
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--panel-transition-test") {
+                try course.checkPanelTransitions()
                 fflush(stdout); exit(0)
             }
             if args.contains("--lesson-wipe-test") {

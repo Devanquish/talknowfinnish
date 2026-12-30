@@ -32,6 +32,7 @@ binary="$installed/Contents/MacOS/EuroTalk"
 "$binary" --interaction-test
 "$binary" --menu-wipe-test
 "$binary" --lesson-wipe-test
+"$binary" --panel-transition-test
 "$binary" --document-layout-test "$stage/documents"
 "$binary" --learner-store-test "$stage/legacy-store"
 "$binary" --profile-restart-test

@@ -107,7 +107,9 @@ extension CourseView {
         }
         root.find("DIBBS_Print")?.properties["Enabled"] = false
         needsDisplay = true
-        startAwardSequence(score)
+        // 00546c0d dispatches 0x8000 after the form transition. Award
+        // starts its state list in 00525324, not in FormCreate.
+        if menuWipe == nil { startAwardSequence(score) }
     }
 
     private func playAwardTrack(_ name: String, into slot: Bool) -> Double {
@@ -146,7 +148,7 @@ extension CourseView {
         tick()
     }
 
-    private func startAwardSequence(_ score: Int) {
+    func startAwardSequence(_ score: Int) {
         // The original scales each completed point range by Scale.wav / 1800.
         let scaleDuration = max(0.1, playAwardTrack("scale.wav",into:true))
         advanceAwardStage(score,from:0,to:900,scaleDuration:scaleDuration,medal:nil,effect:nil)

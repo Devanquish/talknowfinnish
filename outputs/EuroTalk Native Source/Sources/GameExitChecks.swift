@@ -166,7 +166,7 @@ extension CourseView {
         }
         var count = 0
         func wait(_ forward:Bool,_ destination:String) throws {
-            guard let wipe = menuWipe, wipe.forward == forward, screen == destination else {
+            guard let wipe = menuWipe, wipe.effect == (forward ? .right : .left), screen == destination else {
                 throw NSError(domain:"Wipe to "+destination+" got "+screen,code:2)
             }
             while menuWipe != nil && ProcessInfo.processInfo.systemUptime-wipe.start < 2 {
@@ -200,5 +200,78 @@ extension CourseView {
             try wait(false,"TForm_Menu")
             print("Lesson wipes",topic,count); fflush(stdout)
         }
+    }
+}
+
+extension CourseView {
+    func checkPanelTransitions() throws {
+        func follow(_ button:String,_ destination:String,_ effect:MenuEffect) throws {
+            guard let node = root.find(button), canActivate(node) else {
+                throw NSError(domain:screen+" missing "+button,code:1)
+            }
+            activate(node)
+            if destination == "TForm_Award", awardScalePlayer != nil {
+                throw NSError(domain:"Award before reveal",code:11)
+            }
+            if destination == "TForm_TypeName", nameEntry?.isHidden != true {
+                throw NSError(domain:"Field before transition",code:8)
+            }
+            guard screen == destination, menuWipe?.effect == effect else {
+                throw NSError(domain:"Panel route "+button+" got "+screen,code:2)
+            }
+            let deadline = Date().addingTimeInterval(2)
+            while menuWipe != nil && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            guard menuWipe == nil && screen == destination else { throw NSError(domain:destination,code:3) }
+            if destination == "TForm_TypeName" {
+                guard nameEntry?.isHidden == false else { throw NSError(domain:"Name remained hidden",code:6) }
+            } else if nameEntry != nil { throw NSError(domain:"Stale field",code:7) }
+            print("Panel",button,destination,effect); fflush(stdout)
+        }
+        try follow("DIBBS_ChangeLang","TForm_Language",.outward)
+        try follow("DIBBS_Exit","TForm_StartNew",.inward)
+        try follow("DIBBS_Records","TForm_Records",.outward)
+        try follow("DIBBS_Create","TForm_TypeName",.blend)
+        try follow("DIBBS_Exit","TForm_Records",.blend)
+        guard learnerProfiles.isEmpty else { throw NSError(domain:"Cancelled profile",code:9) }
+        try follow("DIBBS_Create","TForm_TypeName",.blend)
+        nameEntry?.stringValue = "Ученица Ää"
+        controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:nameEntry))
+        try follow("DIBBS_Button","TForm_Records",.blend)
+        guard currentLearner?.name == "Ученица Ää", currentLearner?.sessions == 0 else {
+            throw NSError(domain:"Saved profile",code:10)
+        }
+        try follow("DIBBS_Flag","TForm_Language",.blend)
+        try follow("DIBBS_Exit","TForm_Records",.blend)
+        try follow("DIBBS_Exit","TForm_StartNew",.inward)
+        show("TForm_Menu")
+        for (button,destination) in [("DIBBS_Language","TForm_Language"),("DIBBS_Actor","TForm_Actor")] {
+            try follow(button,destination,.blend)
+            try follow("DIBBS_Exit","TForm_Menu",.blend)
+        }
+        try follow("DIBBS_Award","TForm_Award",.outward)
+        guard awardScalePlayer?.volume == 0 else { throw NSError(domain:"No muted award after reveal",code:12) }
+        try follow("DIBBS_Exit","TForm_Menu",.inward)
+        let size = NSSize(width:1024,height:768)
+        let old = NSImage(size:size)
+        old.lockFocusFlipped(true)
+        NSColor.white.setFill(); NSRect(origin:.zero,size:size).fill()
+        old.unlockFocus()
+        for effect in [MenuEffect.inward,.outward,.blend] {
+            let frame = NSImage(size:size)
+            frame.lockFocusFlipped(true)
+            NSRect(origin:.zero,size:size).fill(using:.clear)
+            drawTransition(old,elapsed:0.25,effect:effect)
+            frame.unlockFocus()
+            guard let data = frame.tiffRepresentation, let rep = NSBitmapImageRep(data:data) else { throw NSError(domain:"Panel image",code:4) }
+            for (x,y) in [(255,384),(256,384),(767,384),(768,384),(512,191),(512,192),(512,575),(512,576)] {
+                let inside = (256..<768).contains(x) && (192..<576).contains(y)
+                let expected:CGFloat = effect == .blend ? 0.5 : (inside == (effect == .inward) ? 1 : 0)
+                let alpha = rep.colorAt(x:x*rep.pixelsWide/1024,y:y*rep.pixelsHigh/768)?.alphaComponent ?? -1
+                guard abs(alpha-expected)<0.01 else { throw NSError(domain:"Panel mask \(effect) \(x) \(y) \(alpha)",code:5) }
+            }
+        }
+        print("Panel masks passed")
     }
 }

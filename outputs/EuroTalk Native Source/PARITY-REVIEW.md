@@ -753,3 +753,9 @@ All 16 recovered game Stop methods post transition 2 via 00542934. Main handler 
 0050e4e0 and topic menu Practice/Speak/Easy/Hard handlers select 1, including 0050f594/0050f5d4. Submenu, Practice and Speak exits select 2. Main 00545682 sets the opposite direction with the same 500 ms duration and 50-unit band. Reverse the mask only. Preserve the Speak strip when capturing the previous scene. Delay pending game callbacks until entry completes.
 
 The detached release passed --lesson-wipe-test across 96 control-driven entries and exits in ten topics with no early prompt observed. --menu-wipe-test checked midpoint alpha in both directions. The normal route animation runs in the dedicated diagnostic and user launches. Other diagnostics retain immediate entry for fixture setup. This does not measure live Windows display latency. DMG SHA-256 fbc2eeea67a7f74a5a9e260fe5c8ce0843097ea2e8af727630de6305f2de847f.
+
+### Awards, Records, Actor and Language transitions
+
+Main dispatch 0054571c/00545769 uses 500 ms TWipeTransition directions tedOut/tedIn. 004cfc95 and 004cfb9e compute rectangular insets. Selector 5 at 005457b3 uses Alpha blend. Added these routes, including Records creation/cancellation and restoring the native text field after the transition. Capture includes Records and Award rows. Award now waits for reveal before starting the score sequence (00546c0d, 00545370 and 00525324).
+
+Detached release passed --panel-transition-test (16 routes, midpoint masks, cancellation and creation, award track ordering), lesson and menu checks, restart and export. Debug --award-voice-test passed seven cases. These checks use recovered Windows handlers rather than timestamped Windows video. DMG SHA-256 cf735b125dfc2036d6e2cd301cb0abedf44a1b54f3cc93bd9d8901b75b270a14.

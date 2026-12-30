@@ -14,6 +14,17 @@ extension CourseView {
         NSColor.black.setFill(); NSRect(x:0,y:0,width:1024,height:768).fill()
         render(root,offset:.zero,isRoot:true)
         if screen == "TForm_Speak" { renderSpeakStrip() }
+        if screen == "TForm_Records" { renderRecordsNames() }
+        if screen == "TForm_TypeName", let field = nameEntry {
+            NSGraphicsContext.saveGraphicsState()
+            let transform = NSAffineTransform()
+            transform.translateX(by:(field.frame.minX-origin.x)/canvasScale,yBy:(field.frame.minY-origin.y)/canvasScale)
+            transform.scale(by:1/canvasScale)
+            transform.concat()
+            field.draw(field.bounds)
+            NSGraphicsContext.restoreGraphicsState()
+        }
+        if screen == "TForm_Award" { renderAwardScores() }
         return context.makeImage()
     }
 
@@ -46,14 +57,21 @@ extension CourseView {
 extension CourseView {
     // All game Stop handlers post 0x8000 with transition 2. Main 005455f0
     // selects TWipeTransition at 005456cf (500 ms, BandWidth 50, direction 2).
-    func beginMenuWipe(_ previous:CGImage,forward:Bool) {
-        menuWipe = (NSImage(cgImage:previous,size:NSSize(width:1024,height:768)),ProcessInfo.processInfo.systemUptime,forward)
+    func beginMenuWipe(_ previous:CGImage,effect:MenuEffect) {
+        menuWipe = (NSImage(cgImage:previous,size:NSSize(width:1024,height:768)),ProcessInfo.processInfo.systemUptime,effect)
         let generation = gameGeneration
+        let enteringName = screen == "TForm_TypeName"
+        if enteringName { nameEntry?.isHidden = true }
         func tick() {
             guard generation == self.gameGeneration, let wipe = self.menuWipe else { return }
             self.needsDisplay = true
             if ProcessInfo.processInfo.systemUptime - wipe.start >= 0.5 {
                 self.menuWipe = nil
+                if self.screen == "TForm_Award" { self.startAwardSequence(self.currentLearner?.total ?? 0) }
+                if enteringName, let field = self.nameEntry {
+                    field.isHidden = false
+                    self.window?.makeFirstResponder(field)
+                }
             } else {
                 DispatchQueue.main.asyncAfter(deadline:.now()+1.0/60,execute:tick)
             }
@@ -79,5 +97,52 @@ extension CourseView {
         context.drawLinearGradient(gradient,start:CGPoint(x:start,y:0),end:CGPoint(x:start+(forward ? -50 : 50),y:0),
                                    options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])
         context.endTransparencyLayer()
+    }
+}
+
+// Main message 0x8000: selectors 3, 4 and 5 at 54571c, 545769, 5457b3.
+enum MenuEffect {
+    case right, left, outward, inward, blend
+
+    static func panel(from:String,to:String) -> MenuEffect? {
+        switch (from,to) {
+        case ("TForm_Menu","TForm_Award"), ("TForm_StartNew","TForm_Records"),
+             ("TForm_StartNew","TForm_Language"): return .outward
+        case ("TForm_Award","TForm_Menu"), ("TForm_Records","TForm_StartNew"),
+             ("TForm_Language","TForm_StartNew"): return .inward
+        case ("TForm_Records","TForm_TypeName"), ("TForm_TypeName","TForm_Records"),
+             ("TForm_Menu","TForm_Actor"), ("TForm_Actor","TForm_Menu"),
+             ("TForm_Menu","TForm_Language"), ("TForm_Language","TForm_Menu"),
+             ("TForm_Records","TForm_Language"), ("TForm_Language","TForm_Records"): return .blend
+        default: return nil
+        }
+    }
+}
+
+extension CourseView {
+    func drawTransition(_ image:NSImage,elapsed:Double,effect:MenuEffect) {
+        if effect == .right || effect == .left {
+            drawMenuWipe(image,elapsed:elapsed,forward:effect == .right)
+            return
+        }
+        let t = min(1,max(0,elapsed/0.5))
+        let canvas = NSRect(x:0,y:0,width:1024,height:768)
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        if effect != .blend {
+            // TWipeTransition 4cfc95 computes integer insets from both axes.
+            let fraction = effect == .outward ? t : 1-t
+            let dx = (1024 - Int((1024*fraction).rounded(.toNearestOrEven))) / 2
+            let dy = (768 - Int((768*fraction).rounded(.toNearestOrEven))) / 2
+            let centre = canvas.insetBy(dx:CGFloat(dx),dy:CGFloat(dy))
+            let mask = NSBezierPath(rect:centre)
+            if effect == .outward {
+                mask.appendRect(canvas)
+                mask.windingRule = .evenOdd
+            }
+            mask.addClip()
+        }
+        image.draw(in:canvas,from:.zero,operation:.sourceOver,
+                   fraction:effect == .blend ? 1-t : 1,respectFlipped:true,hints:nil)
     }
 }
