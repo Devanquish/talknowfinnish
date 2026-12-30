@@ -14,7 +14,10 @@ def distance(a,b):
 
 
 for mode in ("Easy","Hard"):
-    with Image.open(folder.parent/f"win-Numbers-{mode}.png") as source:
+    ref = folder.parent/f"win-Numbers-{mode}.png"
+    if not ref.is_file():
+        ref = Path(__file__).resolve().parents[2]/"WindowsReview"/ref.name
+    with Image.open(ref) as source:
         reference = source.crop((704,378,2752,1914)).convert("RGB").resize((1024,768))
     errors = []
     for q in range(1,11):
@@ -48,3 +51,50 @@ for mode in ("Easy","Hard"):
         if read.count(answer) != 1 or len(set(read)) != (4 if mode=="Easy" else 20):
             raise ValueError((path,read,answer))
     print(mode,len(errors),max(errors))
+
+# FormCreate cycles chip1..5. IncScoreEntry 00523310 uses ten chips
+# per heap, six pixels apart, with Left = heap.Left - (Random(10)-5).
+# Read only the exposed rim so the next chip can overlap the artwork.
+heaps = [(149,273),(207,274),(282,283),(166,345),(232,348)]
+rims = [Image.open(disc.parent/'chips'/f'chip{i}.png').convert('RGB').crop((12,27,40,30))
+        for i in range(1,6)]
+observed = []
+previous = {}
+covered = 0
+for round_number in range(1,11):
+    with Image.open(folder/f'Easy-{round_number}.png') as source:
+        frame = source.convert('RGB').resize((1024,768))
+    score = 5*(round_number-1)
+    for index in range(score):
+        x,y = heaps[index//10]
+        y -= 6*(index%10)
+        # The fourth stack at y=345 reaches y=291 at 40 points.
+        # Its top chip covers the lower rims of heap one. Test the
+        # foreground there against chip 40 rather than a hidden design.
+        if index < 2 and score >= 40:
+            front = 39
+            x,y = heaps[front//10]
+            y -= 6*(front%10)
+            sample_y = heaps[0][1] - index*6 + 27
+            patch = frame.crop((x+12,sample_y,x+40,sample_y+3))
+            with Image.open(disc.parent/'chips'/'chip5.png') as source:
+                art = source.convert('RGB')
+            delta = sample_y-y
+            candidates = [(distance(patch,art.crop((12-j,delta,40-j,delta+3))),j)
+                          for j in range(-4,6)]
+            error,jitter = min(candidates)
+            if error > 23:
+                raise ValueError(('Overlapping heaps',round_number,index,error))
+            covered += 1
+            continue
+        matches = []
+        for jitter in range(-4,6):
+            patch = frame.crop((x+jitter+12,y+27,x+jitter+40,y+30))
+            matches.extend((distance(patch,art),design,jitter) for design,art in enumerate(rims))
+        error,design,jitter = min(matches)
+        if design != index%5 or error > 23:
+            raise ValueError((round_number,index,sorted(matches)[:3]))
+        if previous.setdefault(index,jitter) != jitter:
+            raise ValueError(('Chip moved between questions',round_number,index))
+        observed.append(error)
+print('Visible chip rims',len(observed),'foreground checks',covered,'max error',max(observed))
