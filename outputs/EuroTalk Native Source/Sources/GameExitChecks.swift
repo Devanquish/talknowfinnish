@@ -65,6 +65,11 @@ extension CourseView {
                             audio == nil && audioQueue.isEmpty,"Escape during queued prompt "+game)
                 try require(currentLearner?.bestScores[scoreKey] == 4,"Unanswered exit overwrote "+scoreKey)
                 gameTesting = true
+                let wipeDeadline = Date().addingTimeInterval(2)
+                while menuWipe != nil && Date() < wipeDeadline {
+                    RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+                }
+                try require(menuWipe == nil,"Menu did not unlock after Escape "+game)
                 let nextIndex = (sections.firstIndex(of:topic)! + (mode == "Hard" ? 1 : 0)) % sections.count
                 let nextTopic = sections[nextIndex]
                 if nextTopic != topic {
@@ -98,5 +103,52 @@ extension CourseView {
             }
         }
         print("Game exit checks passed: \(checked) menu/game/return routes, score destinations, muted reentry and stale player cancellation. Original transition timing remains unverified.")
+    }
+}
+
+extension CourseView {
+    func checkMenuWipe() throws {
+        for topic in sections {
+            for mode in ["Easy","Hard"] {
+                section = topic
+                gameTesting = true
+                show("TForm_"+topic+"Menu")
+                let button = "DIBBS_"+mode+(topic == "Quiz" ? "1" : "")
+                if topic == "Quiz" { selectQuizMenuSide(mode == "Hard" ? 1 : 0) }
+                guard let entry = root.find(button) else { throw NSError(domain:topic+button,code:1) }
+                activate(entry)
+                gameGeneration += 1
+                gameTesting = false
+                guard isNativeGame else { throw NSError(domain:topic+mode,code:2) }
+                completeGameFinale()
+                guard let wipe = menuWipe, screen == "TForm_"+topic+"Menu",
+                      let next = root.find(button), !canActivate(next) else { throw NSError(domain:screen+button,code:3) }
+                activate(next)
+                let deadline = Date().addingTimeInterval(2)
+                while menuWipe != nil && Date() < deadline {
+                    RunLoop.current.run(until:Date().addingTimeInterval(0.005))
+                }
+                let duration = ProcessInfo.processInfo.systemUptime-wipe.start
+                guard screen == "TForm_"+topic+"Menu", menuWipe == nil, duration >= 0.5,
+                      duration < 0.75 else { throw NSError(domain:topic+mode,code:4) }
+                print("Menu wipe",topic,mode,duration)
+                fflush(stdout)
+            }
+        }
+        let size = NSSize(width:1024,height:768)
+        let old = NSImage(size:size)
+        old.lockFocusFlipped(true)
+        NSColor.white.setFill(); NSRect(origin:.zero,size:size).fill()
+        old.unlockFocus()
+        let frame = NSImage(size:size)
+        frame.lockFocusFlipped(true)
+        NSRect(origin:.zero,size:size).fill(using:.clear)
+        drawMenuWipe(old,elapsed:0.25)
+        frame.unlockFocus()
+        guard let data = frame.tiffRepresentation, let rep = NSBitmapImageRep(data:data) else { throw NSError(domain:"Wipe image",code:5) }
+        for (x,expected) in [(0,1.0),(486,1),(512,0.5),(538,0),(1023,0)] {
+            let value = rep.colorAt(x:x*rep.pixelsWide/1024,y:200)?.alphaComponent ?? -1
+            guard abs(value-expected)<0.06 else { throw NSError(domain:"Wipe pixel \(value)",code:x) }
+        }
     }
 }

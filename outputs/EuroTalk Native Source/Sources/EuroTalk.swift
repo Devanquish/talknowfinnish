@@ -180,6 +180,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var numberPrizeHomes: [[Double]] = []
     var numbersEasyAssets: [String:[String:Any]] = [:]
     var numberChips: [Element] = []
+    var menuWipe: (image:NSImage, start:TimeInterval)?
     var gameBlendImage: NSImage?
     var gameBlendProgress = 1.0
     var bodyEasyAssets: [String:[String:Any]] = [:]
@@ -402,6 +403,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         recordsMotion = nil; endRecordsScroll()
         volumeGrabOffset = nil
         guard let raw = forms[name] else { notice("Этот экран ещё не восстановлен: \(name)"); return }
+        menuWipe = nil
+        let returning = isNativeGame && name == "TForm_" + section + "Menu"
+        let outgoing = returning && !gameTesting ? captureGameScene() : nil
         if name == "TForm_iPod" { captureAudioExportBackdrop() }
         else { audioExportBackdrop = nil; audioExportBackdropLists = [:] }
         // Every original game form writes its current score from
@@ -507,6 +511,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if name == "TForm_FoodEasy" { startEasyGame() }
         setAccessibilityLabel("EuroTalk: " + name.replacingOccurrences(of: "TForm_", with: ""))
         needsDisplay = true
+        if let outgoing { beginMenuWipe(outgoing) }
         onScreenChanged?(name)
         if ["TForm_Start","TForm_StartNew","TForm_Menu"].contains(name) {
             let generation = audioGeneration
@@ -542,6 +547,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if let previous = gameBlendImage {
             previous.draw(in:NSRect(x:0,y:0,width:1024,height:768),from:.zero,
                           operation:.sourceOver,fraction:1,respectFlipped:true,hints:nil)
+        }
+        if let wipe = menuWipe {
+            drawMenuWipe(wipe.image,elapsed:ProcessInfo.processInfo.systemUptime-wipe.start)
+            hitRegions.removeAll()
         }
         if screen == "TForm_Records" { renderRecordsNames() }
         if screen == "TForm_ChooseName" { renderChooseNameList() }
@@ -656,7 +665,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                 if node.kind == "TDIBButtonStrip" { nx = 4 }
                 // Runtime animation frames override the original two-axis strip position.
                 var index = Int(node.number("ImageIndex", node.number("ImageIndexY") * Double(nx) + node.number("ImageIndexX")))
-                if node.kind == "TDIBButtonStrip" { index = OriginalButtonStrip.frame(enabled:canActivate(node),pressed:pressed == node.name,hovered:hovered == node.name) }
+                if node.kind == "TDIBButtonStrip" { index = OriginalButtonStrip.frame(enabled:controlEnabled(node),pressed:pressed == node.name,hovered:hovered == node.name) }
                 // The original SectMouseEnter/SectClick handlers set frame 9.
                 if node.string("OnMouseEnter") == "SectMouseEnter" && hovered == node.name { index = 9 }
                 if let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) {
@@ -844,6 +853,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         return hitRegions.reversed().first(where: { $0.1.contains(p) && canActivate($0.0) })?.0
     }
     func canActivate(_ node:Element) -> Bool {
+        menuWipe == nil && controlEnabled(node)
+    }
+    private func controlEnabled(_ node:Element) -> Bool {
         func search(_ item:Element,_ ancestorsEnabled:Bool) -> Bool? {
             let available = ancestorsEnabled && item.visible && item.enabled
             if item === node { return available }
@@ -1844,6 +1856,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             }
             if args.contains("--full-score-test") || args.contains("--lesson-retry-test") {
                 try course.checkFullScore(retries:args.contains("--lesson-retry-test"))
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--menu-wipe-test") {
+                try course.checkMenuWipe()
                 fflush(stdout); exit(0)
             }
             if args.contains("--score-flip-test") {

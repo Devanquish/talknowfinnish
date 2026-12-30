@@ -741,3 +741,9 @@ The native start overlay left DIBBS_Quit and DIBBS_Help active behind Informatio
 ### Windows score flip
 
 004fb050 sets 1000 ms and 360 degrees. Callback 004fb180 uses integer width, signed height rounded after cosine (00403000) and DIBVIL_Game indices 3/4. Replaced planar rotation with a vertically compressed flip and hide the text on ScoreBack. All lesson and Quiz forms share this renderer. Debug and release --score-flip-test renders passed Tools/check_score_flip.py at nine ticks including both edge-on instants. Compared with original PNG faces and archived Words Hard win-final1/2/3. Width-based height estimates differed from the two intermediate purple regions by 2.54 and 4.97 Retina pixels. These stills do not establish presentation timing. Game result, Quiz save and detached package checks passed. DMG SHA-256 493d476bb04cab95a9b7c9fe4fd4aabda20d165b5d043545d7ea2695a55bf199.
+
+### Game to submenu wipe
+
+All 16 recovered game Stop methods post transition 2 via 00542934. Main handler 005455f0 dispatches to 005456cf (TWipeTransition, 500 ms, BandWidth 50, direction 2). Tools/check_menu_wipe.py estimates 51.8 pixels from Windows Words Hard win-final6/7/9, with the old scene on the left. The native renderer now reveals the submenu from right to left. Input is gated during the transition without drawing disabled buttons.
+
+--menu-wipe-test checks 20 routes and the midpoint alpha ramp, independently of display colour conversion. The detached release measured 532–563 ms until the polling loop observed input unlock, including scheduling and polling. No live Windows timing comparison. --game-exit-test now waits for unlock before reopening a game. Game results, Quiz persistence, exit/reentry checks and detached package checks passed. DMG SHA-256 397896b59907f4eca167fcbdb1565be2a7de464af64d78a4082e745b89a6efd0.

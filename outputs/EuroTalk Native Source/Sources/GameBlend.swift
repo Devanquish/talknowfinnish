@@ -3,7 +3,7 @@ import AppKit
 extension CourseView {
     // Capture both scenes at the Windows canvas size. Blending a translucent
     // full-window image on a Retina backing store can stall an entire transition.
-    private func captureGameScene() -> CGImage? {
+    func captureGameScene() -> CGImage? {
         guard let context = gameBitmap() else { return nil }
         let regions = hitRegions
         NSGraphicsContext.saveGraphicsState()
@@ -39,5 +39,41 @@ extension CourseView {
             self.gameBlendImage = nil; self.gameBlendProgress = 1
             done()
         })
+    }
+}
+
+extension CourseView {
+    // All game Stop handlers post 0x8000 with transition 2. Main 005455f0
+    // selects TWipeTransition at 005456cf (500 ms, BandWidth 50, direction 2).
+    func beginMenuWipe(_ previous:CGImage) {
+        menuWipe = (NSImage(cgImage:previous,size:NSSize(width:1024,height:768)),ProcessInfo.processInfo.systemUptime)
+        let generation = gameGeneration
+        func tick() {
+            guard generation == self.gameGeneration, let wipe = self.menuWipe else { return }
+            self.needsDisplay = true
+            if ProcessInfo.processInfo.systemUptime - wipe.start >= 0.5 {
+                self.menuWipe = nil
+            } else {
+                DispatchQueue.main.asyncAfter(deadline:.now()+1.0/60,execute:tick)
+            }
+        }
+        tick()
+    }
+
+    func drawMenuWipe(_ image:NSImage,elapsed:Double) {
+        let edge = 1024 - 1074 * min(1,max(0,elapsed/0.5))
+        guard edge > -50, let context = NSGraphicsContext.current?.cgContext,
+              let gradient = CGGradient(colorsSpace:CGColorSpaceCreateDeviceRGB(),
+                colors:[NSColor.black.cgColor,NSColor.clear.cgColor] as CFArray,locations:nil) else { return }
+        context.saveGState()
+        defer { context.restoreGState() }
+        context.clip(to:CGRect(x:0,y:0,width:edge+50,height:768))
+        context.beginTransparencyLayer(auxiliaryInfo:nil)
+        image.draw(in:NSRect(x:0,y:0,width:1024,height:768),from:.zero,operation:.sourceOver,
+                   fraction:1,respectFlipped:true,hints:nil)
+        context.setBlendMode(.destinationIn)
+        context.drawLinearGradient(gradient,start:CGPoint(x:edge,y:0),end:CGPoint(x:edge+50,y:0),
+                                   options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])
+        context.endTransparencyLayer()
     }
 }
