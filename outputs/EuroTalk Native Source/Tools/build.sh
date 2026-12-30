@@ -21,6 +21,8 @@ xcrun swiftc -j 4 -O -target arm64-apple-macosx13.0 -framework AppKit -framework
 # Only the four numbered presenter folders appear in video/manifest.json.
 rsync -a --exclude='/video/m/' --exclude='/video/f/' --exclude='/Original Disc Data/' "$project/Resources/" "$app/Contents/Resources/"
 ditto "$disc" "$app/Contents/Resources/Original Disc Data"
+# Preserve the original PCM track alongside the decoded Frank frames.
+ffmpeg -nostdin -v error -y -i "$disc/data/interface/body/easy/frank.avi" -map 0:a:0 -c:a copy "$app/Contents/Resources/audio/body-frank.wav"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.eurotalk.talknow.finnish</string>

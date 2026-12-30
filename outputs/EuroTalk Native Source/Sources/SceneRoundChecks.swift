@@ -94,6 +94,24 @@ extension CourseView {
                 RunLoop.current.run(until: Date().addingTimeInterval(0.15))
                 guard spark.number("ImageIndex") == 1 else { throw NSError(domain:"Body spark exit",code:1) }
                 print("Body spark 0/1/0/1 and stop passed")
+                let frank = root.find("EtCM_Frank")!
+                var completed = false
+                gameTesting = false
+                playBodyMovie(frank) { completed = true }
+                guard let track = audio, track.volume == 0, track.isPlaying, frank.visible,
+                      track.url?.lastPathComponent == "body-frank.wav",
+                      abs(track.duration - Double(frankFrameCount)/25) < 0.04 else {
+                    throw NSError(domain:"Body movie soundtrack",code:1)
+                }
+                let end = Date().addingTimeInterval(track.duration+2)
+                while !completed && Date() < end {
+                    RunLoop.current.run(until: Date().addingTimeInterval(0.02))
+                }
+                gameTesting = true
+                guard completed, !frank.visible, frankStarted == nil else {
+                    throw NSError(domain:"Body movie completion",code:1)
+                }
+                print("Body movie muted playback and completion",track.duration)
             }
             var seen = Set<Int>()
             for round in 1...10 {

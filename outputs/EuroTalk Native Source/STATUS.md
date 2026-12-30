@@ -44,7 +44,7 @@ No Wine, Windows executable, Rosetta, or emulator is used by the native applicat
 - Installer image and final installation/launch validation for the completed app.
 
 ## Rebuild
-Run Tools/prepare.py (requires Pillow), Tools/prepare_video.py (requires ffmpeg), then Tools/build.sh (Xcode command line tools). The data/recovery folders must remain beside this source folder. Runtime app is self-contained.
+Run Tools/prepare.py (requires Pillow), Tools/prepare_video.py (requires ffmpeg), then Tools/build.sh (Xcode command line tools and ffmpeg for the Frank PCM track). The data/recovery folders must remain beside this source folder. Runtime app is self-contained.
 
 ## Packaged preview
 EuroTalk Finnish Native Preview 0.2.dmg (94,553,956 bytes), SHA256 e77ca0a93f832f8e86ce88e46b73705f1c33998582e3a3dc12283500271c5f78. Image checksum verified, 1554 app files match the build, self-tests also pass when executed from the read-only mounted DMG. The DMG remains an incomplete preview.

@@ -829,7 +829,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         } else if node.kind == "TEtCuedMedia" {
             if node.name == "EtCM_Frank" {
                 if let started = frankStarted, frankFrameCount > 0 {
-                    let index = min(frankFrameCount-1,Int((ProcessInfo.processInfo.systemUptime-started)*25))
+                    let elapsed = audio?.url?.lastPathComponent == "body-frank.wav" && !gameTesting
+                        ? (audio?.currentTime ?? 0) : ProcessInfo.processInfo.systemUptime-started
+                    let index = min(frankFrameCount-1,max(0,Int(elapsed*25)))
                     let path = String(format:"video/frank/%04d.png",index)
                     let image = images[path] ?? NSImage(contentsOf:resources.appendingPathComponent(path))
                     images[path] = image

@@ -109,6 +109,21 @@ extension CourseView {
         later(0.1,advance)
     }
 
+    // FrankEntry 0051c600 plays the entire movie, including its PCM track.
+    func playBodyMovie(_ frank: Element, completion: @escaping () -> Void) {
+        frank.properties["Visible"] = true
+        frankStarted = ProcessInfo.processInfo.systemUptime
+        needsDisplay = true
+        let finish = {
+            frank.properties["Visible"] = false
+            self.frankStarted = nil
+            self.needsDisplay = true
+            completion()
+        }
+        if gameTesting { later(Double(max(1,frankFrameCount))/25, finish) }
+        else { gameAudio(["body-frank.wav"], then: finish) }
+    }
+
     func finishBodyEasy() {
         gameBusy = true
         guard let spark = root.find("DIBIS_Spark"), let frank = root.find("EtCM_Frank") else {
@@ -117,14 +132,7 @@ extension CourseView {
         startBodySpark(spark)
         gameAudio(["sparkfx.wav"]) {
             spark.properties["Visible"] = false
-            frank.properties["Visible"] = true
-            self.frankStarted = ProcessInfo.processInfo.systemUptime
-            self.needsDisplay = true
-            self.later(Double(max(1,self.frankFrameCount))/25) {
-                frank.properties["Visible"] = false
-                self.frankStarted = nil
-                self.finishHardGame()
-            }
+            self.playBodyMovie(frank) { self.finishHardGame() }
         }
     }
 }

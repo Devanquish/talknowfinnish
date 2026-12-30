@@ -789,3 +789,6 @@ NextEntry 00523410 (Numbers), 005024b8 (Food) and 0051c4a4 (Body) hide and reset
 ### Body spark and Food choice reference
 BodyEasy SparkEntry (0051c550) schedules the two-row DIBIS_Spark at 100 ms. SparkExit (0051c5dc) unregisters and hides it. The muted scene check now observes 0/1/0/1 and verifies no advance after hiding. The debug runner now supplies its required snapshot folder.
 Food Easy uses 125x130 Stretch=true for all four item controls. Disc fd41 alone is 125x107. The original unscaled reference misidentified chopsticks as sugar. Rechecking the same capture with the form dimensions passed all 120 cards including two fd41 instances. A fresh debug run also passed 30 scenes and 815 hit probes.
+
+### Frank movie audio
+0051c600 plays the whole Body Easy Frank media. The decoded PNG sequence previously omitted the AVI audio stream. The build now copies its PCM samples without re-encoding and playback uses the audio clock until media completion. The extracted and bundled 133770 mono samples match byte for byte (raw s16le SHA256 c3db852ab962b1d3bec067f46e9c9a1a23e799c0a5d2f4f40253e70a970f8656). The signed app passed muted playback (6.06667 seconds), completion, visibility and the 120-item scene comparison. AVI is the source for both streams. Which container Windows selects on each codec configuration remains unverified.
