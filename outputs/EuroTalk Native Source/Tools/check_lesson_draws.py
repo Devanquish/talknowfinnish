@@ -11,6 +11,10 @@ offset = 0x4032c0 - 0x400c00
 routine = exe[offset:offset+26]
 if routine.hex() != '5331db699308b054000584080842899308b05400f7e289d05bc3':
     raise ValueError(routine.hex())
+effect_offset = 0x4de8fc - 0x400c00
+effect_code = exe[effect_offset:effect_offset+24]
+if effect_code.hex() != '89c06915b06a550005840808428915b06a5500f7e289d0c3':
+    raise ValueError(effect_code.hex())
 factor = int.from_bytes(routine[9:13], 'little')
 forms = {}
 for path in sorted((windows/'pseudocode').glob('*__EtStateList1StartQuestionEntry.c')):
@@ -53,6 +57,20 @@ for initial in (0,1,123456789,2**32-1):
 with tempfile.TemporaryDirectory() as temp:
     main = Path(temp)/'main.swift'
     main.write_text('''
+import Foundation
+let effect = LessonRandom.effects(at:Date(timeIntervalSince1970:86401.25))
+precondition(effect.state == 1250)
+let independent = LessonRandom.questions(counter:0x10000003f)
+precondition(independent.state == 63)
+for _ in 0..<100 {
+    _ = effect.draw(in:1..<5)
+    _ = effect.draw(in:0..<2500)
+    _ = effect.draw(in: -5..<5)
+}
+precondition(independent.state == 63)
+let prior = effect.state
+_ = independent.draw(in:0..<100)
+precondition(effect.state == prior)
 for seed:UInt32 in [0,1,123456789,.max] {
     let rng = LessonRandom(seed:seed)
     for _ in 0..<20 {

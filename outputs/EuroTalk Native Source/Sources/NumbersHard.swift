@@ -75,7 +75,7 @@ extension CourseView {
                 self.gameAudio(["\(self.easyVoice)sc\(chosen).aif"]) {
                     // NoEntry (00518998) applies the penalty before its audio ends.
                     self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                    self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
+                    self.gameAudio(["\(self.easyVoice)no\(self.effectRandom.draw(in:1..<5)).aif"]) {
                         self.easyPause {
                             // NoExit (005189b8) hides the prize after ExtraTime500.
                             prize.properties["Visible"] = false

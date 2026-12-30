@@ -52,7 +52,7 @@ extension CourseView {
     }
 
     private func scheduleQuizMenuIdle(now: Double) {
-        quizMenuNext = now + Double(Int.random(in:0..<2500))/1000
+        quizMenuNext = now + Double(effectRandom.draw(in:0..<2500))/1000
     }
 
     // Timer1Timer 0050f724 selects a two-second deal or a short head movement.
@@ -61,7 +61,7 @@ extension CourseView {
         let prefix = quizMenuSide == 0 ? "DIBIS_Easy" : "DIBIS_Hard"
         guard let deal = root.find(prefix+"Deal"), let head = root.find(prefix+"Head") else { return }
         if quizMenuMotion == nil {
-            quizMenuMotion = (now,Int.random(in:0..<7),deal.number("ImageIndex") != 0)
+            quizMenuMotion = (now,effectRandom.draw(in:0..<7),deal.number("ImageIndex") != 0)
         }
         guard let motion = quizMenuMotion else { return }
         let elapsed = max(0,now-motion.start)

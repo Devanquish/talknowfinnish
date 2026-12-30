@@ -83,7 +83,7 @@ extension CourseView {
             self.root.find("DIBI_Tick")?.properties["Visible"] = false
             if let image = self.coloursHardAssets[String(self.gameAnswer)]?["car"] { self.replaceAsset(13,image) }
             self.gameAudio(["camera.wav"]) {
-                self.gameAudio(["fyes\(Int.random(in:1...4)).aif"]) {
+                self.gameAudio(["fyes\(self.effectRandom.draw(in:1..<5)).aif"]) {
                     self.easyPause {
                         camera.properties["Visible"] = false; self.needsDisplay = true
                         self.incrementGamePoints(5) {

@@ -1,8 +1,21 @@
-// TalkNow.exe 004032c0. One shared stream per course session for lesson draws.
+import Foundation
+
+// TalkNow.exe 004032c0 and 004de8fc use the same arithmetic but separate state.
 // This is the game's reproducible 32-bit sequence, only for picking cards.
 final class LessonRandom {
     private(set) var state: UInt32
-    init(seed:UInt32 = UInt32.random(in: .min ... .max)) { state = seed }
+    init(seed:UInt32) { state = seed }
+
+    // 004de8c0 uses GetSystemTime, i.e. milliseconds since UTC midnight.
+    static func effects(at date:Date = Date()) -> LessonRandom {
+        let milliseconds = UInt64(date.timeIntervalSince1970 * 1000)
+        return LessonRandom(seed:UInt32(milliseconds % 86_400_000))
+    }
+
+    // 00402fb4 takes the low word pair of QueryPerformanceCounter.
+    static func questions(counter:UInt64 = DispatchTime.now().uptimeNanoseconds) -> LessonRandom {
+        LessonRandom(seed:UInt32(truncatingIfNeeded:counter))
+    }
 
     func draw(in range:Range<Int>) -> Int {
         precondition(!range.isEmpty)

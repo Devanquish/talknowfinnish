@@ -228,7 +228,8 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var gameScore = 0
     var gameChoices: [Int] = []
     var gameAnswer = 0
-    let lessonRandom = LessonRandom()
+    var lessonRandom = LessonRandom.questions()
+    let effectRandom = LessonRandom.effects()
     var gameAsked = Set<Int>()
     var gameQuitRequested = false
     var gameShowingResult = false
@@ -454,6 +455,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         // The flattened form appends answer artwork after inherited controls.
         // Keep feedback above it (WordsEasy child positions 19/20, Quiz 36/37).
         if isNativeGame {
+            lessonRandom = .questions()
             for id in ["DIBI_Cross","DIBI_Tick"] {
                 if let marker = root.find(id) { bringToFront(marker) }
             }
@@ -923,7 +925,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         // 0050e704 arms the next timer when the 500 ms animation starts.
         if menuIdleAnimationStarted == nil, now >= menuIdleNext {
             menuIdleAnimationStarted = now
-            menuIdleNext = now + 1 + (menuIdleReturning ? Double(Int.random(in: 0..<5000))/1000 : 0)
+            menuIdleNext = now + 1 + (menuIdleReturning ? Double(effectRandom.draw(in: 0..<5000))/1000 : 0)
         }
         guard let started = menuIdleAnimationStarted else { return }
         // 004a714b divides the signed displacement before adding the start frame.

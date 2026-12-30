@@ -108,7 +108,7 @@ extension CourseView {
         } else {
             gameAudio(["\(easyVoice)sc\(gameChoices[slot]).aif"]) {
                 mark?.properties["Visible"] = false
-                self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
+                self.gameAudio(["\(self.easyVoice)no\(self.effectRandom.draw(in:1..<5)).aif"]) {
                     // NoExit begins chip deductions after No ExtraTime500.
                     self.easyPause {
                         self.deductNumberChips(min(2,self.gameScore)) {
@@ -121,7 +121,7 @@ extension CourseView {
     }
     // 0052299c uses integer-centred placement and a small random horizontal offset.
     func placeNumberChip(_ chip: Element, on target: Element, level: Int) {
-        chip.properties["Left"] = target.number("Left") + Double(Int(target.number("Width"))/2-Int(chip.number("Width"))/2-Int.random(in: -5...4))
+        chip.properties["Left"] = target.number("Left") + Double(Int(target.number("Width"))/2-Int(chip.number("Width"))/2-effectRandom.draw(in: -5..<5))
         chip.properties["Top"] = target.number("Top") + Double(Int(target.number("Height"))/2-Int(chip.number("Height"))/2-level*6)
         bringToFront(chip)
     }

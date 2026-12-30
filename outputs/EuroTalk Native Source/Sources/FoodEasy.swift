@@ -78,7 +78,7 @@ extension CourseView {
         mark.centerFeedback(over: item)
         mark.properties["Visible"] = true; needsDisplay = true
         if correct {
-            gameAudio(["\(easyVoice)yes\(Int.random(in:1...4)).aif"]) {
+            gameAudio(["\(easyVoice)yes\(self.effectRandom.draw(in:1..<5)).aif"]) {
                 // Right's 500 ms ExtraTime precedes RightExit hiding the tick.
                 self.easyPause {
                     mark.properties["Visible"] = false
@@ -91,7 +91,7 @@ extension CourseView {
                 // two points. No has its own 500 ms ExtraTime before SayWord.
                 mark.properties["Visible"] = false
                 self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-                self.gameAudio(["\(self.easyVoice)no\(Int.random(in:1...4)).aif"]) {
+                self.gameAudio(["\(self.easyVoice)no\(self.effectRandom.draw(in:1..<5)).aif"]) {
                     self.easyPause { self.sayEasyQuestion() }
                 }
             }
@@ -182,7 +182,7 @@ extension CourseView {
                 item.properties["Top"] = y-height+130+Double(step*step)
             }, done: {
                 item.properties["Visible"] = false
-                self.gameAudio(["pot\(Int.random(in:1...6)).wav"]) { self.dropEasyItem(index+1) }
+                self.gameAudio(["pot\(self.effectRandom.draw(in:1..<7)).wav"]) { self.dropEasyItem(index+1) }
             })
         }
     }

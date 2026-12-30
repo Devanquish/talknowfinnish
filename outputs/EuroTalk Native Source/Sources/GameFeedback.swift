@@ -15,14 +15,14 @@ extension CourseView {
         gameAudio([word]) {
             mark?.properties["Visible"] = false
             self.gameScore = max(0,self.gameScore-2); self.updateGameScore()
-            self.gameAudio(["\(voice)no\(Int.random(in:1...4)).aif"]) {
+            self.gameAudio(["\(voice)no\(self.effectRandom.draw(in:1..<5)).aif"]) {
                 self.easyPause(then)
             }
         }
     }
     // RightExit hides the tick only after its post-audio 500 ms delay.
     func playRightFeedback(voice: String, mark: Element?, then: @escaping () -> Void) {
-        gameAudio(["\(voice)yes\(Int.random(in:1...4)).aif"]) {
+        gameAudio(["\(voice)yes\(self.effectRandom.draw(in:1..<5)).aif"]) {
             self.easyPause {
                 mark?.properties["Visible"] = false
                 then()

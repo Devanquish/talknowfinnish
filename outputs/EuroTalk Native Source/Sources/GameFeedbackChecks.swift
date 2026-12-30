@@ -18,6 +18,11 @@ extension CourseView {
         }
         for (topic,mode) in routes where topic != "Time" && !(topic == "Countries" && mode == "Hard") {
             gameTesting = false; section = topic; show("TForm_\(topic)Menu")
+            let deadline = Date().addingTimeInterval(2)
+            while menuWipe != nil && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            try require(menuWipe == nil,"Return transition still active")
             activate(root.find("DIBBS_\(mode)")!)
             try require(gameAsked.isEmpty && gameBusy,"\(topic) \(mode) starts with PauseAtStart")
             RunLoop.current.run(until:Date().addingTimeInterval(0.2))
@@ -27,6 +32,11 @@ extension CourseView {
         }
         for topic in ["Words","Phrases"] {
             gameTesting = false; section = topic; show("TForm_\(topic)Menu")
+            let deadline = Date().addingTimeInterval(2)
+            while menuWipe != nil && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            try require(menuWipe == nil,"Return transition still active")
             activate(root.find("DIBBS_Hard")!)
             func shown() -> Int { (1...10).filter { root.find("DIBImage\($0)")?.visible == true }.count }
             RunLoop.current.run(until:Date().addingTimeInterval(0.85))
@@ -88,12 +98,27 @@ extension CourseView {
                             && mark.number("Top") == choice.number("Top") + (mode == "Easy" ? -22 : 34),
                             "Original marker coordinates \(topic) \(mode) \(name)")
             }
-            enter(); answer(false)
+            enter()
+            let questionState = lessonRandom.state
+            let expectedNo = LessonRandom(seed:effectRandom.state).draw(in:1..<5)
+            answer(false)
             try verifyWordMarker("DIBI_Cross")
             try require(gameScore == 3 && root.find("DIBI_Cross")?.visible == true,"Wrong phase: \(topic) \(mode)")
             try endRecording()
             try require(gameScore == 1 && root.find("DIBI_Cross")?.visible == false && audio?.url?.lastPathComponent.contains("no") == true,"No-entry boundary: \(topic) \(mode)")
-            enter(); answer(true); try verifyWordMarker("DIBI_Tick"); try endRecording()
+            try require(lessonRandom.state == questionState &&
+                        audio?.url?.lastPathComponent.contains("no\(expectedNo).") == true,
+                        "Wrong response used unexpected stream for \(topic) \(mode)")
+            let previousStream = lessonRandom
+            enter()
+            try require(lessonRandom !== previousStream, "Game must restart its question generator")
+            let nextState = lessonRandom.state
+            let expectedYes = LessonRandom(seed:effectRandom.state).draw(in:1..<5)
+            answer(true)
+            try require(lessonRandom.state == nextState &&
+                        audio?.url?.lastPathComponent.contains("yes\(expectedYes).") == true,
+                        "Correct response used unexpected stream for \(topic) \(mode)")
+            try verifyWordMarker("DIBI_Tick"); try endRecording()
             try require(root.find("DIBI_Tick")?.visible == true && gameScore == 3,"Right ExtraTime begins with tick and no points")
             RunLoop.current.run(until:Date().addingTimeInterval(0.2))
             try require(root.find("DIBI_Tick")?.visible == true,"Right tick survives first 200ms")

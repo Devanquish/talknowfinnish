@@ -25,9 +25,9 @@ extension CourseView {
 
     private func scheduleQuizIdle(serial: Int) {
         // 004fce98 / 00505928 restart Timer_Idle after each sequence.
-        later(Double(Int.random(in:0..<2500))/1000) {
+        later(Double(effectRandom.draw(in:0..<2500))/1000) {
             guard self.quizTimerSerial == serial, !self.gameBusy else { return }
-            self.playQuizIdle(Int.random(in:Self.quizIdleFrames.indices), serial:serial)
+            self.playQuizIdle(self.effectRandom.draw(in:Self.quizIdleFrames.indices), serial:serial)
         }
     }
 
