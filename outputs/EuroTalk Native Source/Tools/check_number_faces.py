@@ -98,3 +98,31 @@ for round_number in range(1,11):
             raise ValueError(('Chip moved between questions',round_number,index))
         observed.append(error)
 print('Visible chip rims',len(observed),'foreground checks',covered,'max error',max(observed))
+
+# Compare the endpoints captured by checkSafeFinale, before the screen
+# colour conversion and Retina resampling used for normal screenshots.
+strip = Image.open(disc.parent/'safe.png').convert('RGB')
+background = Image.open(disc.parent/'numberseasybg.png').convert('RGB')
+area = (145,219,339,380)
+for index in range(7):
+    with Image.open(folder/f'Safe-{index}.png') as source:
+        frame = source.convert('RGB')
+    sprite = strip.crop((0,index*164,248,(index+1)*164))
+    if ImageChops.difference(frame.crop((434,217,682,381)),sprite).getbbox():
+        raise ValueError(('Incorrect safe image',index))
+    if index == 0:
+        stacks = frame.crop(area)
+    if index == 6:
+        if ImageChops.difference(frame.crop(area),background.crop(area)).getbbox():
+            raise ValueError('Chips still visible after safe closes')
+        continue
+    if ImageChops.difference(frame.crop(area),stacks).getbbox():
+        raise ValueError(('Chip stacks changed before safe closed',index))
+    for heap,(x,y) in enumerate(heaps):
+        # The tenth chip is fully exposed at the top of each stack.
+        art = Image.open(disc.parent/'chips'/'chip5.png').convert('RGB')
+        top = y-9*6
+        if not any(frame.crop((x+j+10,top+9,x+j+42,top+22)).tobytes() ==
+                   art.crop((10,9,42,22)).tobytes() for j in range(-4,6)):
+            raise ValueError(('Top chip not visible',heap,index))
+print('All seven safe images match exactly, five complete heaps clear on frame six')

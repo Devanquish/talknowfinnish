@@ -42,10 +42,67 @@ extension CourseView {
                       let correct else { throw NSError(domain:"Number prompt "+name,code:gameAnswer) }
                 stopCourseAudio(); gameTesting = true
                 try JSONEncoder().encode(cells+[[gameAnswer]]).write(to:folder.appendingPathComponent(name+".json"))
-                activate(correct)
+                if !hard && round == 10 {
+                    gameTesting = false
+                    activate(correct)
+                    try checkSafeFinale(in:folder)
+                    gameTesting = true
+                } else {
+                    activate(correct)
+                }
                 guard gameScore == round*5 else { throw NSError(domain:"Number score "+name,code:gameScore) }
             }
         }
         print("Numbers: 20 prompts, 240 choices, 2160 hit probes")
+    }
+
+    private func checkSafeFinale(in folder:URL) throws {
+        guard let safe = root.find("DIBIS_Safe"), numberChips.count == 50,
+              numberChips.allSatisfy({ $0.visible }), gameScore == 45 else {
+            throw NSError(domain:"Final five chips not staged",code:gameScore)
+        }
+        let start = ProcessInfo.processInfo.systemUptime
+        var snapshots = [Int:CGImage]()
+        var seen = [Int]()
+        var milestones = [Double]()
+        var scores = [Int]()
+        while !gameShowingResult && ProcessInfo.processInfo.systemUptime - start < 20 {
+            let time = ProcessInfo.processInfo.systemUptime - start
+            if scores.last != gameScore { scores.append(gameScore) }
+            if safe.visible {
+                let frame = Int(safe.number("ImageIndex"))
+                if milestones.isEmpty { milestones.append(time) }
+                if frame == 6 {
+                    guard numberChips.allSatisfy({ !$0.visible }) else {
+                        throw NSError(domain:"Chips remained on frame six",code:6)
+                    }
+                    if milestones.count == 2 { milestones.append(time) }
+                } else {
+                    guard gameScore == 50 && numberChips.allSatisfy({ $0.visible }) else {
+                        throw NSError(domain:"Incomplete final heap",code:gameScore)
+                    }
+                    if gameBlendImage == nil && milestones.count == 1 { milestones.append(time) }
+                }
+                if seen.last != frame { seen.append(frame) }
+                // Cache composited endpoints in memory. Encoding during
+                // the 100 ms frames could itself cause skipped frames.
+                if snapshots[frame] == nil { snapshots[frame] = captureGameScene() }
+            } else if milestones.count == 3 { milestones.append(time) }
+            RunLoop.current.run(until:Date().addingTimeInterval(0.005))
+        }
+        milestones.append(ProcessInfo.processInfo.systemUptime - start)
+        let durations = zip(milestones.dropFirst(),milestones).map { $0 - $1 }
+        print("Safe frames",seen,"scores",scores,"durations",durations)
+        guard gameShowingResult, scores == Array(45...50), snapshots.count == 7,
+              seen == [0,1,0,1,0,1,0,1,0,1,2,3,4,5,6], durations.count == 4,
+              zip(durations,[0.5,1.4,2.0,0.5]).allSatisfy({ abs($0-$1) < 0.25 }) else {
+            throw NSError(domain:"Safe finale",code:seen.count)
+        }
+        for (frame,image) in snapshots {
+            guard let png = NSBitmapImageRep(cgImage:image).representation(using:.png,properties:[:]) else {
+                throw NSError(domain:"Safe frame capture",code:frame)
+            }
+            try png.write(to:folder.appendingPathComponent("Safe-\(frame).png"))
+        }
     }
 }
