@@ -24,6 +24,19 @@ extension CourseView {
         try exportSnapshot(to:folder.appendingPathComponent("records-labels.png").path)
         let fit = labelLayout(name,in:frame)
         try require(name.string("Caption").size(withAttributes:[.font:fit.font]).width <= frame.width,"Complete learner name fits")
+        for (scores, expected) in [([0,0,0,0,0,0],[3,4,5,0,1,2]), ([10,20,10,20,0,10],[3,1,5,0,2,4])] {
+            learnerProfiles = scores.enumerated().map { i,score in
+                LearnerProfile(id:String(i),name:"Student \(i)",createdAt:now,lastUsed:now,sessions:1,bestScores:["TForm_WordsEasy":score])
+            }
+            currentProfileID = "0"
+            show("TForm_Records")
+            try require(recordOrder == expected && currentLearner?.id == "0","Records ties")
+            show("TForm_ChooseName")
+            try require(recordOrder == expected,"ChooseName ties")
+            try require(awardRows().map { $0.id } == expected.map(String.init),"Award ties")
+            try require(learnerProfiles.map { $0.id } == scores.indices.map(String.init),"Stored profile order")
+        }
+        print("Equal and mixed score rankings passed for Records, ChooseName and Award")
         learnerProfiles = (0..<18).map { i in
             LearnerProfile(id:String(i),name:"Student \(i+1)",createdAt:now,lastUsed:now,sessions:2,bestScores:["TForm_WordsEasy":i*100])
         }

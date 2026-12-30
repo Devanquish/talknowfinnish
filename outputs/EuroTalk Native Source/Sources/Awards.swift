@@ -200,8 +200,8 @@ extension CourseView {
 
     // 00524cec draws learners, not game keys. Comparator 004c0670 sorts
     // by descending total. Keep the current row in the ten-line viewport.
-    private func awardRows() -> [LearnerProfile] {
-        let sorted = learnerProfiles.sorted { $0.total > $1.total }
+    func awardRows() -> [LearnerProfile] {
+        let sorted = rankedLearnerIndices().map { learnerProfiles[$0] }
         let current = sorted.firstIndex { $0.id == currentProfileID } ?? 0
         return Array(sorted.dropFirst(max(0,current-9)).prefix(10))
     }

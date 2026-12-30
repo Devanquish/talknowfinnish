@@ -415,9 +415,33 @@ extension CourseView {
 
     // State 4 (005459d0) uses the Award ranking (0054709c / 004c0670).
     // Only sort the view. Profile actions must address the stored learner.
-    func refreshRecordOrder() {
+    func rankedLearnerIndices() -> [Int] {
         let totals = learnerProfiles.map { $0.total }
-        recordOrder = learnerProfiles.indices.sorted { totals[$0] > totals[$1] }
+        var indices = Array(learnerProfiles.indices)
+        // 004c06a4 -> VMT +94 -> 0042146c -> 00421360. Equal scores
+        // swap too. Caching the pivot score follows its index through swaps.
+        var ranges = [(0, indices.count-1)]
+        while let (low, high) = ranges.popLast() {
+            guard low < high else { continue }
+            let pivot = totals[indices[(low+high)/2]]
+            var left = low, right = high
+            while left <= right {
+                while totals[indices[left]] > pivot { left += 1 }
+                while totals[indices[right]] < pivot { right -= 1 }
+                if left <= right {
+                    indices.swapAt(left,right)
+                    left += 1
+                    right -= 1
+                }
+            }
+            if left < high { ranges.append((left,high)) }
+            if low < right { ranges.append((low,right)) }
+        }
+        return indices
+    }
+
+    func refreshRecordOrder() {
+        recordOrder = rankedLearnerIndices()
     }
 
     func configureRecordsScreen() {
