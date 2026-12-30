@@ -36,6 +36,18 @@ extension CourseView {
         try require(nameSelectedIndex == 0 && canActivate(root.find("DIBBS_Button")!) && currentLearner?.sessions == 1,"Only learner is ready without login")
         try require(!canActivate(root.find("DIBBS_Up")!) && !canActivate(root.find("DIBBS_Down")!), "Single row disables scrolling")
         try exportSnapshot(to:folder.appendingPathComponent("single-learner.png").path)
+        func pointer(_ type:NSEvent.EventType, x:CGFloat) throws -> NSEvent {
+            let pt = CGPoint(x:origin.x+x*canvasScale,y:origin.y+482*canvasScale)
+            guard let event = NSEvent.mouseEvent(with:type,location:convert(pt,to:nil),modifierFlags:[],
+                timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:window?.windowNumber ?? 0,
+                context:nil,eventNumber:1,clickCount:1,pressure:1) else { throw NSError(domain:"NamePointer",code:1) }
+            return event
+        }
+        mouseDown(with:try pointer(.leftMouseDown,x:795))
+        try require(pressed == "DIBBS_Button","ChooseName arrow hit")
+        try exportSnapshot(to:folder.appendingPathComponent("single-learner-down.png").path)
+        mouseUp(with:try pointer(.leftMouseUp,x:900))
+        try require(screen == "TForm_ChooseName" && currentLearner?.sessions == 1,"Release outside cancels confirmation")
         guard let returningCancel = root.find("DIBBS_Exit") else { throw NSError(domain:"NameEntryCheck",code:15) }
         activate(returningCancel)
         try require(screen == "TForm_StartNew","Returning-name cancellation returns to Start")
