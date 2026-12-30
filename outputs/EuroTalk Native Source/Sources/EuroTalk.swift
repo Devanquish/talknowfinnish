@@ -228,6 +228,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var gameScore = 0
     var gameChoices: [Int] = []
     var gameAnswer = 0
+    let lessonRandom = LessonRandom()
     var gameAsked = Set<Int>()
     var gameQuitRequested = false
     var gameShowingResult = false
@@ -1510,13 +1511,18 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     func startHardGame(sectionName: String = "Food") {
         section = sectionName
         hardScreens = sectionName == "Body" ? bodyHardScreens : (sectionName == "Shopping" ? shoppingHardScreens : foodHardScreens)
-        gameOrder = Array(hardScreens.indices).shuffled()
+        gameOrder = Array(hardScreens.indices)
         gameQuestion = 0; gameScore = 0; gameAsked = []; gameBusy = true
         easyPause { self.nextHardQuestion() }
     }
     func nextHardQuestion() {
         guard gameQuestion < gameOrder.count else { finishHardGame(); return }
-        let page = hardScreens[gameOrder[gameQuestion]]
+        // 005033e8 removes one digit from "0123456789" before each
+        // weighted target. Retain the played prefix for the displayed page.
+        let index = lessonRandom.draw(in:gameQuestion..<gameOrder.count)
+        let chosen = gameOrder.remove(at:index)
+        gameOrder.insert(chosen, at:gameQuestion)
+        let page = hardScreens[chosen]
         guard let buttons = page["buttons"] as? [[Int]], let background = page["background"] else { return }
         replaceAsset(0, background)
         if let button = page["button"] { replaceAsset(1,button) }
@@ -1534,7 +1540,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         var candidates = gameChoices.filter { !gameAsked.contains($0) }
         if candidates.isEmpty { candidates = gameChoices }
-        var draw = Int.random(in: 0..<candidates.reduce(0) { $0 + hardWeight($1) })
+        var draw = lessonRandom.draw(in: 0..<candidates.reduce(0) { $0 + hardWeight($1) })
         gameAnswer = candidates.last!
         for id in candidates {
             draw -= hardWeight(id)

@@ -17,9 +17,10 @@ extension CourseView {
     func nextTimeEasyQuestion() {
         guard gameQuestion < 10 else { finishTimeEasy(); return }
         let unused = Array(1...12).filter { !gameAsked.contains($0) }
+        let answerSlot = lessonRandom.draw(in:0..<4)
         gameAnswer = weightedTime(unused); gameAsked.insert(gameAnswer)
-        gameChoices = Array((1...12).filter { $0 != gameAnswer }.shuffled().prefix(3)) + [gameAnswer]
-        gameChoices.shuffle(); firstAttempt = true; gameBusy = true
+        gameChoices = lessonRandom.choices(pool:Array(1...12), answer:gameAnswer, slot:answerSlot, count:4)
+        firstAttempt = true; gameBusy = true
         root.find("DIBI_Tick")?.properties["Visible"] = false
         root.find("DIBI_Cross")?.properties["Visible"] = false
         updateGameScore()
@@ -45,7 +46,7 @@ extension CourseView {
         }
     }
     func weightedTime(_ candidates: [Int]) -> Int {
-        var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (timeWeights[$1] ?? 100) })
+        var ticket = lessonRandom.draw(in: 0..<candidates.reduce(0) { $0 + (timeWeights[$1] ?? 100) })
         for id in candidates {
             ticket -= timeWeights[id] ?? 100
             if ticket < 0 { return id }

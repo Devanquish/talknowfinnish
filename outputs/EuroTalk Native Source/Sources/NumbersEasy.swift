@@ -24,9 +24,10 @@ extension CourseView {
     func nextNumbersEasyQuestion() {
         guard gameQuestion < 10 else { finishNumbersEasy(); return }
         let remaining = Array(1...20).filter { !gameAsked.contains($0) }
+        let answerSlot = lessonRandom.draw(in:0..<4)
         gameAnswer = weightedNumber(remaining); gameAsked.insert(gameAnswer)
-        gameChoices = Array((1...20).filter { $0 != gameAnswer }.shuffled().prefix(3)) + [gameAnswer]
-        gameChoices.shuffle(); firstAttempt = true; gameBusy = true
+        gameChoices = lessonRandom.choices(pool:Array(1...20), answer:gameAnswer, slot:answerSlot, count:4)
+        firstAttempt = true; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross"] { root.find(name)?.properties["Visible"] = false }
         let positions: [(Double,Double)] = [(439,234),(542,234),(427,318),(554,318)]
         for i in 0..<4 {
@@ -47,7 +48,7 @@ extension CourseView {
     }
     func shuffleNumbersEasy() {
         let originals: [(Double,Double)] = [(439,234),(542,234),(427,318),(554,318)]
-        let destinations = originals.shuffled()
+        let destinations = self.lessonRandom.permutation(originals)
         animateNative(0.25, update: { progress in
             for slot in 0..<4 {
                 let item = self.root.find("DIBI_Item\(slot+1)")

@@ -92,7 +92,7 @@ extension CourseView {
         quizAdaptiveWeights = Dictionary(uniqueKeysWithValues: (1...8).map {
             ($0, restoredAdaptiveWeights(for: Self.quizTopics[$0]))
         })
-        quizPool = quizCatalogForCurrentCategory().shuffled()
+        quizPool = quizCatalogForCurrentCategory()
         if let icon = quizCatalog[String(quizCategory)]?["icon"] { replaceAsset(7, icon) }
         for slot in 1...11 {
             root.find("DIBIS_Card\(slot)")?.properties["Visible"] = false
@@ -125,7 +125,7 @@ extension CourseView {
         quizCards = []
         for _ in 0..<quizSpreadSize {
             let weights = quizPool.map { quizWeight($0) }
-            let ticket = Int.random(in: 0..<weights.reduce(0, +))
+            let ticket = lessonRandom.draw(in: 0..<weights.reduce(0, +))
             quizCards.append(quizPool.remove(at: Self.quizWeightedIndex(weights, ticket: ticket)))
         }
         quizRemaining = Set(0..<quizSpreadSize)
@@ -152,7 +152,7 @@ extension CourseView {
                     if selectedSourceLanguage == 33 && category == 4 && [3,6].contains(id) { return nil }
                 }
                 return QuizCard(category:category,id:id)
-            }
+            }.sorted { $0.id < $1.id }
         }
     }
 
@@ -207,11 +207,11 @@ extension CourseView {
         // answer counter and continues only while it is < spread size.
         // The last card is not asked: spreads 2...10 yield 45 points in
         // Easy, and spreads 2...11 yield 55 in Hard.
-        guard quizRemaining.count > 1, let target = quizRemaining.randomElement() else {
+        guard quizRemaining.count > 1 else {
             beginQuizUndeal()
             return
         }
-        quizTargetSlot = target
+        quizTargetSlot = quizRemaining.sorted()[lessonRandom.draw(in:0..<quizRemaining.count)]
         quizAttemptRecorded = false
         sayQuizTarget()
     }

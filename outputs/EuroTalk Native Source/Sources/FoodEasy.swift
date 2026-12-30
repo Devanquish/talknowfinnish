@@ -8,16 +8,17 @@ extension CourseView {
         easyPause { self.nextEasyQuestion() }
     }
     func weightedFood(_ candidates: [Int]) -> Int {
-        var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (weights[$1] ?? 100) })
+        var ticket = lessonRandom.draw(in: 0..<candidates.reduce(0) { $0 + (weights[$1] ?? 100) })
         for id in candidates { ticket -= weights[id] ?? 100; if ticket < 0 { return id } }
         return candidates.last!
     }
     func nextEasyQuestion() {
         guard gameQuestion < 10 else { showEasyPot(); return }
+        let answerSlot = lessonRandom.draw(in:0..<4)
         gameAnswer = weightedFood((1...41).filter { !gameAsked.contains($0) })
         gameAsked.insert(gameAnswer); easyCollected.append(gameAnswer)
-        gameChoices = Array((1...41).filter { $0 != gameAnswer }.shuffled().prefix(3)) + [gameAnswer]
-        gameChoices.shuffle(); firstAttempt = true; gameBusy = true
+        gameChoices = lessonRandom.choices(pool:Array(1...41), answer:gameAnswer, slot:answerSlot, count:4)
+        firstAttempt = true; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross"] { root.find(name)?.properties["Visible"] = false }
         for i in 0..<4 {
             let item = root.find("DIBI_Item\(i+1)")!
@@ -46,7 +47,8 @@ extension CourseView {
         }
         tick()
     }
-    func shuffleEasyItems(destinations: [Int] = Array(0..<4).shuffled(), onArrival: (() -> Void)? = nil) {
+    func shuffleEasyItems(destinations requested: [Int]? = nil, onArrival: (() -> Void)? = nil) {
+        let destinations = requested ?? lessonRandom.permutation(Array(0..<4))
         let starts = [115.0,338,561,784]
         let positions = destinations.map { starts[$0] }
         for source in 0..<4 {

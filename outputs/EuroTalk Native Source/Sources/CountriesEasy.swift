@@ -14,7 +14,7 @@ extension CourseView {
         easyPause { self.nextCountriesEasyQuestion() }
     }
     func weightedCountry(_ candidates: [Int]) -> Int {
-        var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (countriesWeights[$1] ?? 100) })
+        var ticket = lessonRandom.draw(in: 0..<candidates.reduce(0) { $0 + (countriesWeights[$1] ?? 100) })
         for id in candidates {
             ticket -= countriesWeights[id] ?? 100
             if ticket < 0 { return id }
@@ -24,9 +24,10 @@ extension CourseView {
     func nextCountriesEasyQuestion() {
         guard gameQuestion < 10 else { finishHardGame(); return }
         let unused = (1...24).filter { !gameAsked.contains($0) }
+        let answerSlot = lessonRandom.draw(in:0..<4)
         gameAnswer = weightedCountry(unused); gameAsked.insert(gameAnswer)
-        gameChoices = Array((1...24).filter { $0 != gameAnswer }.shuffled().prefix(3)) + [gameAnswer]
-        gameChoices.shuffle(); firstAttempt = true; gameBusy = true
+        gameChoices = lessonRandom.choices(pool:Array(1...24), answer:gameAnswer, slot:answerSlot, count:4)
+        firstAttempt = true; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Map"] { root.find(name)?.properties["Visible"] = false }
         let xPositions = [138.0,342,546,750]
         for slot in 0..<4 {
@@ -49,7 +50,8 @@ extension CourseView {
             self.easyPause { self.revealCountry(slot+1) }
         }
     }
-    func lowerCountryScreen(destinations: [Int] = Array(0..<4).shuffled(), onArrival: (() -> Void)? = nil) {
+    func lowerCountryScreen(destinations requested: [Int]? = nil, onArrival: (() -> Void)? = nil) {
+        let destinations = requested ?? lessonRandom.permutation(Array(0..<4))
         guard let screen = root.find("DIBI_Screen") else { return }
         let positions = [138.0,342,546,750]
         for sourceSlot in 0..<4 {

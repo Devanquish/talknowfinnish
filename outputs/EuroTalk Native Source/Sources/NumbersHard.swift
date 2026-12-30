@@ -28,7 +28,7 @@ extension CourseView {
         playNumberSpin { self.sayNumbersHardQuestion() }
     }
     func weightedNumber(_ candidates: [Int]) -> Int {
-        var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (numberWeights[$1] ?? 100) })
+        var ticket = lessonRandom.draw(in: 0..<candidates.reduce(0) { $0 + (numberWeights[$1] ?? 100) })
         for id in candidates {
             ticket -= numberWeights[id] ?? 100
             if ticket < 0 { return id }

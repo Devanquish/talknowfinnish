@@ -17,9 +17,10 @@ extension CourseView {
     func nextTimeHardQuestion() {
         guard gameQuestion < 10 else { finishHardGame(); return }
         let unused = Array(1...36).filter { !gameAsked.contains($0) }
+        let answerSlot = lessonRandom.draw(in:0..<4)
         gameAnswer = weightedTime(unused); gameAsked.insert(gameAnswer)
-        gameChoices = Array((1...36).filter { $0 != gameAnswer }.shuffled().prefix(3)) + [gameAnswer]
-        gameChoices.shuffle(); firstAttempt = true; gameBusy = true
+        gameChoices = lessonRandom.choices(pool:Array(1...36), answer:gameAnswer, slot:answerSlot, count:4)
+        firstAttempt = true; gameBusy = true
         root.find("DIBI_Tick")?.properties["Visible"] = false
         root.find("DIBI_Cross")?.properties["Visible"] = false
         updateGameScore()

@@ -18,7 +18,11 @@ extension CourseView {
             let answer = weightedColour(available)
             gameOrder.append(answer); available.removeAll { $0 == answer }
         }
-        for id in available { root.find("DIBImage\(id)")?.properties["Visible"] = true }
+        while !available.isEmpty {
+            let id = weightedColour(available)
+            available.removeAll { $0 == id }
+            root.find("DIBImage\(id)")?.properties["Visible"] = true
+        }
         nextColoursHardQuestion()
     }
     func nextColoursHardQuestion() {

@@ -18,7 +18,7 @@ extension CourseView {
     var wordsPrefix: String { practice[section]?["prefix"] as? String ?? "fw" }
     func weightedWord(_ candidates: [Int]) -> Int {
         let weights = section == "Phrases" ? phraseWeights : wordsWeights
-        var ticket = Int.random(in: 0..<candidates.reduce(0) { $0 + (weights[$1] ?? 100) })
+        var ticket = lessonRandom.draw(in: 0..<candidates.reduce(0) { $0 + (weights[$1] ?? 100) })
         for id in candidates {
             ticket -= weights[id] ?? 100
             if ticket < 0 { return id }
@@ -38,9 +38,10 @@ extension CourseView {
         guard gameQuestion < 10 else { finishHardGame(); return }
         let unused = wordsOrder.filter { !gameAsked.contains($0) }
         guard unused.count >= 10 else { finishHardGame(); return }
+        let answerSlot = lessonRandom.draw(in:0..<10)
         gameAnswer = weightedWord(unused); gameAsked.insert(gameAnswer)
-        gameChoices = Array(wordsOrder.filter { $0 != gameAnswer }.shuffled().prefix(9)) + [gameAnswer]
-        gameChoices.shuffle(); firstAttempt = true; gameBusy = true
+        gameChoices = lessonRandom.choices(pool:wordsOrder, answer:gameAnswer, slot:answerSlot, count:10)
+        firstAttempt = true; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Target", "DIBI_TLIT", "DIBI_Lozenge"] {
             root.find(name)?.properties["Visible"] = false
         }
@@ -118,9 +119,10 @@ extension CourseView {
         guard gameQuestion < 10 else { finishHardGame(); return }
         let unused = wordsOrder.filter { !gameAsked.contains($0) }
         guard unused.count >= 4 else { finishHardGame(); return }
+        let answerSlot = lessonRandom.draw(in:0..<4)
         gameAnswer = weightedWord(unused); gameAsked.insert(gameAnswer)
-        gameChoices = Array(wordsOrder.filter { $0 != gameAnswer }.shuffled().prefix(3)) + [gameAnswer]
-        gameChoices.shuffle(); firstAttempt = true; gameBusy = true
+        gameChoices = lessonRandom.choices(pool:wordsOrder, answer:gameAnswer, slot:answerSlot, count:4)
+        firstAttempt = true; gameBusy = true
         for i in 1...8 { root.find("DIBI_Word\(i)")?.properties["Visible"] = false }
         for name in ["DIBI_Tick", "DIBI_Cross", "DIBI_Image", "DIBI_Cover"] {
             root.find(name)?.properties["Visible"] = false
@@ -145,7 +147,7 @@ extension CourseView {
         root.find("EtCM_FemaleSpeaker")?.properties["Visible"] = false
         blendGameScene(0.5,change: {
             cover.properties["Visible"] = true
-            let positions = Array(0..<4).shuffled()
+            let positions = self.lessonRandom.permutation(Array(0..<4))
             var arranged = [Int](repeating: 0, count: 4)
             for introSlot in 0..<4 {
                 let answerSlot = positions[introSlot]

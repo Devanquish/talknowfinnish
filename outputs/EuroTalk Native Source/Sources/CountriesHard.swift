@@ -17,9 +17,10 @@ extension CourseView {
     func nextCountriesHardQuestion() {
         guard gameQuestion < 10 else { finishHardGame(); return }
         let unused = (1...24).filter { !gameAsked.contains($0) }
+        let answerSlot = lessonRandom.draw(in:0..<4)
         gameAnswer = weightedCountry(unused); gameAsked.insert(gameAnswer)
-        gameChoices = Array((1...24).filter { $0 != gameAnswer }.shuffled().prefix(3)) + [gameAnswer]
-        gameChoices.shuffle(); firstAttempt = true; gameBusy = true
+        gameChoices = lessonRandom.choices(pool:Array(1...24), answer:gameAnswer, slot:answerSlot, count:4)
+        firstAttempt = true; gameBusy = true
         for name in ["DIBI_Tick", "DIBI_Cross"] { root.find(name)?.properties["Visible"] = false }
         for slot in 0..<4 {
             if let image = countriesEasyAssets[String(gameChoices[slot])]?["flag"] { replaceAsset(slot+2,image) }

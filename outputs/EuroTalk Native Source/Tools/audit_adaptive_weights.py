@@ -51,7 +51,7 @@ fields = dict(Food='weights', Body='bodyWeights', Shopping='shoppingWeights', Wo
 require(draws.keys() == fields.keys(), draws.keys())
 draws['Phrase'] = draws['Word']
 fields['Phrase'] = 'phraseWeights'
-hard = re.search(r'var draw = Int[.]random\(in: [^\n]+hardWeight.*?(?=gameAsked.insert)', swift, re.S)
+hard = re.search(r'var draw = lessonRandom[.]draw\(in: [^\n]+hardWeight.*?(?=gameAsked.insert)', swift, re.S)
 require(hard, 'Review hard draw')
 hard_body = hard[0]
 hard_weight = re.search(r'func hardWeight\(.*?\n    \}', swift, re.S)[0]
@@ -83,7 +83,7 @@ for name, body in draws.items():
         if re.search(r'\b'+field+r'\b',body) and not (field == 'weights' and 'let weights =' in body):
             code.append(f'let {field} = '+('values' if field == fields[name] else '[Int:Int]()'))
     code.append('func fixed(in range:Range<Int>) -> Int { precondition(range == 0..<total); return ticketValue }')
-    code.append(body.replace('Int.random(', 'fixed(')+'\n}')
+    code.append(body.replace('lessonRandom.draw(', 'fixed(')+'\n}')
 code.append(f'''
 let ids = [8,2,7,1]
 for values in [[8:{floor},2:{ceiling},1:71],[8:{ceiling},7:1,1:2],[:]] as [[Int:Int]] {{
