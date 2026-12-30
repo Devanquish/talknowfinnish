@@ -6,7 +6,7 @@ extension CourseView {
     func showStartInformation() {
         guard screen == "TForm_Start" || screen == "TForm_StartNew" else { return }
         removeStartDocument()
-        for name in ["DIBBS_Start", "DIBBS_Records", "DIBBS_Licence", "DIBBS_Information", "DIBBS_ReadMe", "DIBBS_ChangeLang", "DIBI_iPodUpper", "DIBI_iPodLower", "DIBI_iPodMulti", "DIBBS_iPodUpper", "DIBBS_iPodLower", "DIBBS_iPodMulti"] {
+        for name in ["DIBBS_Quit", "DIBBS_Help", "DIBBS_Start", "DIBBS_Records", "DIBBS_Licence", "DIBBS_Information", "DIBBS_ReadMe", "DIBBS_ChangeLang", "DIBI_iPodUpper", "DIBI_iPodLower", "DIBI_iPodMulti", "DIBBS_iPodUpper", "DIBBS_iPodLower", "DIBBS_iPodMulti"] {
             root.find(name)?.properties["Visible"] = false
         }
         root.find("DIBI_Box")?.properties["Visible"] = true

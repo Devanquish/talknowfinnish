@@ -727,3 +727,9 @@ Tools/quick_check.py --name-entry-test now supplies the required output director
 ### Language screen against Windows and all 110 disc rows
 
 Run Tools/quick_check.py --language-test then pass the printed snapshot directory to Tools/check_language_layout.py. The American first page compared to win-language.png had a mean absolute RGB error of 0.518/255. Across 16 viewports all 110 flag and text rows matched the expected disc strip position better than available offsets of ±1 and ±30 pixels. The first row excludes the green border. Comparing raw 1× strip pixels to downsampled Retina output initially exceeded the 6-unit threshold on rows 0 and 90. Applying equivalent 2× sampling and reduction to the reference yielded a worst row mean of 2.872 and 1.412 on the last 25-pixel row. Only the first viewport has a live Windows reference here.
+
+### Start document hit regions and fractional resizing
+
+The native start overlay left DIBBS_Quit and DIBBS_Help active behind Information, Licence and Read me. The control inventory failed before the fix. Hiding both with the other background controls leaves only BoxExit active, then restores the controls on return. This fixes a native click-through hazard. The Windows comparison covers recovered geometry, not clicks on obscured buttons.
+
+--document-layout-test now relies on normal layout invalidation and checks five sizes including 937×703 and 1249×725, the arrow hit location, document position, scrolling, wrapping and cleanup. Passed on the detached copy, along with learner recovery and export. Release DMG SHA-256 361c55cc075bd231586c9f640e824bd3a701b41b78e55020e8b737243b79703e.

@@ -9,6 +9,21 @@ extension CourseView {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let savedFrame = frame
         defer { frame = savedFrame; show("TForm_StartNew") }
+        func checkBoxControls() throws {
+            let active = hitRegions.filter { canActivate($0.0) }.map { $0.0.name }
+            try require(active == ["DIBBS_BoxExit"],"Controls behind Start box: \(active)")
+        }
+        show("TForm_StartNew")
+        showStartInformation()
+        let info = NSImage(size:bounds.size)
+        info.lockFocusFlipped(true)
+        displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+        info.unlockFocus()
+        try checkBoxControls()
+        navigateBack()
+        for name in ["DIBBS_Quit","DIBBS_Help","DIBBS_Start"] {
+            try require(root.find(name).map(canActivate) == true,"Missing restored control "+name)
+        }
         for filename in ["PCReadMe.rtf", "Licence.rtf"] {
             show("TForm_StartNew"); showStartDocument(filename)
             guard let scroll = startDocument, let text = scroll.documentView as? NSTextView,
@@ -19,9 +34,10 @@ extension CourseView {
             var referenceHeight: CGFloat?
             var readingPosition: CGFloat?
             for size in [NSSize(width:1024,height:768), NSSize(width:640,height:500),
+                         NSSize(width:937,height:703), NSSize(width:1249,height:725),
                          NSSize(width:1536,height:1152), NSSize(width:1024,height:768)] {
                 frame = NSRect(origin:.zero,size:size)
-                layoutStartDocument(); layoutSubtreeIfNeeded()
+                layoutSubtreeIfNeeded()
                 manager.ensureLayout(for:container)
                 let used = manager.usedRect(for:container)
                 if let width = referenceWidth, let height = referenceHeight {
@@ -58,6 +74,13 @@ extension CourseView {
                 picture.lockFocusFlipped(true)
                 displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
                 picture.unlockFocus()
+                try checkBoxControls()
+                let centre = NSPoint(x:origin.x+518*canvasScale,y:origin.y+505*canvasScale)
+                guard let event = NSEvent.mouseEvent(with:.leftMouseDown,location:convert(centre,to:nil),
+                        modifierFlags:[],timestamp:0,windowNumber:window?.windowNumber ?? 0,context:nil,
+                        eventNumber:1,clickCount:1,pressure:1) else { throw NSError(domain:"DocumentPointer",code:4) }
+                try require(hit(event)?.name == "DIBBS_BoxExit" && !scroll.frame.contains(centre),
+                            "Return arrow blocked at \(size)")
                 if let tiff = picture.tiffRepresentation,
                    let rep = NSBitmapImageRep(data:tiff), let png = rep.representation(using:.png,properties:[:]) {
                     try png.write(to:folder.appendingPathComponent("\(filename)-\(Int(size.width)).png"))
@@ -97,6 +120,6 @@ extension CourseView {
             }
         }
         print("Checked \(ids.count) language rows at three sizes")
-        print("Document layout checks passed: both original RTFs at three window sizes, stable wrapping, matching text/canvas scale and overlay removal.")
+        print("Document layout checks passed: both original RTFs at five window sizes, stable wrapping, matching text/canvas scale and overlay removal.")
     }
 }

@@ -30,6 +30,7 @@ cd "$stage/install"
 binary="$installed/Contents/MacOS/EuroTalk"
 "$binary" --self-test "$stage/checks"
 "$binary" --interaction-test
+"$binary" --document-layout-test "$stage/documents"
 "$binary" --learner-store-test "$stage/legacy-store"
 "$binary" --profile-restart-test
 "$binary" --journey-test
