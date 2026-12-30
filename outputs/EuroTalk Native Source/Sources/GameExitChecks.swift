@@ -213,7 +213,7 @@ extension CourseView {
             if destination == "TForm_Award", awardScalePlayer != nil {
                 throw NSError(domain:"Award before reveal",code:11)
             }
-            if destination == "TForm_TypeName", nameEntry?.isHidden != true {
+            if ["TForm_TypeName","TForm_ChooseName"].contains(destination), nameEntry?.isHidden != true {
                 throw NSError(domain:"Field before transition",code:8)
             }
             guard screen == destination, menuWipe?.effect == effect else {
@@ -224,10 +224,33 @@ extension CourseView {
                 RunLoop.current.run(until:Date().addingTimeInterval(0.01))
             }
             guard menuWipe == nil && screen == destination else { throw NSError(domain:destination,code:3) }
-            if destination == "TForm_TypeName" {
+            if ["TForm_TypeName","TForm_ChooseName"].contains(destination) {
                 guard nameEntry?.isHidden == false else { throw NSError(domain:"Name remained hidden",code:6) }
             } else if nameEntry != nil { throw NSError(domain:"Stale field",code:7) }
             print("Panel",button,destination,effect); fflush(stdout)
+        }
+        if CommandLine.arguments.contains("--login-transition-test") {
+            try follow("DIBBS_Start","TForm_TypeName",.right)
+            try follow("DIBBS_Exit","TForm_StartNew",.left)
+            try follow("DIBBS_Start","TForm_TypeName",.right)
+            nameEntry?.stringValue = "Ученица Ää"
+            controlTextDidChange(Notification(name:NSControl.textDidChangeNotification,object:nameEntry))
+            try follow("DIBBS_Button","TForm_NewUser",.right)
+            guard let help = root.find("DIBBS_Help") else { throw NSError(domain:"Intro help",code:13) }
+            activate(help)
+            (helpPanel?.contentView?.subviews.first as? OriginalStripButton)?.performClick(nil)
+            guard screen == "TForm_Menu", currentLearner?.sessions == 1 else {
+                throw NSError(domain:"First login",code:14)
+            }
+            try follow("DIBBS_Exit","TForm_StartNew",.left)
+            try follow("DIBBS_Start","TForm_ChooseName",.right)
+            try follow("DIBBS_Exit","TForm_StartNew",.left)
+            try follow("DIBBS_Start","TForm_ChooseName",.right)
+            try follow("DIBBS_Button","TForm_Menu",.right)
+            guard learnerProfiles.count == 1, currentLearner?.name == "Ученица Ää", currentLearner?.sessions == 2 else {
+                throw NSError(domain:"Returning login",code:15)
+            }
+            return
         }
         try follow("DIBBS_ChangeLang","TForm_Language",.outward)
         try follow("DIBBS_Exit","TForm_StartNew",.inward)

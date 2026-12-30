@@ -226,7 +226,10 @@ extension CourseView {
         addSubview(field)
         layoutNameEntry()
         updateNameConfirmation()
-        DispatchQueue.main.async { [weak self] in self?.window?.makeFirstResponder(field) }
+        DispatchQueue.main.async { [weak self] in
+            guard self?.nameEntry === field, !field.isHidden else { return }
+            self?.window?.makeFirstResponder(field)
+        }
     }
 
     func layoutNameEntry() {

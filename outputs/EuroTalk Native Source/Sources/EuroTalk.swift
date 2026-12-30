@@ -412,9 +412,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         let forward = (screen == "TForm_Menu" && name == topicMenu) || (screen == topicMenu && lesson(name))
         let backward = (screen == topicMenu && name == "TForm_Menu") || (lesson(screen) && name == topicMenu)
         let animateRoute = !diagnosticLaunch || CommandLine.arguments.contains("--lesson-wipe-test") ||
-            CommandLine.arguments.contains("--panel-transition-test")
+            CommandLine.arguments.contains("--panel-transition-test") || CommandLine.arguments.contains("--login-transition-test")
         let effect: MenuEffect? = forward ? .right : backward ? .left : MenuEffect.panel(from:screen,to:name)
-        let outgoing = !gameTesting && effect != nil && (gameReturn || animateRoute) ? captureGameScene() : nil
+        let outgoing = root != nil && !gameTesting && effect != nil && (gameReturn || animateRoute) ? captureGameScene() : nil
         if name == "TForm_iPod" { captureAudioExportBackdrop() }
         else { audioExportBackdrop = nil; audioExportBackdropLists = [:] }
         // Every original game form writes its current score from
@@ -1873,7 +1873,7 @@ final class Delegate: NSObject, NSApplicationDelegate {
                 try course.checkFullScore(retries:args.contains("--lesson-retry-test"))
                 fflush(stdout); exit(0)
             }
-            if args.contains("--panel-transition-test") {
+            if args.contains("--panel-transition-test") || args.contains("--login-transition-test") {
                 try course.checkPanelTransitions()
                 fflush(stdout); exit(0)
             }
@@ -2548,6 +2548,6 @@ final class Delegate: NSObject, NSApplicationDelegate {
     @objc func selectScreen(_ sender: NSMenuItem) { if let name = sender.representedObject as? String { course.show(name) } }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         // The narration check closes its help panel before the main window is shown.
-        !CommandLine.arguments.contains("--narration-test") && !CommandLine.arguments.contains("--journey-first-test") && !CommandLine.arguments.contains("--name-entry-test")
+        !CommandLine.arguments.contains("--narration-test") && !CommandLine.arguments.contains("--journey-first-test") && !CommandLine.arguments.contains("--name-entry-test") && !CommandLine.arguments.contains("--login-transition-test")
     }
 }

@@ -15,7 +15,8 @@ extension CourseView {
         render(root,offset:.zero,isRoot:true)
         if screen == "TForm_Speak" { renderSpeakStrip() }
         if screen == "TForm_Records" { renderRecordsNames() }
-        if screen == "TForm_TypeName", let field = nameEntry {
+        if screen == "TForm_ChooseName" { renderChooseNameList() }
+        if screen == "TForm_TypeName" || screen == "TForm_ChooseName", let field = nameEntry {
             NSGraphicsContext.saveGraphicsState()
             let transform = NSAffineTransform()
             transform.translateX(by:(field.frame.minX-origin.x)/canvasScale,yBy:(field.frame.minY-origin.y)/canvasScale)
@@ -60,7 +61,7 @@ extension CourseView {
     func beginMenuWipe(_ previous:CGImage,effect:MenuEffect) {
         menuWipe = (NSImage(cgImage:previous,size:NSSize(width:1024,height:768)),ProcessInfo.processInfo.systemUptime,effect)
         let generation = gameGeneration
-        let enteringName = screen == "TForm_TypeName"
+        let enteringName = screen == "TForm_TypeName" || screen == "TForm_ChooseName"
         if enteringName { nameEntry?.isHidden = true }
         func tick() {
             guard generation == self.gameGeneration, let wipe = self.menuWipe else { return }
@@ -106,6 +107,10 @@ enum MenuEffect {
 
     static func panel(from:String,to:String) -> MenuEffect? {
         switch (from,to) {
+        case ("TForm_StartNew","TForm_TypeName"), ("TForm_StartNew","TForm_ChooseName"),
+             ("TForm_TypeName","TForm_NewUser"), ("TForm_ChooseName","TForm_Menu"): return .right
+        case ("TForm_TypeName","TForm_StartNew"), ("TForm_ChooseName","TForm_StartNew"),
+             ("TForm_Menu","TForm_StartNew"): return .left
         case ("TForm_Menu","TForm_Award"), ("TForm_StartNew","TForm_Records"),
              ("TForm_StartNew","TForm_Language"): return .outward
         case ("TForm_Award","TForm_Menu"), ("TForm_Records","TForm_StartNew"),
