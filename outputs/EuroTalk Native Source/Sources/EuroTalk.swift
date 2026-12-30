@@ -2477,6 +2477,6 @@ final class Delegate: NSObject, NSApplicationDelegate {
     @objc func selectScreen(_ sender: NSMenuItem) { if let name = sender.representedObject as? String { course.show(name) } }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         // The narration check closes its help panel before the main window is shown.
-        !CommandLine.arguments.contains("--narration-test") && !CommandLine.arguments.contains("--journey-first-test")
+        !CommandLine.arguments.contains("--narration-test") && !CommandLine.arguments.contains("--journey-first-test") && !CommandLine.arguments.contains("--name-entry-test")
     }
 }

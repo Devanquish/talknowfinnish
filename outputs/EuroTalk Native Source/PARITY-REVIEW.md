@@ -719,3 +719,7 @@ Release 1.0, DMG SHA-256 a31e020110e2c4e162e5f9d3a027d81830075bf4a59e60cb36b15b1
 ### Login screens against archived Windows pixels
 
 Tools/quick_check.py --name-entry-test now supplies the required output directory. Pass the printed path to Tools/check_name_layout.py with the local WindowsReview captures available. TypeName, NewUser and ChooseName mean absolute RGB differences were 0.449, 0.364 and 0.507 on a 0–255 scale at 1024×768 after masking the differing name regions. Worst 32×32 tile mean 4.47. The light arrow in win-return2 matches mouse-down (1.117 mean error across 67×67 versus 50.89 at rest). An AppKit press followed by release outside the button retained the selected learner without starting a session. No change to the original button artwork or enabled state.
+
+### NewUser help against the original Windows dialog
+
+--name-entry-test activates NewUser Help, captures the complete panel including the exit control, then activates that control and requires Menu with one learner session. Tools/check_name_layout.py compares the captured panel against win-post-help.png at (568,670), independent of the main canvas. Mean absolute RGB errors on the 0–255 scale were 1.503 for the 455×381 dialog, 1.360 for page 35 and 3.108 for the 48×50 exit strip. The test captures the view before entering the modal loop. It does not compare the absolute desktop position or narration timing.

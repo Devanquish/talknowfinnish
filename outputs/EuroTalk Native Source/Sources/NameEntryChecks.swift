@@ -29,6 +29,18 @@ extension CourseView {
         try require(screen == "TForm_NewUser" && currentLearner?.sessions == 1,"First learner sees NewUser")
         try require(root.find("Label_Name")?.properties["Visible"] as? Bool == true && root.find("Label_Name")?.properties["Caption"] as? String == "First learner","NewUser displays learner name")
         try exportSnapshot(to:folder.appendingPathComponent("new-user.png").path)
+        guard let help = root.find("DIBBS_Help") else { throw NSError(domain:"NewUserHelp",code:1) }
+        activate(help)
+        guard let view = helpPanel?.contentView,
+              let close = view.subviews.first as? OriginalStripButton,
+              let rep = view.bitmapImageRepForCachingDisplay(in:view.bounds) else {
+            throw NSError(domain:"NewUserHelp",code:2)
+        }
+        view.cacheDisplay(in:view.bounds,to:rep)
+        guard let png = rep.representation(using:.png,properties:[:]) else { throw NSError(domain:"NewUserHelp",code:3) }
+        try png.write(to:folder.appendingPathComponent("intro-help.png"))
+        close.performClick(nil)
+        try require(helpPanel == nil && screen == "TForm_Menu" && currentLearner?.sessions == 1,"Intro help returns to Menu")
         show("TForm_StartNew")
         guard let returningStart = root.find("DIBBS_Start") else { throw NSError(domain:"NameEntryCheck",code:11) }
         activate(returningStart)

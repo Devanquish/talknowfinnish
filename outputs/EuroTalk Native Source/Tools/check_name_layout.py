@@ -31,3 +31,19 @@ for ref, sample, variable in [
         print("arrow", round(arrow, 3))
         assert arrow < 3, sample
     assert error(diff) < 1 and worst[0] < 9, sample
+
+# The Windows modal has its own screen origin, independent of the course canvas.
+with Image.open(windows / "win-post-help.png") as original:
+    assert original.size == (3456, 2168)
+    dialog = original.convert("RGB").crop((568, 670, 1478, 1432))
+with Image.open(native / "intro-help.png") as snapshot:
+    assert snapshot.size in ((455, 381), (910, 762))
+    delta = ImageChops.difference(dialog, snapshot.convert("RGB").resize(dialog.size))
+for part, rect, maximum in [
+    ("dialog", (0, 0, 455, 381), 3),
+    ("page 35", (61, 71, 395, 322), 3),
+    ("exit", (205, 326, 253, 376), 6),
+]:
+    value = error(delta.crop(tuple(2 * v for v in rect)))
+    print(part, "mean", round(value, 3))
+    assert value < maximum, part
