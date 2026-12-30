@@ -43,6 +43,7 @@ extension CourseView {
             for name in layers { root.find(name)?.properties["Visible"] = name != "DIBI_Pic2" }
             requestQuizExit()
             try require(quizShowingResult && gameBusy, "Early quiz score blocks new answers")
+            try checkResultClicks()
             for name in layers {
                 try require(root.find(name)?.visible == (name != "DIBI_Pic2"), "Keep dealt card state "+name)
             }
@@ -66,6 +67,7 @@ extension CourseView {
                     RunLoop.current.run(until:Date().addingTimeInterval(0.02))
                 }
                 try require(quizShowingResult && screen == form,"Deferred exit reaches score presentation")
+                try checkResultClicks()
                 try require(gameScore == (correct ? 1 : 0),"Accepted answer finishes before the result")
                 let generation = gameGeneration
                 activate(quit)

@@ -733,3 +733,7 @@ Run Tools/quick_check.py --language-test then pass the printed snapshot director
 The native start overlay left DIBBS_Quit and DIBBS_Help active behind Information, Licence and Read me. The control inventory failed before the fix. Hiding both with the other background controls leaves only BoxExit active, then restores the controls on return. This fixes a native click-through hazard. The Windows comparison covers recovered geometry, not clicks on obscured buttons.
 
 --document-layout-test now relies on normal layout invalidation and checks five sizes including 937×703 and 1249×725, the arrow hit location, document position, scrolling, wrapping and cleanup. Passed on the detached copy, along with learner recovery and export. Release DMG SHA-256 361c55cc075bd231586c9f640e824bd3a701b41b78e55020e8b737243b79703e.
+
+### Pointer input during score display
+
+--game-result-test and --quiz-save-test render the early-exit result and dispatch AppKit mouse down/up events to distinct controls hit at region centres. The second run exercised 164 targets across 18 lesson results, both Quiz layouts and four deferred Quiz exits after correct and wrong answers. Question, score, saved results, game and audio generations remained unchanged and the finale stayed busy. Help and Quit were excluded from the sweep. Repeat Quit is checked separately. Counts vary with the deal. This tests immediate input response in the native diagnostic state, not Windows animation timing.

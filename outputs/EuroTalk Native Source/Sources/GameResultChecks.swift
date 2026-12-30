@@ -68,6 +68,7 @@ extension CourseView {
                     RunLoop.current.run(until:Date().addingTimeInterval(0.02))
                 }
                 try require(gameShowingResult && screen == form,"Answered exit reaches result: \(form)")
+                try checkResultClicks()
                 for name in visibleScene {
                     try require(root.find(name)?.visible == true,"Early exit hid \(name) on \(form)")
                 }
@@ -115,5 +116,40 @@ extension CourseView {
         stopCourseAudio(); gameGeneration += 1
         completeGameFinale(); gameTesting = true
         print("Game result checks passed: all 18 non-quiz routes preserve old scores after narration-only exits and save zero after an actual wrong answer; all accept answers during real prompt playback; Food exit waits for actual spoken feedback.")
+    }
+}
+
+extension CourseView {
+    func checkResultClicks() throws {
+        let canvas = NSImage(size:bounds.size)
+        canvas.lockFocusFlipped(true)
+        displayIgnoringOpacity(bounds,in:NSGraphicsContext.current!)
+        canvas.unlockFocus()
+        let form = screen, question = gameQuestion, score = gameScore
+        let saved = currentLearner?.bestScores, generation = gameGeneration, sound = audioGeneration
+        var tested = Set<String>()
+        for (_,rect) in hitRegions where !rect.isEmpty {
+            let p = NSPoint(x:origin.x+rect.midX*canvasScale,y:origin.y+rect.midY*canvasScale)
+            guard bounds.contains(p) else { continue }
+            func event(_ type:NSEvent.EventType) throws -> NSEvent {
+                guard let e = NSEvent.mouseEvent(with:type,location:convert(p,to:nil),modifierFlags:[],
+                    timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:window?.windowNumber ?? 0,
+                    context:nil,eventNumber:1,clickCount:1,pressure:1) else { throw NSError(domain:"Result event",code:1) }
+                return e
+            }
+            let down = try event(.leftMouseDown)
+            guard let node = hit(down), !node.name.contains("Help"), !node.name.contains("Quit"),
+                  tested.insert(node.name).inserted else { continue }
+            mouseDown(with:down)
+            mouseUp(with:try event(.leftMouseUp))
+            guard screen == form, gameQuestion == question, gameScore == score, gameBusy,
+                  gameShowingResult || quizShowingResult, currentLearner?.bestScores == saved,
+                  gameGeneration == generation, audioGeneration == sound else {
+                throw NSError(domain:"Result changed "+form+" "+node.name,code:2)
+            }
+        }
+        guard !tested.isEmpty else { throw NSError(domain:"No result controls "+form,code:3) }
+        print("Result clicks",section,form,tested.count)
+        fflush(stdout)
     }
 }
