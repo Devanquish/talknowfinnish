@@ -17,7 +17,7 @@ cleanup() {
 }
 trap cleanup EXIT
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-xcrun swiftc -O -target arm64-apple-macosx13.0 -framework AppKit -framework AVFoundation "$project/Sources/"*.swift -o "$app/Contents/MacOS/EuroTalk"
+xcrun swiftc -j 4 -O -target arm64-apple-macosx13.0 -framework AppKit -framework AVFoundation "$project/Sources/"*.swift -o "$app/Contents/MacOS/EuroTalk"
 # Only the four numbered presenter folders appear in video/manifest.json.
 rsync -a --exclude='/video/m/' --exclude='/video/f/' --exclude='/Original Disc Data/' "$project/Resources/" "$app/Contents/Resources/"
 ditto "$disc" "$app/Contents/Resources/Original Disc Data"

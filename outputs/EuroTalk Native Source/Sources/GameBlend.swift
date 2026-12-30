@@ -66,7 +66,7 @@ extension CourseView {
         func tick() {
             guard generation == self.gameGeneration, let wipe = self.menuWipe else { return }
             self.needsDisplay = true
-            if ProcessInfo.processInfo.systemUptime - wipe.start >= 0.5 {
+            if ProcessInfo.processInfo.systemUptime - wipe.start >= wipe.effect.duration {
                 self.menuWipe = nil
                 if self.screen == "TForm_Award" { self.startAwardSequence(self.currentLearner?.total ?? 0) }
                 if enteringName, let field = self.nameEntry {
@@ -103,10 +103,13 @@ extension CourseView {
 
 // Main message 0x8000: selectors 3, 4 and 5 at 54571c, 545769, 5457b3.
 enum MenuEffect {
-    case right, left, outward, inward, blend
+    case right, left, outward, inward, blend, radial
+
+    var duration: TimeInterval { self == .radial ? 2 : 0.5 }
 
     static func panel(from:String,to:String) -> MenuEffect? {
         switch (from,to) {
+        case ("TForm_NewUser","TForm_Menu"): return .radial
         case ("TForm_StartNew","TForm_TypeName"), ("TForm_StartNew","TForm_ChooseName"),
              ("TForm_TypeName","TForm_NewUser"), ("TForm_ChooseName","TForm_Menu"): return .right
         case ("TForm_TypeName","TForm_StartNew"), ("TForm_ChooseName","TForm_StartNew"),
@@ -130,11 +133,31 @@ extension CourseView {
             drawMenuWipe(image,elapsed:elapsed,forward:effect == .right)
             return
         }
-        let t = min(1,max(0,elapsed/0.5))
+        let t = min(1,max(0,elapsed/effect.duration))
         let canvas = NSRect(x:0,y:0,width:1024,height:768)
         NSGraphicsContext.saveGraphicsState()
         defer { NSGraphicsContext.restoreGraphicsState() }
-        if effect != .blend {
+        if effect == .radial {
+            // TRadialTransition 004da3f4, 004db998. Advance along a quarter
+            // of the perimeter from both vertical poles, not at constant angle.
+            if t >= 1 { return }
+            let distance = (896*t).rounded(.toNearestOrEven)
+            let x = min(512,distance)
+            let y = max(0,distance-512)
+            let mask = NSBezierPath(rect:canvas)
+            mask.windingRule = .evenOdd
+            for top in [true,false] {
+                let edge: CGFloat = top ? 0 : 768
+                let end = top ? y : 768-y
+                mask.move(to:NSPoint(x:512,y:384))
+                mask.line(to:NSPoint(x:512-x,y:end))
+                mask.line(to:NSPoint(x:512-x,y:edge))
+                mask.line(to:NSPoint(x:512+x,y:edge))
+                mask.line(to:NSPoint(x:512+x,y:end))
+                mask.close()
+            }
+            mask.addClip()
+        } else if effect != .blend {
             // TWipeTransition 4cfc95 computes integer insets from both axes.
             let fraction = effect == .outward ? t : 1-t
             let dx = (1024 - Int((1024*fraction).rounded(.toNearestOrEven))) / 2

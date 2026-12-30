@@ -239,6 +239,18 @@ extension CourseView {
             guard let help = root.find("DIBBS_Help") else { throw NSError(domain:"Intro help",code:13) }
             activate(help)
             (helpPanel?.contentView?.subviews.first as? OriginalStripButton)?.performClick(nil)
+            guard let reveal = menuWipe, reveal.effect == .radial,
+                  let exitButton = root.find("DIBBS_Exit"), !canActivate(exitButton) else {
+                throw NSError(domain:"Intro reveal missing or interactive",code:16)
+            }
+            while menuWipe != nil && ProcessInfo.processInfo.systemUptime-reveal.start < 3 {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            let elapsed = ProcessInfo.processInfo.systemUptime-reveal.start
+            guard elapsed >= 2, menuWipe == nil, canActivate(exitButton) else {
+                throw NSError(domain:"Intro reveal duration",code:17)
+            }
+            print("Intro radial reveal",elapsed)
             guard screen == "TForm_Menu", currentLearner?.sessions == 1 else {
                 throw NSError(domain:"First login",code:14)
             }
@@ -293,6 +305,25 @@ extension CourseView {
                 let expected:CGFloat = effect == .blend ? 0.5 : (inside == (effect == .inward) ? 1 : 0)
                 let alpha = rep.colorAt(x:x*rep.pixelsWide/1024,y:y*rep.pixelsHigh/768)?.alphaComponent ?? -1
                 guard abs(alpha-expected)<0.01 else { throw NSError(domain:"Panel mask \(effect) \(x) \(y) \(alpha)",code:5) }
+            }
+        }
+        // At one second the boundary crosses the top at 64 and 960.
+        // At 1.5 s it meets the sides at 160 and 608.
+        for (elapsed,points) in [(0.0,[(512,16,1)]),
+                                 (1.0,[(512,16,0),(512,752,0),(32,16,1),(992,752,1),(16,384,1)]),
+                                 (1.5,[(8,128,0),(8,192,1),(1016,640,0),(1016,576,1)]),
+                                 (2.0,[(16,384,0)])] {
+            let frame = NSImage(size:size)
+            frame.lockFocusFlipped(true)
+            NSRect(origin:.zero,size:size).fill(using:.clear)
+            drawTransition(old,elapsed:elapsed,effect:.radial)
+            frame.unlockFocus()
+            guard let data = frame.tiffRepresentation, let rep = NSBitmapImageRep(data:data) else {
+                throw NSError(domain:"Intro mask image",code:18)
+            }
+            for (x,y,expected) in points {
+                let alpha = rep.colorAt(x:x*rep.pixelsWide/1024,y:y*rep.pixelsHigh/768)?.alphaComponent
+                guard alpha == CGFloat(expected) else { throw NSError(domain:"Intro mask at \(elapsed) \(x) \(y)",code:19) }
             }
         }
         print("Panel masks passed")
