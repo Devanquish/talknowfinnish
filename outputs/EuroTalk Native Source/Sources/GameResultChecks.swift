@@ -153,3 +153,33 @@ extension CourseView {
         fflush(stdout)
     }
 }
+
+extension CourseView {
+    func checkScoreFlip() throws {
+        gameTesting = true
+        section = "Food"
+        show("TForm_FoodEasy")
+        gameGeneration += 1
+        gameScore = 41
+        finishHardGame()
+        guard let score = root.find("DIBI_Score"), score.visible else { throw NSError(domain:"Score missing",code:1) }
+        let folder = diagnosticDirectory.appendingPathComponent("flip")
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        for (tick,w,h,back) in [(0,0,0,false),(125,38,27,false),(250,76,0,false),
+                                  (375,114,81,true),(500,152,152,true),(625,190,135,true),
+                                  (750,228,0,false),(875,266,189,false),(1000,305,305,false)] {
+            let pose = Self.scorePose(milliseconds:tick)
+            guard pose.rect == NSRect(x:(1024-w)/2,y:(768-h)/2,width:w,height:h), pose.back == back else {
+                throw NSError(domain:"Score pose \(pose)",code:tick)
+            }
+            let image = NSImage(size:NSSize(width:1024,height:768))
+            image.lockFocusFlipped(true)
+            render(score,offset:.zero,scoreTick:tick)
+            image.unlockFocus()
+            guard let tiff = image.tiffRepresentation, let rep = NSBitmapImageRep(data:tiff),
+                  let data = rep.representation(using:.png,properties:[:]) else { throw NSError(domain:"Score image",code:tick) }
+            try data.write(to:folder.appendingPathComponent("\(tick).png"))
+        }
+        print("Score frames:",folder.path)
+    }
+}

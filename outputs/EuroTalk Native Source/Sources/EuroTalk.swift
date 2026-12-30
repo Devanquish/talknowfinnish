@@ -603,7 +603,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         }
         _ = move(in:root)
     }
-    func render(_ node: Element, offset: NSPoint, isRoot: Bool = false) {
+    // Windows 004fb180: width uses integer division, height uses FCOS
+    // and FISTP. A negative signed height selects ScoreBack (index 4).
+    static func scorePose(milliseconds:Int) -> (rect:NSRect, back:Bool) {
+        let t = min(1000,max(0,milliseconds))
+        let width = 305*t/1000
+        let signed = Int((305*Double(t)/1000 * cos(2 * Double.pi * Double(t)/1000)).rounded(.toNearestOrEven))
+        let height = abs(signed)
+        return (NSRect(x:(1024-width)/2,y:(768-height)/2,width:width,height:height),signed < 0)
+    }
+    func render(_ node: Element, offset: NSPoint, isRoot: Bool = false, scoreTick:Int? = nil) {
         guard node.visible else { return }
         var frame = NSRect(x: offset.x + (isRoot ? 0 : node.number("Left")), y: offset.y + (isRoot ? 0 : node.number("Top")), width: node.number("Width", isRoot ? 1024 : 0), height: node.number("Height", isRoot ? 768 : 0))
         let cell = node.name.hasPrefix("NativePractice")
@@ -617,7 +626,16 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
             viewport.clip()
         }
         defer { if strip { NSGraphicsContext.restoreGraphicsState() } }
-        if let a = asset(node), let file = a["file"] as? String {
+        let score = node.name == "DIBI_Score" && isNativeGame
+        let pose = score ? Self.scorePose(milliseconds:scoreTick ?? scoreAnimationStart.map {
+            Int((ProcessInfo.processInfo.systemUptime - $0)*1000)
+        } ?? 1000) : nil
+        if let pose, pose.rect.isEmpty { return }
+        let artwork: [String:Any]?
+        if pose?.back == true, let game = lists["DIBVIL_Game"], game.indices.contains(4) {
+            artwork = game[4] as? [String:Any]
+        } else { artwork = asset(node) }
+        if let a = artwork, let file = a["file"] as? String {
             if node.properties["AutoSize"] as? Bool == true {
                 let columns = node.kind == "TDIBButtonStrip" ? 4 : max(1, Int(node.number("NumImagesX", 1)))
                 let rows = max(1, Int(node.number("NumImagesY", 1)))
@@ -658,13 +676,12 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                         if node.name == "DIBI_Questions" && isNativeGame {
                             NSRect(x: frame.minX, y: frame.minY, width: frame.width * CGFloat(min(gameQuestion + 1, 10)) / 10, height: frame.height).clip()
                         }
-                        if node.name == "DIBI_Score" && isNativeGame, let start = scoreAnimationStart {
-                            let progress = min(1, max(0.001, (ProcessInfo.processInfo.systemUptime - start)))
+                        if let pose {
                             let motion = NSAffineTransform()
-                            motion.translateX(by: frame.midX, yBy: frame.midY)
-                            motion.rotate(byDegrees: 360 * progress)
-                            motion.scale(by: progress)
-                            motion.translateX(by: -frame.midX, yBy: -frame.midY); motion.concat()
+                            motion.translateX(by:pose.rect.minX,yBy:pose.rect.minY)
+                            motion.scaleX(by:pose.rect.width/frame.width,yBy:pose.rect.height/frame.height)
+                            motion.translateX(by:-frame.minX,yBy:-frame.minY)
+                            motion.concat()
                         }
                         if let rotation = node.properties["PracticeRotation"] as? Double {
                             let motion = NSAffineTransform(); motion.translateX(by:frame.midX,yBy:frame.midY)
@@ -732,7 +749,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                             }
                             sprite.draw(in: spriteFrame, from: sourceRect, operation: .sourceOver, fraction: node.number("Opacity", 255) / 255, respectFlipped: true, hints: [.interpolation: interpolation])
                         }
-                        if node.name == "DIBI_Score" && isNativeGame {
+                        if let pose, !pose.back {
                             let text = String(gameScore)
                             // AppKit Arial at 134 matches the 97-pixel Windows score glyphs.
                             let font = NSFont(name: "Arial", size: 134)!
@@ -1827,6 +1844,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             }
             if args.contains("--full-score-test") || args.contains("--lesson-retry-test") {
                 try course.checkFullScore(retries:args.contains("--lesson-retry-test"))
+                fflush(stdout); exit(0)
+            }
+            if args.contains("--score-flip-test") {
+                try course.checkScoreFlip()
                 fflush(stdout); exit(0)
             }
             if args.contains("--game-result-test") {

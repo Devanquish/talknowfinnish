@@ -737,3 +737,7 @@ The native start overlay left DIBBS_Quit and DIBBS_Help active behind Informatio
 ### Pointer input during score display
 
 --game-result-test and --quiz-save-test render the early-exit result and dispatch AppKit mouse down/up events to distinct controls hit at region centres. The second run exercised 164 targets across 18 lesson results, both Quiz layouts and four deferred Quiz exits after correct and wrong answers. Question, score, saved results, game and audio generations remained unchanged and the finale stayed busy. Help and Quit were excluded from the sweep. Repeat Quit is checked separately. Counts vary with the deal. This tests immediate input response in the native diagnostic state, not Windows animation timing.
+
+### Windows score flip
+
+004fb050 sets 1000 ms and 360 degrees. Callback 004fb180 uses integer width, signed height rounded after cosine (00403000) and DIBVIL_Game indices 3/4. Replaced planar rotation with a vertically compressed flip and hide the text on ScoreBack. All lesson and Quiz forms share this renderer. Debug and release --score-flip-test renders passed Tools/check_score_flip.py at nine ticks including both edge-on instants. Compared with original PNG faces and archived Words Hard win-final1/2/3. Width-based height estimates differed from the two intermediate purple regions by 2.54 and 4.97 Retina pixels. These stills do not establish presentation timing. Game result, Quiz save and detached package checks passed. DMG SHA-256 493d476bb04cab95a9b7c9fe4fd4aabda20d165b5d043545d7ea2695a55bf199.
