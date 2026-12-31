@@ -138,27 +138,35 @@ extension CourseView {
         needsDisplay = true
     }
 
-    private func animateAwardScore(from: Int, to: Int, duration: Double, done: @escaping () -> Void) {
+    // 004a72d7 uses elapsed whole milliseconds and signed integer division.
+    private static func awardValue(from: Int, to: Int, elapsed: Int, duration: Int) -> Int {
+        guard duration > 0, elapsed < duration else { return to }
+        return from + (to-from) * max(0,elapsed) / duration
+    }
+
+    private func animateAwardScore(from: Int, to: Int, duration: Int, done: @escaping () -> Void) {
         let start = ProcessInfo.processInfo.systemUptime
         func tick() {
-            let fraction = min(1, max(0, (ProcessInfo.processInfo.systemUptime-start)/max(0.001,duration)))
-            setAwardScore(Int((Double(from)+Double(to-from)*fraction).rounded()))
-            if fraction < 1 { awardLater(1.0/30.0,tick) } else { done() }
+            let elapsed = Int((ProcessInfo.processInfo.systemUptime-start)*1000)
+            setAwardScore(Self.awardValue(from:from,to:to,elapsed:elapsed,duration:duration))
+            if elapsed < duration {
+                awardLater(min(1.0/30, Double(duration-elapsed)/1000), tick)
+            } else { done() }
         }
         tick()
     }
 
     func startAwardSequence(_ score: Int) {
         // The original scales each completed point range by Scale.wav / 1800.
-        let scaleDuration = max(0.1, playAwardTrack("scale.wav",into:true))
+        let scaleDuration = Int(max(0.1, playAwardTrack("scale.wav",into:true))*1000)
         advanceAwardStage(score,from:0,to:900,scaleDuration:scaleDuration,medal:nil,effect:nil)
     }
 
-    private func advanceAwardStage(_ score: Int, from: Int, to: Int, scaleDuration: Double, medal: String?, effect: String?) {
+    private func advanceAwardStage(_ score: Int, from: Int, to: Int, scaleDuration: Int, medal: String?, effect: String?) {
         // GoldEntry uses the actual total (not min(total, 1800)); 1800 only
         // selects the following Perfect state.
         let endpoint = to == 1800 ? score : min(score,to)
-        let duration = Double(max(0,endpoint-from)) * scaleDuration / 1800.0
+        let duration = max(0,endpoint-from) * scaleDuration / 1800
         // Bronze/Silver/Gold state entries reveal their medal and play the
         // corresponding ding at the start of the following score interval.
         if let medal, score >= from {
@@ -244,6 +252,21 @@ extension CourseView {
 
 extension CourseView {
     func runAwardVoiceChecks(to folder:URL) throws {
+        // Scale.wav = 9334 whole ms. Check every boundary without relying on
+        // AppKit scheduling. Each integer value must own its entire interval.
+        var samples = 0
+        for (start,end,ms) in [(0,900,4667),(900,1200,1555),(1200,1500,1555),(1500,1800,1555),(900,900,0),(900,901,5)] {
+            for t in 0...ms {
+                let value = Self.awardValue(from:start,to:end,elapsed:t,duration:ms)
+                let scaled = (end-start)*t
+                guard t == ms ? value == end :
+                        ((value-start)*ms <= scaled && scaled < (value-start+1)*ms) else {
+                    throw NSError(domain:"Award interpolation at \(start) + \(t)ms",code:value)
+                }
+                samples += 1
+            }
+        }
+        print("Award integer interpolation",samples,"samples")
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
         courseVolume = 0
         for (language,score) in [(7,0),(7,899),(7,900),(102,1200),(2,1500),(7,1800),(153,0)] {
