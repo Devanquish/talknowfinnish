@@ -155,7 +155,9 @@ extension CourseView {
         }
         try LearnerStore.save(profiles,to:url)
         gameTesting = true
-        var visits = 0
+        let previousRandom = lessonRandom
+        defer { lessonRandom = previousRandom }
+        var visits = 0, draws = 0
         for language in [7,32,33,92] {
             selectedSourceLanguage = language
             for category in 0...8 {
@@ -190,19 +192,40 @@ extension CourseView {
                             }
                             start += width
                         }
-                        quizSpreadSize = hard ? 11 : 10
-                        quizTimedMode = hard
-                        startQuizRound(); gameGeneration += 1
-                        guard Set(quizCards).count == quizSpreadSize,
-                              quizPool.count + quizCards.count == expected.count,
-                              Set(quizPool+quizCards) == expected else {
-                            throw NSError(domain:context+" deal",code:quizCards.count)
+                        // Rebuild Delphi's ordered catalog independently of quizPool.
+                        // 004fc198 appends categories 1...8, 004fc528 scans cumulative
+                        // weights and removes a single three-digit code per draw.
+                        let ordered = expected.sorted { $0.category*100+$0.id < $1.category*100+$1.id }
+                        guard quizPool == ordered else { throw NSError(domain:context+" order",code:1) }
+                        var state = UInt64(0x31415926 + language*100 + category)
+                        lessonRandom = LessonRandom(seed:UInt32(state))
+                        for size in 2...(hard ? 11 : 10) {
+                            var pool = ordered
+                            var reference = [QuizCard]()
+                            for _ in 0..<size {
+                                state = (state * 134775813 + 1) & 0xffffffff
+                                var limits = [Int](), sum = 0
+                                for card in pool {
+                                    sum += card.id == 1 ? weight : (card.id == 2 ? card.category*17 : 100)
+                                    limits.append(sum)
+                                }
+                                let ticket = Int((state * UInt64(sum)) >> 32)
+                                reference.append(pool.remove(at:limits.firstIndex(where: { $0 > ticket })!))
+                                draws += 1
+                            }
+                            quizSpreadSize = size
+                            quizTimedMode = hard && size >= 7
+                            startQuizRound(); gameGeneration += 1
+                            guard quizCards == reference, quizPool == pool,
+                                  lessonRandom.state == UInt32(state) else {
+                                throw NSError(domain:context+" deal",code:size)
+                            }
                         }
                         visits += 1
                     }
                 }
             }
         }
-        print("Quiz reentry passed",visits,"visits")
+        print("Quiz reentry passed",visits,"visits",draws,"ordered draws")
     }
 }
