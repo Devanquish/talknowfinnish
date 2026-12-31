@@ -134,7 +134,7 @@ extension CourseView {
                     var previous = -1
                     while completed == nil && ProcessInfo.processInfo.systemUptime < start + duration + 2 {
                         let time = ProcessInfo.processInfo.systemUptime - start
-                        let expected = min(actor.count-1, Int(min(cue[1],cue[0]+time)*25))
+                        let expected = min(actor.count-1, Int(min(cue[1],cue[0]+time)*actor.fps))
                         let index = actor.currentFrameIndex
                         try check(actor.mode == mode && index >= previous && abs(index-expected) <= 1 &&
                                   actor.image() != nil, "Frame \(index) at \(time) in \(file)")
@@ -213,12 +213,14 @@ extension CourseView {
     func checkSpeechClock() throws {
         guard diagnosticLaunch && playbackVolume == 0 else { throw NSError(domain:"SpeechClock",code:1) }
         // Speak rows in Male.txt, PCMale.txt, Female.txt and PCFemale.txt.
-        // The text uses ticks of 1/30 s and the decoded movies use 25 fps.
+        // The text uses ticks of 1/30 s and the two AVI files use 15 fps and WMV files 25 fps.
         for (voice,number,first,last) in [("m",1,0,152),("m",2,82,117),("f",1,0,154),("f",2,102,171)] {
             chooseActor(voice:voice,number:number)
             guard let actor = actors[voice], actor === actors[voice+String(number)] else {
                 throw NSError(domain:"SpeechClock selection",code:2)
             }
+            let rate = number == 1 ? 15.0 : 25.0
+            guard actor.fps == rate else { throw NSError(domain:"Presenter rate",code:number) }
             for file in voice == "m" ? ["mfd13.aif","mt17.aif"] : ["ffw11.aif","ft27.aif"] {
                 stopCourseAudio()
                 audioQueue = [file]
@@ -236,8 +238,8 @@ extension CourseView {
                         let index = actor.currentFrameIndex
                         let after = player.currentTime
                         if player.isPlaying && after >= time {
-                            let low = Int(min(end,start+time)*25)
-                            let high = Int(min(end,start+after)*25)
+                            let low = Int(min(end,start+time)*rate)
+                            let high = Int(min(end,start+after)*rate)
                             guard (low...high).contains(index) else {
                                 throw NSError(domain:label+" expected \(low)...\(high)",code:index)
                             }

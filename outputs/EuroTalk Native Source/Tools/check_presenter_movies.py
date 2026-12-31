@@ -1,4 +1,5 @@
 """Compare all four presenters with the Windows video and cue files."""
+import sys
 import hashlib
 import json
 import subprocess
@@ -7,7 +8,9 @@ from pathlib import Path
 from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
-video = root / "Resources/video"
+resources = Path(sys.argv[1]) if len(sys.argv)>1 else root / "Resources"
+video = resources / "video"
+disc = resources / "Original Disc Data/data" if len(sys.argv)>1 else root.parent / "EuroTalk Data/Disc/data"
 catalog = json.loads((video / "manifest.json").read_text())
 
 
@@ -18,20 +21,21 @@ def seconds(code):
 
 for key, name in (("m1", "Male"), ("f1", "Female"), ("m2", "Male"), ("f2", "Female")):
     human = key.endswith("2")
-    folder = root.parent / "EuroTalk Data/Disc/data" / ("video" + key[0]) / (name.lower() + key[1])
+    folder = disc / ("video" + key[0]) / (name.lower() + key[1])
     movie = folder / (name + ".wmv" if human else name.lower() + ".avi")
     timing = folder / (("PC" if human else "") + name + ".txt")
     entry = catalog[key]
     assert hashlib.sha256(movie.read_bytes()).hexdigest() == entry["sourceSHA256"]
-    assert entry["fps"] == 25
+    assert entry["fps"] == (25 if human else 15)
+    assert len(list((video / key).glob("*.png"))) == entry["count"]
     cues = {}
     for line in timing.read_text().splitlines():
         action, start, end = line.split("|")
         cues[action] = [seconds(start), seconds(end)]
-        assert 0 <= seconds(start) < seconds(end) <= (entry["count"] + 1) / 25
+        assert 0 <= seconds(start) < seconds(end) <= (entry["count"] + int(human)) / entry["fps"] + 1e-8
     assert cues == entry["cues"]
     assert set(cues) == {"Idle", "Speak", "Yes", "No"}
-    rate = ["-fps_mode", "passthrough"] if human else ["-vf", "fps=25"]
+    rate = ["-fps_mode", "passthrough"]
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(movie),
                                    *rate, "-pix_fmt", "rgb24",
                                    "-f", "rawvideo", "-"])

@@ -434,8 +434,8 @@ extension CourseView {
                 let offset = span - min(span,player.duration)
                 if player.duration >= span { full += 1 }
                 guard abs(actor.start - cue[0] - offset) < 0.000001,
-                      actor.frameIndex(elapsed:0) >= Int(cue[0]*25),
-                      actor.frameIndex(elapsed:player.duration) == Int(cue[1]*25) else {
+                      actor.frameIndex(elapsed:0) >= Int(cue[0]*actor.fps),
+                      actor.frameIndex(elapsed:player.duration) == Int(cue[1]*actor.fps) else {
                     throw NSError(domain:name,code:2)
                 }
             }

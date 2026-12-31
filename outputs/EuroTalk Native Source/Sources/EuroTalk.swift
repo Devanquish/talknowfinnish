@@ -55,6 +55,7 @@ final class Element {
 final class ActorFrames {
     let folder: URL
     let count: Int
+    let fps: Double
     let cues: [String: [Double]]
     let cache = NSCache<NSNumber, NSImage>()
     private weak var speechPlayer: AVAudioPlayer?
@@ -64,6 +65,7 @@ final class ActorFrames {
     var began = ProcessInfo.processInfo.systemUptime
     init(folder: URL, metadata: [String: Any]) {
         self.folder = folder; count = metadata["count"] as? Int ?? 0
+        fps = max(1, metadata["fps"] as? Double ?? 25)
         cues = metadata["cues"] as? [String: [Double]] ?? [:]
         cache.countLimit = 24; set("Idle")
     }
@@ -83,7 +85,7 @@ final class ActorFrames {
             offset = offset.truncatingRemainder(dividingBy: length * 2)
             if offset > length { offset = length * 2 - offset }
         } else { offset = min(offset, length) }
-        return min(count - 1, max(0, Int((start + offset) * 25)))
+        return min(count - 1, max(0, Int((start + offset) * fps)))
     }
     var currentFrameIndex: Int {
         // Only speech follows the audio clock. Yes/No may outlast the recording.
