@@ -80,20 +80,17 @@ extension CourseView {
                 guard let spark = root.find("DIBIS_Spark"), spark.number("NumImagesY") == 2 else {
                     throw NSError(domain:"Body spark strip",code:1)
                 }
-                startBodySpark(spark)
-                for frame in [0,1,0,1] {
-                    let deadline = Date().addingTimeInterval(0.4)
-                    while spark.number("ImageIndex") != Double(frame), Date() < deadline {
-                        RunLoop.current.run(until: Date().addingTimeInterval(0.01))
-                    }
-                    guard spark.visible, spark.number("ImageIndex") == Double(frame) else {
-                        throw NSError(domain:"Body spark frame",code:frame)
+                spark.beginCycle()
+                let start = spark.cycleStart!
+                for ms in 0...400 {
+                    let t = start + (Double(ms)+0.5)/1000
+                    guard spark.cycleFrame(at:t) == (ms % 100)/50 else {
+                        throw NSError(domain:"Body spark frame",code:ms)
                     }
                 }
-                spark.properties["Visible"] = false
-                RunLoop.current.run(until: Date().addingTimeInterval(0.15))
-                guard spark.number("ImageIndex") == 1 else { throw NSError(domain:"Body spark exit",code:1) }
-                print("Body spark 0/1/0/1 and stop passed")
+                spark.endCycle()
+                guard spark.cycleFrame(at:start+0.55) == nil else { throw NSError(domain:"Body spark exit",code:1) }
+                print("Body spark 401 phases and stop passed")
                 let frank = root.find("EtCM_Frank")!
                 var completed = false
                 gameTesting = false

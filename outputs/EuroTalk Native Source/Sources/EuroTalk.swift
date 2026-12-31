@@ -39,6 +39,20 @@ final class Element {
         properties = raw["properties"] as? [String: Any] ?? [:]
         children = (raw["children"] as? [[String: Any]] ?? []).map(Element.init)
     }
+    // 004a70a4 and 004a714b interpolate two frames over a 100 ms loop.
+    var cycleStart: TimeInterval?
+    func cycleFrame(at now: TimeInterval) -> Int? {
+        guard let start = cycleStart, visible else { return nil }
+        return Int(max(0, now - start) * 20) % 2
+    }
+    func beginCycle() {
+        properties["Visible"] = true
+        cycleStart = ProcessInfo.processInfo.systemUptime
+    }
+    func endCycle() {
+        cycleStart = nil
+        properties["Visible"] = false
+    }
     func number(_ key: String, _ fallback: Double = 0) -> Double { (properties[key] as? NSNumber)?.doubleValue ?? fallback }
     func string(_ key: String) -> String { properties[key] as? String ?? "" }
     var visible: Bool { properties["Visible"] as? Bool ?? true }
@@ -687,7 +701,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                 let ny = max(1, Int(node.number("NumImagesY", 1)))
                 if node.kind == "TDIBButtonStrip" { nx = 4 }
                 // Runtime animation frames override the original two-axis strip position.
-                var index = Int(node.number("ImageIndex", node.number("ImageIndexY") * Double(nx) + node.number("ImageIndexX")))
+                var index = node.cycleFrame(at: ProcessInfo.processInfo.systemUptime) ?? Int(node.number("ImageIndex", node.number("ImageIndexY") * Double(nx) + node.number("ImageIndexX")))
                 if node.kind == "TDIBButtonStrip" { index = OriginalButtonStrip.frame(enabled:controlEnabled(node),pressed:pressed == node.name,hovered:hovered == node.name) }
                 // The original SectMouseEnter/SectClick handlers set frame 9.
                 if node.string("OnMouseEnter") == "SectMouseEnter" && hovered == node.name { index = 9 }
@@ -1783,6 +1797,10 @@ final class Delegate: NSObject, NSApplicationDelegate {
             editMenu.addItem(withTitle:"Выделить всё",action:#selector(NSText.selectAll(_:)),keyEquivalent:"a")
             editItem.submenu = editMenu; menu.addItem(editItem)
             let args = CommandLine.arguments
+            if args.contains("--number-spin-test") {
+                try course.checkNumberSpin()
+                fflush(stdout); exit(0)
+            }
             if args.contains("--game-feedback-test") {
                 try course.runGameFeedbackChecks()
                 fflush(stdout); exit(0)

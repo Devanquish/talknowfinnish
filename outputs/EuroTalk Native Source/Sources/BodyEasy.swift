@@ -95,20 +95,6 @@ extension CourseView {
         }
     }
 
-    // SparkEntry 0051c550 registers a 100 ms timer for the two-row strip.
-    func startBodySpark(_ spark: Element) {
-        spark.properties["Visible"] = true
-        spark.properties["ImageIndex"] = 0
-        needsDisplay = true
-        func advance() {
-            guard spark.visible else { return }
-            spark.properties["ImageIndex"] = 1 - Int(spark.number("ImageIndex"))
-            self.needsDisplay = true
-            self.later(0.1,advance)
-        }
-        later(0.1,advance)
-    }
-
     // FrankEntry 0051c600 plays the entire movie, including its PCM track.
     func playBodyMovie(_ frank: Element, completion: @escaping () -> Void) {
         frank.properties["Visible"] = true
@@ -129,9 +115,10 @@ extension CourseView {
         guard let spark = root.find("DIBIS_Spark"), let frank = root.find("EtCM_Frank") else {
             finishHardGame(); return
         }
-        startBodySpark(spark)
+        spark.beginCycle()
+        needsDisplay = true
         gameAudio(["sparkfx.wav"]) {
-            spark.properties["Visible"] = false
+            spark.endCycle()
             self.playBodyMovie(frank) { self.finishHardGame() }
         }
     }

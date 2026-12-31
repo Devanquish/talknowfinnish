@@ -244,20 +244,7 @@ extension CourseView {
         }
         RunLoop.current.run(until:thumbStart.addingTimeInterval(2.2))
         try require(thumb.visible && gameShowingResult,"Time third thumbs-up remains visible at ShowScore")
-        for mode in ["Easy","Hard"] {
-            gameTesting = true; section = "Numbers"; show("TForm_NumbersMenu")
-            activate(root.find("DIBBS_\(mode)")!)
-            stopCourseAudio(); gameGeneration += 1; gameTesting = false; gameBusy = true
-            if mode == "Easy" { shuffleNumbersEasy() } else { nextNumbersHardQuestion() }
-            let spin = root.find("DIBIS_Spin")!
-            try require(spin.visible && audio?.url?.lastPathComponent.lowercased() == "spin.wav","Spin recording missing")
-            RunLoop.current.run(until:Date().addingTimeInterval(0.15))
-            try require(spin.number("ImageIndex") == 1 && gameBusy,"Spin second frame")
-            RunLoop.current.run(until:Date().addingTimeInterval(0.1))
-            try require(spin.number("ImageIndex") == 0 && gameBusy,"Spin first frame")
-            try endRecording()
-            try require(!spin.visible && !gameBusy,"Prompt starts on spin completion")
-        }
+        try checkNumberSpin()
         gameTesting = true; section = "Shopping"; show("TForm_ShoppingMenu")
         activate(root.find("DIBBS_Easy")!)
         stopCourseAudio(); gameGeneration += 1; gameTesting = false
@@ -272,5 +259,44 @@ extension CourseView {
         RunLoop.current.run(until:beltStart.addingTimeInterval(1.35))
         try require(!drawer.visible && gameShowingResult, "Wizz timer opens score")
         print("Game feedback checks passed: fourteen source-derived routes plus Numbers reward and safe-blend boundaries and Colours Hard camera sequence, wrong/no score and marker boundaries, and delayed right-marker dismissal. Audio end callbacks were invoked explicitly.")
+    }
+
+    func checkNumberSpin() throws {
+        func require(_ ok: Bool,_ message: String) throws {
+            if !ok { throw NSError(domain:message,code:1) }
+        }
+        for mode in ["Easy","Hard"] {
+            gameTesting = true; section = "Numbers"; show("TForm_NumbersMenu")
+            activate(root.find("DIBBS_\(mode)")!)
+            stopCourseAudio(); gameGeneration += 1; gameTesting = false; gameBusy = true
+            if mode == "Easy" { shuffleNumbersEasy() } else { nextNumbersHardQuestion() }
+            let spin = root.find("DIBIS_Spin")!
+            try require(spin.visible && audio?.url?.lastPathComponent.lowercased() == "spin.wav","Spin recording missing")
+            // Initial player preparation can block the main thread for >100 ms.
+            // Compare observed changes against their actual monotonic timestamps.
+            let started = spin.cycleStart!
+            var frame = 0, samples = 0
+            let until = ProcessInfo.processInfo.systemUptime + 0.65
+            while ProcessInfo.processInfo.systemUptime < until {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.005))
+                let now = ProcessInfo.processInfo.systemUptime
+                guard let current = spin.cycleFrame(at:now) else { throw NSError(domain:"Spin ended early",code:1) }
+                if current != frame {
+                    let elapsed = now - started
+                    try require(current == (Int(elapsed * 1000) % 100)/50 && gameBusy, "Spin phase at \(elapsed)")
+                    frame = current
+                    samples += 1
+                }
+            }
+            try require(samples >= 10, "Spin cadence \(mode) changes \(samples)")
+            print("Spin",mode,samples,"changes in 650 ms")
+            guard let player = audio else { throw NSError(domain:"Spin audio",code:1) }
+            player.stop(); audioPlayerDidFinishPlaying(player,successfully:true)
+            let deadline = Date().addingTimeInterval(2)
+            while gameBusy && Date() < deadline {
+                RunLoop.current.run(until:Date().addingTimeInterval(0.01))
+            }
+            try require(!spin.visible && spin.cycleStart == nil && !gameBusy,"Prompt starts on spin completion")
+        }
     }
 }

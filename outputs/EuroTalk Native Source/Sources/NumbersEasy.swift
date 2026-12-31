@@ -66,19 +66,10 @@ extension CourseView {
     }
     func playNumberSpin(_ done: @escaping () -> Void) {
         let spinner = root.find("DIBIS_Spin")
-        spinner?.properties["Visible"] = true
-        spinner?.properties["ImageIndex"] = 0
-        var running = true
-        func advance() {
-            guard running else { return }
-            spinner?.properties["ImageIndex"] = 1 - Int(spinner?.number("ImageIndex") ?? 0)
-            self.needsDisplay = true
-            self.later(0.1,advance)
-        }
-        if !gameTesting { later(0.1,advance) }
+        spinner?.beginCycle()
+        needsDisplay = true
         gameAudio(["spin.wav"]) {
-            running = false
-            spinner?.properties["Visible"] = false
+            spinner?.endCycle()
             self.needsDisplay = true
             done()
         }
