@@ -190,6 +190,9 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
     var shoppingEasyAssets: [String:[String:Any]] = [:]
     var frankStarted: TimeInterval?
     var frankFrameCount = 0
+    var frankFPS = 25.0
+    var globeFPS = 25.0
+    var globeTimer: Timer?
     var globeCues: [String:[Double]] = [:]
     var globeFrameCount = 0
     var globeStarted: TimeInterval?
@@ -389,9 +392,10 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("shopping-easy.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { shoppingEasyAssets = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("quiz.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:[String:Any]]] { quizCatalog = values }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("speak.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[String:Any]] { speakCatalog = values }
-        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/frank/manifest.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] { frankFrameCount = values["count"] as? Int ?? 0 }
+        if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/frank/manifest.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] { frankFrameCount = values["count"] as? Int ?? 0; frankFPS = max(1, values["fps"] as? Double ?? 25) }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("video/globe/manifest.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:Any] {
             globeFrameCount = values["count"] as? Int ?? 0
+            globeFPS = max(1, values["fps"] as? Double ?? 25)
             globeCues = values["cues"] as? [String:[Double]] ?? [:]
         }
         if let bytes = try? Data(contentsOf: resources.appendingPathComponent("country-pins.json")), let values = try? JSONSerialization.jsonObject(with:bytes) as? [String:[Int]] { countryPins = values }
@@ -445,6 +449,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
         gameBlendImage = nil; gameBlendProgress = 1
         for actor in actors.values { actor.set("Idle") }; speakingVoice = nil
         gameFinaleFinished = false; scoreAnimationStart = nil; frankStarted = nil
+        globeTimer?.invalidate(); globeTimer = nil
         globeStarted = nil; globeCue = nil; globePosition = 0; globeSerial += 1
         let previousScreen = screen
         screen = name
@@ -831,7 +836,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                 if let started = frankStarted, frankFrameCount > 0 {
                     let elapsed = audio?.url?.lastPathComponent == "body-frank.wav" && !gameTesting
                         ? (audio?.currentTime ?? 0) : ProcessInfo.processInfo.systemUptime-started
-                    let index = min(frankFrameCount-1,max(0,Int(elapsed*25)))
+                    let index = min(frankFrameCount-1,max(0,Int(elapsed*frankFPS)))
                     let path = String(format:"video/frank/%04d.png",index)
                     let image = images[path] ?? NSImage(contentsOf:resources.appendingPathComponent(path))
                     images[path] = image
@@ -839,7 +844,7 @@ final class CourseView: NSView, AVAudioPlayerDelegate, AVAudioRecorderDelegate, 
                 }
             } else if node.name == "EtCM_Globe", let started = globeStarted, let cue = globeCue, globeFrameCount > 0 {
                 let elapsed = min(max(0,ProcessInfo.processInfo.systemUptime-started),max(0,cue[1]-cue[0]))
-                let index = min(globeFrameCount-1,Int((cue[0]+elapsed)*25))
+                let index = min(globeFrameCount-1,Int((cue[0]+elapsed)*globeFPS))
                 let path = String(format:"video/globe/%04d.png",index)
                 let image = images[path] ?? NSImage(contentsOf:resources.appendingPathComponent(path))
                 images[path] = image

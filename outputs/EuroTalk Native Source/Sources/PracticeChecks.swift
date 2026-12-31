@@ -50,9 +50,10 @@ extension Delegate {
         let globe = course.root.find("EtCM_Globe")!
         let glass = course.root.find("DIBI_Glass")!
         course.activate(course.root.find("NativePractice0")!)
+        try require(course.globeFPS == 30 && course.globeFrameCount == 144 && course.globeTimer?.isValid == true, "Globe movie cadence")
         try require(globe.visible && !glass.visible && course.globeCue == [0,0.8],"First rotation")
         RunLoop.current.run(until:Date().addingTimeInterval(0.95))
-        try require(!globe.visible && glass.visible && course.globeStarted == nil,"Globe completion")
+        try require(!globe.visible && glass.visible && course.globeStarted == nil && course.globeTimer == nil,"Globe completion")
         try course.exportSnapshot(to:folder.appendingPathComponent("Countries-glass.png").path)
         let voice = course.easyVoice
         course.activate(glass)

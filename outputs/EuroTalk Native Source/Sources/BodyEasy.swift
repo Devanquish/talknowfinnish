@@ -120,7 +120,7 @@ extension CourseView {
             self.needsDisplay = true
             completion()
         }
-        if gameTesting { later(Double(max(1,frankFrameCount))/25, finish) }
+        if gameTesting { later(Double(max(1,frankFrameCount))/frankFPS, finish) }
         else { gameAudio(["body-frank.wav"], then: finish) }
     }
 

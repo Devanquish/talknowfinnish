@@ -226,6 +226,7 @@ extension CourseView {
         if let began = globeStarted, let range = globeCue {
             globePosition = min(range[1], range[0] + max(0,now-began))
         }
+        globeTimer?.invalidate(); globeTimer = nil
         globeSerial += 1
         let serial = globeSerial
         globeStarted = nil; globeCue = nil
@@ -234,16 +235,22 @@ extension CourseView {
         needsDisplay = true
         guard animated, let cue = globeCues["cy\(id)"], cue.count == 2,
               cue[1] > cue[0], globeFrameCount > 0 else { return }
-        if globePosition > cue[1] { globePosition = max(0,globePosition-Double(globeFrameCount)/50) }
+        if globePosition > cue[1] { globePosition = max(0,globePosition-Double(globeFrameCount)/(2*globeFPS)) }
         let target = globePosition <= cue[0] ? cue[0] : cue[1]
         let duration = target-globePosition
         guard duration >= 0.010 else { return }
         globeCue = [globePosition,target]; globeStarted = now
         root.find("EtCM_Globe")?.properties["Visible"] = true
         root.find("DIBI_Glass")?.properties["Visible"] = false
+        // The global 25 Hz presenter timer cannot show every globe frame.
+        globeTimer = Timer.scheduledTimer(withTimeInterval: 1/globeFPS, repeats: true) { [weak self] timer in
+            guard let self, self.globeSerial == serial else { timer.invalidate(); return }
+            self.needsDisplay = true
+        }
         // Practice is not a game. The game-only later() helper discards this callback.
         DispatchQueue.main.asyncAfter(deadline:.now()+duration) { [weak self] in
             guard let self, self.screen == "TForm_CountriesPractice", self.globeSerial == serial else { return }
+            self.globeTimer?.invalidate(); self.globeTimer = nil
             self.globePosition = target
             self.globeStarted = nil; self.globeCue = nil
             self.root.find("EtCM_Globe")?.properties["Visible"] = false

@@ -100,7 +100,8 @@ extension CourseView {
                 playBodyMovie(frank) { completed = true }
                 guard let track = audio, track.volume == 0, track.isPlaying, frank.visible,
                       track.url?.lastPathComponent == "body-frank.wav",
-                      abs(track.duration - Double(frankFrameCount)/25) < 0.04 else {
+                      frankFrameCount == 91, frankFPS == 15,
+                      abs(track.duration - Double(frankFrameCount)/frankFPS) < 0.001 else {
                     throw NSError(domain:"Body movie soundtrack",code:1)
                 }
                 let end = Date().addingTimeInterval(track.duration+2)
