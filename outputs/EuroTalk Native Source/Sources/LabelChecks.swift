@@ -36,6 +36,25 @@ extension CourseView {
             try require(awardRows().map { $0.id } == expected.map(String.init),"Award ties")
             try require(learnerProfiles.map { $0.id } == scores.indices.map(String.init),"Stored profile order")
         }
+        // Original 00421360 swaps tied pairs on both sides of each midpoint.
+        // 00524df4 scrolls by 18 * max(0, zeroBasedRank - 9).
+        let ties = [10,9,8,11,14,13,12,7,2,1,0,3,6,5,4]
+        learnerProfiles = (0..<15).map { i in
+            LearnerProfile(id:String(i),name:"Student \(i)",createdAt:now,lastUsed:now,sessions:1,bestScores:["TForm_WordsEasy":42])
+        }
+        let tiedURL = folder.appendingPathComponent("award-ties.json")
+        try LearnerStore.save(learnerProfiles,to:tiedURL)
+        learnerProfiles = try LearnerStore.load(tiedURL)
+        for (rank,id) in ties.enumerated() {
+            currentProfileID = String(id)
+            show("TForm_Award")
+            let rows = awardRows().map { $0.id }
+            let start = max(0,rank-9)
+            try require(rows == ties[start..<(start+10)].map(String.init), "Award tied viewport \(rank)")
+            try require(rows[min(9,rank)] == currentProfileID, "Award active learner \(rank)")
+            try exportSnapshot(to:folder.appendingPathComponent("award-row-\(rank).png").path)
+        }
+        print("Award ranking and scrolling passed for 15 tied learners after reload")
         print("Equal and mixed score rankings passed for Records, ChooseName and Award")
         learnerProfiles = (0..<18).map { i in
             LearnerProfile(id:String(i),name:"Student \(i+1)",createdAt:now,lastUsed:now,sessions:2,bestScores:["TForm_WordsEasy":i*100])
